@@ -1225,10 +1225,23 @@ public abstract class PO : Evaluatee
         }
     }
 
-    /// <summary>Deletes the translation rows of this record.</summary>
+    /// <summary>Deletes the translation rows of this record (Java <c>PO.deleteTranslations</c>).</summary>
+    /// <remarks>The Java guard is kept: only a single-key record of a translated table has translation rows; for every other record this is a
+    /// no-op. Without the guard the ported TranslationTable looked up <c>&lt;Table&gt;_Trl</c> for tables that have none (C_BPartner: no
+    /// <c>_Trl</c> table) and the delete failed with "Table Not found=C_BPartner_Trl".</remarks>
     protected void DeleteTranslations(string? trxName)
     {
         Set_TrxName(trxName);
+        //	Not a translation table.
+        if (m_IDs.Length != 1
+            || m_IDs[0] is not int key
+            || key == 0
+            || p_info is null
+            || !p_info.IsTranslated())
+        {
+            return;
+        }
+
         TranslationTable.Delete(this);
     }
 

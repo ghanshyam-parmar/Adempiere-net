@@ -9288,3 +9288,25 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   was switched back to the working `Canon MF440 Series UFR II` (SetDefaultPrinter) and the gate is green again.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 (web service increment 2: record CRUD - new/update/delete/ignore by record id; PO translation-guard fix)
+
+- `Api/WebApi.cs`: new endpoints on the web port, addressing a record by its key id (the `keyId` returned by the tab rows / the new-row reply) -
+  a row index is not stable once the tab is re-queried:
+  `GET /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}` (Java getDataRow),
+  `POST .../tab/{tabNo}/row` with `{values:{COLUMN:value}}` (Java addNewDataRow + saveDataRow: `GridTab.DataNew(false)` +
+  `SetValue` + `DataSave(true)`),
+  `PUT .../record/{recordId}` (Java updateDataRow + saveDataRow: `SetCurrentRow` + `SetValue` + `DataSave(true)`),
+  `DELETE .../record/{recordId}` (`DataDelete`), `POST .../record/{recordId}/ignore` (`DataIgnore`).
+  JSON values are converted to the field's display type (Integer/ID -> int, numeric -> decimal, Date -> DateTime, YesNo -> "Y"/"N").
+  Errors come from `CLogger.RetrieveErrorString` (the messages the UI's ShowLastError would show). Success returns
+  `{status:0, saved/deleted, row, keyId, values}`.
+- **Tested live**: login -> create C_BPartner via POST (keyId 1000001, saved) -> GET record -> PUT Name/Description -> GET confirms ->
+  DELETE (deleted, rowCount 17) -> record 117 unchanged. Row index addressing was dropped after it proved unsafe: an initial PUT on row 1
+  hit C_BPartner 117 (C&W Construction) because the re-query had re-sorted the rows. Record 117 was restored from the seed definition
+  (migration 252d-253a: NAME='C&W Construction', DESCRIPTION=null) and the test record deleted.
+- **Port bug found and fixed** (`PO.DeleteTranslations`): Java's guard (`m_IDs.length > 1 || m_IDs[0]==0 || !p_info.isTranslated()`) was
+  missing, so deleting C_BPartner called `TranslationTable.Delete` -> `Table Not found=C_BPartner_Trl` ("Delete failed"). The guard is
+  restored; delete now succeeds.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

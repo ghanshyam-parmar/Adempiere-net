@@ -107,13 +107,18 @@ public static class WebApi
         _ = app.MapGet("/api/v1", () => Results.Json(new
         {
             name = "ADempiere .NET web service",
-            increment = 1,
+            increment = 2,
             endpoints = new[]
             {
                 "POST /api/v1/login    {user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage}",
                 "POST /api/v1/logout   {token}",
                 "GET  /api/v1/window/{windowId}?token=...",
                 "GET  /api/v1/window/{windowId}/tab/{tabNo}?token=...&start=0&count=100",
+                "GET  /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}?token=...   (recordId = the keyId from the tab rows)",
+                "POST /api/v1/window/{windowId}/tab/{tabNo}/row            {values:{COLUMN:value}}  (new row + save)",
+                "PUT  /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}  {values:{COLUMN:value}}  (change + save)",
+                "DELETE /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}",
+                "POST /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/ignore",
                 "GET  /api/v1/session?token=...",
             },
         }));
@@ -133,6 +138,11 @@ public static class WebApi
         });
         _ = app.MapGet("/api/v1/window/{windowId}", GetWindow);
         _ = app.MapGet("/api/v1/window/{windowId}/tab/{tabNo}", GetTab);
+        _ = app.MapGet("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}", GetRecord);
+        _ = app.MapPost("/api/v1/window/{windowId}/tab/{tabNo}/row", AddRow);
+        _ = app.MapPut("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}", UpdateRecord);
+        _ = app.MapDelete("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}", DeleteRecord);
+        _ = app.MapPost("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/ignore", IgnoreRecord);
     }
 
     /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>
@@ -465,6 +475,390 @@ public static class WebApi
                 rows,
             });
         });
+    }
+
+    /// <summary>Single record (Java ADService.getDataRow), addressed by its key id.</summary>
+    public static IResult GetRecord(Microsoft.AspNetCore.Http.HttpRequest request, int windowId, int tabNo, int recordId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var (tab, table, error) = LoadTab(session, windowId, tabNo);
+            if (error is not null)
+            {
+                return error;
+            }
+
+            var row = FindRow(table!, recordId);
+            if (row < 0)
+            {
+                return Results.Json(new { status = -1, message = "Record not found: " + recordId }, statusCode: 404);
+            }
+
+            return Results.Json(new
+            {
+                status = 0,
+                windowId,
+                tabNo = tab!.GetTabNo(),
+                row,
+                keyId = recordId,
+                values = DescribeRow(table!, row),
+            });
+        });
+    }
+
+    /// <summary>New record with optional values (Java ADService.addNewDataRow + saveDataRow): the record is saved like the UI's save button.</summary>
+    public static async Task<IResult> AddRow(Microsoft.AspNetCore.Http.HttpRequest request, int windowId, int tabNo)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        var parsed = await ReadValues(request);
+        if (parsed.error is not null)
+        {
+            return parsed.error!;
+        }
+
+        return InContext(session, () =>
+        {
+            var (tab, _, error) = LoadTab(session, windowId, tabNo);
+            if (error is not null)
+            {
+                return error;
+            }
+
+            CLogger.ResetLast();
+            if (!tab!.DataNew(false))
+            {
+                return Failed(false, CLogger.RetrieveErrorString("Cannot create a new row"), 0, 0);
+            }
+
+            var setError = ApplyValues(tab, parsed.values!);
+            if (setError is not null)
+            {
+                return Failed(false, setError, tab.GetCurrentRow(), tab.GetRecord_ID());
+            }
+
+            var saved = tab.DataSave(true);
+            var message = saved ? string.Empty : CLogger.RetrieveErrorString("Save failed");
+            var row = tab.GetCurrentRow();
+            return saved
+                ? Success(row, tab.GetRecord_ID(), DescribeRow(tab.GetTableModel(), row))
+                : Failed(saved, message, row, tab.GetRecord_ID());
+        });
+    }
+
+    /// <summary>Sets values on a record and saves it (Java ADService.updateDataRow + saveDataRow); addressed by key id.</summary>
+    public static async Task<IResult> UpdateRecord(Microsoft.AspNetCore.Http.HttpRequest request, int windowId, int tabNo, int recordId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        var parsed = await ReadValues(request);
+        if (parsed.error is not null)
+        {
+            return parsed.error!;
+        }
+
+        return InContext(session, () =>
+        {
+            var (tab, table, error) = LoadTab(session, windowId, tabNo);
+            if (error is not null)
+            {
+                return error;
+            }
+
+            var row = FindRow(table!, recordId);
+            if (row < 0)
+            {
+                return Results.Json(new { status = -1, message = "Record not found: " + recordId }, statusCode: 404);
+            }
+
+            tab!.SetCurrentRow(row);
+            if (tab.GetCurrentRow() != row)
+            {
+                return Results.Json(new { status = -1, message = "Record not reachable: " + recordId }, statusCode: 409);
+            }
+
+            CLogger.ResetLast();
+            var setError = ApplyValues(tab, parsed.values!);
+            if (setError is not null)
+            {
+                return Failed(false, setError, row, recordId);
+            }
+
+            var saved = tab.DataSave(true);
+            var message = saved ? string.Empty : CLogger.RetrieveErrorString("Save failed");
+            var current = tab.GetCurrentRow();
+            return saved
+                ? Success(current, tab.GetRecord_ID(), DescribeRow(tab.GetTableModel(), current))
+                : Failed(saved, message, current, tab.GetRecord_ID());
+        });
+    }
+
+    /// <summary>Deletes a record (Java ADService.deleteDataRow); addressed by key id.</summary>
+    public static IResult DeleteRecord(Microsoft.AspNetCore.Http.HttpRequest request, int windowId, int tabNo, int recordId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var (tab, table, error) = LoadTab(session, windowId, tabNo);
+            if (error is not null)
+            {
+                return error;
+            }
+
+            var row = FindRow(table!, recordId);
+            if (row < 0)
+            {
+                return Results.Json(new { status = -1, message = "Record not found: " + recordId }, statusCode: 404);
+            }
+
+            tab!.SetCurrentRow(row);
+            CLogger.ResetLast();
+            var deleted = tab.DataDelete();
+            return deleted
+                ? Results.Json(new { status = 0, deleted, message = string.Empty, keyId = recordId, rowCount = GetTabRowCount(tab) })
+                : Failed(false, CLogger.RetrieveErrorString("Delete failed"), tab.GetCurrentRow(), recordId);
+        });
+    }
+
+    /// <summary>Discards the changed values of a record (Java ADService.ignoreDataRow); addressed by key id.</summary>
+    public static IResult IgnoreRecord(Microsoft.AspNetCore.Http.HttpRequest request, int windowId, int tabNo, int recordId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var (tab, table, error) = LoadTab(session, windowId, tabNo);
+            if (error is not null)
+            {
+                return error;
+            }
+
+            var row = FindRow(table!, recordId);
+            if (row < 0)
+            {
+                return Results.Json(new { status = -1, message = "Record not found: " + recordId }, statusCode: 404);
+            }
+
+            tab!.SetCurrentRow(row);
+            tab.DataIgnore();
+            return Results.Json(new { status = 0, message = string.Empty, row });
+        });
+    }
+
+    /// <summary>Row index of a record id in the tab's table, or -1.</summary>
+    private static int FindRow(GridTable table, int recordId)
+    {
+        for (var row = 0; row < table.GetRowCount(); row++)
+        {
+            if (table.GetKeyID(row) == recordId)
+            {
+                return row;
+            }
+        }
+
+        return -1;
+    }
+
+    private static int GetTabRowCount(GridTab tab) => tab.GetTableModel().GetRowCount();
+
+    private static IResult Success(int row, int keyId, Dictionary<string, object?> values)
+        => Results.Json(new { status = 0, saved = true, message = string.Empty, row, keyId, values });
+
+    private static IResult Failed(bool saved, string message, int row, int keyId)
+        => Results.Json(new { status = -1, saved, message, row, keyId });
+
+    /// <summary>Initialises the window/tab and queries it (the ported GridWindow.InitTab + GridTab.Query path of the UI).</summary>
+    private static (GridTab? tab, GridTable? table, IResult? error) LoadTab(ApiSession session, int windowId, int tabNo)
+    {
+        var window = EnsureWindow(session, windowId);
+        if (window is null)
+        {
+            return (null, null, Results.Json(new { status = -1, message = "Window not found: " + windowId }, statusCode: 404));
+        }
+
+        if (tabNo < 0 || tabNo >= window.GetTabCount())
+        {
+            return (null, null, Results.Json(new { status = -1, message = "Tab not found: " + tabNo }, statusCode: 404));
+        }
+
+        window.InitTab(tabNo);
+        var tab = window.GetTab(tabNo);
+        if (tab is null)
+        {
+            return (null, null, Results.Json(new { status = -1, message = "Tab not initialised: " + tabNo }, statusCode: 500));
+        }
+
+        tab.Query(false, 0, 0);
+        return (tab, tab.GetTableModel(), null);
+    }
+
+    /// <summary>Reads the JSON body of a write call: <c>{"values": {...}}</c> or a flat object of column values.</summary>
+    private static async Task<(Dictionary<string, JsonElement>? values, IResult? error)> ReadValues(Microsoft.AspNetCore.Http.HttpRequest request)
+    {
+        try
+        {
+            using var document = await JsonDocument.ParseAsync(request.Body);
+            var root = document.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return (null, Results.Json(new { status = -1, message = "A JSON object with values is expected" }, statusCode: 400));
+            }
+
+            var valuesElement = root.TryGetProperty("values", out var nested) && nested.ValueKind == JsonValueKind.Object ? nested : root;
+            var values = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
+            foreach (var property in valuesElement.EnumerateObject())
+            {
+                values[property.Name] = property.Value.Clone();
+            }
+
+            return (values, null);
+        }
+        catch (JsonException exception)
+        {
+            return (null, Results.Json(new { status = -1, message = "Invalid JSON: " + exception.Message }, statusCode: 400));
+        }
+    }
+
+    /// <summary>Sets the given column values on the current row (Java GridTab.setValue); returns an error message or null.</summary>
+    private static string? ApplyValues(GridTab tab, Dictionary<string, JsonElement> values)
+    {
+        foreach (var pair in values)
+        {
+            var field = tab.GetField(pair.Key);
+            if (field is null)
+            {
+                return "Unknown column: " + pair.Key;
+            }
+
+            var result = tab.SetValue(field, ToFieldValue(field, pair.Value));
+            if (!string.IsNullOrEmpty(result))
+            {
+                return pair.Key + ": " + result;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Converts a JSON value to the CLR type of the field's display type.</summary>
+    private static object? ToFieldValue(GridField field, JsonElement element)
+    {
+        if (element.ValueKind == JsonValueKind.Null || element.ValueKind == JsonValueKind.Undefined)
+        {
+            return null;
+        }
+
+        var displayType = field.GetDisplayType();
+        if (element.ValueKind == JsonValueKind.True || element.ValueKind == JsonValueKind.False)
+        {
+            var flag = element.GetBoolean();
+            return displayType == DisplayType.YesNo ? (flag ? "Y" : "N") : flag;
+        }
+
+        if (element.ValueKind == JsonValueKind.Number)
+        {
+            if (displayType == DisplayType.Integer || DisplayType.IsID(displayType))
+            {
+                return element.TryGetInt32(out var integer) ? integer : (int)element.GetDecimal();
+            }
+
+            if (DisplayType.IsNumeric(displayType))
+            {
+                return element.GetDecimal();
+            }
+
+            return element.GetRawText();
+        }
+
+        var text = element.GetString();
+        if (text is null)
+        {
+            return null;
+        }
+
+        if (displayType == DisplayType.Integer || DisplayType.IsID(displayType))
+        {
+            return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer) ? integer : text;
+        }
+
+        if (DisplayType.IsNumeric(displayType))
+        {
+            return decimal.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out var number) ? number : text;
+        }
+
+        if (DisplayType.IsDate(displayType))
+        {
+            return DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : text;
+        }
+
+        if (displayType == DisplayType.YesNo)
+        {
+            if (bool.TryParse(text, out var flag))
+            {
+                return flag ? "Y" : "N";
+            }
+
+            return text;
+        }
+
+        return text;
+    }
+
+    /// <summary>The values of one row as text (lookups through the field's lookup display).</summary>
+    private static Dictionary<string, object?> DescribeRow(GridTable table, int row)
+    {
+        var values = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var columnCount = table.GetFieldCount();
+        for (var col = 0; col < columnCount; col++)
+        {
+            var field = table.GetField(col);
+            if (field is null)
+            {
+                continue;
+            }
+
+            var value = table.GetValueAt(row, col);
+            string? text;
+            if (value is null)
+            {
+                text = null;
+            }
+            else if (DisplayType.IsLookup(field.GetDisplayType()))
+            {
+                text = field.GetLookup()?.GetDisplay(value) ?? Convert.ToString(value, CultureInfo.InvariantCulture);
+            }
+            else
+            {
+                text = Convert.ToString(value, CultureInfo.InvariantCulture);
+            }
+
+            values[field.GetColumnName()] = text;
+        }
+
+        return values;
     }
 
     private static IResult InContext(ApiSession session, Func<IResult> action)
