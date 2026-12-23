@@ -11,3 +11,12 @@ queue-probe-attachment.txt
 .vs/
 *.pfx
 log-menuopen.txt
+
+# scratch artifacts (API dumps, audit dumps, ad-hoc screenshots at the repository root)
+/_api_ref_*.txt
+/_cs_names.txt
+/port-audit-*.json
+/port-coverage.tsv
+/port-map.tsv
+/avalonia-*.png
+/log-menuopen.txt
