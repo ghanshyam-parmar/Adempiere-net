@@ -9374,3 +9374,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   service) and the SOAP envelope/XFire wiring (replaced by JSON, documented choice).
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 (web service increment 7: ExternalSales - port of Java's TODO stubs)
+
+- `GET /api/v1/externalsales/version` -> `{status:0, version:"0.1.0"}`; `POST /api/v1/externalsales/products`,
+  `.../productsplus`, `.../orders` -> `{status:0, method, rows:[], note}` (token required).
+- **Why stubs**: Java's `com.globalqss.ObPOSInterface.ExternalSalesImpl` (Openbravo POS interface) is a TODO skeleton:
+  `uploadOrders` / `getProductsCatalog` / `getProductsPlusCatalog` build an empty `UploadOrdersResponse` /
+  `ProductsCatalogResponse` / `ProductsPlusCatalogResponse` document after `authenticate(...)`, and `authenticate` always throws
+  "Security not implemented yet" (the product-catalog body is only the commented "Sample of needed work"). The port mirrors that contract
+  (empty results, token instead of the unimplemented username/password check) instead of inventing logic Java does not have.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

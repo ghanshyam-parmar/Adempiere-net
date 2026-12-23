@@ -110,7 +110,7 @@ public static class WebApi
         _ = app.MapGet("/api/v1", () => Results.Json(new
         {
             name = "ADempiere .NET web service",
-            increment = 6,
+            increment = 7,
             endpoints = new[]
             {
                 "POST /api/v1/login    {user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage}",
@@ -131,6 +131,7 @@ public static class WebApi
                 "POST /api/v1/model/{tableName}              {values:{COLUMN:value}}  (ModelADService.createData)",
                 "PUT  /api/v1/model/{tableName}/{recordId}   {values:{COLUMN:value}}  (ModelADService.updateData)",
                 "DELETE /api/v1/model/{tableName}/{recordId}                     (ModelADService.deleteData)",
+                "GET  /api/v1/externalsales/version, POST /api/v1/externalsales/{products|productsplus|orders}  (ExternalSales stub - Java is a TODO stub too)",
                 "GET  /api/v1/session?token=...",
             },
         }));
@@ -164,6 +165,17 @@ public static class WebApi
         _ = app.MapPost("/api/v1/model/{tableName}", CreateModel);
         _ = app.MapPut("/api/v1/model/{tableName}/{recordId}", UpdateModel);
         _ = app.MapDelete("/api/v1/model/{tableName}/{recordId}", DeleteModel);
+
+        //	ExternalSales (Openbravo POS interface). Java's ExternalSalesImpl is a TODO stub: uploadOrders / getProductsCatalog /
+        //	getProductsPlusCatalog return empty response documents and authenticate() always throws "Security not implemented yet".
+        //	The port exposes the same stub contract (empty results, token required) instead of inventing logic Java does not have.
+        _ = app.MapGet("/api/v1/externalsales/version", (Microsoft.AspNetCore.Http.HttpRequest request) =>
+            FindSession(request) is null
+                ? Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401)
+                : Results.Json(new { status = 0, version = "0.1.0" }));
+        _ = app.MapPost("/api/v1/externalsales/products", (Microsoft.AspNetCore.Http.HttpRequest request) => ExternalSalesStub(request, "getProductsCatalog"));
+        _ = app.MapPost("/api/v1/externalsales/productsplus", (Microsoft.AspNetCore.Http.HttpRequest request) => ExternalSalesStub(request, "getProductsPlusCatalog"));
+        _ = app.MapPost("/api/v1/externalsales/orders", (Microsoft.AspNetCore.Http.HttpRequest request) => ExternalSalesStub(request, "uploadOrders"));
     }
 
     /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>
@@ -1354,6 +1366,26 @@ public static class WebApi
         }
 
         return values;
+    }
+
+    /// <summary>
+    /// The ExternalSales contract of Java: the methods return empty response documents because Java's ExternalSalesImpl is a TODO stub
+    /// (see the commented "Sample of needed work" in getProductsPlusCatalog).
+    /// </summary>
+    private static IResult ExternalSalesStub(Microsoft.AspNetCore.Http.HttpRequest request, string method)
+    {
+        if (FindSession(request) is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return Results.Json(new
+        {
+            status = 0,
+            method,
+            rows = Array.Empty<object>(),
+            note = "ExternalSalesImpl is a TODO stub in Java (empty response document) - same behaviour here",
+        });
     }
 
     /// <summary>Row index of a record id in the tab's table, or -1.</summary>
