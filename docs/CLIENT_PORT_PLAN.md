@@ -9310,3 +9310,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   restored; delete now succeeds.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 (web service increment 3: lookup values / lookup search)
+
+- `GET /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/lookup/{columnName}[?query=text&limit=N]` in `Api/WebApi.cs`:
+  the Java `ADService.getLookupData` content - the current value, its display text (`Lookup.getDisplay`) and the lookup entries as
+  LookupValue `{key,val}` (`field.GetLookup().GetData(true, false, false, false)`, the ported MLookup which loads on demand).
+  The optional `query` filters the loaded entries by name or key (the port's `getLookupSearchData`: a text filter over the lookup data,
+  not Java's Info_Column search). Default limit 100.
+- **Tested live**: record 117, column C_BP_Group_ID -> value 105, display "Staff", 3 entries (Staff / Standard Customers / Vendors);
+  `query=Standard` -> 1 entry (103 Standard Customers).
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

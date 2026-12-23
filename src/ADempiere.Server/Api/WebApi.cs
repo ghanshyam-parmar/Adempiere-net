@@ -107,7 +107,7 @@ public static class WebApi
         _ = app.MapGet("/api/v1", () => Results.Json(new
         {
             name = "ADempiere .NET web service",
-            increment = 2,
+            increment = 3,
             endpoints = new[]
             {
                 "POST /api/v1/login    {user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage}",
@@ -119,6 +119,7 @@ public static class WebApi
                 "PUT  /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}  {values:{COLUMN:value}}  (change + save)",
                 "DELETE /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}",
                 "POST /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/ignore",
+                "GET  /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/lookup/{columnName}?query=...&limit=100  (lookup values / search)",
                 "GET  /api/v1/session?token=...",
             },
         }));
@@ -143,6 +144,7 @@ public static class WebApi
         _ = app.MapPut("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}", UpdateRecord);
         _ = app.MapDelete("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}", DeleteRecord);
         _ = app.MapPost("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/ignore", IgnoreRecord);
+        _ = app.MapGet("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/lookup/{columnName}", GetLookup);
     }
 
     /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>
@@ -665,6 +667,91 @@ public static class WebApi
             tab!.SetCurrentRow(row);
             tab.DataIgnore();
             return Results.Json(new { status = 0, message = string.Empty, row });
+        });
+    }
+
+    /// <summary>
+    /// Lookup values of a column for a record (Java ADService.getLookupData) with an optional text filter (the port's
+    /// getLookupSearchData: the loaded values are filtered by the query text). Entries are LookupValue pairs {key, val}.
+    /// </summary>
+    public static IResult GetLookup(Microsoft.AspNetCore.Http.HttpRequest request, int windowId, int tabNo, int recordId, string columnName)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var (tab, table, error) = LoadTab(session, windowId, tabNo);
+            if (error is not null)
+            {
+                return error;
+            }
+
+            var row = FindRow(table!, recordId);
+            if (row < 0)
+            {
+                return Results.Json(new { status = -1, message = "Record not found: " + recordId }, statusCode: 404);
+            }
+
+            var field = tab!.GetField(columnName);
+            if (field is null)
+            {
+                return Results.Json(new { status = -1, message = "Column not found: " + columnName }, statusCode: 404);
+            }
+
+            var lookup = field.GetLookup();
+            if (lookup is null)
+            {
+                return Results.Json(new { status = -1, message = "Column has no lookup: " + columnName }, statusCode: 400);
+            }
+
+            var current = tab.GetValue(row, columnName);
+            var display = current is null ? null : lookup.GetDisplay(current);
+            var query = request.Query["query"].FirstOrDefault();
+            var limit = ReadInt(request, "limit", 100);
+            if (limit <= 0 || limit > 1000)
+            {
+                limit = 100;
+            }
+
+            var entries = new List<object>();
+            var data = lookup.GetData(true, false, false, false);
+            foreach (var item in data)
+            {
+                if (item is not NamePair pair)
+                {
+                    continue;
+                }
+
+                if (!string.IsNullOrEmpty(query)
+                    && (pair.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                        && (pair.GetID() ?? string.Empty).IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0))
+                {
+                    continue;
+                }
+
+                entries.Add(new { key = pair.GetID(), val = pair.Name });
+            }
+
+            var total = entries.Count;
+            if (entries.Count > limit)
+            {
+                entries = entries.GetRange(0, limit);
+            }
+
+            return Results.Json(new
+            {
+                status = 0,
+                column = columnName,
+                value = current is null ? null : Convert.ToString(current, CultureInfo.InvariantCulture),
+                display,
+                total,
+                count = entries.Count,
+                entries,
+            });
         });
     }
 
