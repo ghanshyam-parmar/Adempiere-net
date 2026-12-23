@@ -64,9 +64,9 @@ public class MWorkflowProcessor : X_AD_WorkflowProcessor, AdempiereProcessor
             return 0;
         }
 
-        var sql = "DELETE AD_WorkflowProcessorLog "
+        var sql = "DELETE FROM AD_WorkflowProcessorLog "
                   + "WHERE AD_WorkflowProcessor_ID=" + Get_ValueAsInt(GetColumnIndex("AD_WorkflowProcessor_ID"))
-                  + " AND (Created+" + keepLogDays + ") < SysDate";
+                  + " AND (Created+" + keepLogDays + ") < CURRENT_TIMESTAMP";
         return DB.ExecuteUpdate(sql, parameters: null, Get_TrxName());
     }
 

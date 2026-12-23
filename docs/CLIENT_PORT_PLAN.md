@@ -9134,3 +9134,30 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (MAssetAddition/MAssetDisposed/MAsset accounting) is reduced.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 (application server installed on this PC + two runtime bugs the live server exposed)
+
+- **Installed the .NET application server** from the repository into `C:\ADempiereNetServer`:
+  `dotnet publish src/ADempiere.Server -c Release -o C:\ADempiereNetServer` + `Adempiere.properties` (the checkout copy) next to the
+  executable; helper scripts `start-server.cmd` (`--port 47100 --bind any --schedulers`), `run-hidden.cmd` (logon launcher) and
+  `stop-server.cmd`; a shortcut `ADempiere Server.lnk` in the user's Startup folder starts it at logon (a Windows service or a
+  ONLOGON scheduled task needs elevation, which this session does not have - documented for the admin case).
+  Verified: `server: startup=True db=True`, `server: background servers=5`, `server: grpc listening on http://0.0.0.0:47100`,
+  `netstat` shows `0.0.0.0:47100`/`[::]:47100` LISTENING, `--probe` returns the four RPCs OK, the WinForms client
+  `--grpc-client-probe` reports `server=ServerGrpcProxy` / `appsServerOK=True` / `OK`, and the LAN address
+  `10.10.10.250:47100` is reachable (a Windows Firewall inbound rule still has to be added by an administrator:
+  `New-NetFirewallRule -DisplayName "ADempiere .NET server (gRPC 47100)" -Direction Inbound -Protocol TCP -LocalPort 47100 -Action Allow`).
+- **New `--bind` option** in `Adempiere.Server`: default stays loopback (tests), `--bind any` listens on all interfaces with the same
+  HTTP/2 (h2c) configuration, so other workstations can connect.
+- **Fixed the processors' log cleanup** (live-server bug): `deleteLog()` in `MWorkflowProcessor`, `MAlertProcessor`, `MAcctProcessor`,
+  `MRequestProcessor`, `MScheduler`, `MLdapProcessor` and `MIMPProcessor` still emitted Java's Oracle statement
+  `DELETE <table> ... AND (Created+N) < SysDate`; PostgreSQL rejects it (`syntax error at or near "AD_WorkflowProcessorLog"`) and the servers
+  logged a DBException every cycle. They now use the port's documented substitution `DELETE FROM <table> ... CURRENT_TIMESTAMP` (the form
+  `MProjectProcessor` already used).
+- **Fixed the processors' notification queue** (live-server bug): every processor built `new DefaultNotifier()` without a queue type, so
+  `AddToQueue` raised `Queue Type is mandatory` and dropped the notification. New port-only helper
+  `Compiere.Servers.NotificationQueue.Create(ctx)` resolves the `NTF` `AD_QueueType` row (50003) and binds it; `Scheduler`,
+  `AlertProcessor`, `RequestProcessor`, `ProjectProcessor` and `WorkflowProcessor` now queue through it.
+- After both fixes the installed server runs its scheduler cycle with **0 exceptions and 0 queue-type warnings** in `C:\ADempiereNetServer\log`.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

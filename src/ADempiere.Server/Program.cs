@@ -46,6 +46,16 @@ public static class Program
             port = requestedPort;
         }
 
+        //	Binding: loopback by default (a local test host); `--bind any` (or `--bind <ip>`) serves the other workstations of the network.
+        var bindToAllAddresses = false;
+        var bindIndex = Array.FindIndex(args, argument => argument.Equals("--bind", StringComparison.OrdinalIgnoreCase));
+        if (bindIndex >= 0 && bindIndex + 1 < args.Length)
+        {
+            bindToAllAddresses = args[bindIndex + 1].Equals("any", StringComparison.OrdinalIgnoreCase)
+                                 || args[bindIndex + 1] == "0.0.0.0"
+                                 || args[bindIndex + 1] == "*";
+        }
+
         var withSchedulers = Array.Exists(args, argument => argument.Equals("--schedulers", StringComparison.OrdinalIgnoreCase));
         var seconds = 0;
         var secondsIndex = Array.FindIndex(args, argument => argument.Equals("--seconds", StringComparison.OrdinalIgnoreCase));
@@ -90,7 +100,14 @@ public static class Program
         //	gRPC needs HTTP/2; a plain http:// endpoint has to be configured explicitly (h2c).
         builder.WebHost.ConfigureKestrel(options =>
         {
-            options.ListenLocalhost(port, listen => listen.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http2);
+            if (bindToAllAddresses)
+            {
+                options.ListenAnyIP(port, listen => listen.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http2);
+            }
+            else
+            {
+                options.ListenLocalhost(port, listen => listen.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http2);
+            }
         });
         _ = builder.Services.AddGrpc();
         _ = builder.Services.AddSingleton(serverBean);
@@ -99,7 +116,7 @@ public static class Program
         var app = builder.Build();
         _ = app.MapGrpcService<AdempiereServerService>();
         _ = app.MapGrpcService<SqlRelayService>();
-        WriteLine("server: grpc listening on http://127.0.0.1:" + port
+        WriteLine("server: grpc listening on http://" + (bindToAllAddresses ? "0.0.0.0" : "127.0.0.1") + ":" + port
                               + " (AdempiereServer: GetStatus, PostImmediate, RunProcess, CacheReset, Workflow, DbProcess, ExecuteTask, CreateEMail; SqlRelay: SqlBegin/Commit/Rollback, SqlExecuteUpdate, SqlExecuteQuery)");
 
         using var stop = new CancellationTokenSource();

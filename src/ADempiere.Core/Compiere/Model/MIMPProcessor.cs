@@ -92,7 +92,8 @@ public class MIMPProcessor : X_IMP_Processor, AdempiereProcessor
             return 0;
         }
 
-        var sql = "DELETE " + X_IMP_ProcessorLog.Table_Name + " "
+        var sql = "DELETE FROM "
+                  + X_IMP_ProcessorLog.Table_Name + " "
                   + "WHERE " + X_IMP_ProcessorLog.COLUMNNAME_IMP_Processor_ID + "="
                   + Get_ValueAsInt(GetColumnIndex("IMP_Processor_ID"))
                   + " AND (Created+" + keepLogDays + ") < CURRENT_TIMESTAMP";

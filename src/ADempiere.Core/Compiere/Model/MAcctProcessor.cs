@@ -78,7 +78,7 @@ public class MAcctProcessor : X_C_AcctProcessor, AdempiereProcessor
             return 0;
         }
 
-        var sql = "DELETE C_AcctProcessorLog "
+        var sql = "DELETE FROM C_AcctProcessorLog "
                   + "WHERE C_AcctProcessor_ID=" + Get_ValueAsInt(GetColumnIndex("C_AcctProcessor_ID"))
                   + " AND (Created+" + keepLogDays + ") < CURRENT_TIMESTAMP";
         return DB.ExecuteUpdate(sql, parameters: null, Get_TrxName());

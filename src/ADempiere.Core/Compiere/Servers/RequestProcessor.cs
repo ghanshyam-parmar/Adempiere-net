@@ -462,8 +462,7 @@ public class RequestProcessor : AdempiereServer
 
         try
         {
-            var notifier = new DefaultNotifier()
-                .WithContext(Env.GetCtx())
+            var notifier = NotificationQueue.Create(Env.GetCtx())
                 .ClearMessage()
                 .WithApplicationType(DefaultNotifier.DefaultNotificationType_UserDefined)
                 .WithUserId(request.UpdatedBy)
@@ -524,8 +523,7 @@ public class RequestProcessor : AdempiereServer
 
         try
         {
-            var notifier = new DefaultNotifier()
-                .WithContext(Env.GetCtx())
+            var notifier = NotificationQueue.Create(Env.GetCtx())
                 .ClearMessage()
                 .WithApplicationType(DefaultNotifier.DefaultNotificationType_UserDefined)
                 .WithText(message)

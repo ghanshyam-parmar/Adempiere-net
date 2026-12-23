@@ -1,4 +1,4 @@
-﻿using Adempiere.Spin.Queue.Notification;
+using Adempiere.Spin.Queue.Notification;
 using Compiere.Model;
 using Compiere.Model.Wf;
 using Compiere.Process;
@@ -255,8 +255,7 @@ public class WorkflowProcessor : AdempiereServer
 
         try
         {
-            _ = new DefaultNotifier()
-                .WithContext(Env.GetCtx())
+            _ = NotificationQueue.Create(Env.GetCtx())
                 .ClearMessage()
                 .WithApplicationType(DefaultNotifier.DefaultNotificationType_UserDefined)
                 .WithUserId(userId)

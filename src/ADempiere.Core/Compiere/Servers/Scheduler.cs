@@ -193,8 +193,7 @@ public class Scheduler : AdempiereServer
     /// <param name="attachment">the report PDF to attach, or <see langword="null"/>.</param>
     private void Queue(string? transactionName, int userId, string? text, string? description, FileInfo? attachment)
     {
-        var notifier = new DefaultNotifier()
-            .WithContext(Env.GetCtx())
+        var notifier = NotificationQueue.Create(Env.GetCtx())
             .WithTransactionName(transactionName)
             .ClearMessage()
             .WithApplicationType(DefaultNotifier.DefaultNotificationType_UserDefined)

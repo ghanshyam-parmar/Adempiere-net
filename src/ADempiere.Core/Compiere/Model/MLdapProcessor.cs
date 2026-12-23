@@ -35,7 +35,7 @@ namespace Compiere.Model;
 /// <para><b>SQL substitution:</b> Java's log-delete uses Oracle's <c>SysDate</c>; the port uses
 /// <c>CURRENT_TIMESTAMP</c> (the target databases are PostgreSQL/SQLite), exactly as
 /// <see cref="MAcctProcessor.DeleteLog"/> and <see cref="MRequestProcessor.DeleteLog"/> do. The
-/// <c>DELETE AD_LdapProcessorLog WHERE …</c> spelling is kept verbatim from Java.</para>
+/// <c>DELETE FROM AD_LdapProcessorLog WHERE …</c> spelling is kept verbatim from Java.</para>
 /// <para><b>Log rows:</b> the compiled <see cref="MLdapProcessorLog"/> does not implement
 /// <see cref="AdempiereProcessorLog"/> (unlike <c>MAcctProcessorLog</c>/<c>MRequestProcessorLog</c>), so Java's
 /// covariant <c>AdempiereProcessorLog[] getLogs()</c> has no direct counterpart. The public
@@ -185,7 +185,7 @@ public class MLdapProcessor : X_AD_LdapProcessor, AdempiereProcessor
             return 0;
         }
 
-        var sql = "DELETE AD_LdapProcessorLog "
+        var sql = "DELETE FROM AD_LdapProcessorLog "
                   + "WHERE AD_LdapProcessor_ID=" + AD_LdapProcessor_ID
                   + " AND (Created+" + KeepLogDays + ") < CURRENT_TIMESTAMP";
         var no = DB.ExecuteUpdate(sql, parameters: null, Get_TrxName());

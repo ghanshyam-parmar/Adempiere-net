@@ -233,8 +233,7 @@ public class AlertProcessor : AdempiereServer
         {
             try
             {
-                var notifier = new DefaultNotifier()
-                    .WithContext(Env.GetCtx())
+                var notifier = NotificationQueue.Create(Env.GetCtx())
                     .ClearMessage()
                     .WithApplicationType(DefaultNotifier.DefaultNotificationType_UserDefined)
                     .AddRecipient(userId)

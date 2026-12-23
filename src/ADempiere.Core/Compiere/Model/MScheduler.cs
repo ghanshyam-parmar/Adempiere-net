@@ -197,9 +197,9 @@ public class MScheduler : X_AD_Scheduler, AdempiereProcessor2
             return 0;
         }
 
-        string sql = "DELETE AD_SchedulerLog "
+        string sql = "DELETE FROM AD_SchedulerLog "
                      + "WHERE AD_Scheduler_ID=" + AD_Scheduler_ID
-                     + " AND (Created+" + KeepLogDays + ") < SysDate";
+                     + " AND (Created+" + KeepLogDays + ") < CURRENT_TIMESTAMP";
         int no = DB.ExecuteUpdateEx(sql, Get_TrxName());
         return no;
     }	//	deleteLog

@@ -111,9 +111,9 @@ public class MAlertProcessor : X_AD_AlertProcessor, AdempiereProcessor
             return 0;
         }
 
-        var sql = "DELETE AD_AlertProcessorLog "
+        var sql = "DELETE FROM AD_AlertProcessorLog "
                   + "WHERE AD_AlertProcessor_ID=" + AD_AlertProcessor_ID
-                  + " AND (Created+" + KeepLogDays + ") < SysDate";
+                  + " AND (Created+" + KeepLogDays + ") < CURRENT_TIMESTAMP";
         var no = DB.ExecuteUpdate(sql, parameters: null, Get_TrxName());
         return no;
     }

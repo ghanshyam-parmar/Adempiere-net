@@ -174,8 +174,7 @@ public class ProjectProcessor : AdempiereServer
             var subject = (!string.IsNullOrEmpty(header) ? header + " " : string.Empty) + m_PrefixSubject;
             var message = m_MailText is not null && m_MailText.R_MailText_ID != 0 ? m_MailText.GetMailText(true) : string.Empty;
 
-            var notifier = new DefaultNotifier()
-                .WithContext(Env.GetCtx())
+            var notifier = NotificationQueue.Create(Env.GetCtx())
                 .ClearMessage()
                 .WithApplicationType(DefaultNotifier.DefaultNotificationType_UserDefined)
                 .WithText(m_PrefixTextMail + (message ?? string.Empty) + "\n")

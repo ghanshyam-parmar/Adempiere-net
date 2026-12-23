@@ -133,7 +133,7 @@ public class MRequestProcessor : X_R_RequestProcessor, AdempiereProcessor
             return 0;
         }
 
-        var sql = "DELETE R_RequestProcessorLog "
+        var sql = "DELETE FROM R_RequestProcessorLog "
                   + "WHERE R_RequestProcessor_ID=" + Get_ValueAsInt(GetColumnIndex("R_RequestProcessor_ID"))
                   + " AND (Created+" + keepLogDays + ") < CURRENT_TIMESTAMP";
         return DB.ExecuteUpdate(sql, parameters: null, Get_TrxName());
