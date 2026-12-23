@@ -1405,7 +1405,8 @@ public static partial class Adempiere
             }
 
             LogEvent("grpc-client: status=[" + server.GetStatus() + "]");
-            LogEvent("grpc-client: appsServerOK=" + Compiere.Db.Core.CConnection.Get().IsAppsServerOK(false));
+            //	Java isAppsServerOK caches the answer (m_queryAppsServer); the probe just re-pointed the endpoint, so it asks with tryContactAgain=true.
+            LogEvent("grpc-client: appsServerOK=" + Compiere.Db.Core.CConnection.Get().IsAppsServerOK(true));
             //	The connection dialog's "Test Apps Server" path: TestAppsServer must report no exception for a reachable server.
             var appsServerError = Compiere.Db.Core.CConnection.Get().TestAppsServer();
             LogEvent("grpc-client: testAppsServer=" + (appsServerError is null ? "OK" : appsServerError.GetType().Name + ": " + appsServerError.Message));

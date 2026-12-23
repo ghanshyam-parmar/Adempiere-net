@@ -56,6 +56,15 @@ public static class Program
                                  || args[bindIndex + 1] == "*";
         }
 
+        //	Browser pages (HTTP/1.1) need their own endpoint: Kestrel cannot mix HTTP/1.1 with h2c prior-knowledge HTTP/2 on a cleartext port.
+        //	Default: gRPC port + 1; `--web-port N` overrides it, `--web-port 0` disables the browser pages.
+        var webPort = port + 1;
+        var webPortIndex = Array.FindIndex(args, argument => argument.Equals("--web-port", StringComparison.OrdinalIgnoreCase));
+        if (webPortIndex >= 0 && webPortIndex + 1 < args.Length && int.TryParse(args[webPortIndex + 1], out var requestedWebPort))
+        {
+            webPort = requestedWebPort;
+        }
+
         var withSchedulers = Array.Exists(args, argument => argument.Equals("--schedulers", StringComparison.OrdinalIgnoreCase));
         var seconds = 0;
         var secondsIndex = Array.FindIndex(args, argument => argument.Equals("--seconds", StringComparison.OrdinalIgnoreCase));
@@ -108,6 +117,18 @@ public static class Program
             {
                 options.ListenLocalhost(port, listen => listen.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http2);
             }
+
+            if (webPort > 0)
+            {
+                if (bindToAllAddresses)
+                {
+                    options.ListenAnyIP(webPort, listen => listen.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1);
+                }
+                else
+                {
+                    options.ListenLocalhost(webPort, listen => listen.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1);
+                }
+            }
         });
         _ = builder.Services.AddGrpc();
         _ = builder.Services.AddSingleton(serverBean);
@@ -116,6 +137,19 @@ public static class Program
         var app = builder.Build();
         _ = app.MapGrpcService<AdempiereServerService>();
         _ = app.MapGrpcService<SqlRelayService>();
+
+        //	Browser pages (Java serverRoot StatusInfo servlet): HTTP/1.1 on the same port as gRPC (h2c prior knowledge).
+        var startedAt = DateTime.Now;
+        WebStatus.GrpcPort = port;
+        _ = app.MapGet("/", () => Results.Content(WebStatus.Html(serverBean.GetStatus(), serverCount, startedAt), "text/html; charset=utf-8"));
+        _ = app.MapGet("/status", () => Results.Content(WebStatus.Html(serverBean.GetStatus(), serverCount, startedAt), "text/html; charset=utf-8"));
+        _ = app.MapGet("/serverStatus", () => Results.Content(WebStatus.Html(serverBean.GetStatus(), serverCount, startedAt), "text/html; charset=utf-8"));
+        _ = app.MapGet("/health", () => Results.Content(WebStatus.HealthJson(serverBean.GetStatus(), serverCount, startedAt), "application/json; charset=utf-8"));
+        if (webPort > 0)
+        {
+            WriteLine("server: browser status on http://" + (bindToAllAddresses ? "0.0.0.0" : "127.0.0.1") + ":" + webPort + "/");
+        }
+
         WriteLine("server: grpc listening on http://" + (bindToAllAddresses ? "0.0.0.0" : "127.0.0.1") + ":" + port
                               + " (AdempiereServer: GetStatus, PostImmediate, RunProcess, CacheReset, Workflow, DbProcess, ExecuteTask, CreateEMail; SqlRelay: SqlBegin/Commit/Rollback, SqlExecuteUpdate, SqlExecuteQuery)");
 

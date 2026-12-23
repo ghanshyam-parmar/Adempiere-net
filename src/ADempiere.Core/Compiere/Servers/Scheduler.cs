@@ -172,11 +172,17 @@ public class Scheduler : AdempiereServer
             }
 
             ProcessInfoUtil.SetLogFromDB(processInfo);
-            //	Java attaches the PDF of a report process (isReport / AD_ReportView_ID).
-            var reportFile = GetReportFile(processInfo);
+            //	Java: isReport = process.isReport() || process.getAD_ReportView_ID() > 0; only a report has a PDF attached and only a report
+            //	notification uses the scheduler's description/name as its text/description.
+            var schedulerProcess = m_schedulerConfiguration.GetProcess();
+            var isReport = schedulerProcess is not null && (schedulerProcess.IsReport == "Y" || schedulerProcess.AD_ReportView_ID > 0);
+            var reportFile = isReport ? GetReportFile(processInfo) : null;
             foreach (var userId in recipients)
             {
-                Queue(null, userId, processInfo.GetSummary() + " " + processInfo.GetLogInfo(), GetProcessName(), reportFile);
+                Queue(null, userId,
+                    isReport ? m_schedulerConfiguration.Description : processInfo.GetSummary() + " " + processInfo.GetLogInfo(),
+                    isReport ? m_schedulerConfiguration.Name : GetProcessName(),
+                    reportFile);
             }
         }
         catch (Exception exception)

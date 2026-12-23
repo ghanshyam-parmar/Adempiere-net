@@ -9233,3 +9233,28 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `isAppsServerOK=True testAppsServer=OK serverVersion=[2023-01-24] clientVersion=[2023-01-24] versionOk=True`.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 (browser access: HTTP/1.1 status page on its own port, Java monitor/status parity; scheduler report notification parity)
+
+- **Request**: 'server runs like Adempiere from browsers'. Java's application server is a servlet container: a browser gets the
+  `StatusInfo` servlet (the `Status` and `Server` bean status lines and the DataSource info) and the product UI is the separate
+  `zkwebui` web application (ZK framework, 370 files / ~100k Java lines - not ported). The .NET server is Kestrel, so the browser-visible
+  part is now provided, on its own port (Kestrel cannot mix HTTP/1.1 with h2c prior-knowledge HTTP/2 on a cleartext endpoint).
+- **New `--web-port N`** (default `gRPC port + 1`, `0` disables): second Kestrel listener with `HttpProtocols.Http1` for the browser
+  page; the gRPC endpoint stays HTTP/2 only. Installed server: `--port 47100 --web-port 8080` -> **http://localhost:8080/** (also
+  http://10.10.10.250:8080/). `start-server.vbs` / `start-server-console.cmd` carry `--web-port 8080`.
+- **New `Adempiere.Server/WebStatus.cs`** + mappings `/`, `/status`, `/serverStatus` (HTML) and `/health` (JSON): the Java
+  `StatusInfo` content - Version (`Adempiere.GetVersion()`), main/date version, uptime, background servers, the `ServerBean` status
+  line, the database info/host/port/name/user/connection URL from `CConnection` - plus a gRPC service summary. No password is shown.
+- **Scheduler notification parity** (Java `Scheduler.doWork`): `isReport = process.isReport() || process.getAD_ReportView_ID() > 0` -
+  only a report process gets its PDF rendered (`ReportEngine.get`) and only a report notification uses the scheduler's
+  description/name as text/description. Previously `GetReportFile` ran for every scheduler (`ReportEngine: Report Info NOT found ...`
+  every 4 minutes for `NoteDelete`); now the log no longer shows it.
+- **Probe fix**: `--grpc-client-probe` now calls `IsAppsServerOK(true)` (`tryContactAgain`) after re-pointing the endpoint. Java's
+  `isAppsServerOK(false)` returns the cached `m_okApps` (m_queryAppsServer) - after the new profile-driven startup asked
+  GHANSHYAM-PC:47100 while the gate server runs on 47199, a cached false made the gate's `appsServerOK=True` check fail.
+- **Verified**: browser `GET http://127.0.0.1:8080/` -> HTTP 200, text/html, 1982 bytes (Status `ServerBean[...]`, version
+  `Release 3.9.4 @ 2023-01-24`, database `server:5432/xe`, background servers 5); the same page over the LAN address 10.10.10.250;
+  gRPC on 47100 still answers (`--probe` ok, `apps-server-probe isAppsServerOK=True ... versionOk=True`); build 0/0, 154 checks, gate
+  **6/6 GREEN**.
+
