@@ -318,13 +318,64 @@ public class MTable : PO
         }
         else
         {
-            clazz = GetPoClass("Compiere.Model.M" + tableName, tableName)
-                    ?? GetPoClass("Adempiere.Core.Domains.Models.X_" + tableName, tableName);
+            clazz = GetPoClass("Compiere.Model.M" + tableName, tableName);
+            if (clazz is null)
+            {
+                //	Java getClass: strip the table prefix (only index < 3, e.g. AD_, A_, C_, M_) and remove the underscores, then try the
+                //	hand-ported model class: C_Order -> MOrder, M_InOut -> MInOut, C_BPartner -> MBPartner.
+                //	Without this the port resolved every prefixed table to its generated X_ class, so MTable.GetPO never returned the
+                //	model class (its logic - DocAction.ProcessIt, validations, defaults - was bypassed; e.g. an order was not a DocAction).
+                var className = tableName;
+                var underscore = className.IndexOf('_');
+                if (underscore > 0 && underscore < 3)
+                {
+                    className = className.Substring(underscore + 1);
+                }
+
+                className = className.Replace("_", string.Empty);
+                clazz = GetPoClass("Compiere.Model.M" + className, tableName);
+
+                //	The hand-ported model classes live in several namespaces (Compiere.Model.Documents, .Product, .Acct, ...), so the
+                //	class is looked up by its Java name M<class> and by the generated X_<table> it derives from instead of one namespace.
+                clazz ??= FindModelClass(className, tableName);
+            }
+
+            clazz ??= GetPoClass("Adempiere.Core.Domains.Models.X_" + tableName, tableName);
         }
 
         // Object.class indicates that no PO class exists for the table.
         s_classCache.Put(tableName, clazz ?? typeof(object));
         return clazz;
+    }
+
+    /// <summary>
+    /// Finds the hand-ported model class by its Java name <c>M&lt;class&gt;</c> in any namespace, preferring the one derived from the generated
+    /// <c>X_&lt;table&gt;</c> class (so its table derivation is right); the class name comes from Java's getClass naming (prefix stripped).
+    /// </summary>
+    private static Type? FindModelClass(string className, string tableName)
+    {
+        var modelName = "M" + className;
+        var xName = "X_" + tableName;
+        Type? nameOnly = null;
+        foreach (var type in SelfAssembly.GetTypes())
+        {
+            if (!type.IsClass || type.IsAbstract || type.Name != modelName)
+            {
+                continue;
+            }
+
+            for (var baseType = type.BaseType; baseType is not null; baseType = baseType.BaseType)
+            {
+                if (baseType.Name == xName)
+                {
+                    return type;
+                }
+            }
+
+            nameOnly ??= type;
+        }
+
+        return nameOnly;
     }
 
     /// <summary>Resolves a class name and validates it against the table name.</summary>

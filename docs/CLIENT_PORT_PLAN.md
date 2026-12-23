@@ -9386,3 +9386,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (empty results, token instead of the unimplemented username/password check) instead of inventing logic Java does not have.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-24 (web service increment 8: ModelADService.setDocAction + MTable.GetClass resolves the hand-ported model classes)
+
+- **`POST /api/v1/model/{tableName}/{recordId}/docaction`** body `{"docAction":"CO"}` (Java `ModelADService.setDocAction`): on its own
+  transaction (`Trx.CreateTrxName("WebApiDocAction")`) → `table.GetPO(recordId, trxName)` → `Set_ValueOfColumn("DocAction", action)`
+  → `Save()` → `po is Compiere.Process.DocAction` → `ProcessIt(action)` → `Save()` → commit; rollback + `{isError:true,error,...}`
+  on any failure (Java's StandardResponse: isError/error/recordID; port adds docStatus/processMsg).
+- **Bug found while testing**: `MTable.GetClass` only tried `"Compiere.Model.M" + tableName` (`MC_Order` - never exists) and then the
+  generated `X_` class, so **`MTable.GetPO` always returned the generated X_ class, never the hand-ported model class** (`MOrder` is in
+  `Compiere.Model.Documents`; its `DocActionInterface`/`ProcessIt`, validations and defaults were bypassed - an order was not a
+  DocAction). Fixed to follow Java's naming: strip the table prefix (index < 3), remove the underscores, `M` + className; and because the
+  port has several model namespaces (Documents, Product, Acct, ...) a `FindModelClass` scan resolves `M<class>` by its `X_<table>` base
+  class. Verified with a `/api/v1/diag` probe: C_Order → `Compiere.Model.Documents.MOrder` (is DocAction true), C_BPartner → MBPartner.
+  (The gate - 154 checks, selftest, server steps - is green with the change.)
+- **Tested live**: setDocAction on C_Order 50055 → MOrder.ProcessIt("CO") ran and returned Java's business error `@PeriodClosed@`
+  (docStatus IN, transaction rolled back, DB DocStatus stays DR); the C_BPartner negative path → "The record C_BPartner/117 does not
+  implement DocAction". The endpoint therefore reaches the document logic (the draft order cannot be completed in the closed period).
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

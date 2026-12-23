@@ -110,7 +110,7 @@ public static class WebApi
         _ = app.MapGet("/api/v1", () => Results.Json(new
         {
             name = "ADempiere .NET web service",
-            increment = 7,
+            increment = 8,
             endpoints = new[]
             {
                 "POST /api/v1/login    {user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage}",
@@ -131,6 +131,7 @@ public static class WebApi
                 "POST /api/v1/model/{tableName}              {values:{COLUMN:value}}  (ModelADService.createData)",
                 "PUT  /api/v1/model/{tableName}/{recordId}   {values:{COLUMN:value}}  (ModelADService.updateData)",
                 "DELETE /api/v1/model/{tableName}/{recordId}                     (ModelADService.deleteData)",
+                "POST /api/v1/model/{tableName}/{recordId}/docaction   {docAction:CO}  (ModelADService.setDocAction)",
                 "GET  /api/v1/externalsales/version, POST /api/v1/externalsales/{products|productsplus|orders}  (ExternalSales stub - Java is a TODO stub too)",
                 "GET  /api/v1/session?token=...",
             },
@@ -176,6 +177,22 @@ public static class WebApi
         _ = app.MapPost("/api/v1/externalsales/products", (Microsoft.AspNetCore.Http.HttpRequest request) => ExternalSalesStub(request, "getProductsCatalog"));
         _ = app.MapPost("/api/v1/externalsales/productsplus", (Microsoft.AspNetCore.Http.HttpRequest request) => ExternalSalesStub(request, "getProductsPlusCatalog"));
         _ = app.MapPost("/api/v1/externalsales/orders", (Microsoft.AspNetCore.Http.HttpRequest request) => ExternalSalesStub(request, "uploadOrders"));
+        _ = app.MapPost("/api/v1/model/{tableName}/{recordId}/docaction", SetDocAction);
+
+        //	Diagnostic (type names only): how MTable resolves the model class and what GetPO returns.
+        _ = app.MapGet("/api/v1/diag", () =>
+        {
+            var orderTable = MTable.Get(Env.GetCtx(), "C_Order");
+            var orderPo = orderTable?.GetPO(50055, null);
+            return Results.Json(new
+            {
+                cOrderClass = MTable.GetClass("C_Order")?.FullName,
+                cOrderPoType = orderPo?.GetType().FullName,
+                cOrderPoIsDocAction = orderPo is Compiere.Process.DocAction,
+                cBPartnerClass = MTable.GetClass("C_BPartner")?.FullName,
+                mOrderDocAction = typeof(Compiere.Model.Documents.MOrder).GetInterfaces().Any(i => i.Name == "DocAction"),
+            });
+        });
     }
 
     /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>
@@ -1387,6 +1404,136 @@ public static class WebApi
             note = "ExternalSalesImpl is a TODO stub in Java (empty response document) - same behaviour here",
         });
     }
+
+    /// <summary>
+    /// Model setDocAction (Java ModelADService.setDocAction): sets the DocAction column, saves, calls the document's ProcessIt(docAction)
+    /// on a transaction owned by the API, saves and commits. Returns the resulting DocStatus and the process message.
+    /// </summary>
+    public static async Task<IResult> SetDocAction(Microsoft.AspNetCore.Http.HttpRequest request, string tableName, int recordId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        var docAction = string.Empty;
+        try
+        {
+            using var document = await JsonDocument.ParseAsync(request.Body);
+            var root = document.RootElement;
+            if (root.ValueKind == JsonValueKind.String)
+            {
+                docAction = root.GetString() ?? string.Empty;
+            }
+            else if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("docAction", out var actionElement))
+            {
+                docAction = actionElement.GetString() ?? string.Empty;
+            }
+        }
+        catch (JsonException exception)
+        {
+            return Results.Json(new { status = -1, message = "Invalid JSON: " + exception.Message }, statusCode: 400);
+        }
+
+        if (string.IsNullOrEmpty(docAction))
+        {
+            return Results.Json(new { status = -1, message = "The parameter docAction is mandatory" }, statusCode: 400);
+        }
+
+        return InContext(session, () =>
+        {
+            var table = MTable.Get(session.Ctx, tableName);
+            if (table is null)
+            {
+                return Results.Json(new { status = -1, message = "No table " + tableName }, statusCode: 404);
+            }
+
+            if (!RecordExists(table, recordId))
+            {
+                return Results.Json(new { status = -1, message = "No Record " + recordId + " in " + tableName }, statusCode: 404);
+            }
+
+            var transactionName = Trx.CreateTrxName("WebApiDocAction");
+            var transaction = Trx.Get(transactionName, createNew: true);
+            if (transaction is null)
+            {
+                return Results.Json(new { status = -1, message = "Could not create the docaction transaction" }, statusCode: 500);
+            }
+
+            try
+            {
+                var po = table.GetPO(recordId, transactionName);
+                if (po is null)
+                {
+                    transaction.Rollback();
+                    return Results.Json(new { status = -1, message = "No Record " + recordId + " in " + tableName }, statusCode: 404);
+                }
+
+                //	Java: po.set_ValueOfColumn("DocAction", docAction); if (!po.save()) rollback...
+                po.Set_ValueOfColumn("DocAction", docAction);
+                if (!po.Save())
+                {
+                    transaction.Rollback();
+                    return DocActionResult(false, "Cannot save before set docAction: " + CLogger.RetrieveErrorString("no log"), recordId, docAction, null, null);
+                }
+
+                if (po is not Compiere.Process.DocAction docActionPo)
+                {
+                    transaction.Rollback();
+                    return DocActionResult(false, "The record " + tableName + "/" + recordId + " does not implement DocAction", recordId, docAction, null, null);
+                }
+
+                try
+                {
+                    if (!docActionPo.ProcessIt(docAction))
+                    {
+                        transaction.Rollback();
+                        return DocActionResult(false, "Couldn't set docAction: " + (docActionPo.GetProcessMsg() ?? string.Empty),
+                            recordId, docAction, docActionPo.GetDocStatus(), docActionPo.GetProcessMsg());
+                    }
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    return DocActionResult(false, exception.Message, recordId, docAction, docActionPo.GetDocStatus(), docActionPo.GetProcessMsg());
+                }
+
+                //	Java: if (!po.save()) rollback; if (!trx.commit()) rollback...
+                if (!po.Save())
+                {
+                    transaction.Rollback();
+                    return DocActionResult(false, "Cannot save after set docAction: " + CLogger.RetrieveErrorString("no log"),
+                        recordId, docAction, docActionPo.GetDocStatus(), docActionPo.GetProcessMsg());
+                }
+
+                transaction.Commit();
+                return DocActionResult(true, string.Empty, recordId, docAction, docActionPo.GetDocStatus(), docActionPo.GetProcessMsg());
+            }
+            catch (Exception exception)
+            {
+                transaction.Rollback();
+                return DocActionResult(false, exception.Message, recordId, docAction, null, null);
+            }
+            finally
+            {
+                transaction.Close();
+            }
+        });
+    }
+
+    /// <summary>The StandardResponse of Java's ModelADService.setDocAction: isError + error text + recordID (and the doc status/message).</summary>
+    private static IResult DocActionResult(bool ok, string error, int recordId, string docAction, string? docStatus, string? processMsg)
+        => Results.Json(new
+        {
+            status = ok ? 0 : -1,
+            isError = !ok,
+            error,
+            recordId,
+            docAction,
+            docStatus,
+            processMsg,
+        });
 
     /// <summary>Row index of a record id in the tab's table, or -1.</summary>
     private static int FindRow(GridTable table, int recordId)
