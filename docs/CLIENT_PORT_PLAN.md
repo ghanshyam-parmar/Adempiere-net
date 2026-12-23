@@ -9354,3 +9354,23 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Gate fix after increment 5: the step-6 wait loop (`WAITSTOP GEQ 55` x ~2 s) raced the server's `--seconds 150` stop (the wait ended ~1 s before the
   server wrote "server: stopped"), so the gate failed although the log had all lines a moment later. The wait budget is now 120 (~4 min).
 
+
+### 2026-12-23 (web service increment 6: ModelADService CRUD - read/query/create/update/delete by table name)
+
+- `Api/WebApi.cs` model-oriented endpoints (Java `org.adempiere.webservice` `ModelADService`):
+  `GET /api/v1/model/{tableName}/{recordId}` (readData),
+  `GET /api/v1/model/{tableName}?where=...&limit=100&offset=0` (queryData / getList),
+  `POST /api/v1/model/{tableName}` `{values:{COLUMN:value}}` (createData),
+  `PUT /api/v1/model/{tableName}/{recordId}` (updateData), `DELETE /api/v1/model/{tableName}/{recordId}` (deleteData).
+  Uses `MTable.Get(ctx, tableName)` + `GetPO(recordId, null)` (class instances via the generated X_* constructors, GenericPO otherwise),
+  `PO.Set_ValueOfColumn` (JSON converted to the POInfo column class: int/decimal/DateTime/bool) and `SaveEx` / `Delete(true)`.
+- **Port notes**: `Query.List<PO>()` fails ("PO has no (ctx, DbDataReader, trxName) constructor") - the query uses the ids
+  (`Query.GetIDsAsList`) + `MTable.GetPO(id)`; `GetIDsAsList` ignores limit/offset so the API pages the ids. A PO built by the
+  generated constructor with an unknown id keeps the id with all values null - the read/update/delete endpoints check existence via the key
+  column first (404 otherwise). The raw PO create does not apply the GridTab defaults (C_BPartner needs C_BP_Group_ID).
+- **Tested live**: read C_BPartner/117; query `Value LIKE 'C%'` -> 4 rows (limit now honoured); create -> record 1000003, saved
+  (Name/Value/C_BP_Group_ID 103); update Name -> saved; delete -> deleted; read after delete -> 404. DB left clean (17 active BP).
+- **Not covered by the JSON API**: `ModelADService.setDocAction` (the DocAction flow), `ExternalSales` (the external sales POJO
+  service) and the SOAP envelope/XFire wiring (replaced by JSON, documented choice).
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

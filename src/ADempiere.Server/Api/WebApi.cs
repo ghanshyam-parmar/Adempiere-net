@@ -110,7 +110,7 @@ public static class WebApi
         _ = app.MapGet("/api/v1", () => Results.Json(new
         {
             name = "ADempiere .NET web service",
-            increment = 5,
+            increment = 6,
             endpoints = new[]
             {
                 "POST /api/v1/login    {user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage}",
@@ -126,6 +126,11 @@ public static class WebApi
                 "GET  /api/v1/menu?token=...    (menu tree of the logged-in role, Java ADService.getADMenu)",
                 "GET  /api/v1/process/{processId}?token=...           (process definition + parameters, Java getProcessParams)",
                 "POST /api/v1/process/{processId}?token=...   {recordId, tableId, parameters:{NAME:value}}  (Java runProcess)",
+                "GET  /api/v1/model/{tableName}/{recordId}?token=...            (Java ModelADService.readData)",
+                "GET  /api/v1/model/{tableName}?where=...&limit=100&offset=0  (ModelADService.queryData / getList)",
+                "POST /api/v1/model/{tableName}              {values:{COLUMN:value}}  (ModelADService.createData)",
+                "PUT  /api/v1/model/{tableName}/{recordId}   {values:{COLUMN:value}}  (ModelADService.updateData)",
+                "DELETE /api/v1/model/{tableName}/{recordId}                     (ModelADService.deleteData)",
                 "GET  /api/v1/session?token=...",
             },
         }));
@@ -154,6 +159,11 @@ public static class WebApi
         _ = app.MapGet("/api/v1/menu", GetMenu);
         _ = app.MapGet("/api/v1/process/{processId}", GetProcess);
         _ = app.MapPost("/api/v1/process/{processId}", RunProcess);
+        _ = app.MapGet("/api/v1/model/{tableName}", QueryModel);
+        _ = app.MapGet("/api/v1/model/{tableName}/{recordId}", GetModel);
+        _ = app.MapPost("/api/v1/model/{tableName}", CreateModel);
+        _ = app.MapPut("/api/v1/model/{tableName}/{recordId}", UpdateModel);
+        _ = app.MapDelete("/api/v1/model/{tableName}/{recordId}", DeleteModel);
     }
 
     /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>
@@ -1044,6 +1054,306 @@ public static class WebApi
         }
 
         return text;
+    }
+
+    /// <summary>Model CRUD read (Java ModelADService.readData): one record by table name and key id, all columns as text.</summary>
+    public static IResult GetModel(Microsoft.AspNetCore.Http.HttpRequest request, string tableName, int recordId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var table = MTable.Get(session.Ctx, tableName);
+            if (table is null)
+            {
+                return Results.Json(new { status = -1, message = "Table not found: " + tableName }, statusCode: 404);
+            }
+
+            var po = RecordExists(table, recordId) ? table.GetPO(recordId, null) : null;
+            if (po is null)
+            {
+                return Results.Json(new { status = -1, message = "Record not found: " + tableName + "/" + recordId }, statusCode: 404);
+            }
+
+            return Results.Json(new { status = 0, tableName, recordId, values = DescribePO(po) });
+        });
+    }
+
+    /// <summary>
+    /// Model CRUD query (Java ModelADService.queryData / getList): the table's PO rows matching the where clause (admin API - the clause is
+    /// passed to SQL as Java does), limited/offset.
+    /// </summary>
+    public static IResult QueryModel(Microsoft.AspNetCore.Http.HttpRequest request, string tableName)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var table = MTable.Get(session.Ctx, tableName);
+            if (table is null)
+            {
+                return Results.Json(new { status = -1, message = "Table not found: " + tableName }, statusCode: 404);
+            }
+
+            var where = request.Query["where"].FirstOrDefault() ?? string.Empty;
+            var limit = ReadInt(request, "limit", 100);
+            if (limit <= 0 || limit > 1000)
+            {
+                limit = 100;
+            }
+
+            var offset = ReadInt(request, "offset", 0);
+            if (offset < 0)
+            {
+                offset = 0;
+            }
+
+            var rows = new List<object>();
+            //	Query.List<PO>() needs the generic PO's data-reader constructor (it has none in the port); the ids + MTable.GetPO path
+            //	returns the generated PO class instances (the same objects Java's Query.list() builds through MTable.getPO(rs)).
+            var ids = new Query(session.Ctx, tableName, where, null).SetLimit(limit, offset).SetOnlyActiveRecords(false).GetIDsAsList();
+            //	GetIDsAsList does not apply the limit/offset (Java's query.getIDsAsList is the same); the API pages the ids.
+            foreach (var id in ids.Skip(offset).Take(limit))
+            {
+                var po = table.GetPO(id, null);
+                if (po is not null)
+                {
+                    rows.Add(new { id = po.GetID(), values = DescribePO(po) });
+                }
+            }
+
+            return Results.Json(new { status = 0, tableName, count = rows.Count, rows });
+        });
+    }
+
+    /// <summary>Model CRUD create (Java ModelADService.createData): new PO of the table, values set, SaveEx.</summary>
+    public static async Task<IResult> CreateModel(Microsoft.AspNetCore.Http.HttpRequest request, string tableName)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        var parsed = await ReadValues(request);
+        if (parsed.error is not null)
+        {
+            return parsed.error!;
+        }
+
+        return InContext(session, () =>
+        {
+            var table = MTable.Get(session.Ctx, tableName);
+            if (table is null)
+            {
+                return Results.Json(new { status = -1, message = "Table not found: " + tableName }, statusCode: 404);
+            }
+
+            return SaveModel(table.GetPO(0, null), parsed.values!, tableName);
+        });
+    }
+
+    /// <summary>Model CRUD update (Java ModelADService.updateData): the record's PO, values set, SaveEx.</summary>
+    public static async Task<IResult> UpdateModel(Microsoft.AspNetCore.Http.HttpRequest request, string tableName, int recordId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        var parsed = await ReadValues(request);
+        if (parsed.error is not null)
+        {
+            return parsed.error!;
+        }
+
+        return InContext(session, () =>
+        {
+            var table = MTable.Get(session.Ctx, tableName);
+            if (table is null)
+            {
+                return Results.Json(new { status = -1, message = "Table not found: " + tableName }, statusCode: 404);
+            }
+
+            var po = RecordExists(table, recordId) ? table.GetPO(recordId, null) : null;
+            if (po is null)
+            {
+                return Results.Json(new { status = -1, message = "Record not found: " + tableName + "/" + recordId }, statusCode: 404);
+            }
+
+            return SaveModel(po, parsed.values!, tableName);
+        });
+    }
+
+    /// <summary>Model CRUD delete (Java ModelADService.deleteData).</summary>
+    public static IResult DeleteModel(Microsoft.AspNetCore.Http.HttpRequest request, string tableName, int recordId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var table = MTable.Get(session.Ctx, tableName);
+            if (table is null)
+            {
+                return Results.Json(new { status = -1, message = "Table not found: " + tableName }, statusCode: 404);
+            }
+
+            var po = RecordExists(table, recordId) ? table.GetPO(recordId, null) : null;
+            if (po is null)
+            {
+                return Results.Json(new { status = -1, message = "Record not found: " + tableName + "/" + recordId }, statusCode: 404);
+            }
+
+            try
+            {
+                CLogger.ResetLast();
+                var deleted = po.Delete(true);
+                return deleted
+                    ? Results.Json(new { status = 0, deleted = true, tableName, recordId })
+                    : Results.Json(new { status = -1, deleted = false, message = CLogger.RetrieveErrorString("Delete failed"), tableName, recordId });
+            }
+            catch (Exception exception)
+            {
+                return Results.Json(new { status = -1, deleted = false, message = exception.Message, tableName, recordId });
+            }
+        });
+    }
+
+    /// <summary>
+    /// Whether the record exists. The generated PO constructor with an id keeps the id even when nothing was loaded (all values empty),
+    /// so existence is checked with the table's single key column first (the port's PO has no "loaded" flag).
+    /// </summary>
+    private static bool RecordExists(MTable table, int recordId)
+    {
+        var keys = table.GetKeyColumns();
+        if (recordId <= 0 || keys.Length != 1)
+        {
+            return false;
+        }
+
+        return DB.GetSQLValue(null, "SELECT COUNT(*) FROM " + table.GetTableName() + " WHERE " + keys[0] + "=?", recordId) > 0;
+    }
+
+    private static IResult SaveModel(PO? po, Dictionary<string, JsonElement> values, string tableName)
+    {
+        if (po is null)
+        {
+            return Results.Json(new { status = -1, message = "Cannot create a PO for " + tableName }, statusCode: 500);
+        }
+
+        var info = POInfo.GetPOInfo(Env.GetCtx(), po.Get_Table_ID());
+        foreach (var pair in values)
+        {
+            var index = po.GetColumnIndex(pair.Key);
+            if (index < 0)
+            {
+                return Results.Json(new { status = -1, message = "Unknown column: " + pair.Key }, statusCode: 400);
+            }
+
+            po.Set_ValueOfColumn(pair.Key, ConvertColumnValue(info?.GetColumnClass(index), pair.Value));
+        }
+
+        try
+        {
+            CLogger.ResetLast();
+            po.SaveEx();
+        }
+        catch (Exception exception)
+        {
+            return Results.Json(new { status = -1, saved = false, message = exception.Message, tableName, recordId = po.GetID() });
+        }
+
+        return Results.Json(new { status = 0, saved = true, tableName, recordId = po.GetID(), values = DescribePO(po) });
+    }
+
+    /// <summary>Converts a JSON value to the CLR type of a PO column.</summary>
+    private static object? ConvertColumnValue(Type? columnClass, JsonElement element)
+    {
+        if (element.ValueKind == JsonValueKind.Null || element.ValueKind == JsonValueKind.Undefined)
+        {
+            return null;
+        }
+
+        if (columnClass == typeof(bool))
+        {
+            if (element.ValueKind == JsonValueKind.True || element.ValueKind == JsonValueKind.False)
+            {
+                return element.GetBoolean();
+            }
+
+            var flag = element.GetString();
+            return flag is "Y" or "y" or "true" or "True" or "1";
+        }
+
+        if (columnClass == typeof(int))
+        {
+            if (element.ValueKind == JsonValueKind.Number)
+            {
+                return element.TryGetInt32(out var integer) ? integer : 0;
+            }
+
+            return int.TryParse(element.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed) ? parsed : 0;
+        }
+
+        if (columnClass == typeof(decimal))
+        {
+            if (element.ValueKind == JsonValueKind.Number)
+            {
+                return element.GetDecimal();
+            }
+
+            return decimal.TryParse(element.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var parsed) ? parsed : 0m;
+        }
+
+        if (columnClass == typeof(DateTime))
+        {
+            return DateTime.TryParse(element.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed) ? parsed : default(DateTime);
+        }
+
+        if (element.ValueKind == JsonValueKind.String)
+        {
+            return element.GetString();
+        }
+
+        return element.GetRawText();
+    }
+
+    /// <summary>The PO's columns as text (ISO-ish date/time, invariant numbers).</summary>
+    private static Dictionary<string, object?> DescribePO(PO po)
+    {
+        var values = new Dictionary<string, object?>(StringComparer.Ordinal);
+        for (var i = 0; i < po.GetColumnCount(); i++)
+        {
+            var name = po.Get_ColumnName(i);
+            if (name is null)
+            {
+                continue;
+            }
+
+            var value = po.Get_Value(i);
+            values[name] = value switch
+            {
+                null => null,
+                DateTime date => date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+                bool flag => flag ? "Y" : "N",
+                _ => Convert.ToString(value, CultureInfo.InvariantCulture),
+            };
+        }
+
+        return values;
     }
 
     /// <summary>Row index of a record id in the tab's table, or -1.</summary>
