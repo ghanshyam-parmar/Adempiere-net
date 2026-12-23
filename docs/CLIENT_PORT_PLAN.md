@@ -9333,3 +9333,20 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Quote-to-Invoice, Requisition-to-Invoice, Returns, Open Items, Material Management, ... with their children.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 (web service increment 5: process definition + run - Java ADService.getProcessParams / runProcess)
+
+- `GET /api/v1/process/{processId}?token=...`: `MProcess.Get` -> name, description, isReport, isJavaProcess, workflowId and the
+  `MProcessPara` list (columnName, name, description, mandatory, isRange, referenceId, defaultValue, fieldLength).
+- `POST /api/v1/process/{processId}?token=...` body `{tableId, recordId, parameters:{NAME:value}}`: `new ProcessInfo(name, processId,
+  tableId, recordId, managedTransaction:false)`, user/client from the session, `AddParameter` (JSON converted to the parameter's
+  reference type: Integer/ID -> int, Amount/Number/Quantity -> decimal, Date -> DateTime, YesNo -> Y/N), then
+  `ServerProcessCtl.Process(null, processInfo, transaction)` + commit/rollback (the scheduler's pattern); returns
+  `{status, error, instanceId, summary, log}`. Process access is enforced by the ported process controller (a non-granted process
+  returns "Cannot access Process ... with role: ...").
+- **Tested live**: GET 258 Sequence Check -> params 0; run 258 -> refused by role access (expected); GET 205 Cache Reset -> params 0;
+  POST 205 -> `status 0, error false, instanceId 1002419, summary "Cache Reset"`. (First attempt ran the process but the API then committed an
+  already-closed transaction - ProcessInfo's default managedTransaction must be false when the caller owns the transaction, as the scheduler
+  does.)
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

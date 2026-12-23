@@ -3,6 +3,8 @@ using System.Globalization;
 using System.Text.Json;
 using Compiere.Model;
 using Compiere.Model.Core;
+using Compiere.Model.Process;
+using Compiere.Process;
 using Compiere.Util;
 
 namespace Adempiere.Server.Api;
@@ -108,7 +110,7 @@ public static class WebApi
         _ = app.MapGet("/api/v1", () => Results.Json(new
         {
             name = "ADempiere .NET web service",
-            increment = 4,
+            increment = 5,
             endpoints = new[]
             {
                 "POST /api/v1/login    {user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage}",
@@ -122,6 +124,8 @@ public static class WebApi
                 "POST /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/ignore",
                 "GET  /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/lookup/{columnName}?query=...&limit=100  (lookup values / search)",
                 "GET  /api/v1/menu?token=...    (menu tree of the logged-in role, Java ADService.getADMenu)",
+                "GET  /api/v1/process/{processId}?token=...           (process definition + parameters, Java getProcessParams)",
+                "POST /api/v1/process/{processId}?token=...   {recordId, tableId, parameters:{NAME:value}}  (Java runProcess)",
                 "GET  /api/v1/session?token=...",
             },
         }));
@@ -148,6 +152,8 @@ public static class WebApi
         _ = app.MapPost("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/ignore", IgnoreRecord);
         _ = app.MapGet("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/lookup/{columnName}", GetLookup);
         _ = app.MapGet("/api/v1/menu", GetMenu);
+        _ = app.MapGet("/api/v1/process/{processId}", GetProcess);
+        _ = app.MapPost("/api/v1/process/{processId}", RunProcess);
     }
 
     /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>
@@ -835,6 +841,209 @@ public static class WebApi
         }
 
         return items;
+    }
+
+    /// <summary>Process definition and its parameters (Java ADService.getProcessParams / Process.getProcessParams).</summary>
+    public static IResult GetProcess(Microsoft.AspNetCore.Http.HttpRequest request, int processId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var process = MProcess.Get(session.Ctx, processId);
+            if (process is null)
+            {
+                return Results.Json(new { status = -1, message = "Process not found: " + processId }, statusCode: 404);
+            }
+
+            var parameters = new List<object>();
+            foreach (var parameter in process.GetParametersAsList())
+            {
+                parameters.Add(new
+                {
+                    columnName = parameter.ColumnName,
+                    name = parameter.Name,
+                    description = parameter.Description,
+                    mandatory = parameter.IsMandatory == "Y",
+                    isRange = parameter.IsRange == "Y",
+                    referenceId = parameter.AD_Reference_ID,
+                    defaultValue = parameter.DefaultValue,
+                    fieldLength = parameter.FieldLength,
+                });
+            }
+
+            return Results.Json(new
+            {
+                status = 0,
+                processId = process.AD_Process_ID,
+                name = process.Name,
+                description = process.Description,
+                isReport = process.IsReport == "Y",
+                isJavaProcess = process.IsJavaProcess(),
+                workflowId = process.AD_Workflow_ID,
+                parameters,
+            });
+        });
+    }
+
+    /// <summary>
+    /// Runs a process (Java ADService.runProcess): ProcessInfo for the process, the optional record (tableId/recordId) and the
+    /// JSON parameters, started through the ported ServerProcessCtl on its own transaction; the summary/log/instance id are returned.
+    /// </summary>
+    public static async Task<IResult> RunProcess(Microsoft.AspNetCore.Http.HttpRequest request, int processId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        var tableId = 0;
+        var recordId = 0;
+        var parameters = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
+        try
+        {
+            using var document = await JsonDocument.ParseAsync(request.Body);
+            var root = document.RootElement;
+            if (root.ValueKind == JsonValueKind.Object)
+            {
+                if (root.TryGetProperty("tableId", out var tableElement) && tableElement.TryGetInt32(out var tableValue))
+                {
+                    tableId = tableValue;
+                }
+
+                if (root.TryGetProperty("recordId", out var recordElement) && recordElement.TryGetInt32(out var recordValue))
+                {
+                    recordId = recordValue;
+                }
+
+                if (root.TryGetProperty("parameters", out var parametersElement) && parametersElement.ValueKind == JsonValueKind.Object)
+                {
+                    foreach (var property in parametersElement.EnumerateObject())
+                    {
+                        parameters[property.Name] = property.Value.Clone();
+                    }
+                }
+            }
+        }
+        catch (JsonException exception)
+        {
+            return Results.Json(new { status = -1, message = "Invalid JSON: " + exception.Message }, statusCode: 400);
+        }
+
+        return InContext(session, () =>
+        {
+            var process = MProcess.Get(session.Ctx, processId);
+            if (process is null)
+            {
+                return Results.Json(new { status = -1, message = "Process not found: " + processId }, statusCode: 404);
+            }
+
+            //	managedTransaction: false - the API owns the transaction (commit/rollback below), exactly like the scheduler's process run.
+            var processInfo = new ProcessInfo(process.Name, processId, tableId, recordId, managedTransaction: false);
+            processInfo.SetAD_User_ID(Env.GetAD_User_ID(session.Ctx));
+            processInfo.SetAD_Client_ID(Env.GetAD_Client_ID(session.Ctx));
+            foreach (var pair in parameters)
+            {
+                var parameter = process.GetParameter(pair.Key);
+                if (parameter is null)
+                {
+                    return Results.Json(new { status = -1, message = "Unknown process parameter: " + pair.Key }, statusCode: 400);
+                }
+
+                processInfo.AddParameter(pair.Key, ConvertProcessValue(parameter, pair.Value), null);
+            }
+
+            var transactionName = Trx.CreateTrxName("WebApi");
+            var transaction = Trx.Get(transactionName, createNew: true);
+            if (transaction is null)
+            {
+                return Results.Json(new { status = -1, message = "Could not create the process transaction" }, statusCode: 500);
+            }
+
+            try
+            {
+                _ = ServerProcessCtl.Process(null, processInfo, transaction);
+                transaction.Commit();
+            }
+            catch (Exception exception)
+            {
+                transaction.Rollback();
+                return Results.Json(new { status = -1, error = true, message = exception.Message, processId });
+            }
+            finally
+            {
+                transaction.Close();
+            }
+
+            var failed = processInfo.IsError();
+            return Results.Json(new
+            {
+                status = failed ? -1 : 0,
+                error = failed,
+                processId,
+                instanceId = processInfo.GetAD_PInstance_ID(),
+                summary = processInfo.GetSummary() ?? string.Empty,
+                log = processInfo.GetLogInfo(),
+            });
+        });
+    }
+
+    /// <summary>Converts a JSON parameter value to the process parameter's reference type.</summary>
+    private static object? ConvertProcessValue(MProcessPara parameter, JsonElement element)
+    {
+        if (element.ValueKind == JsonValueKind.Null || element.ValueKind == JsonValueKind.Undefined)
+        {
+            return null;
+        }
+
+        var referenceId = parameter.AD_Reference_ID;
+        if (element.ValueKind == JsonValueKind.True || element.ValueKind == JsonValueKind.False)
+        {
+            return element.GetBoolean() ? "Y" : "N";
+        }
+
+        if (element.ValueKind == JsonValueKind.Number)
+        {
+            if (referenceId is 11 or 13)
+            {
+                return element.TryGetInt32(out var integer) ? integer : (int)element.GetDecimal();
+            }
+
+            if (referenceId is 12 or 22 or 29)
+            {
+                return element.GetDecimal();
+            }
+
+            return element.GetRawText();
+        }
+
+        var text = element.GetString();
+        if (text is null)
+        {
+            return null;
+        }
+
+        if (referenceId is 11 or 13)
+        {
+            return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer) ? integer : text;
+        }
+
+        if (referenceId is 12 or 22 or 29)
+        {
+            return decimal.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out var number) ? number : text;
+        }
+
+        if (referenceId is 15 or 16)
+        {
+            return DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : text;
+        }
+
+        return text;
     }
 
     /// <summary>Row index of a record id in the tab's table, or -1.</summary>
