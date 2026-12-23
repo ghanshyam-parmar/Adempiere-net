@@ -88,8 +88,27 @@ internal static class StartupFiles
 
     /// <summary>Candidate source locations for the properties file, most specific first.</summary>
     /// <returns>the paths.</returns>
+    /// <remarks>
+    /// The deployment folder wins: the properties file that belongs to this checkout/binary is looked up by walking up from the startup
+    /// directory (bin/Release/net8.0-windows -> ... -> the csharp folder) and by the current directory before the machine-wide
+    /// <c>ADEMPIERE_HOME</c> and the user profile are tried. Those two are only fallbacks: a stale file left there by an older installation
+    /// must not shadow the one shipped next to the sources (it carries an older/plaintext <c>Connection</c>, which the ported Ini cannot
+    /// decrypt - the client then starts with port 0 and the self-test fails).
+    /// </remarks>
     private static IEnumerable<string> Candidates()
     {
+        //	The development checkout keeps the file at the repository's csharp folder; walking up from the startup directory finds it
+        //	without any environment variable.
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        for (var level = 0; level < 5 && directory?.Parent is not null; level++)
+        {
+            directory = directory.Parent;
+            yield return Path.Combine(directory.FullName, PropertiesFileName);
+        }
+
+        yield return Path.Combine(Directory.GetCurrentDirectory(), PropertiesFileName);
+        yield return Path.Combine(AppContext.BaseDirectory, PropertiesFileName);
+
         var home = Environment.GetEnvironmentVariable("ADEMPIERE_HOME");
         if (!string.IsNullOrWhiteSpace(home))
         {
@@ -100,18 +119,6 @@ internal static class StartupFiles
         if (!string.IsNullOrWhiteSpace(profile))
         {
             yield return Path.Combine(profile, PropertiesFileName);
-        }
-
-        yield return Path.Combine(Directory.GetCurrentDirectory(), PropertiesFileName);
-        yield return Path.Combine(AppContext.BaseDirectory, PropertiesFileName);
-
-        //	The development checkout keeps the file at the repository's csharp folder; try the parents of the startup directory so a
-        //	build output (bin/Release/net8.0-windows) finds it without any environment variable.
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        for (var level = 0; level < 5 && directory?.Parent is not null; level++)
-        {
-            directory = directory.Parent;
-            yield return Path.Combine(directory.FullName, PropertiesFileName);
         }
     }
 
