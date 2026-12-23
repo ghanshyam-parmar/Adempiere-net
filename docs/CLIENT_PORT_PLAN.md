@@ -9258,3 +9258,33 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   gRPC on 47100 still answers (`--probe` ok, `apps-server-probe isAppsServerOK=True ... versionOk=True`); build 0/0, 154 checks, gate
   **6/6 GREEN**.
 
+
+### 2026-12-23 (web service increment 1: JSON API - Java `org.adempiere.webservice` ADService login + window/tab data)
+
+- **Scope chosen by the user**: option 2 - integration web services (JSON on the existing Kestrel server), not the zkwebui port.
+  New `src/ADempiere.Server/Api/WebApi.cs` maps `/api/v1` on the web port (8080 installed): the contract of Java's
+  `ADService`/`ADServiceImpl`/`CompiereService` (ADLoginRequest fields: user, pass, lang, ClientID, RoleID, OrgID, WarehouseID,
+  stage; ADLoginResponse: status + roles/clients/orgs/warehouses/langs LookupValue `{key,val}`) as JSON with a session token
+  (`?token=` or `X-API-Token` header) instead of one static SOAP context.
+  * `POST /api/v1/login` stage 0 -> 42 languages; stage 1 -> roles/clients/orgs/warehouses (first role/client/org defaulted as in Java;
+    warehouses need an org with a warehouse); stage 2 -> validates (`Login.ValidateLogin` + `LoadPreferences`), sets #AD_Client_ID,
+    #AD_Org_ID, #AD_User_ID, #AD_Role_ID, #M_Warehouse_ID, #AD_Language and returns `{status:0, token, userId, roleId, clientId, orgId,
+    warehouseId, lang}`.
+  * `POST /api/v1/logout`; `GET /api/v1/session`; `GET /api/v1` (endpoint list).
+  * `GET /api/v1/window/{windowId}` -> window name/description + tab metadata (index, tabNo, name, description, tableName, tabLevel,
+    keyColumn) via `GridWindow.Get` (the ported model, no WinForms).
+  * `GET /api/v1/window/{windowId}/tab/{tabNo}?start=0&count=100` -> read-only rows from the ported `GridTab`/`GridTable`
+    (`InitTab` + `Query`): rowCount, columns (columnName/header/displayType/displayed/readOnly) and rows (keyId + values; lookups via
+    `GridField.GetLookup().GetDisplay`).
+  * Each request sets the session context with `Env.SetCtx` (AsyncLocal) and restores the previous one; one window per session
+    (as the Java webservice keeps one context).
+- **Tested live against the installed server** (http://127.0.0.1:8080): stage 0 -> `langs=42`; stage 1 GardenAdmin/GardenAdmin ->
+  roles 102 GardenWorld Admin / 103 GardenWorld User, client 11 GardenWorld, 9 orgs, org 50001 -> warehouse 50002 Fertilizer;
+  stage 2 -> token + userId=101; window 123 -> `Business Partner`, 16 tabs; tab 0 -> rowCount 17, 73 columns, rows with keyId and
+  values (e.g. keyId=117 ... POReference='Order Reference 1234').
+- **Not in this increment**: saving/updating/deleting rows, lookups, menu document, process execution, `ExternalSales`,
+  `ModelADService` CRUD.
+- Gate note: the RDP session's redirected default printer gave Win32Exception 5 (Access is denied) in the print step; the default printer
+  was switched back to the working `Canon MF440 Series UFR II` (SetDefaultPrinter) and the gate is green again.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

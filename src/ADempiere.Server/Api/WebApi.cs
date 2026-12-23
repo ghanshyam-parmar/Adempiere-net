@@ -1,0 +1,555 @@
+using System.Collections.Concurrent;
+using System.Globalization;
+using System.Text.Json;
+using Compiere.Model;
+using Compiere.Util;
+
+namespace Adempiere.Server.Api;
+
+/// <summary>An open API session: the context dictionary of a web-service login.</summary>
+public sealed class ApiSession
+{
+    /// <summary>Session token (sent back by the client as <c>?token=</c> or the <c>X-API-Token</c> header).</summary>
+    public required string Token { get; init; }
+
+    /// <summary>The Env context of the logged-in user (set with <see cref="Env.SetCtx"/> for each request).</summary>
+    public required IDictionary<string, object?> Ctx { get; init; }
+
+    /// <summary>AD_Client_ID.</summary>
+    public int ClientId { get; init; }
+
+    /// <summary>AD_Org_ID.</summary>
+    public int OrgId { get; init; }
+
+    /// <summary>AD_User_ID.</summary>
+    public int UserId { get; init; }
+
+    /// <summary>AD_Role_ID.</summary>
+    public int RoleId { get; init; }
+
+    /// <summary>M_Warehouse_ID (0 when none).</summary>
+    public int WarehouseId { get; init; }
+
+    /// <summary>AD_Language.</summary>
+    public string? Language { get; init; }
+
+    /// <summary>Creation time.</summary>
+    public DateTime CreatedAt { get; init; } = DateTime.Now;
+
+    /// <summary>Last request time.</summary>
+    public DateTime LastUsed { get; set; } = DateTime.Now;
+
+    /// <summary>The window model loaded by this session (one window at a time - the Java webservice keeps one window per session too).</summary>
+    public GridWindow? Window { get; set; }
+
+    /// <summary>The AD_Window_ID of <see cref="Window"/>.</summary>
+    public int WindowId { get; set; }
+
+    /// <summary>The WindowNo given to <see cref="Window"/>.</summary>
+    public int WindowNo { get; set; }
+}
+
+/// <summary>The JSON body of <c>POST /api/v1/login</c> (Java <c>ADLoginRequest</c>: user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage).</summary>
+public sealed class LoginRequest
+{
+    /// <summary>User name.</summary>
+    public string? User { get; set; }
+
+    /// <summary>Password.</summary>
+    public string? Pass { get; set; }
+
+    /// <summary>AD_Language (e.g. <c>en_US</c>).</summary>
+    public string? Lang { get; set; }
+
+    /// <summary>AD_Client_ID, 0 = not set.</summary>
+    public int ClientID { get; set; }
+
+    /// <summary>AD_Role_ID, 0 = not set.</summary>
+    public int RoleID { get; set; }
+
+    /// <summary>AD_Org_ID, 0 = not set.</summary>
+    public int OrgID { get; set; }
+
+    /// <summary>M_Warehouse_ID, 0 = not set.</summary>
+    public int WarehouseID { get; set; }
+
+    /// <summary>Java stage: 0 = languages, 1 = lists (roles/clients/orgs/warehouses), 2 = login.</summary>
+    public int Stage { get; set; }
+}
+
+/// <summary>
+/// JSON web service of the application server - the .NET counterpart of the Java <c>org.adempiere.webservice</c> module
+/// (<c>ADService</c>): login, window metadata and tab data rows.
+/// </summary>
+/// <remarks>
+/// <para><b>Java relation.</b> Java exposes the same contract as SOAP (XFire) with an XML envelope per call and a per-service
+/// <c>CompiereService</c> session. The port keeps the fields and the staged login of <c>ADLoginRequest</c>/<c>ADLoginResponse</c>
+/// (stage 0 languages, stage 1 role/client/org/warehouse lists, stage 2 login) and returns JSON documents instead of SOAP envelopes; the
+/// session is a token instead of one static context per SOAP service instance. <c>ADLoginRequest</c> JSON names are accepted
+/// case-insensitively (<c>ClientID</c> or <c>clientId</c>).</para>
+/// <para><b>Increment 1</b> (this file): <c>POST /api/v1/login</c>, <c>POST /api/v1/logout</c>, <c>GET /api/v1/window/{windowId}</c>
+/// (window + tab metadata), <c>GET /api/v1/window/{windowId}/tab/{tabNo}</c> (read-only tab rows from the ported
+/// <see cref="GridTab"/>/<see cref="GridTable"/>). Saving rows, lookups, process execution and the menu document of Java's ADService are
+/// not in this increment.</para>
+/// <para>The context of a session is the dictionary created for its login (the same values the WinForms login leaves in
+/// <c>Env.GetCtx()</c>: #AD_Client_ID, #AD_Org_ID, #AD_User_ID, #AD_Role_ID, #M_Warehouse_ID, #AD_Language, #Date, ...). Each request sets
+/// <see cref="Env.SetCtx"/> to that dictionary (the ported Env context is AsyncLocal) and restores the previous context afterwards.</para>
+/// </remarks>
+public static class WebApi
+{
+    private static readonly ConcurrentDictionary<string, ApiSession> Sessions = new(StringComparer.Ordinal);
+    private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
+
+    /// <summary>Maps the JSON endpoints on the application builder.</summary>
+    /// <param name="app">the web application.</param>
+    public static void Map(Microsoft.AspNetCore.Builder.WebApplication app)
+    {
+        _ = app.MapGet("/api/v1", () => Results.Json(new
+        {
+            name = "ADempiere .NET web service",
+            increment = 1,
+            endpoints = new[]
+            {
+                "POST /api/v1/login    {user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage}",
+                "POST /api/v1/logout   {token}",
+                "GET  /api/v1/window/{windowId}?token=...",
+                "GET  /api/v1/window/{windowId}/tab/{tabNo}?token=...&start=0&count=100",
+                "GET  /api/v1/session?token=...",
+            },
+        }));
+        _ = app.MapPost("/api/v1/login", Login);
+        _ = app.MapPost("/api/v1/logout", Logout);
+        _ = app.MapGet("/api/v1/session", (HttpRequest request) =>
+        {
+            var session = FindSession(request);
+            return session is null
+                ? Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401)
+                : Results.Json(new
+                {
+                    status = 0,
+                    session.ClientId, session.OrgId, session.UserId, session.RoleId, session.WarehouseId, session.Language,
+                    session.CreatedAt, session.LastUsed,
+                });
+        });
+        _ = app.MapGet("/api/v1/window/{windowId}", GetWindow);
+        _ = app.MapGet("/api/v1/window/{windowId}/tab/{tabNo}", GetTab);
+    }
+
+    /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>
+    /// <param name="request">the HTTP request.</param>
+    /// <returns>the JSON result.</returns>
+    public static async Task<IResult> Login(Microsoft.AspNetCore.Http.HttpRequest request)
+    {
+        LoginRequest? body;
+        try
+        {
+            body = await JsonSerializer.DeserializeAsync<LoginRequest>(request.Body, Json);
+        }
+        catch (Exception exception)
+        {
+            return Results.Json(new { status = -1, message = "Invalid JSON: " + exception.Message }, statusCode: 400);
+        }
+
+        if (body is null)
+        {
+            return Results.Json(new { status = -1, message = "Empty request" }, statusCode: 400);
+        }
+
+        var ctx = new Dictionary<string, object?>(StringComparer.Ordinal);
+        Env.SetCtx(ctx);
+
+        //	Stage 0: possible translations (Java: for every Language add key=AD_Language, val=name).
+        if (body.Stage == 0)
+        {
+            return Results.Json(new { status = 0, langs = Languages() });
+        }
+
+        try
+        {
+            var login = new Login(ctx);
+            var roles = login.GetRoles(body.User, body.Pass);
+            if (roles is null || roles.Length == 0)
+            {
+                return Results.Json(new { status = -1, message = "@UserPwdError@" });
+            }
+
+            if (body.Stage == 1)
+            {
+                //	Java ADServiceImpl.login stage 1: default the first role/client/org and return the lists of the level below.
+                var roleId = body.RoleID > 0 ? body.RoleID : roles[0].Key;
+                KeyNamePair[]? clients = roleId > 0 ? login.GetClients(new KeyNamePair(roleId, string.Empty)) : null;
+                var clientId = body.ClientID > 0 ? body.ClientID : clients is { Length: > 0 } ? clients[0].Key : 0;
+                KeyNamePair[]? orgs = clientId > 0 ? login.GetOrgs(new KeyNamePair(clientId, string.Empty)) : null;
+                var orgId = body.OrgID > 0 ? body.OrgID : orgs is { Length: > 0 } ? orgs[0].Key : 0;
+                KeyNamePair[]? warehouses = orgId > 0 ? login.GetWarehouses(new KeyNamePair(orgId, string.Empty)) : null;
+                return Results.Json(new
+                {
+                    status = 0,
+                    roles = Values(roles),
+                    clients = Values(clients),
+                    orgs = Values(orgs),
+                    warehouses = Values(warehouses),
+                    langs = Languages(),
+                });
+            }
+
+            if (body.Stage != 2)
+            {
+                return Results.Json(new { status = -1, message = "Unknown login stage " + body.Stage });
+            }
+
+            //	Stage 2: login with the selected role/client/org/warehouse (Java: validateLogin then CompiereService.login).
+            var role = new KeyNamePair(body.RoleID, string.Empty);
+            var validateError = login.ValidateLogin(role);
+            if (!string.IsNullOrEmpty(validateError))
+            {
+                return Results.Json(new { status = -1, message = validateError });
+            }
+
+            var clientPairs = login.GetClients(role);
+            if (clientPairs is null || clientPairs.Length == 0)
+            {
+                return Results.Json(new { status = -1, message = "@NoClient@" });
+            }
+
+            Env.SetContext(ctx, "#AD_Client_ID", body.ClientID);
+            var orgPairs = login.GetOrgs(new KeyNamePair(body.ClientID, string.Empty));
+            if (orgPairs is null || orgPairs.Length == 0)
+            {
+                return Results.Json(new { status = -1, message = "@NoOrg@" });
+            }
+
+            var org = new KeyNamePair(body.OrgID, string.Empty);
+            var warehousePairs = login.GetWarehouses(org);
+            KeyNamePair? warehouse = null;
+            if (warehousePairs is { Length: > 0 })
+            {
+                warehouse = body.WarehouseID > 0
+                    ? Array.Find(warehousePairs, pair => pair.Key == body.WarehouseID)
+                    : warehousePairs[0];
+            }
+
+            var language = string.IsNullOrEmpty(body.Lang) ? "en_US" : body.Lang!;
+            Env.SetContext(ctx, Env.LANGUAGE, language);
+            var preferencesMessage = login.LoadPreferences(org, warehouse, DateTime.Now, string.Empty);
+
+            var token = Guid.NewGuid().ToString("N");
+            var session = new ApiSession
+            {
+                Token = token,
+                Ctx = ctx,
+                ClientId = body.ClientID,
+                OrgId = body.OrgID,
+                UserId = Env.GetAD_User_ID(ctx),
+                RoleId = body.RoleID,
+                WarehouseId = warehouse?.Key ?? 0,
+                Language = language,
+            };
+            Sessions[token] = session;
+            return Results.Json(new
+            {
+                status = 0,
+                token,
+                userId = session.UserId,
+                roleId = session.RoleId,
+                clientId = session.ClientId,
+                orgId = session.OrgId,
+                warehouseId = session.WarehouseId,
+                lang = language,
+                message = preferencesMessage,
+            });
+        }
+        catch (Exception exception)
+        {
+            return Results.Json(new { status = -1, message = exception.Message });
+        }
+    }
+
+    /// <summary>Removes a session (Java: the user logs out of the service context).</summary>
+    /// <param name="request">the HTTP request (token in the query or the X-API-Token header, or in the body).</param>
+    /// <returns>the JSON result.</returns>
+    public static async Task<IResult> Logout(Microsoft.AspNetCore.Http.HttpRequest request)
+    {
+        var token = TokenOf(request);
+        if (token is null && request.Body.CanRead)
+        {
+            try
+            {
+                using var document = await JsonDocument.ParseAsync(request.Body);
+                if (document.RootElement.TryGetProperty("token", out var tokenElement))
+                {
+                    token = tokenElement.GetString();
+                }
+            }
+            catch (JsonException)
+            {
+                //	no body - the token then has to come from the query/header.
+            }
+        }
+
+        if (token is null || !Sessions.TryRemove(token, out var session))
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        session.Window?.Dispose();
+        return Results.Json(new { status = 0 });
+    }
+
+    /// <summary>Window metadata: name, description and the tabs (Java ADService.getADWindow, reduced to the metadata).</summary>
+    /// <param name="request">the HTTP request.</param>
+    /// <param name="windowId">the AD_Window_ID.</param>
+    /// <returns>the JSON result.</returns>
+    public static IResult GetWindow(Microsoft.AspNetCore.Http.HttpRequest request, int windowId)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var window = EnsureWindow(session, windowId);
+            if (window is null)
+            {
+                return Results.Json(new { status = -1, message = "Window not found: " + windowId }, statusCode: 404);
+            }
+
+            var tabs = new List<object>();
+            for (var index = 0; index < window.GetTabCount(); index++)
+            {
+                var tab = window.GetTab(index);
+                if (tab is null)
+                {
+                    continue;
+                }
+
+                tabs.Add(new
+                {
+                    index,
+                    tabNo = tab.GetTabNo(),
+                    name = tab.GetName(),
+                    description = tab.GetDescription(),
+                    tableName = tab.GetTableName(),
+                    tabLevel = tab.GetTabLevel(),
+                    keyColumn = tab.GetKeyColumnName(),
+                });
+            }
+
+            return Results.Json(new
+            {
+                status = 0,
+                windowId,
+                name = window.GetName(),
+                description = window.GetDescription(),
+                tabs,
+            });
+        });
+    }
+
+    /// <summary>Tab rows (Java ADService.getWindowTabData, reduced to the read-only rows of the ported GridTab/GridTable).</summary>
+    /// <param name="request">the HTTP request (start, count).</param>
+    /// <param name="windowId">the AD_Window_ID.</param>
+    /// <param name="tabNo">the zero-based tab index (the Java WindowNo/TabNo addressing of getWindowTabData).</param>
+    /// <returns>the JSON result.</returns>
+    public static IResult GetTab(Microsoft.AspNetCore.Http.HttpRequest request, int windowId, int tabNo)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var window = EnsureWindow(session, windowId);
+            if (window is null)
+            {
+                return Results.Json(new { status = -1, message = "Window not found: " + windowId }, statusCode: 404);
+            }
+
+            if (tabNo < 0 || tabNo >= window.GetTabCount())
+            {
+                return Results.Json(new { status = -1, message = "Tab not found: " + tabNo }, statusCode: 404);
+            }
+
+            window.InitTab(tabNo);
+            var tab = window.GetTab(tabNo);
+            if (tab is null)
+            {
+                return Results.Json(new { status = -1, message = "Tab not initialised: " + tabNo }, statusCode: 500);
+            }
+
+            tab.Query(false, 0, 0);
+            var table = tab.GetTableModel();
+            var rowCount = table.GetRowCount();
+            var columnCount = table.GetFieldCount();
+            var start = ReadInt(request, "start", 0);
+            var count = ReadInt(request, "count", 100);
+            if (start < 0)
+            {
+                start = 0;
+            }
+
+            if (count <= 0 || count > 1000)
+            {
+                count = 100;
+            }
+
+            var columns = new List<object>();
+            for (var col = 0; col < columnCount; col++)
+            {
+                var field = table.GetField(col);
+                if (field is null)
+                {
+                    continue;
+                }
+
+                columns.Add(new
+                {
+                    columnName = field.GetColumnName(),
+                    header = field.GetHeader(),
+                    displayType = field.GetDisplayType(),
+                    displayed = field.IsDisplayed(),
+                    readOnly = field.IsReadOnly(),
+                });
+            }
+
+            var rows = new List<object>();
+            var end = Math.Min(rowCount, start + count);
+            for (var row = start; row < end; row++)
+            {
+                var values = new Dictionary<string, object?>(StringComparer.Ordinal);
+                for (var col = 0; col < columnCount; col++)
+                {
+                    var field = table.GetField(col);
+                    if (field is null)
+                    {
+                        continue;
+                    }
+
+                    var value = table.GetValueAt(row, col);
+                    string? text;
+                    if (value is null)
+                    {
+                        text = null;
+                    }
+                    else if (DisplayType.IsLookup(field.GetDisplayType()))
+                    {
+                        text = field.GetLookup()?.GetDisplay(value)
+                               ?? Convert.ToString(value, CultureInfo.InvariantCulture);
+                    }
+                    else
+                    {
+                        text = Convert.ToString(value, CultureInfo.InvariantCulture);
+                    }
+
+                    values[field.GetColumnName()] = text;
+                }
+
+                rows.Add(new { row = start + rows.Count, keyId = table.GetKeyID(row), values });
+            }
+
+            return Results.Json(new
+            {
+                status = 0,
+                windowId,
+                tabNo = tab.GetTabNo(),
+                name = tab.GetName(),
+                tableName = tab.GetTableName(),
+                rowCount,
+                start,
+                count = rows.Count,
+                columns,
+                rows,
+            });
+        });
+    }
+
+    private static IResult InContext(ApiSession session, Func<IResult> action)
+    {
+        var previous = Env.GetCtx();
+        Env.SetCtx(session.Ctx);
+        try
+        {
+            session.LastUsed = DateTime.Now;
+            return action();
+        }
+        catch (Exception exception)
+        {
+            return Results.Json(new { status = -1, message = exception.Message });
+        }
+        finally
+        {
+            Env.SetCtx(previous);
+        }
+    }
+
+    private static GridWindow? EnsureWindow(ApiSession session, int windowId)
+    {
+        if (session.Window is not null && session.WindowId == windowId)
+        {
+            return session.Window;
+        }
+
+        session.Window?.Dispose();
+        session.WindowNo = 1;
+        session.Window = GridWindow.Get(session.Ctx, session.WindowNo, windowId);
+        session.WindowId = windowId;
+        return session.Window;
+    }
+
+    private static ApiSession? FindSession(Microsoft.AspNetCore.Http.HttpRequest request)
+    {
+        var token = TokenOf(request);
+        if (token is null || !Sessions.TryGetValue(token, out var session))
+        {
+            return null;
+        }
+
+        session.LastUsed = DateTime.Now;
+        return session;
+    }
+
+    private static string? TokenOf(Microsoft.AspNetCore.Http.HttpRequest request)
+    {
+        var fromQuery = request.Query["token"].FirstOrDefault();
+        if (!string.IsNullOrEmpty(fromQuery))
+        {
+            return fromQuery;
+        }
+
+        var fromHeader = request.Headers["X-API-Token"].FirstOrDefault();
+        return string.IsNullOrEmpty(fromHeader) ? null : fromHeader;
+    }
+
+    private static int ReadInt(Microsoft.AspNetCore.Http.HttpRequest request, string name, int fallback)
+        => int.TryParse(request.Query[name].FirstOrDefault(), out var value) ? value : fallback;
+
+    private static List<object> Languages()
+    {
+        var list = new List<object>();
+        for (var i = 0; i < Language.GetLanguageCount(); i++)
+        {
+            var language = Language.GetLanguage(i);
+            list.Add(new { key = language.GetAD_Language(), val = language.GetName() });
+        }
+
+        return list;
+    }
+
+    private static List<object> Values(KeyNamePair[]? pairs)
+    {
+        var list = new List<object>();
+        if (pairs is not null)
+        {
+            foreach (var pair in pairs)
+            {
+                list.Add(new { key = pair.Key.ToString(CultureInfo.InvariantCulture), val = pair.Name ?? string.Empty });
+            }
+        }
+
+        return list;
+    }
+}

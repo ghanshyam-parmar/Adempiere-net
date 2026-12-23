@@ -1,3 +1,4 @@
+using Adempiere.Server.Api;
 using Adempiere.Server.Grpc;
 using Adempiere.Server.Services;
 using Compiere.Db.Core;
@@ -145,6 +146,9 @@ public static class Program
         _ = app.MapGet("/status", () => Results.Content(WebStatus.Html(serverBean.GetStatus(), serverCount, startedAt), "text/html; charset=utf-8"));
         _ = app.MapGet("/serverStatus", () => Results.Content(WebStatus.Html(serverBean.GetStatus(), serverCount, startedAt), "text/html; charset=utf-8"));
         _ = app.MapGet("/health", () => Results.Content(WebStatus.HealthJson(serverBean.GetStatus(), serverCount, startedAt), "application/json; charset=utf-8"));
+
+        //	JSON web service (Java org.adempiere.webservice ADService contract, increment 1: login + window/tab data).
+        WebApi.Map(app);
         if (webPort > 0)
         {
             WriteLine("server: browser status on http://" + (bindToAllAddresses ? "0.0.0.0" : "127.0.0.1") + ":" + webPort + "/");
