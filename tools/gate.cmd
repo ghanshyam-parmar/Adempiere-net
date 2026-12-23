@@ -99,7 +99,7 @@ set WAITSTOP=0
 :waitstop
 findstr /c:"server: stopped" "%SERVEREXEDIR%\log\*.log" >nul 2>nul && goto :serverstopped
 set /a WAITSTOP+=1
-if %WAITSTOP% GEQ 55 goto :failed
+if %WAITSTOP% GEQ 120 goto :failed
 ping -n 3 127.0.0.1 >nul
 goto :waitstop
 :serverstopped

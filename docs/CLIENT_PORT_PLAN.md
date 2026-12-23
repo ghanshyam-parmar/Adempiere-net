@@ -9350,3 +9350,7 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   does.)
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+- Gate fix after increment 5: the step-6 wait loop (`WAITSTOP GEQ 55` x ~2 s) raced the server's `--seconds 150` stop (the wait ended ~1 s before the
+  server wrote "server: stopped"), so the gate failed although the log had all lines a moment later. The wait budget is now 120 (~4 min).
+
