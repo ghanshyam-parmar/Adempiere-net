@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text.Json;
 using Compiere.Model;
+using Compiere.Model.Core;
 using Compiere.Util;
 
 namespace Adempiere.Server.Api;
@@ -107,7 +108,7 @@ public static class WebApi
         _ = app.MapGet("/api/v1", () => Results.Json(new
         {
             name = "ADempiere .NET web service",
-            increment = 3,
+            increment = 4,
             endpoints = new[]
             {
                 "POST /api/v1/login    {user, pass, lang, ClientID, RoleID, OrgID, WarehouseID, stage}",
@@ -120,6 +121,7 @@ public static class WebApi
                 "DELETE /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}",
                 "POST /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/ignore",
                 "GET  /api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/lookup/{columnName}?query=...&limit=100  (lookup values / search)",
+                "GET  /api/v1/menu?token=...    (menu tree of the logged-in role, Java ADService.getADMenu)",
                 "GET  /api/v1/session?token=...",
             },
         }));
@@ -145,6 +147,7 @@ public static class WebApi
         _ = app.MapDelete("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}", DeleteRecord);
         _ = app.MapPost("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/ignore", IgnoreRecord);
         _ = app.MapGet("/api/v1/window/{windowId}/tab/{tabNo}/record/{recordId}/lookup/{columnName}", GetLookup);
+        _ = app.MapGet("/api/v1/menu", GetMenu);
     }
 
     /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>
@@ -753,6 +756,85 @@ public static class WebApi
                 entries,
             });
         });
+    }
+
+    /// <summary>
+    /// Menu tree of the logged-in role (Java ADService.getADMenu): the menu tree id comes from the role/client info
+    /// (COALESCE(AD_Role.AD_Tree_Menu_ID, AD_ClientInfo.AD_Tree_Menu_ID), fallback 10), tasks/workbenches/workflows and the
+    /// "Reset Cache" node 383 are pruned as Java does, the empty summaries are trimmed; nodes carry name/description/AD_Menu_ID/type.
+    /// </summary>
+    public static IResult GetMenu(Microsoft.AspNetCore.Http.HttpRequest request)
+    {
+        var session = FindSession(request);
+        if (session is null)
+        {
+            return Results.Json(new { status = -1, message = "Invalid or expired token" }, statusCode: 401);
+        }
+
+        return InContext(session, () =>
+        {
+            var roleId = Env.GetContextAsInt(session.Ctx, "#AD_Role_ID");
+            var treeId = DB.GetSQLValue(null,
+                "SELECT COALESCE(r.AD_Tree_Menu_ID, ci.AD_Tree_Menu_ID)"
+                + " FROM AD_ClientInfo ci INNER JOIN AD_Role r ON (ci.AD_Client_ID=r.AD_Client_ID)"
+                + " WHERE AD_Role_ID=?", roleId);
+            if (treeId <= 0)
+            {
+                treeId = 10;
+            }
+
+            var tree = new MTree(session.Ctx, treeId, false, null);
+            var root = tree.GetRoot();
+            if (root is null)
+            {
+                return Results.Json(new { status = -1, message = "Menu tree not found: " + treeId }, statusCode: 404);
+            }
+
+            foreach (var node in root.PreorderEnumeration().ToList())
+            {
+                if (ReferenceEquals(node, root))
+                {
+                    continue;
+                }
+
+                //	Java: tasks/workbenches/workflows and the Reset Cache node are not part of the web menu.
+                if (node.IsTask() || node.IsWorkbench() || node.IsWorkFlow() || node.GetNode_ID() == 383)
+                {
+                    node.RemoveFromParent();
+                }
+            }
+
+            tree.TrimTree();
+            return Results.Json(new { status = 0, name = "Menu", type = "Summary", treeId, items = BuildMenuItems(root) });
+        });
+    }
+
+    /// <summary>Nested ADMenuItem documents (name, description, adMenuID, type, items) of a tree node's children.</summary>
+    private static List<object> BuildMenuItems(MTreeNode parent)
+    {
+        var items = new List<object>();
+        foreach (var child in parent.GetChildren())
+        {
+            var type = child.IsWindow() ? "Window"
+                : child.IsForm() ? "Form"
+                : child.IsReport() ? "Report"
+                : child.IsProcess() ? "Process"
+                : child.IsSummary() ? "Summary"
+                : child.IsTask() ? "Task"
+                : child.IsWorkbench() ? "Workbench"
+                : child.IsWorkFlow() ? "Workbench"
+                : string.Empty;
+            items.Add(new
+            {
+                name = child.Name,
+                description = child.GetDescription(),
+                adMenuID = child.GetNode_ID(),
+                type,
+                items = BuildMenuItems(child),
+            });
+        }
+
+        return items;
     }
 
     /// <summary>Row index of a record id in the tab's table, or -1.</summary>

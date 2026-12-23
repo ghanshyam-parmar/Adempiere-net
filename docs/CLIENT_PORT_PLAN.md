@@ -9322,3 +9322,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `query=Standard` -> 1 entry (103 Standard Customers).
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 (web service increment 4: menu tree - Java ADService.getADMenu)
+
+- `GET /api/v1/menu?token=...` (`Api/WebApi.cs`): role's menu tree id from
+  `SELECT COALESCE(r.AD_Tree_Menu_ID, ci.AD_Tree_Menu_ID) FROM AD_ClientInfo ci JOIN AD_Role r ... WHERE AD_Role_ID=?` (fallback 10),
+  `new MTree(ctx, treeId, false, null)`, prunes task/workbench/workflow nodes and node 383 (Reset Cache) as Java does, `TrimTree()` then a
+  nested ADMenuItem document (name, description, adMenuID, type = Window/Form/Report/Process/Summary/Task/Workbench, items).
+- **Tested live** (GardenWorld Admin): treeId 10, 19 top-level summaries - System Admin, Application Dictionary, Partner Relations,
+  Quote-to-Invoice, Requisition-to-Invoice, Returns, Open Items, Material Management, ... with their children.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+
