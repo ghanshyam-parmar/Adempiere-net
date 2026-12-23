@@ -42,8 +42,9 @@ public sealed class AdempiereServerService : Grpc.AdempiereServer.AdempiereServe
             Ok = true,
             Status = m_server.GetStatus(),
             Servers = m_serverCount(),
-            Version = Compiere.Adempiere.GetVersion() ?? string.Empty,
-            MainVersion = Compiere.Adempiere.GetVersion() ?? string.Empty,
+            //	Java StatusBean: getDateVersion() = Adempiere.DATE_VERSION, getMainVersion() = Adempiere.MAIN_VERSION.
+            Version = Compiere.Adempiere.DATE_VERSION,
+            MainVersion = Compiere.Adempiere.MAIN_VERSION,
             Database = DB.GetDatabaseInfo() ?? string.Empty,
             DbType = connection.GetType(),
             DbHost = connection.GetDbHost(),

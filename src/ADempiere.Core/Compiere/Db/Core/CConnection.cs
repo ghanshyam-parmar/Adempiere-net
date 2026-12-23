@@ -208,6 +208,18 @@ public class CConnection : ICloneable
     /// <summary>Whether the application server responds (cached per query, as in Java).</summary>
     public bool IsAppsServerOK(bool tryContactAgain)
     {
+        //	Java isAppsServerOK looks up the Status EJB and records its date version (m_version) - the same work as queryAppsServerInfo, so
+        //	the version check of the login (AEnv.getServerVersion) sees the server's DATE_VERSION.
+        if (Compiere.Adempiere.Boot?.GetServerStatus is not null)
+        {
+            if (Ini.IsClient() && !tryContactAgain && m_queryAppsServer)
+            {
+                return m_okApps;
+            }
+
+            return QueryAppsServerInfo();
+        }
+
         //	A configured remote server is "OK" when its own check succeeds (the client layer supplies the transport).
         if (Compiere.Adempiere.Boot?.IsAppsServerOK is { } isAppsServerOk)
         {

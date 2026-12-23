@@ -121,11 +121,15 @@ public static partial class Adempiere
 
             var okApps = Compiere.Db.Core.CConnection.Get().IsAppsServerOK(true);
             var appsError = Compiere.Db.Core.CConnection.Get().TestAppsServer();
+            var serverVersion = Compiere.Db.Core.CConnection.Get().GetServerVersion();
+            var versionOk = string.Equals(global::Compiere.Adempiere.DATE_VERSION, serverVersion, StringComparison.Ordinal);
             LogEvent("apps-server-probe: configured=" + (Compiere.Servers.Remote.GrpcServerEndpoint.Resolve() ?? "<none>")
                      + " isAppsServerOK=" + okApps
-                     + " testAppsServer=" + (appsError is null ? "OK" : appsError.Message));
+                     + " testAppsServer=" + (appsError is null ? "OK" : appsError.Message)
+                     + " serverVersion=[" + (serverVersion ?? "<null>") + "] versionOk=" + versionOk);
             Console.Out.WriteLine("apps-server-probe: isAppsServerOK=" + okApps
-                                  + " testAppsServer=" + (appsError is null ? "OK" : appsError.Message));
+                                  + " testAppsServer=" + (appsError is null ? "OK" : appsError.Message)
+                                  + " serverVersion=[" + (serverVersion ?? "<null>") + "] clientVersion=[" + global::Compiere.Adempiere.DATE_VERSION + "] versionOk=" + versionOk);
             FlushLogAndExit(0);
             return 0;
         }

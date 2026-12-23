@@ -9217,3 +9217,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Verified**: `--apps-server-probe` (stored profile, no env var) → `isAppsServerOK=True testAppsServer=OK`; client `--selftest` passes
   in profile-driven client/server mode (`selftest: database=PostgreSql via Npgsql.NpgsqlFactory`); build 0/0, 154 checks, gate **6/6 GREEN**.
 
+
+### 2026-12-23 (login 'Version Conflict' fixed: Status.getDateVersion() must be DATE_VERSION)
+
+- **Symptom**: the client logged in and exited right after the organisation was selected (`AEnv.Exit(1)`) with the **Version Conflict** dialog
+  (`ALogin.checkVersion()`).
+- **Cause**: `ALogin.CheckVersion` compares `Adempiere.DATE_VERSION` ("2023-01-24") with `AEnv.GetServerVersion()` →
+  `CConnection.GetServerVersion()` (Java's `m_version`, set from `Status.getDateVersion()`). The gRPC `StatusReply.Version` carried
+  `Adempiere.GetVersion()` ("Release 3.9.4 @ 2023-01-24") instead of Java's `StatusBean.getDateVersion()` = `Adempiere.DATE_VERSION`.
+- **Fix**: the server's `GetStatus` now replies `Version = Adempiere.DATE_VERSION` ("2023-01-24") and `MainVersion = Adempiere.MAIN_VERSION`
+  ("Release 3.9.4"), exactly like Java's `StatusBean`. In addition `CConnection.IsAppsServerOK` now goes through
+  `QueryAppsServerInfo()` when the gRPC status transport is configured, so `m_version` is recorded (Java's `isAppsServerOK` sets
+  `m_version = status.getDateVersion()` too) - previously only `TestAppsServer` filled it.
+- **Verified** with the extended `--apps-server-probe`:
+  `isAppsServerOK=True testAppsServer=OK serverVersion=[2023-01-24] clientVersion=[2023-01-24] versionOk=True`.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+
