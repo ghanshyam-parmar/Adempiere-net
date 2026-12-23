@@ -9182,3 +9182,38 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `--grpc-client-probe` now also logs `grpc-client: testAppsServer=OK`.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 ('not working' vs Java: the client now follows the Java app-server/database model; hidden server start)
+
+- **Java model (re-checked in the sources)**: the client always talks to the **database directly** (JDBC via
+  `CConnection.getConnection()`/`AdempiereDatabase`); the application server is contacted through RMI/JNDI only for the `Server`
+  operations (`postImmediate` when not client accounting, `process`/`workflow`/`dbProcess` when `AD_Process.IsServerProcess`,
+  `createEMail`, `executeTask`, `cacheReset`). `CConnection.queryAppsServerInfo()` looks up the `Status` EJB
+  (`adempiere/Status`, `StatusBean`), and on success `updateInfoFromServer(status)` copies the **server's** database connection
+  settings (type/host/port/name/uid/pwd/firewall) into the client; the client then connects to that database directly.
+  The JNDI address comes from the connection profile: `jnp://AppsHost:AppsPort` with the default naming port of the installed application
+  server (JBoss 1099, GlassFish 3700; `ASFactory` returns 0 when none is installed).
+- **Port changes to match**:
+  * `StatusReply` now carries the Java Status fields (db_type, db_host, db_port, db_name, db_uid, db_pwd, connection_url, fw_host,
+    fw_port, main_version); the server fills them from its own `CConnection` (Java `StatusBean` reads `CConnection.get()`);
+    `StatusGrpcProxy` returns them and `CConnection.QueryAppsServerInfo` now runs `UpdateInfoFromServer(grpcStatus)` - the client adopts
+    the server's DB settings (tested: after the probe the client's host/port/db/user/password are the server's).
+  * **Profile-driven endpoint** `GrpcServerEndpoint.Resolve()`: `http://AppsHost:AppsPort` from the connection profile (port 0 → the port's
+    server default 47100, the substitute for Java's per-AS default naming port); `ADEMPIERE_GRPC_URL` still overrides it (like
+    `-Djava.naming.provider.url`). The ported profile has `AppsHost=GHANSHYAM-PC, AppsPort=0` so it resolves to
+    `http://GHANSHYAM-PC:47100`. `ClientBoot.GetServer`/`GetServerStatus` and `IsAppsServerOK` use this resolver, so a client in
+    **client/server mode** works without any environment variable - as in Java.
+  * `InstallConnection` follows Java again: the gRPC **SQL relay** is used only when `ADEMPIERE_GRPC_URL` is set explicitly (port-only
+    extension); otherwise, when the profile names an application server, the client asks it via gRPC (adopting its DB settings) and then
+    connects to the database directly with Npgsql - exactly Java's client/server behaviour. Without an app server the direct connection is used.
+  * New `--connection-probe` diagnostic prints the profile (appsHost/appsPort/type/dbHost/dbPort/dbName/dbUid, password masked) and the
+    resolved gRPC endpoint; `--apps-server-probe [host:port]` now sets AppsHost/AppsPort on the profile (no env var needed) and reports
+    `isAppsServerOK`/`testAppsServer`; `--grpc-client-probe` also logs `testAppsServer=OK`.
+- **Hidden server start (user request 'don't show cmd while running server')**: `start-server.vbs` / `stop-server.vbs` start and stop the
+  server with no console window (`WScript.Shell.Run(..., 0, False)`); `start-server.cmd`/`run-hidden.cmd` now call the VBS; the Startup
+  shortcut `ADempiere Server.lnk` targets `wscript.exe "...\\start-server.vbs"`. A visible console remains available as
+  `start-server-console.cmd`. Verified: the server started via `wscript` has `MainWindowHandle=0`, stays alive across shell calls and
+  answers `apps-server-probe: isAppsServerOK=True testAppsServer=OK` from the stored profile.
+- **Verified**: `--apps-server-probe` (stored profile, no env var) → `isAppsServerOK=True testAppsServer=OK`; client `--selftest` passes
+  in profile-driven client/server mode (`selftest: database=PostgreSql via Npgsql.NpgsqlFactory`); build 0/0, 154 checks, gate **6/6 GREEN**.
+

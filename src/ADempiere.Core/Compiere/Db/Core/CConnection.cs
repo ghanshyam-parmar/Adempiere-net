@@ -1057,6 +1057,8 @@ public class CConnection : ICloneable
                 var grpcStatus = getServerStatus();
                 if (grpcStatus is not null)
                 {
+                    //	Java: updateInfoFromServer(Status) - the client adopts the server's database settings.
+                    UpdateInfoFromServer(grpcStatus);
                     m_version = grpcStatus.GetDateVersion();
                     m_okApps = true;
                     Log.Config("Server=" + grpcStatus.GetConnectionURL() + ", Status=" + grpcStatus.GetStatus());

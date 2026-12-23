@@ -42,12 +42,24 @@ service AdempiereSql {
 
 message StatusRequest {}
 
+// The fields of the Java Status EJB (org.compiere.interfaces.Status / StatusBean): the application server reports its own database
+// connection so a client in client/server mode can adopt it (CConnection.updateInfoFromServer).
 message StatusReply {
   bool ok = 1;
   string status = 2;       // ServerBean[...] counter line
   int32 servers = 3;       // number of running background servers
-  string version = 4;      // product version
-  string database = 5;     // database info
+  string version = 4;      // product date version (Adempiere.DATE_VERSION)
+  string database = 5;     // database info (DB.getDatabaseInfo())
+  string db_type = 6;      // Status.getDbType()
+  string db_host = 7;      // Status.getDbHost()
+  int32 db_port = 8;       // Status.getDbPort()
+  string db_name = 9;      // Status.getDbName()
+  string db_uid = 10;      // Status.getDbUid()
+  string db_pwd = 11;      // Status.getDbPwd()
+  string connection_url = 12; // Status.getConnectionURL()
+  string fw_host = 13;     // Status.getFwHost()
+  int32 fw_port = 14;      // Status.getFwPort()
+  string main_version = 15; // Status.getMainVersion()
 }
 
 message PostImmediateRequest {

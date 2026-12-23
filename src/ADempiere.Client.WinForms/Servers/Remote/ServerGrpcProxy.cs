@@ -57,6 +57,14 @@ public sealed class ServerGrpcProxy : Server, IDisposable
         return string.IsNullOrWhiteSpace(url) ? null : new ServerGrpcProxy(url);
     }
 
+    /// <summary>Creates a proxy for the endpoint the connection profile (or the ADEMPIERE_GRPC_URL override) resolves to.</summary>
+    /// <returns>the proxy, or <see langword="null"/> when no application server is configured.</returns>
+    public static ServerGrpcProxy? FromConfiguredEndpoint()
+    {
+        var url = GrpcServerEndpoint.Resolve();
+        return url is null ? null : new ServerGrpcProxy(url);
+    }
+
     /// <summary>Round-trips the server status (also acts as the liveness test, Java <c>Status</c>/<c>Server.getStatus()</c>).</summary>
     /// <returns>the server status string.</returns>
     public string? GetStatus() => Call(() => m_client.GetStatus(new StatusRequest()).Status);

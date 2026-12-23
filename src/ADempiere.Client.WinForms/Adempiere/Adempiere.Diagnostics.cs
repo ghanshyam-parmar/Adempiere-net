@@ -88,6 +88,19 @@ public static partial class Adempiere
             return printers.Count > 0 ? 0 : 1;
         }
 
+        //	Port-only: `--connection-probe` prints the connection profile the client reads from Adempiere.properties (password masked).
+        if (args.Any(argument => string.Equals(argument, "--connection-probe", StringComparison.OrdinalIgnoreCase)))
+        {
+            var cc = Compiere.Db.Core.CConnection.Get();
+            Console.Out.WriteLine("connection-probe: appsHost=[" + cc.GetAppsHost() + "] appsPort=" + cc.GetAppsPort()
+                                  + " type=[" + cc.GetType() + "] dbHost=[" + cc.GetDbHost() + "] dbPort=" + cc.GetDbPort()
+                                  + " dbName=[" + cc.GetDbName() + "] dbUid=[" + cc.GetDbUid() + "] dbPwdLen=" + (cc.GetDbPwd()?.Length ?? 0)
+                                  + " resolvedGrpc=[" + (Compiere.Servers.Remote.GrpcServerEndpoint.Resolve() ?? "<none>") + "]");
+            Console.Out.WriteLine("connection-probe: file=" + Compiere.Util.Ini.GetFileName(true));
+            FlushLogAndExit(0);
+            return 0;
+        }
+
         //	Port-only: `--apps-server-probe [url]` reports what "Test Apps Server" would answer, without changing the environment when no url is given.
         var appsProbeArg = Array.FindIndex(args, argument => string.Equals(argument, "--apps-server-probe", StringComparison.OrdinalIgnoreCase));
         if (appsProbeArg >= 0)
@@ -97,12 +110,18 @@ public static partial class Adempiere
                 : null;
             if (appsUrl is not null)
             {
-                Environment.SetEnvironmentVariable(Compiere.Servers.Remote.ServerGrpcProxy.UrlVariable, appsUrl);
+                //	Mimic the connection profile: AppsHost/AppsPort are what the client reads from Ini's Connection property.
+                var hostParts = appsUrl.Replace("http://", string.Empty, StringComparison.OrdinalIgnoreCase).Split(':');
+                Compiere.Db.Core.CConnection.Get().SetAppsHost(hostParts[0]);
+                if (hostParts.Length > 1 && int.TryParse(hostParts[1], out var appsPort))
+                {
+                    Compiere.Db.Core.CConnection.Get().SetAppsPort(appsPort);
+                }
             }
 
             var okApps = Compiere.Db.Core.CConnection.Get().IsAppsServerOK(true);
             var appsError = Compiere.Db.Core.CConnection.Get().TestAppsServer();
-            LogEvent("apps-server-probe: configured=" + (Environment.GetEnvironmentVariable(Compiere.Servers.Remote.ServerGrpcProxy.UrlVariable) ?? "<none>")
+            LogEvent("apps-server-probe: configured=" + (Compiere.Servers.Remote.GrpcServerEndpoint.Resolve() ?? "<none>")
                      + " isAppsServerOK=" + okApps
                      + " testAppsServer=" + (appsError is null ? "OK" : appsError.Message));
             Console.Out.WriteLine("apps-server-probe: isAppsServerOK=" + okApps

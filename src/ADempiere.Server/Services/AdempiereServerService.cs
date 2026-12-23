@@ -35,13 +35,25 @@ public sealed class AdempiereServerService : Grpc.AdempiereServer.AdempiereServe
     {
         _ = request;
         _ = context;
+        //	Java StatusBean: every value is read from the server's own CConnection (the server's Adempiere.properties).
+        var connection = Compiere.Db.Core.CConnection.Get();
         return System.Threading.Tasks.Task.FromResult(new StatusReply
         {
             Ok = true,
             Status = m_server.GetStatus(),
             Servers = m_serverCount(),
             Version = Compiere.Adempiere.GetVersion() ?? string.Empty,
+            MainVersion = Compiere.Adempiere.GetVersion() ?? string.Empty,
             Database = DB.GetDatabaseInfo() ?? string.Empty,
+            DbType = connection.GetType(),
+            DbHost = connection.GetDbHost(),
+            DbPort = connection.GetDbPort(),
+            DbName = connection.GetDbName() ?? string.Empty,
+            DbUid = connection.GetDbUid() ?? string.Empty,
+            DbPwd = connection.GetDbPwd() ?? string.Empty,
+            ConnectionUrl = connection.GetConnectionURL(),
+            FwHost = connection.GetFwHost() ?? string.Empty,
+            FwPort = connection.GetFwPort(),
         });
     }
 

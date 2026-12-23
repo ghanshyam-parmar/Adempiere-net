@@ -11,9 +11,9 @@ namespace Compiere.Servers.Remote;
 /// <remarks>
 /// <para>Java resolves <c>adempiere/Status</c> through JNDI (EJB remote interface). The port has no JNDI provider, so the status is the
 /// <c>AdempiereServer.GetStatus</c> RPC reply: the build version, the bean counter line and the database description.</para>
-/// <para>The database fields (<c>GetDbHost</c>/<c>GetDbPort</c>/<c>GetDbName</c>/<c>GetDbUid</c>/<c>GetDbPwd</c>) are empty on purpose: the port
-/// keeps the client's own connection settings instead of taking them from the server (documented in <c>CConnection.QueryAppsServerInfo</c>),
-/// so <c>UpdateInfoFromServer</c> is not fed from this object.</para>
+/// <para>The database fields (<c>GetDbType</c>/<c>GetDbHost</c>/<c>GetDbPort</c>/<c>GetDbName</c>/<c>GetDbUid</c>/<c>GetDbPwd</c>/
+/// <c>GetFwHost</c>/<c>GetFwPort</c>/<c>GetConnectionURL</c>) come from the server's own <c>CConnection</c>, exactly like Java's
+/// <c>StatusBean</c>; <c>CConnection.QueryAppsServerInfo</c> copies them with <c>UpdateInfoFromServer</c> (Java parity).</para>
 /// </remarks>
 public sealed class StatusGrpcProxy : Status, IDisposable
 {
@@ -46,6 +46,14 @@ public sealed class StatusGrpcProxy : Status, IDisposable
         return string.IsNullOrWhiteSpace(url) ? null : new StatusGrpcProxy(url);
     }
 
+    /// <summary>Creates a status proxy for the endpoint the connection profile (or the ADEMPIERE_GRPC_URL override) resolves to.</summary>
+    /// <returns>the proxy, or <see langword="null"/> when no application server is configured.</returns>
+    public static StatusGrpcProxy? FromConfiguredEndpoint()
+    {
+        var url = GrpcServerEndpoint.Resolve();
+        return url is null ? null : new StatusGrpcProxy(url);
+    }
+
     /// <summary>The status reply (cached after the first call).</summary>
     private StatusReply Reply => m_reply ??= m_client.GetStatus(new StatusRequest());
 
@@ -53,34 +61,34 @@ public sealed class StatusGrpcProxy : Status, IDisposable
     public string? GetDateVersion() => Reply.Version;
 
     /// <inheritdoc />
-    public string? GetMainVersion() => Reply.Version;
+    public string? GetMainVersion() => Reply.MainVersion;
 
     /// <inheritdoc />
-    public string? GetDbType() => string.Empty;
+    public string? GetDbType() => Reply.DbType;
 
     /// <inheritdoc />
-    public string? GetDbHost() => string.Empty;
+    public string? GetDbHost() => Reply.DbHost;
 
     /// <inheritdoc />
-    public int GetDbPort() => 0;
+    public int GetDbPort() => Reply.DbPort;
 
     /// <inheritdoc />
-    public string? GetDbName() => string.Empty;
+    public string? GetDbName() => Reply.DbName;
 
     /// <inheritdoc />
-    public string? GetConnectionURL() => "gRPC " + Url;
+    public string? GetConnectionURL() => Reply.ConnectionUrl;
 
     /// <inheritdoc />
-    public string? GetDbUid() => string.Empty;
+    public string? GetDbUid() => Reply.DbUid;
 
     /// <inheritdoc />
-    public string? GetDbPwd() => string.Empty;
+    public string? GetDbPwd() => Reply.DbPwd;
 
     /// <inheritdoc />
-    public string? GetFwHost() => string.Empty;
+    public string? GetFwHost() => Reply.FwHost;
 
     /// <inheritdoc />
-    public int GetFwPort() => 0;
+    public int GetFwPort() => Reply.FwPort;
 
     /// <inheritdoc />
     public int GetVersionCount() => 1;

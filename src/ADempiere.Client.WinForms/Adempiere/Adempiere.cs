@@ -177,11 +177,11 @@ public static partial class Adempiere
             StartSplash = () => Splash.GetSplash(),
             UpdateMail = Compiere.Util.DB.UpdateMail,
             //	Client/server transport: the gRPC proxy lives in this client layer, not in the Core library.
-            GetServer = () => Compiere.Servers.Remote.ServerGrpcProxy.FromEnvironment(),
-            GetServerStatus = () => Compiere.Servers.Remote.StatusGrpcProxy.FromEnvironment(),
+            GetServer = () => Compiere.Servers.Remote.ServerGrpcProxy.FromConfiguredEndpoint(),
+            GetServerStatus = () => Compiere.Servers.Remote.StatusGrpcProxy.FromConfiguredEndpoint(),
             IsAppsServerOK = () =>
             {
-                var remote = Compiere.Servers.Remote.ServerGrpcProxy.FromEnvironment();
+                var remote = Compiere.Servers.Remote.ServerGrpcProxy.FromConfiguredEndpoint();
                 if (remote is null)
                 {
                     return false;
@@ -215,12 +215,22 @@ public static partial class Adempiere
     {
         //	Client/server: when the server address is configured, every statement is relayed over gRPC instead of a local driver.
         //	Port-only: Java's JDBC proxy layer, substituted by the gRPC SQL relay (see Servers/Remote/RemoteSqlProvider.cs).
-        var remoteUrl = Environment.GetEnvironmentVariable(Compiere.Servers.Remote.ServerGrpcProxy.UrlVariable);
-        if (!string.IsNullOrWhiteSpace(remoteUrl))
+        //	Port-only: ADEMPIERE_GRPC_URL selects the gRPC SQL relay (every statement executes on the server).
+        var relayUrl = Environment.GetEnvironmentVariable(Compiere.Servers.Remote.GrpcServerEndpoint.UrlVariable);
+        if (!string.IsNullOrWhiteSpace(relayUrl))
         {
-            DB.SetConnectionProvider(new Compiere.Servers.Remote.RemoteConnectionProvider(remoteUrl!));
-            Log.Log(LogLevel.Info, "startup: connection target gRPC " + remoteUrl + " (remote SQL)");
+            DB.SetConnectionProvider(new Compiere.Servers.Remote.RemoteConnectionProvider(relayUrl!));
+            Log.Log(LogLevel.Info, "startup: connection target gRPC " + relayUrl + " (remote SQL)");
             return;
+        }
+
+        //	Java client/server model: an application server named in the connection profile (AppsHost/AppsPort) supplies the database settings
+        //	(its Status bean), and the client then connects to that database directly - the port does the same over gRPC.
+        if (Compiere.Servers.Remote.GrpcServerEndpoint.Resolve() is not null)
+        {
+            var appsOk = CConnection.Get().IsAppsServerOK(true);
+            Log.Log(LogLevel.Info, "startup: application server " + CConnection.Get().GetAppsHost() + ":" + CConnection.Get().GetAppsPort()
+                                   + " ok=" + appsOk + " -> database " + CConnection.Get().GetDbHost() + ":" + CConnection.Get().GetDbPort());
         }
 
         var connection = CConnection.Get();
