@@ -206,6 +206,12 @@ public static class Adempiere
         /// the same reason as <see cref="GetServer"/>.
         /// </summary>
         public Func<bool>? IsAppsServerOK { get; init; }
+
+        /// <summary>
+        /// Java: the <c>Status</c> EJB looked up next to <c>Server</c> in <c>CConnection.queryAppsServerInfo()</c>; the client layer supplies the
+        /// transport (the gRPC status proxy in this port). <see langword="null"/> when no application server is configured.
+        /// </summary>
+        public Func<Compiere.Interfaces.Status?>? GetServerStatus { get; init; }
     }
 
     /// <summary>The client-layer hooks, once the client has installed them (Java has no equivalent field).</summary>

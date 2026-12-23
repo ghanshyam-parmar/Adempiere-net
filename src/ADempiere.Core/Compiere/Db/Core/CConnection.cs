@@ -1047,6 +1047,34 @@ public class CConnection : ICloneable
             return m_okApps; // false
         }
 
+        //	Port-only: the application server is reached over gRPC (Java: the Status EJB through JNDI). When the client layer has a status
+        //	transport configured, its answer is authoritative and the JNDI lookup is skipped; the client's own database settings are kept (the
+        //	ported transport carries the Server contract only), so UpdateInfoFromServer is not called.
+        if (Compiere.Adempiere.Boot?.GetServerStatus is { } getServerStatus)
+        {
+            try
+            {
+                var grpcStatus = getServerStatus();
+                if (grpcStatus is not null)
+                {
+                    m_version = grpcStatus.GetDateVersion();
+                    m_okApps = true;
+                    Log.Config("Server=" + grpcStatus.GetConnectionURL() + ", Status=" + grpcStatus.GetStatus());
+                    Log.Fine("Success=" + m_okApps + " - "
+                             + (DateTimeOffset.Now.ToUnixTimeMilliseconds() - start) + "ms");
+                    return m_okApps;
+                }
+            }
+            catch (Exception grpcException)
+            {
+                //	A configured but unreachable server is reported like Java reports a failed lookup.
+                m_appsException = grpcException;
+                Log.Warning("application server: " + grpcException.Message);
+                Log.Fine("Success=False - " + (DateTimeOffset.Now.ToUnixTimeMilliseconds() - start) + "ms");
+                return m_okApps;
+            }
+        }
+
         try
         {
             var status = (ServerStatus?)Lookup(ServerStatus.JNDI_NAME);
@@ -1057,7 +1085,14 @@ public class CConnection : ICloneable
         }
         catch (CommunicationException ce) // not a "real" error
         {
-            m_appsException = ce;
+            //	The port has no JNDI/RMI provider: without ADEMPIERE_GRPC_URL there is no application server to contact. The exception keeps the
+            //	original text (Java's) and adds the port's guidance, so the connection dialog is actionable.
+            m_appsException = ce.Message.Contains("ADEMPIERE_GRPC_URL", StringComparison.Ordinal)
+                ? ce
+                : new CommunicationException(ce.Message
+                    + Environment.NewLine
+                    + @"No application server is configured for this client. Start the .NET server (C:\ADempiereNetServer\start-server.cmd)"
+                    + " and set ADEMPIERE_GRPC_URL=http://<host>:47100 in the environment, or use a direct database connection.");
             var connect = m_env is not null && m_env.TryGetValue(Context.PROVIDER_URL, out var url) ? url : null;
             if (string.IsNullOrEmpty(connect))
             {

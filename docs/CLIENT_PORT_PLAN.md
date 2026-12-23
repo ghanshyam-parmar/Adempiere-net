@@ -9161,3 +9161,24 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - After both fixes the installed server runs its scheduler cycle with **0 exceptions and 0 queue-type warnings** in `C:\ADempiereNetServer\log`.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-23 ('Connection error: name adempiere/Status is not bound' fixed: gRPC Status transport + actionable message)
+
+- **Cause**: the port has no JNDI/RMI provider, so the ported `CConnection.queryAppsServerInfo()`/`isAppsServerOK` looked up
+  `adempiere/Status` in the in-process JNDI substitute, which threw `CommunicationException("Name adempiere/Status is not bound")`. The
+  connection dialog's **Test Apps Server** button (`CConnectionDialog.Cmd_testApps`) showed that text as *ServerNotActive - host*, even though
+  the .NET application server was installed and running on gRPC.
+- **Fix - Status transport**: new `Compiere.Servers.Remote.StatusGrpcProxy` (client project) implements the ported
+  `Compiere.Interfaces.Status` over the `AdempiereServer.GetStatus` RPC (build version, bean status line, database description); the
+  database fields stay empty on purpose (the port keeps the client's own connection settings instead of taking them from the server).
+  `ClientBoot` gained `GetServerStatus` and the WinForms client installs it next to `GetServer`/`IsAppsServerOK`;
+  `CConnection.QueryAppsServerInfo` now asks that hook first and only falls back to the JNDI lookup when no status transport is configured.
+- **Fix - actionable message**: when nothing is configured, `TestAppsServer` still reports Java's original text but appends the port's
+  guidance (start `C:\ADempiereNetServer\start-server.cmd` and set `ADEMPIERE_GRPC_URL=http://<host>:47100`, or use a direct connection).
+- **New diagnostic `--apps-server-probe [url]`**: prints exactly what the dialog's Test Apps Server answers, without changing the environment
+  when no url is given. Verified:
+  `apps-server-probe: isAppsServerOK=False testAppsServer=Name adempiere/Status is not bound | No application server is configured ...`
+  (no url) and `apps-server-probe: isAppsServerOK=True testAppsServer=OK` (with `http://127.0.0.1:47100`, i.e. the installed server).
+  `--grpc-client-probe` now also logs `grpc-client: testAppsServer=OK`.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

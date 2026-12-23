@@ -88,6 +88,29 @@ public static partial class Adempiere
             return printers.Count > 0 ? 0 : 1;
         }
 
+        //	Port-only: `--apps-server-probe [url]` reports what "Test Apps Server" would answer, without changing the environment when no url is given.
+        var appsProbeArg = Array.FindIndex(args, argument => string.Equals(argument, "--apps-server-probe", StringComparison.OrdinalIgnoreCase));
+        if (appsProbeArg >= 0)
+        {
+            var appsUrl = appsProbeArg + 1 < args.Length && !args[appsProbeArg + 1].StartsWith("--", StringComparison.Ordinal)
+                ? args[appsProbeArg + 1]
+                : null;
+            if (appsUrl is not null)
+            {
+                Environment.SetEnvironmentVariable(Compiere.Servers.Remote.ServerGrpcProxy.UrlVariable, appsUrl);
+            }
+
+            var okApps = Compiere.Db.Core.CConnection.Get().IsAppsServerOK(true);
+            var appsError = Compiere.Db.Core.CConnection.Get().TestAppsServer();
+            LogEvent("apps-server-probe: configured=" + (Environment.GetEnvironmentVariable(Compiere.Servers.Remote.ServerGrpcProxy.UrlVariable) ?? "<none>")
+                     + " isAppsServerOK=" + okApps
+                     + " testAppsServer=" + (appsError is null ? "OK" : appsError.Message));
+            Console.Out.WriteLine("apps-server-probe: isAppsServerOK=" + okApps
+                                  + " testAppsServer=" + (appsError is null ? "OK" : appsError.Message));
+            FlushLogAndExit(0);
+            return 0;
+        }
+
         //	Port-only: `--grpc-sql-probe <url>` runs the DB layer through the application server's gRPC SQL relay (no local driver).
         var grpcSqlProbeArg = Array.FindIndex(args, argument => string.Equals(argument, "--grpc-sql-probe", StringComparison.OrdinalIgnoreCase));
         if (grpcSqlProbeArg >= 0 && grpcSqlProbeArg + 1 < args.Length)
@@ -1360,6 +1383,9 @@ public static partial class Adempiere
 
             LogEvent("grpc-client: status=[" + server.GetStatus() + "]");
             LogEvent("grpc-client: appsServerOK=" + Compiere.Db.Core.CConnection.Get().IsAppsServerOK(false));
+            //	The connection dialog's "Test Apps Server" path: TestAppsServer must report no exception for a reachable server.
+            var appsServerError = Compiere.Db.Core.CConnection.Get().TestAppsServer();
+            LogEvent("grpc-client: testAppsServer=" + (appsServerError is null ? "OK" : appsServerError.GetType().Name + ": " + appsServerError.Message));
             LogEvent("grpc-client: cacheReset=" + server.CacheReset(null, 0));
             var processInfo = new Compiere.Process.ProcessInfo("remote", 0, false);
             _ = server.Process(Env.GetCtx(), processInfo);

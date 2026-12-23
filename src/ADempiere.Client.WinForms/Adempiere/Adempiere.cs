@@ -178,6 +178,7 @@ public static partial class Adempiere
             UpdateMail = Compiere.Util.DB.UpdateMail,
             //	Client/server transport: the gRPC proxy lives in this client layer, not in the Core library.
             GetServer = () => Compiere.Servers.Remote.ServerGrpcProxy.FromEnvironment(),
+            GetServerStatus = () => Compiere.Servers.Remote.StatusGrpcProxy.FromEnvironment(),
             IsAppsServerOK = () =>
             {
                 var remote = Compiere.Servers.Remote.ServerGrpcProxy.FromEnvironment();
