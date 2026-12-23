@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Adempiere.Server</AssemblyName>
+    <RootNamespace>Adempiere.Server</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- The ported Core layer uses System.Drawing types for reports/icons. -->
+    <UseWindowsForms>false</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore" Version="2.65.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.65.0" PrivateAssets="All" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.65.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ADempiere.Core\ADempiere.Core.csproj" />
+    <ProjectReference Include="..\ADempiere.Rpc\ADempiere.Rpc.csproj" />
+  </ItemGroup>
+
+</Project>

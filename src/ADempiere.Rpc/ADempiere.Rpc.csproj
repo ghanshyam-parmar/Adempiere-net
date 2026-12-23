@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Adempiere.Rpc</AssemblyName>
+    <RootNamespace>Adempiere.Rpc</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The generated client (client proxy) and the generated service base (server host) live in this shared assembly. -->
+    <PackageReference Include="Grpc.Net.Client" Version="2.65.0" />
+    <PackageReference Include="Grpc.Core.Api" Version="2.65.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.65.0" PrivateAssets="All" />
+    <PackageReference Include="Google.Protobuf" Version="3.27.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Protos\adempiere.proto" GrpcServices="Both" />
+  </ItemGroup>
+
+</Project>

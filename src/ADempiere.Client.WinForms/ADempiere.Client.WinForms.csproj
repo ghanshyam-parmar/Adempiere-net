@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Java client packages are reproduced verbatim: org.compiere.apps -> Compiere.Apps. -->
+    <RootNamespace>Compiere</RootNamespace>
+    <AssemblyName>ADempiere.Client.WinForms</AssemblyName>
+    <!-- The entry point is the ported client class: org.adempiere.Adempiere.main -> Adempiere.Adempiere.Main. -->
+    <StartupObject>Adempiere.Adempiere</StartupObject>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ADempiere.Core\ADempiere.Core.csproj" />
+    <ProjectReference Include="..\ADempiere.Client\ADempiere.Client.csproj" />
+  </ItemGroup>
+
+  <!--  Font Awesome Free (SIL OFL 1.1) ships with the client so AIcon can render the toolbar glyphs.  -->
+  <ItemGroup>
+    <None Update="Fonts\fa-solid-900.ttf" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fonts\fa-regular-400.ttf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--  The application logo ships both ways: embedded (window icon / splash artwork) and as a file next to the exe.  -->
+    <None Update="logo.ico" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="logo.png" />
+    <EmbeddedResource Include="logo.ico" />
+    <EmbeddedResource Include="logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ADempiere.Rpc\ADempiere.Rpc.csproj" />
+  </ItemGroup>
+
+</Project>

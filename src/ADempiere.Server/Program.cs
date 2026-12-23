@@ -1,0 +1,286 @@
+using Adempiere.Server.Grpc;
+using Adempiere.Server.Services;
+using Compiere.Db.Core;
+using Compiere.Util;
+using Compiere.Interfaces;
+using Compiere.Servers;
+using Compiere.Session;
+using Grpc.Net.Client;
+
+namespace Adempiere.Server;
+
+/// <summary>
+/// Application-server host: starts the ported Core in the server role, exposes the <c>ServerBean</c> contract over gRPC and (optionally)
+/// runs the background servers. Java runs the same pieces in an EJB container reached through RMI; .NET has neither, so the port uses
+/// ASP.NET Core + gRPC (documented substitution).
+/// </summary>
+/// <remarks>
+/// <para><b>Usage</b></para>
+/// <code>
+/// Adempiere.Server.exe --port 47100 [--schedulers] [--seconds N]
+/// Adempiere.Server.exe --probe http://127.0.0.1:47100        (client check: status/cacheReset/runProcess)
+/// </code>
+/// <para>Without <c>--schedulers</c> the six background processors are not started, so a test host never runs real jobs (port-only default;
+/// the Java application server always starts them).</para>
+/// </remarks>
+public static class Program
+{
+    private const string PropertiesFileName = "Adempiere.properties";
+
+    /// <summary>Entry point.</summary>
+    /// <param name="args">the command line.</param>
+    /// <returns>the exit code.</returns>
+    public static async Task<int> Main(string[] args)
+    {
+        if (Array.Exists(args, argument => argument.Equals("--probe", StringComparison.OrdinalIgnoreCase)))
+        {
+            var probeIndex = Array.FindIndex(args, argument => argument.Equals("--probe", StringComparison.OrdinalIgnoreCase));
+            var url = probeIndex + 1 < args.Length ? args[probeIndex + 1] : "http://127.0.0.1:47100";
+            return await Probe(url);
+        }
+
+        var port = 47100;
+        var portIndex = Array.FindIndex(args, argument => argument.Equals("--port", StringComparison.OrdinalIgnoreCase));
+        if (portIndex >= 0 && portIndex + 1 < args.Length && int.TryParse(args[portIndex + 1], out var requestedPort))
+        {
+            port = requestedPort;
+        }
+
+        var withSchedulers = Array.Exists(args, argument => argument.Equals("--schedulers", StringComparison.OrdinalIgnoreCase));
+        var seconds = 0;
+        var secondsIndex = Array.FindIndex(args, argument => argument.Equals("--seconds", StringComparison.OrdinalIgnoreCase));
+        if (secondsIndex >= 0 && secondsIndex + 1 < args.Length && int.TryParse(args[secondsIndex + 1], out var requestedSeconds))
+        {
+            seconds = requestedSeconds;
+        }
+
+        BootHost();
+
+        var started = Compiere.Adempiere.StartupEnvironment(false);
+        //	Adempiere.properties ships TraceLevel=WARNING: the server host logs its lifecycle at INFO (like the client's install log sink).
+        CLogMgt.SetLevel(Compiere.Util.LogLevel.Info);
+        WriteLine("server: startup=" + started + " db=" + DB.IsConnected() + " database=" + DB.GetDatabaseInfo());
+        if (!started || !DB.IsConnected())
+        {
+            WriteError("server: the database connection is not available (check Adempiere.properties next to the executable)");
+            FlushServerLog();
+            return 1;
+        }
+
+        var serverBean = new ServerBean();
+        InitialContext.Bind(Compiere.Interfaces.Server.JNDI_NAME, serverBean);
+        WriteLine("server: bean=" + serverBean.GetStatus());
+
+        var serverCount = 0;
+        if (withSchedulers)
+        {
+            var manager = AdempiereServerMgr.Get();
+            serverCount = manager.GetServers().Count;
+            WriteLine("server: background servers=" + serverCount);
+        }
+        else
+        {
+            WriteLine("server: background servers skipped (pass --schedulers to start them)");
+        }
+
+        var builder = WebApplication.CreateBuilder(args);
+        builder.Logging.ClearProviders();
+        builder.Logging.AddConsole();
+        builder.Logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Warning);
+        //	gRPC needs HTTP/2; a plain http:// endpoint has to be configured explicitly (h2c).
+        builder.WebHost.ConfigureKestrel(options =>
+        {
+            options.ListenLocalhost(port, listen => listen.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http2);
+        });
+        _ = builder.Services.AddGrpc();
+        _ = builder.Services.AddSingleton(serverBean);
+        _ = builder.Services.AddSingleton<Func<int>>(() => serverCount);
+
+        var app = builder.Build();
+        _ = app.MapGrpcService<AdempiereServerService>();
+        _ = app.MapGrpcService<SqlRelayService>();
+        WriteLine("server: grpc listening on http://127.0.0.1:" + port
+                              + " (AdempiereServer: GetStatus, PostImmediate, RunProcess, CacheReset, Workflow, DbProcess, ExecuteTask, CreateEMail; SqlRelay: SqlBegin/Commit/Rollback, SqlExecuteUpdate, SqlExecuteQuery)");
+
+        using var stop = new CancellationTokenSource();
+        if (seconds > 0)
+        {
+            stop.CancelAfter(TimeSpan.FromSeconds(seconds));
+        }
+
+        try
+        {
+            await app.RunAsync(stop.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            //	The --seconds budget expired: a normal stop.
+        }
+
+        WriteLine("server: stopped");
+        FlushServerLog();
+        return 0;
+    }
+
+    /// <summary>Prepares the folder the server runs from (log folder, properties file) and the Core boot hooks.</summary>
+    private static void BootHost()
+    {
+        var home = AppContext.BaseDirectory;
+        Environment.SetEnvironmentVariable(Ini.ADEMPIERE_HOME, home);
+        Ini.SetAdempiereHome(home);
+
+        var logDirectory = Path.Combine(home, "log");
+        _ = Directory.CreateDirectory(logDirectory);
+        InstallServerLog(home);
+
+        //	The deployment folder is self-contained: copy the properties file when it is missing (the client's StartupFiles does the same).
+        var properties = Path.Combine(home, PropertiesFileName);
+        if (!File.Exists(properties))
+        {
+            foreach (var candidate in new[]
+                     {
+                         Path.Combine(Directory.GetCurrentDirectory(), PropertiesFileName),
+                         Path.Combine(home, "..", "..", "..", "..", PropertiesFileName),
+                     })
+            {
+                if (File.Exists(candidate))
+                {
+                    File.Copy(candidate, properties);
+                    WriteLine("server: copied " + candidate + " -> " + properties);
+                    break;
+                }
+            }
+        }
+
+        Compiere.Adempiere.Boot = new Compiere.Adempiere.ClientBoot
+        {
+            InstallConnection = InstallConnection,
+            EnsureConnection = () => false,
+        };
+    }
+
+    /// <summary>Installs the PostgreSQL provider from the <c>Connection</c> property (the same steps as the WinForms client).</summary>
+    private static void InstallConnection()
+    {
+        var connection = CConnection.Get();
+        if (!string.Equals(connection.GetType(), "PostgreSQL", StringComparison.OrdinalIgnoreCase))
+        {
+            WriteError("server: connection type '" + connection.GetType() + "' is not supported");
+            return;
+        }
+
+        var builder = new Npgsql.NpgsqlConnectionStringBuilder
+        {
+            Host = connection.GetDbHost(),
+            Port = connection.GetDbPort(),
+            Database = connection.GetDbName(),
+            Username = connection.GetDbUid(),
+            Password = connection.GetDbPwd(),
+        };
+        DB.SetConnectionProvider(new ConnectionProvider(Npgsql.NpgsqlFactory.Instance, builder.ConnectionString,
+            DbProviderKind.PostgreSql));
+    }
+
+    /// <summary>The server's log file (the ported <see cref="CLogFile"/>, Java's <c>AdempiereHome/log/&lt;date&gt;_N.log</c>).</summary>
+    private static CLogFile? s_logFile;
+
+    /// <summary>Path of the server log file, or <see langword="null"/> when it could not be created.</summary>
+    private static string? s_logPath;
+
+    /// <summary>
+    /// Installs the file sink the way the WinForms client does (<c>Adempiere.Diagnostics.InstallLogFile</c>): the ported <see cref="CLogFile"/>
+    /// with <c>isClient=false</c> creates <c>&lt;exe&gt;\log\&lt;date&gt;_N.log</c> (Java's server log name) and every <see cref="CLogger"/>
+    /// record is published to it.
+    /// </summary>
+    /// <param name="home">the application folder.</param>
+    private static void InstallServerLog(string home)
+    {
+        try
+        {
+            CLogMgt.SetLevel(Compiere.Util.LogLevel.Info);
+            s_logFile = CLogFile.Get(true, home, isClient: false);
+            if (s_logFile is null)
+            {
+                return;
+            }
+
+            s_logPath = s_logFile.GetFileName();
+            var target = s_logFile;
+            CLogMgt.Sink = record =>
+            {
+                try
+                {
+                    target.Publish(record);
+                    target.Flush();
+                }
+                catch (IOException)
+                {
+                    //	Logging must never break the server.
+                }
+            };
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine("server: cannot create the log file: " + exception.Message);
+        }
+    }
+
+    /// <summary>Writes a host line to the console and to the server log.</summary>
+    /// <param name="line">the line.</param>
+    private static void WriteLine(string line)
+    {
+        Console.Out.WriteLine(line);
+        CLogger.GetCLogger(typeof(Program)).Info(line);
+    }
+
+    /// <summary>Writes a host error to the console and to the server log.</summary>
+    /// <param name="line">the line.</param>
+    private static void WriteError(string line)
+    {
+        Console.Error.WriteLine(line);
+        CLogger.GetCLogger(typeof(Program)).Severe(line);
+    }
+
+    /// <summary>Flushes and closes the server log file.</summary>
+    private static void FlushServerLog()
+    {
+        try
+        {
+            s_logFile?.Flush();
+            CLogMgt.Sink = null;
+        }
+        catch (IOException)
+        {
+            //	Never fail the exit because of logging.
+        }
+    }
+
+    /// <summary>Client check: calls the four RPCs against a running server (port-only diagnostic).</summary>
+    /// <param name="url">the gRPC address.</param>
+    /// <returns>0 when every call succeeded.</returns>
+    private static async Task<int> Probe(string url)
+    {
+        //	Cleartext HTTP/2 (h2c) for the local probe.
+        AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);
+        using var channel = GrpcChannel.ForAddress(url, new GrpcChannelOptions
+        {
+            HttpHandler = new System.Net.Http.SocketsHttpHandler { EnableMultipleHttp2Connections = true },
+        });
+        var client = new Grpc.AdempiereServer.AdempiereServerClient(channel);
+        var status = await client.GetStatusAsync(new StatusRequest());
+        WriteLine("probe: status ok=" + status.Ok + " status=[" + status.Status + "] servers=" + status.Servers
+                              + " version=" + status.Version + " database=" + status.Database);
+
+        var reset = await client.CacheResetAsync(new CacheResetRequest { Table = string.Empty, RecordId = 0 });
+        WriteLine("probe: cacheReset ok=" + reset.Ok + " count=" + reset.Count);
+
+        //	A non-existent process id exercises the process path and must come back as an error, not a crash.
+        var run = await client.RunProcessAsync(new RunProcessRequest { ProcessId = 0 });
+        WriteLine("probe: runProcess ok=" + run.Ok + " error=" + run.Error + " summary=[" + run.Summary + "]"
+                              + " instance=" + run.InstanceId);
+
+        var post = await client.PostImmediateAsync(new PostImmediateRequest { TableId = 0, RecordId = 0 });
+        WriteLine("probe: postImmediate ok=" + post.Ok + " result=[" + post.Result + "]");
+        return status.Ok && reset.Ok ? 0 : 1;
+    }
+}

@@ -1,0 +1,38 @@
+TOOLSTRIP height=30 items=37
+  [0] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Ignore] text=[] size={Width=28, Height=28} visible=True
+  [1] ToolStripSeparator size={Width=6, Height=26}
+  [2] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Help] text=[] size={Width=28, Height=28} visible=True
+  [3] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[New] text=[] size={Width=28, Height=28} visible=True
+  [4] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Copy] text=[] size={Width=28, Height=28} visible=True
+  [5] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Delete] text=[] size={Width=28, Height=28} visible=True
+  [6] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[DeleteSelection] text=[] size={Width=28, Height=28} visible=True
+  [7] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Save] text=[] size={Width=28, Height=28} visible=True
+  [8] ToolStripSeparator size={Width=6, Height=26}
+  [9] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Refresh] text=[] size={Width=28, Height=28} visible=True
+  [10] ToolStripControlHost size={Width=104, Height=24}  HOSTED CToggleButton name=[Find] text=[] size={Width=104, Height=24} visible=True
+  [11] ToolStripControlHost size={Width=104, Height=24}  HOSTED CToggleButton name=[Attachment] text=[] size={Width=104, Height=24} visible=True
+  [12] ToolStripControlHost size={Width=104, Height=24}  HOSTED CToggleButton name=[Chat] text=[] size={Width=104, Height=24} visible=True
+  [13] ToolStripControlHost size={Width=104, Height=24}  HOSTED CToggleButton name=[Multi] text=[] size={Width=104, Height=24} visible=True
+  [14] ToolStripSeparator size={Width=6, Height=26}
+  [15] ToolStripControlHost size={Width=104, Height=24}  HOSTED CToggleButton name=[History] text=[] size={Width=104, Height=24} visible=True
+  [16] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Home] text=[] size={Width=28, Height=28} visible=True
+  [17] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Parent] text=[] size={Width=28, Height=28} visible=True
+  [18] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Detail] text=[] size={Width=28, Height=28} visible=True
+  [19] ToolStripSeparator size={Width=6, Height=26}
+  [20] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[First] text=[] size={Width=28, Height=28} visible=True
+  [21] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Previous] text=[] size={Width=28, Height=28} visible=True
+  [22] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Next] text=[] size={Width=28, Height=28} visible=True
+  [23] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Last] text=[] size={Width=28, Height=28} visible=True
+  [24] ToolStripSeparator size={Width=6, Height=26}
+  [25] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Report] text=[] size={Width=28, Height=28} visible=True
+  [26] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Archive] text=[] size={Width=28, Height=28} visible=True
+  [27] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[PrintPreview] text=[] size={Width=28, Height=28} visible=True
+  [28] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Print] text=[] size={Width=28, Height=28} visible=True
+  [29] ToolStripSeparator size={Width=6, Height=26}
+  [30] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[ZoomAcross] text=[] size={Width=28, Height=28} visible=True
+  [31] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[WorkFlow] text=[] size={Width=28, Height=28} visible=True
+  [32] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Request] text=[] size={Width=28, Height=28} visible=True
+  [33] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[Process] text=[] size={Width=28, Height=28} visible=True
+  [34] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[InfoProduct] text=[] size={Width=28, Height=28} visible=True
+  [35] ToolStripSeparator size={Width=6, Height=26}
+  [36] ToolStripControlHost size={Width=28, Height=28}  HOSTED CButton name=[End] text=[] size={Width=28, Height=28} visible=True

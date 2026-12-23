@@ -1,0 +1,66 @@
+InfoProduct bounds={X=210,Y=44,Width=1500,Height=960} dock=None vis=True
+  CScrollPane bounds={X=0,Y=100,Width=1500,Height=721} dock=Fill vis=True
+    TableColumnControlButton bounds={X=1424,Y=1,Width=75,Height=23} dock=None vis=True text='' vis=True img=True
+    MiniTable bounds={X=0,Y=0,Width=1500,Height=721} dock=Fill vis=True
+      HScrollBar bounds={X=0,Y=133,Width=80,Height=17} dock=None vis=False
+      VScrollBar bounds={X=223,Y=0,Width=17,Height=80} dock=None vis=False
+  CPanel bounds={X=0,Y=821,Width=1484,Height=100} dock=Bottom vis=True
+    CPanel bounds={X=0,Y=0,Width=1484,Height=44} dock=Fill vis=True
+      CollapsiblePanel bounds={X=0,Y=0,Width=1484,Height=44} dock=Fill vis=True
+        LinkLabel bounds={X=0,Y=0,Width=1484,Height=30} dock=Fill vis=True
+        Panel bounds={X=0,Y=30,Width=1484,Height=29} dock=Fill vis=True
+          CPanel bounds={X=0,Y=28,Width=1500,Height=255} dock=Fill vis=True
+            CTabbedPane bounds={X=0,Y=0,Width=1500,Height=255} dock=Fill vis=True
+          VCheckBox bounds={X=0,Y=4,Width=1484,Height=24} dock=Top vis=True
+    ConfirmPanel bounds={X=0,Y=44,Width=1484,Height=32} dock=Bottom vis=True
+      FlowLayoutPanel bounds={X=1416,Y=0,Width=68,Height=32} dock=Right vis=True
+        CButton bounds={X=37,Y=3,Width=28,Height=28} dock=None vis=True text='' vis=True img=True
+        CButton bounds={X=3,Y=3,Width=28,Height=28} dock=None vis=True text='' vis=True img=True
+      FlowLayoutPanel bounds={X=0,Y=0,Width=170,Height=32} dock=Left vis=True
+        CButton bounds={X=3,Y=3,Width=28,Height=28} dock=None vis=True text='' vis=True img=True
+        CButton bounds={X=37,Y=3,Width=28,Height=28} dock=None vis=False text='' vis=False img=True
+        CButton bounds={X=71,Y=3,Width=28,Height=28} dock=None vis=False text='' vis=False img=True
+        CButton bounds={X=37,Y=3,Width=28,Height=28} dock=None vis=True text='' vis=True img=True
+        CButton bounds={X=71,Y=3,Width=28,Height=28} dock=None vis=True text='' vis=True img=True
+        CButton bounds={X=105,Y=3,Width=28,Height=28} dock=None vis=True text='' vis=True img=True
+        CButton bounds={X=139,Y=3,Width=28,Height=28} dock=None vis=True text='' vis=True img=True
+    StatusBar bounds={X=0,Y=76,Width=1484,Height=24} dock=Bottom vis=True
+      CLabel bounds={X=0,Y=0,Width=1384,Height=24} dock=Fill vis=True
+      CLabel bounds={X=1384,Y=0,Width=100,Height=24} dock=Right vis=True
+      CLabel bounds={X=0,Y=0,Width=200,Height=23} dock=Top vis=False
+  CPanel bounds={X=0,Y=0,Width=1500,Height=100} dock=Top vis=True
+    CPanel bounds={X=0,Y=0,Width=200,Height=100} dock=Left vis=True
+      CButton bounds={X=0,Y=0,Width=28,Height=28} dock=None vis=True text='' vis=True img=True
+    CPanel bounds={X=0,Y=0,Width=1500,Height=100} dock=Fill vis=True
+      CPanel bounds={X=0,Y=0,Width=1500,Height=100} dock=Fill vis=True
+        CLabel bounds={X=10,Y=2,Width=143,Height=21} dock=None vis=True
+        CTextField bounds={X=163,Y=2,Width=187,Height=23} dock=None vis=True
+        CLabel bounds={X=360,Y=2,Width=256,Height=21} dock=None vis=True
+        VLookup bounds={X=626,Y=2,Width=264,Height=23} dock=None vis=True
+          VComboBox bounds={X=0,Y=0,Width=264,Height=23} dock=Fill vis=True
+        VCheckBox bounds={X=1222,Y=2,Width=264,Height=22} dock=None vis=True
+        CLabel bounds={X=10,Y=27,Width=143,Height=21} dock=None vis=True
+        CTextField bounds={X=163,Y=27,Width=187,Height=23} dock=None vis=True
+        CLabel bounds={X=360,Y=27,Width=256,Height=21} dock=None vis=True
+        VLookup bounds={X=626,Y=27,Width=264,Height=23} dock=None vis=True
+          VComboBox bounds={X=0,Y=0,Width=264,Height=23} dock=Fill vis=True
+        CLabel bounds={X=900,Y=27,Width=312,Height=21} dock=None vis=True
+        VLookup bounds={X=1222,Y=27,Width=264,Height=23} dock=None vis=True
+          VComboBox bounds={X=0,Y=0,Width=264,Height=23} dock=Fill vis=True
+        CLabel bounds={X=10,Y=52,Width=143,Height=21} dock=None vis=True
+        CTextField bounds={X=163,Y=52,Width=187,Height=23} dock=None vis=True
+        CLabel bounds={X=360,Y=52,Width=256,Height=21} dock=None vis=True
+        VLookup bounds={X=626,Y=52,Width=264,Height=23} dock=None vis=True
+          VComboBox bounds={X=0,Y=0,Width=264,Height=23} dock=Fill vis=True
+        CLabel bounds={X=900,Y=52,Width=312,Height=21} dock=None vis=True
+        VPAttribute bounds={X=1222,Y=52,Width=264,Height=23} dock=None vis=True
+          CTextField bounds={X=1,Y=1,Width=239,Height=23} dock=Fill vis=True
+          CButton bounds={X=240,Y=1,Width=23,Height=21} dock=Right vis=True text='' vis=True img=True
+        CLabel bounds={X=10,Y=77,Width=143,Height=21} dock=None vis=True
+        CTextField bounds={X=163,Y=77,Width=187,Height=23} dock=None vis=True
+        CLabel bounds={X=360,Y=77,Width=256,Height=21} dock=None vis=True
+        VLookup bounds={X=626,Y=77,Width=264,Height=23} dock=None vis=True
+          CTextField bounds={X=0,Y=0,Width=241,Height=23} dock=Fill vis=True
+          CButton bounds={X=241,Y=0,Width=23,Height=23} dock=Right vis=True text='' vis=True img=True
+          VComboBox bounds={X=0,Y=0,Width=121,Height=23} dock=Bottom vis=False
+        VCheckBox bounds={X=1222,Y=77,Width=264,Height=22} dock=None vis=True

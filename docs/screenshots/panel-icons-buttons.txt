@@ -1,0 +1,56 @@
+               Button 'AD_OrgBP_ID' text='Link Organization' img=NULL size={Width=777, Height=25}
+               Button 'Logo_ID' text='-' img=NULL size={Width=1, Height=25}
+               Button 'AREnquiry' text='AR Trial balance' img=NULL size={Width=1, Height=25}
+               Button 'UnappliedPayments' text='Unapplied AR Payments' img=NULL size={Width=1, Height=25}
+               Button 'CustomerOpenInvoices' text='Open Invoices' img=NULL size={Width=1, Height=25}
+               Button 'NotPosted' text='Not Posted Invoice' img=NULL size={Width=1, Height=25}
+               Button 'APEnquiry' text='AP Trial balance' img=NULL size={Width=1, Height=25}
+               Button 'UnappliedPayments' text='Unapplied AR Payments' img=NULL size={Width=1, Height=25}
+               Button 'VendorOpenInvoices' text='Open Invoices' img=NULL size={Width=1, Height=25}
+               Button 'NotPosted' text='Not Posted Invoice' img=NULL size={Width=1, Height=25}
+                Button 'VLookup Button - C_BPartner_ID' text='' img=16x16 size={Width=23, Height=25}
+                Button 'VLookup Button - C_Bank_ID' text='' img=16x16 size={Width=23, Height=25}
+                Button 'VLookup Button - C_BPartner_ID' text='' img=16x16 size={Width=23, Height=25}
+                Button 'VLookup Button - C_BPartner_ID' text='' img=16x16 size={Width=23, Height=25}
+                Button 'VLookup Button - AD_User_ID' text='' img=16x16 size={Width=23, Height=25}
+                Button 'VLookup Button - C_BPartner_ID' text='' img=16x16 size={Width=23, Height=25}
+                Button 'VLookup Button - M_Product_ID' text='' img=16x16 size={Width=23, Height=25}
+                Button 'VLookup Button - C_BPartner_ID' text='' img=16x16 size={Width=23, Height=25}
+ToolStrip bounds={X=0,Y=0,Width=1904,Height=30} dock=Top items=37
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Ignore' text='' img=24x24 size={Width=28, Height=28} tip='Undo changes'
+   ToolStripSeparator '' size={Width=6, Height=26} img=False tip=''
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Help' text='' img=24x24 size={Width=28, Height=28} tip='Help'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='New' text='' img=24x24 size={Width=28, Height=28} tip='New Record'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Copy' text='' img=24x24 size={Width=28, Height=28} tip='Copy Record'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Delete' text='' img=24x24 size={Width=28, Height=28} tip='Delete record'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='DeleteSelection' text='' img=24x24 size={Width=28, Height=28} tip='Delete Selected Items'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Save' text='' img=24x24 size={Width=28, Height=28} tip='Save changes'
+   ToolStripSeparator '' size={Width=6, Height=26} img=False tip=''
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Refresh' text='' img=24x24 size={Width=28, Height=28} tip='ReQuery'
+   ToolStripControlHost '' size={Width=104, Height=24} img=False tip='Lookup Record'
+   ToolStripControlHost '' size={Width=104, Height=24} img=False tip='Attachment'
+   ToolStripControlHost '' size={Width=104, Height=24} img=False tip='Chat'
+   ToolStripControlHost '' size={Width=104, Height=24} img=False tip='Grid tOggle'
+   ToolStripSeparator '' size={Width=6, Height=26} img=False tip=''
+   ToolStripControlHost '' size={Width=104, Height=24} img=False tip='HistorY records'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Home' text='' img=24x24 size={Width=28, Height=28} tip='Menu'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Parent' text='' img=24x24 size={Width=28, Height=28} tip='Parent Record'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Detail' text='' img=24x24 size={Width=28, Height=28} tip='Detail record'
+   ToolStripSeparator '' size={Width=6, Height=26} img=False tip=''
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='First' text='' img=24x24 size={Width=28, Height=28} tip='First record'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Previous' text='' img=24x24 size={Width=28, Height=28} tip='Previous record'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Next' text='' img=24x24 size={Width=28, Height=28} tip='Next record'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Last' text='' img=24x24 size={Width=28, Height=28} tip='Last record'
+   ToolStripSeparator '' size={Width=6, Height=26} img=False tip=''
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Report' text='' img=24x24 size={Width=28, Height=28} tip='Report'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Archive' text='' img=24x24 size={Width=28, Height=28} tip='Archived Documents/Reports'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='PrintPreview' text='' img=24x24 size={Width=28, Height=28} tip='Print preview'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Print' text='' img=24x24 size={Width=28, Height=28} tip='Print'
+   ToolStripSeparator '' size={Width=6, Height=26} img=False tip=''
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='ZoomAcross' text='' img=24x24 size={Width=28, Height=28} tip='Zoom Across (where used)'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='WorkFlow' text='' img=24x24 size={Width=28, Height=28} tip='Active Workflows'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Request' text='' img=24x24 size={Width=28, Height=28} tip='Check Requests'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='Process' text='' img=24x24 size={Width=28, Height=28} tip='Process'
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='InfoProduct' text='' img=24x24 size={Width=28, Height=28} tip='Product Info'
+   ToolStripSeparator '' size={Width=6, Height=26} img=False tip=''
+   ToolStripControlHost '' size={Width=28, Height=28} img=False hosted='End' text='' img=24x24 size={Width=28, Height=28} tip='eXit Window'

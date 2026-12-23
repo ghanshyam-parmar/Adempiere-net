@@ -1,0 +1,1500 @@
+﻿### FILE: Adempiere\Model\MBrowse.cs
+public class MBrowse : X_AD_Browse
+public MBrowse(IDictionary<string, object?> ctx, int AD_SmartBrowse_ID, string? trxName = null)
+public MBrowse(IDictionary<string, object?> ctx, int AD_SmartBrowse_ID)
+public MBrowse(IDictionary<string, object?> ctx, System.Data.Common.DbDataReader rs, string? trxName = null)
+public override string ToString()
+public List<X_AD_Browse_Field> getCriteriaFields()
+public List<X_AD_Browse_Field> getFields()
+public List<X_AD_Browse_Field> getIdentifierFields()
+public List<X_AD_Browse_Field> getDisplayFields()
+public List<X_AD_Browse_Field> getOrderByFields()
+public List<X_AD_Browse_Field> getNotReadOnlyFields()
+public X_AD_Browse_Field? getField(string name)
+public X_AD_Browse_Field? getFieldKey()
+public X_AD_View getAD_View()
+protected override bool BeforeDelete()
+public string? getTitle()
+public static MBrowse get(IDictionary<string, object?> ctx, int AD_Browse_ID)
+public MBrowse? getDuplicated()
+### FILE: Adempiere\Model\MBrowseField.cs
+public class MBrowseField : X_AD_Browse_Field
+public string? getColumnNameForSelection()
+public void setColumnNameForSelection(string? columnNameForSelection)
+public static GridField createGridFieldVO(MBrowseField field, int windowNo)
+public static MBrowseField? get(MBrowse browse, X_AD_View_Column column)
+public static int getIdByColumnName(MBrowse browse, string columnName)
+public MBrowseField(IDictionary<string, object?> ctx, int AD_SmartBrowseField_ID,
+public MBrowseField(IDictionary<string, object?> ctx, int AD_SmartBrowseField_ID)
+public MBrowseField(IDictionary<string, object?> ctx, System.Data.Common.DbDataReader rs, string? trxName)
+public MBrowseField(MBrowse browse, X_AD_View_Column column)
+protected override bool BeforeDelete()
+public M_Element getElement()
+public X_AD_View_Column getAD_View_Column()
+public override string ToString()
+public string? GetName() => Get_Translation(COLUMNNAME_Name, Env.GetAD_Language(GetCtx()));
+public string? GetDescription() => Get_Translation(COLUMNNAME_Description, Env.GetAD_Language(GetCtx()));
+public string? GetHelp() => Get_Translation(COLUMNNAME_Help, Env.GetAD_Language(GetCtx()));
+public MBrowseField? getDuplicated()
+### FILE: Adempiere\Model\MView.cs
+public class MView : X_AD_View
+public MView(IDictionary<string, object?> ctx, int AD_SmartView_ID, string? trxName)
+public MView(IDictionary<string, object?> ctx, int AD_SmartView_ID)
+public MView(IDictionary<string, object?> ctx, System.Data.Common.DbDataReader rs, string? trxName)
+public override string ToString()
+public List<X_AD_View_Definition> getViewDefinitions()
+public string getJoinsTables()
+public string getFromClause()
+public List<X_AD_View_Column> getViewColumns()
+public X_AD_View_Definition? getParentViewDefinition()
+public string? getParentEntityName()
+public string? getParentEntityAliasName()
+protected override bool BeforeDelete()
+public static string getSQLFromView(int viewId, string? trxName)
+public static string getSQLFromView(int viewId, string? columnNameForAlias, string? trxName)
+public static bool isValidValue(int AD_View_ID, string ColumnName,
+### FILE: Adempiere\Model\MViewColumn.cs
+public class MViewColumn : X_AD_View_Column
+public static MViewColumn? Get(X_AD_View_Definition viewDefinition, MColumn column)
+public MViewColumn(IDictionary<string, object?> ctx, int adViewColumnId, string? trxName)
+public MViewColumn(IDictionary<string, object?> ctx, int adViewColumnId)
+public MViewColumn(MColumn column)
+public MViewColumn(IDictionary<string, object?> ctx, DbDataReader rs, string? trxName)
+public override string ToString()
+public MColumn GetAD_Column()
+public bool IsKey()
+public bool IsIdentifier()
+public int GetAD_Element_ID()
+public int GetAD_Reference_ID()
+protected override bool BeforeDelete()
+public static MViewColumn? GetById(IDictionary<string, object?> ctx, int viewColumnId, string? trxName)
+### FILE: Adempiere\Model\MViewDefinition.cs
+public class MViewDefinition : X_AD_View_Definition
+public static MViewDefinition? Get(IDictionary<string, object?> ctx, int AD_View_Definition_ID)
+public MViewDefinition(IDictionary<string, object?> ctx, int AD_View_Definition_ID,
+public MViewDefinition(IDictionary<string, object?> ctx, int AD_View_Definition_ID)
+public MViewDefinition(IDictionary<string, object?> ctx, DbDataReader rs, string? trxName)
+public override string ToString()
+public MView GetAD_View()
+public MTable? GetAD_Table()
+public string GetSelectClause()
+public List<MColumn> GetEntityAttributes()
+public List<MViewColumn> GetADViewColumns()
+### FILE: Adempiere\Spin\Util\ASPUtil.cs
+public class ASPUtil
+public static ASPUtil GetInstance(IDictionary<string, object?> context)
+public static ASPUtil GetInstance(IDictionary<string, object?> context, int clientId, int roleId, int userId,
+public static ASPUtil GetInstance() => GetInstance(Env.GetCtx());
+public MProcess GetProcess(int processId)
+public X_AD_Browse? GetBrowse(int browseId)
+public List<X_AD_Browse_Field>? GetBrowseFields(int browseId)
+public List<X_AD_Browse_Field>? GetBrowseCriteriaFields(int browseId)
+public List<X_AD_Browse_Field>? GetBrowseIdentifierFields(int browseId)
+public List<X_AD_Browse_Field>? GetBrowseOrderByFields(int browseId)
+public List<X_AD_Browse_Field>? GetBrowseDisplayFields(int browseId)
+public X_AD_Browse_Field? GetBrowseFieldKey(int browseId)
+public MWindow GetWindow(int windowId)
+public List<MTab>? GetWindowTabs(int windowId)
+public MTab? GetWindowTab(int windowId, int tabId)
+public List<MField>? GetWindowFields(int tabId)
+public List<MProcessPara>? GetProcessParameters(int processId)
+### FILE: Adempiere\Eevolution\Grid\IBrowserTable.cs
+public interface IBrowserTable
+### FILE: Adempiere\Eevolution\Grid\BrowserRow.cs
+public class BrowserRow
+public BrowserRow()
+public event EventHandler<(int Row, int Column, GridField Value)>? ValueAtChanged;
+public void AddBrowserField(X_AD_Browse_Field field, int column)
+public X_AD_Browse_Field? GetBrowserField(int col)
+public void SetValue(int row, int col, GridField gridField)
+public GridField? GetValue(int row, int col)
+public Dictionary<int, X_AD_Browse_Field> GetBrowserFields() => browserFields;
+public Dictionary<int, Dictionary<int, GridField>> GetRows() => rows;
+public int Size() => rows.Count;
+public void Clear() => rows.Clear();
+public int GetColumnCount() => browserFields.Count;
+public int GetNoViewColumns() => noViewColumns;
+public int GetDisplayIndex(int index)
+public int GetTableIndex(int display)
+public int GetSelectedRow() => selectedRow;
+public void SetSelectedRow(int row) => selectedRow = row;
+public int GetSelectedColumn() => selectedColumn;
+public void SetSelectedColumn(int column) => selectedColumn = column;
+public object? GetValueOfSelectedCell()
+public void SetValueOfSelectedCell(GridField? gridField)
+public object? GetValueOfColumn(int col)
+public void SetValueOfColumn(int row, string columnName, GridField? gridField)
+public void SetValue(int p_Row, string p_ColumnName, object? p_Value)
+public void SetValue(string p_ColumnName, object? p_Value)
+public object? GetValue(int p_Row, string p_ColumnName)
+public object? GetValue(string p_ColumnName) => GetValue(GetCurrentRow(), p_ColumnName);
+public object? GetValueOfColumn(int row, string columnName)
+public override string ToString()
+public string ProcessCallOut(IDictionary<string, object?> ctx, int WindowNo, GridField field, object? value,
+public void SetCurrentRow(int p_CurrentRow)
+public int GetCurrentRow() => m_CurrentRow;
+### FILE: Adempiere\Print\Export\ArrayExcelExporter.cs
+public class ArrayExcelExporter : AbstractExcelExporter
+public ArrayExcelExporter(IDictionary<string, object?> context, List<List<object?>> data, bool dataIncludeHeader)
+public override int GetColumnCount()
+public override int GetDisplayType(int row, int col)
+public override string? GetHeaderName(int col)
+public override string? GetFormatPattern(int col)
+public override int GetRowCount()
+public override object? GetValueAt(int row, int col)
+public override bool IsColumnPrinted(int col)
+public override bool IsFunctionRow()
+public override bool IsPageBreak(int row, int col)
+protected override void SetCurrentRow(int row)
+### FILE: Compiere\Model\Lookup\Lookup.cs
+public abstract class Lookup
+protected List<object?> p_data = [];
+protected readonly CLogger Log = CLogger.GetCLogger(typeof(Lookup));
+protected Lookup(int displayType, int windowNo)
+public event EventHandler? ContentsChanged;
+public int GetDisplayType() => m_displayType;
+public int GetWindowNo() => m_WindowNo;
+public void SetSelectedItem(object? anObject)
+public object? GetSelectedItem() => m_selectedObject;
+public int GetSize() => p_data.Count;
+public object? GetElementAt(int index) => p_data[index];
+public int GetIndexOf(object? anObject) => p_data.IndexOf(anObject!);
+public void AddElement(object? anObject)
+public void InsertElementAt(object? anObject, int index)
+public void RemoveElementAt(int index)
+public void RemoveElement(object? anObject)
+public void RemoveAllElements()
+public void Put(string? key, string? value) => AddElement(new ValueNamePair(key, value));
+public void Put(int key, string? value) => AddElement(new KeyNamePair(key, value));
+public void FillComboBox(bool mandatory, bool onlyValidated, bool onlyActive, bool temporary)
+public void FillComboBox(bool restore)
+public abstract string? GetDisplay(object? key);
+public abstract NamePair? Get(object? key);
+public abstract List<object?> GetData(bool mandatory, bool onlyValidated, bool onlyActive, bool temporary);
+public abstract string? GetColumnName();
+public abstract bool ContainsKey(object? key);
+public int Refresh() => 0;
+public bool IsValidated() => true;
+public string GetValidation() => "";
+public bool HasInactive() => false;
+public int GetZoom() => 0;
+public int GetZoom(MQuery? query) => 0;
+public MQuery? GetZoomQuery() => null;
+public virtual NamePair? GetDirect(object? key, bool saveInCache, bool cacheLocal) => Get(key);
+public void Dispose()
+public void LoadComplete()
+public void SetMandatory(bool flag) => m_mandatory = flag;
+public bool IsMandatory() => m_mandatory;
+public bool IsLoaded() => m_loaded;
+public string GetInfoFactoryClass() => "";
+public string GetInfoPanelFactoryClass() => "";
+### FILE: Compiere\Model\Lookup\MLookup.cs
+public sealed class MLookup : Lookup
+public const string INACTIVE_S = "~";
+public const string INACTIVE_E = "~";
+public MLookup(MLookupInfo info, int tabNo)
+public new void Dispose()
+public new void LoadComplete()
+public override NamePair? Get(object? key)
+public override string? GetDisplay(object? key)
+public override bool ContainsKey(object? key)
+public MLookupInfo GetLookupInfo() => m_info;
+public override string ToString()
+public override bool Equals(object? obj)
+public override int GetHashCode() => m_info.Column_ID;
+public int Size() => m_lookup.Count; // size
+public bool IsAllLoaded() => m_allLoaded; // isAllLoaded
+public new bool IsValidated()
+public new string GetValidation() => m_info.ValidationCode; // getValidation
+public int GetAD_Reference_Value_ID() => m_info.AD_Reference_Value_ID; // getAD_Reference_Value_ID
+public new bool HasInactive() => m_hasInactive; // hasInactive
+public override List<object?> GetData(bool mandatory, bool onlyValidated, bool onlyActive, bool temporary)
+public override NamePair? GetDirect(object? key, bool saveInCache, bool cacheLocal)
+public new int GetZoom() => m_info.ZoomWindow; // getZoom
+public new int GetZoom(MQuery? query)
+public new MQuery? GetZoomQuery() => m_info.ZoomQuery; // getZoom
+public override string? GetColumnName() => m_info.KeyColumn; // getColumnName
+public new int Refresh()
+public int Refresh(bool loadParent)
+public new void RemoveAllElements()
+public new string GetInfoFactoryClass() => m_info.InfoFactoryClass ?? "";
+public MLoader(MLookup owner, CLogger log)
+public void Run()
+public void Start() => m_thread.Start();
+public bool IsAlive() => m_thread.IsAlive;
+public void Interrupt() => m_interrupted = true;
+public bool IsInterrupted() => m_interrupted;
+public void Join() => m_thread.Join();
+public string? GetTableName() => m_info.TableName;
+public bool IsAlert() => m_info.IsAlert;
+### FILE: Compiere\Model\Lookup\MLookupFactory.cs
+public class MLookupFactory
+public static MLookup Get(IDictionary<string, object?> ctx, int windowNo, int columnId, int adReferenceId,
+public static MLookupInfo? GetLookupInfo(IDictionary<string, object?> ctx, int windowNo, int columnId,
+public static MLookup Get(IDictionary<string, object?> ctx, int windowNo, int tabNo, int columnId, int adReferenceId)
+public static MLookupInfo? GetLookupInfo(IDictionary<string, object?> ctx, int windowNo,
+public static MLookupInfo? GetLookupInfo(IDictionary<string, object?> ctx, int windowNo,
+public static MLookupInfo GetLookup_List(Language language, int adReferenceValueId)
+public static string GetLookup_ListEmbed(Language language,
+public static string? GetLookup_TableEmbed(Language language,
+public static string GetLookup_TableDirEmbed(Language language, string? columnName, string? baseTable)
+public static string GetLookup_TableDirEmbed(Language language,
+### FILE: Compiere\Model\Lookup\MLookupInfo.cs
+public class MLookupInfo
+public static int GetAD_Reference_ID(string? referenceName)
+public static int GetAD_Column_ID(string? columnName)
+public MLookupInfo(string? sqlQuery, string? tableName, string? keyColumn,
+public string Query;
+public string? TableName = "";
+public string KeyColumn;
+public int ZoomWindow;
+public int ZoomWindowPO;
+public MQuery? ZoomQuery = null;
+public string QueryDirect = "";
+public bool IsParent = false;
+public bool IsKey = false;
+public string ValidationCode = "";
+public bool IsValidated = true;
+public IDictionary<string, object?>? ctx = null;
+public int WindowNo;
+public int Column_ID;
+public int DisplayType;
+public int AD_Reference_Value_ID;
+public bool IsCreadedUpdatedBy = false;
+public string parsedValidationCode = "";
+public string? InfoFactoryClass = null;
+public bool IsAlert = false;
+public string? DisplayColumn;
+public override string ToString()
+public MLookupInfo? CloneIt()
+### FILE: Compiere\Model\Documents\MPayment.cs
+public sealed partial class MPayment : X_C_Payment, DocActionInterface, DocumentReversalEnabled, ProcessCall
+public const string TENDERTYPE_CreditCard = "C";
+public const string TENDERTYPE_Check = "K";
+public const string TRXTYPE_Sales = "S";
+public const string TRXTYPE_CreditPayment = "C";
+public const string TRXTYPE_Void = "V";
+public const string CREDITCARDTYPE_Amex = "A";
+public const string CREDITCARDTYPE_MasterCard = "M";
+public const string CREDITCARDTYPE_Visa = "V";
+public const string CREDITCARDTYPE_ATM = "C";
+public const string CREDITCARDTYPE_Diners = "D";
+public const string CREDITCARDTYPE_Discover = "N";
+public const string CREDITCARDTYPE_PurchaseCard = "P";
+public const string R_AVSZIP_Unavailable = "X";
+public const string REVERSE_INDICATOR = "^";
+public static List<MPayment> GetOfOrder(MOrder order)
+public static List<MPayment> GetOfOrder(IDictionary<string, object?> ctx, int cOrderId, string? trxName)
+public static MPayment[] GetOfBPartner(IDictionary<string, object?> ctx, int cBPartnerId, string? trxName)
+public MPayment(IDictionary<string, object?> ctx, int cPaymentId, string? trxName)
+public X_C_BankStatementLine? GetBankStatementLine()
+public MPayment(IDictionary<string, object?> ctx, DbDataReader rs, string? trxName)
+public void ResetNew()
+public bool IsCashTrx()
+public bool SetCreditCard(string? trxType, string? creditCardType, string creditCardNumber,
+public bool SetCreditCard(string? trxType, string? creditCardType, string creditCardNumber,
+public bool SetBankACH(int cBankAccountId, bool isReceipt, string? tenderType,
+public bool SetBankCash(int cBankAccountId, bool isReceipt, string? tenderType)
+public bool SetBankCheck(int cBankAccountId, bool isReceipt, string? checkNo)
+public bool SetBankCheck(int cBankAccountId, bool isReceipt,
+public void SetBankAccountDetails(int cBankAccountId)
+public void SetAccountAddress(string? name, string? street,
+public bool ProcessOnline()
+public bool StartProcess(IDictionary<string, object?> ctx, ProcessInfo pi, Trx trx)
+protected override bool BeforeSave(bool newRecord)
+public decimal? GetAllocatedAmt()
+public bool TestAllocation()
+public static void SetIsAllocated(IDictionary<string, object?> ctx, int cBPartnerId, string? trxName)
+public void SetErrorMessage(string? errorMessage)
+public string? GetErrorMessage()
+public void SetC_BankAccount_ID(int cBankAccountId)
+public void SetCreditCardNumber(string? creditCardNumber)
+public void SetCreditCardVV(string? newCreditCardVv)
+public void SetCreditCardExpMM(int creditCardExpMm)
+public void SetCreditCardExpYY(int newCreditCardExpYy)
+public bool SetCreditCardExp(string? mmyy)
+public string GetCreditCardExp(string? delimiter)
+public void SetMicr(string? micr)
+public void SetRoutingNo(string? routingNo)
+public void SetAccountNo(string? accountNo)
+public void SetCheckNo(string? checkNo)
+public void SetR_PnRef(string? rPnRef)
+public void SetPayAmt(decimal? payAmt)
+public void SetAmount(int cCurrencyId, decimal? payAmt)
+public void SetDiscountAmt(decimal? discountAmt)
+public void SetWriteOffAmt(decimal? writeOffAmt)
+public void SetOverUnderAmt(decimal? overUnderAmt)
+public void SetTaxAmt(decimal? taxAmt)
+public void SetC_DocType_ID(bool isReceipt)
+public void SetC_DocType_ID(int cDocTypeId)
+public string? GetCurrencyISO()
+public string GetDocStatusName()
+public string GetCreditCardName()
+public string GetCreditCardName(string? creditCardType)
+public void AddDescription(string? description)
+public decimal? GetPayAmt(bool absolute)
+public string? PrepareIt()
+public sealed partial class MPayment
+public string? CompleteIt()
+public bool AllocateIt()
+public bool VoidIt()
+public bool CloseIt()
+public PO? ReverseIt(bool isAccrual)
+public bool ReverseCorrectIt()
+public bool ReverseAccrualIt()
+public bool ReActivateIt()
+public override string ToString()
+public string? GetDocumentInfo()
+public string? CreatePDF()
+public string? GetSummary()
+public string? GetProcessMsg()
+public int GetDoc_User_ID()
+public decimal? GetApprovalAmt()
+public void SetReversal(bool isReversal)
+public bool IsReversal()
+public MPayment? GetPaymentReference()
+public MPayment? GetRelatedPayment()
+public MPayment? GetReversal()
+public void SetDocStatus(string? newStatus) => DocStatus = newStatus;
+public string? GetDocStatus() => DocStatus;
+public void SetDocAction(string? docActionValue) => DocAction = docActionValue;
+public string? GetDocAction() => DocAction;
+public string? GetDocumentNo() => DocumentNo;
+public int GetC_Currency_ID() => C_Currency_ID;
+public int GetTableID() => Get_Table_ID();
+public CLogger GetLogger() => Get_Logger();
+public string? GetTrxName() => Get_TrxName();
+public int GetReversal_ID() => Reversal_ID;
+public void SetReversal_ID(int reversalId)
+public int GetPayAmtInCents()
+public bool ProcessIt(string processAction)
+public bool UnlockIt()
+public bool InvalidateIt()
+public bool ApproveIt()
+public bool RejectIt()
+public void SetIsApproved(bool isApproved)
+public void SetR_AvsAddr(string? rAvsAddr) => Set_ValueNoCheck(COLUMNNAME_R_AvsAddr, rAvsAddr);
+public void SetR_AvsZip(string? rAvsZip) => Set_ValueNoCheck(COLUMNNAME_R_AvsZip, rAvsZip);
+public void SetR_Result(string? rResult) => Set_ValueNoCheck(COLUMNNAME_R_Result, rResult);
+public void SetR_RespMsg(string? rRespMsg) => Set_ValueNoCheck(COLUMNNAME_R_RespMsg, rRespMsg);
+public void SetR_AuthCode(string? rAuthCode) => Set_ValueNoCheck(COLUMNNAME_R_AuthCode, rAuthCode);
+public void SetR_Info(string? rInfo) => Set_ValueNoCheck(COLUMNNAME_R_Info, rInfo);
+public void SetAD_Org_ID(int adOrgId) => Set_ValueOfColumn(COLUMNNAME_AD_Org_ID, adOrgId);
+public void SetCreditCardType(string? creditCardType) => CreditCardType = creditCardType;
+public void SetRef_Payment_ID(int refPaymentId) => Ref_Payment_ID = refPaymentId;
+### FILE: Compiere\Model\Documents\MOrder.cs
+/// class are redeclared privately (identical strings). Java's public <c>DocSubTypeSO_*</c> constants that neither
+public partial class MOrder : X_C_Order
+public static MOrder copyFrom(MOrder from, DateTime? dateDoc,
+public MOrder(IDictionary<string, object?> ctx, int C_Order_ID, string? trxName = null)
+public MOrder(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+public bool isSOTrx() => Get_ValueAsBoolean(COLUMNNAME_IsSOTrx);
+public void addDescription(string? description)
+public void setC_BPartner_ID(int C_BPartner_ID)
+public void setC_BPartner_Location_ID(int C_BPartner_Location_ID)
+public void setAD_User_ID(int AD_User_ID)
+public void setShip_BPartner_ID(int C_BPartner_ID) => Set_Value(COLUMNNAME_C_BPartner_ID, C_BPartner_ID);
+public void setShip_Location_ID(int C_BPartner_Location_ID)
+public void setShip_User_ID(int AD_User_ID) => Set_Value(COLUMNNAME_AD_User_ID, AD_User_ID);
+public void setC_DocTypeTarget_ID(string? DocSubTypeSO_x)
+public void setC_DocTypeTarget_ID()
+public void setBPartner(MBPartner? bp)
+public int copyLinesFrom(MOrder? otherOrder, bool counter, bool copyASI)
+public override string ToString()
+public string getDocumentInfo()
+public void setM_PriceList_ID(int M_PriceList_ID)
+public MOrderLine[] getLines(string? whereClause, string? orderClause)
+public MOrderLine[] getLines(bool requery, string? orderBy)
+public MOrderLine[] getLines() => getLines(false, null);
+public void renumberLines(int step)
+public bool isOrderLine(int C_OrderLine_ID)
+public MOrderTax[] getTaxes(bool requery)
+public int getC_Invoice_ID()
+public string? getCurrencyISO() => MCurrency.GetISO_Code(GetCtx(), C_Currency_ID);
+public int GetPrecision() => MCurrency.GetStdPrecision(GetCtx(), C_Currency_ID);
+public string getDocStatusName() => MRefList.GetListName(GetCtx(), 131, DocStatus);
+public void setDocAction(string? DocAction) => setDocAction(DocAction, false);
+public void setDocAction(string? DocAction, bool forceCreation)
+public void setProcessed(bool processed)
+protected override bool BeforeSave(bool newRecord)
+protected override bool AfterSave(bool newRecord, bool success)
+protected override bool BeforeDelete()
+public partial class MOrder
+public bool unlockIt()
+public bool invalidateIt()
+public bool isReturnOrder()
+public string prepareIt()
+public MDocType getDocumentType() => MDocType.Get(GetCtx(), C_DocTypeTarget_ID);
+public bool isBinding()
+public bool calculateTaxTotal()
+public bool approveIt()
+public bool rejectIt()
+public string completeIt()
+public bool voidIt()
+public bool closeIt()
+public string reopenIt()
+public bool reverseCorrectIt()
+public bool reverseAccrualIt()
+public bool reActivateIt()
+public string getSummary()
+public string? getProcessMsg() => m_processMsg;
+public int getDoc_User_ID() => SalesRep_ID;
+public decimal? getApprovalAmt() => GrandTotal;
+public bool isComplete()
+public void updateIsDelivered()
+public partial class MOrder : DocActionInterface
+public bool ProcessIt(string processAction)
+public void SetDocStatus(string? newStatus) => DocStatus = newStatus;
+public string? GetDocStatus() => DocStatus;
+public bool UnlockIt() => unlockIt();
+public bool InvalidateIt() => invalidateIt();
+public string? PrepareIt() => prepareIt();
+public bool ApproveIt() => approveIt();
+public bool RejectIt() => rejectIt();
+public string? CompleteIt() => completeIt();
+public bool VoidIt() => voidIt();
+public bool CloseIt() => closeIt();
+public bool ReverseCorrectIt() => reverseCorrectIt();
+public bool ReverseAccrualIt() => reverseAccrualIt();
+public bool ReActivateIt() => reActivateIt();
+public string? GetSummary() => getSummary();
+public string? GetDocumentInfo() => getDocumentInfo();
+public string? GetProcessMsg() => getProcessMsg();
+public int GetDoc_User_ID() => getDoc_User_ID();
+public decimal? GetApprovalAmt() => getApprovalAmt();
+public string? GetDocumentNo() => DocumentNo;
+public string? GetDocAction() => DocAction;
+public void SetDocAction(string? docAction) => setDocAction(docAction);
+public int GetC_Currency_ID() => C_Currency_ID;
+public int GetTableID() => Get_Table_ID();
+public CLogger GetLogger() => Get_Logger();
+public string? GetTrxName() => Get_TrxName();
+public string? CreatePDF()
+public MInvoice[] GetInvoices()
+public MInOut[] GetShipments()
+### FILE: Compiere\Model\Documents\MInvoice.cs
+public partial class MInvoice : X_C_Invoice, DocActionInterface, DocumentReversalEnabled
+public static MInvoice[] getOfBPartner(IDictionary<string, object?> ctx, int C_BPartner_ID, string? trxName)
+public static MInvoice copyFrom(MInvoice from, DateTime? dateDoc, DateTime? dateAcct,
+public static string getPDFFileName(string documentDir, int C_Invoice_ID)
+public static MInvoice get(IDictionary<string, object?> ctx, int C_Invoice_ID)
+public MInvoice(IDictionary<string, object?> ctx, int C_Invoice_ID, string? trxName = null)
+public MInvoice(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+public MInvoice(MOrder order, int C_DocTypeTarget_ID, DateTime? invoiceDate)
+public MInvoice(MInOut ship, DateTime? invoiceDate)
+public MInvoice(MInvoiceBatch batch, MInvoiceBatchLine line)
+public bool isSOTrx() => IsSOTrx == "Y";
+public void setBPartner(MBPartner? bp)
+public void setOrder(MOrder? order)
+public void setShipment(MInOut? ship)
+public void setC_DocTypeTarget_ID(string DocBaseType)
+public void setC_DocTypeTarget_ID()
+public decimal getGrandTotal(bool creditMemoAdjusted)
+public MInvoiceLine[] getLines(bool requery)
+public MInvoiceLine[] getLines() => getLines(false);
+public void renumberLines(int step)
+public int copyLinesFrom(MInvoice? invoiceFrom, bool counter, bool setOrder)
+public void setReversal(bool isReversal) => m_isReversal = isReversal;
+public bool isReversal() => m_isReversal;
+public MInvoiceTax[] getTaxes(bool requery)
+public void addDescription(string? description)
+public bool isCreditMemo()
+public void setProcessed(bool processed)
+protected override bool BeforeSave(bool newRecord)
+protected override bool BeforeDelete()
+public override string ToString()
+public string GetDocumentInfo()
+protected override bool AfterSave(bool newRecord, bool success)
+public void setM_PriceList_ID(int mPriceListId)
+public void setC_DocType_ID(int cDocTypeId) => Set_ValueNoCheck(COLUMNNAME_C_DocType_ID, cDocTypeId);
+public void setC_Order_ID(int cOrderId) => Set_ValueNoCheck(COLUMNNAME_C_Order_ID, cOrderId);
+public void setDocumentNo(string? documentNo) => Set_ValueNoCheck(COLUMNNAME_DocumentNo, documentNo);
+public void setGrandTotal(decimal? grandTotal) => Set_ValueNoCheck(COLUMNNAME_GrandTotal, grandTotal);
+public void setTotalLines(decimal? totalLines) => Set_ValueNoCheck(COLUMNNAME_TotalLines, totalLines);
+public void setIsApproved(bool isApproved) => Set_ValueNoCheck(COLUMNNAME_IsApproved, isApproved ? "Y" : "N");
+public void setIsPayScheduleValid(bool isPayScheduleValid)
+public void setIsPrinted(bool isPrinted) => Set_ValueNoCheck(COLUMNNAME_IsPrinted, isPrinted ? "Y" : "N");
+public void setIsSOTrx(bool isSOTrx) => Set_ValueNoCheck(COLUMNNAME_IsSOTrx, isSOTrx ? "Y" : "N");
+public void setIsTransferred(bool isTransferred)
+public void setDateOrdered(DateTime? dateOrdered) => Set_ValueNoCheck(COLUMNNAME_DateOrdered, dateOrdered);
+public string getDocStatusName() => MRefList.GetListName(GetCtx(), DOCSTATUS_AD_Reference_ID, DocStatus);
+public partial class MInvoice
+public bool validatePaySchedule()
+public decimal? getAllocatedAmt(bool allocationProcessed)
+public bool testAllocation()
+public static void setIsPaid(IDictionary<string, object?> ctx, int C_BPartner_ID, string? trxName)
+public decimal getOpenAmt() => getOpenAmt(true, null);
+public decimal getOpenAmt(bool creditMemoAdjusted, DateTime? paymentDate)
+public bool ProcessIt(string processAction)
+public bool UnlockIt()
+public bool InvalidateIt()
+public string PrepareIt()
+public bool CalculateTaxTotal()
+public bool ApproveIt()
+public bool RejectIt()
+public string CompleteIt()
+public List<PO> getDocsPostProcess() => m_docsPostProcess;
+public bool VoidIt()
+public bool CloseIt()
+public MInvoice? ReverseIt(bool isAccrual)
+protected bool reverseMatching(DateTime? reversalDate)
+public bool ReverseCorrectIt()
+public bool ReverseAccrualIt()
+public bool ReActivateIt()
+public string GetSummary()
+public string? GetProcessMsg() => m_processMsg;
+public int GetDoc_User_ID() => SalesRep_ID;
+public decimal? GetApprovalAmt() => GrandTotal;
+public void setRMA(X_M_RMA rma)
+public bool isComplete()
+public static List<MInvoice> getOfOrder(IDictionary<string, object?> ctx, int c_order_id, string? trxName)
+public string? CreatePDF()
+public string getPDFFileName(string documentDir) => getPDFFileName(documentDir, C_Invoice_ID);
+public string? getCurrencyISO() => MCurrency.GetISO_Code(GetCtx(), C_Currency_ID);
+public int getPrecision() => MCurrency.GetStdPrecision(GetCtx(), C_Currency_ID);
+public void SetDocStatus(string? newStatus) => DocStatus = newStatus;
+public string? GetDocStatus() => DocStatus;
+public void SetDocAction(string? docAction) => DocAction = docAction;
+public string? GetDocAction() => DocAction;
+public string? GetDocumentNo() => DocumentNo;
+public int GetTableID() => Get_Table_ID();
+public CLogger GetLogger() => Get_Logger();
+public string? GetTrxName() => Get_TrxName();
+public int GetC_Currency_ID() => C_Currency_ID;
+public int GetReversal_ID() => Reversal_ID;
+public void SetReversal_ID(int reversalId) => Reversal_ID = reversalId;
+public bool IsReversal() => isReversal();
+public void SetReversal(bool isReversalValue) => setReversal(isReversalValue);
+### FILE: Compiere\Util\Msg.cs
+public sealed class Msg
+public void Reset()
+public static void ResetCache() => Get().Reset();
+public string[] GetLanguages()
+public bool IsLoaded(string? language)
+public static string GetMsg(string? adLanguage, string? adMessage)
+public static string GetMsg(IDictionary<string, object?> ctx, string? adMessage)
+public static string GetMsg(Language language, string? adMessage)
+public static string GetMsg(string? adLanguage, string? adMessage, bool getText)
+public static string GetMsg(IDictionary<string, object?> ctx, string? adMessage, bool getText)
+public static string GetMsg(Language language, string? adMessage, bool getText)
+public static string GetMsg(IDictionary<string, object?> ctx, string? adMessage, object?[]? args)
+public static string GetMsg(Language language, string? adMessage, object?[]? args)
+public static string GetMsg(string? adLanguage, string? adMessage, object?[]? args)
+public static string? GetAmtInWords(Language? language, string? amount)
+public static string GetElement(string? adLanguage, string? columnName, bool isSOTrx)
+public static string GetElement(IDictionary<string, object?> ctx, string? columnName)
+public static string GetElement(IDictionary<string, object?> ctx, string? columnName, bool isSOTrx)
+public static string Translate(string? adLanguage, bool isSOTrx, string? text)
+public static string Translate(string? adLanguage, string? text)
+public static string Translate(IDictionary<string, object?> ctx, string? text)
+public static string Translate(Language language, string? text)
+public static string ParseTranslation(IDictionary<string, object?> ctx, string? text)
+public static string WrapMsg(string messageValue)
+### FILE: Compiere\Util\Util.cs
+public static class Util
+public static string? Replace(string? value, string? oldPart, string? newPart)
+public static string RemoveCRLF(string input)
+public static string? GetDigits(string? text)
+public static string? StripDigits(string? text)
+public static string CleanWhitespace(string input)
+public static string CleanBeginWhitespace(string input)
+public static string LpadZero(string? value, int size, string? description)
+public static string? MaskHtml(string? content) => MaskHtml(content, false);
+public static string? MaskHtml(string? content, bool maskCr)
+public static int GetCount(string? str, char countChar)
+public static bool IsEmpty(string? str) => IsEmpty(str, false);
+public static bool IsEmpty(string? str, bool trimWhitespaces)
+public static int FindIndexOf(string? str, char search) => FindIndexOf(str, search, search);
+public static int FindIndexOf(string? str, char search1, char search2)
+public static int FindIndexOf(string? str, string? search)
+public static string ToHex(byte b)
+public static string ToHex(char c)
+public static string? InitCap(string? input)
+public static void Dump(IDictionary map)
+public static bool Is8Bit(string? str)
+public static string? CleanAmp(string? input)
+public static string? TrimLength(string? str, int length)
+public static int Size(string? str)
+public static string? TrimSize(string? str, int size)
+public static string? StripDiacritics(string? s) => s;
+public static void Assume(bool cond, string? errMsg)
+### FILE: Compiere\Util\DisplayType.cs
+public static class DisplayType
+public const int StringType = 10;
+public const int Integer = 11;
+public const int Amount = 12;
+public const int ID = 13;
+public const int Text = 14;
+public const int Date = 15;
+public const int DateTime = 16;
+public const int List = 17;
+public const int Table = 18;
+public const int TableDir = 19;
+public const int YesNo = 20;
+public const int Location = 21;
+public const int Number = 22;
+public const int Binary = 23;
+public const int Time = 24;
+public const int Account = 25;
+public const int RowID = 26;
+public const int Color = 27;
+public const int Button = 28;
+public const int Quantity = 29;
+public const int Search = 30;
+public const int Locator = 31;
+public const int Image = 32;
+public const int Assignment = 33;
+public const int Memo = 34;
+public const int PAttribute = 35;
+public const int TextLong = 36;
+public const int CostPrice = 37;
+public const int FilePath = 38;
+public const int FileName = 39;
+public const int FilePathOrName = 53670;
+public const int URL = 40;
+public const int PrinterName = 42;
+public const int Chart = 53370;
+public static bool IsID(int displayType)
+public static bool IsNumeric(int displayType)
+public static int GetDefaultPrecision(int displayType) => displayType switch
+public static bool IsText(int displayType)
+public static bool IsDate(int displayType) => displayType is Date or DateTime or Time;
+public static bool IsLookup(int displayType)
+public static bool IsLOB(int displayType) => displayType is Binary or TextLong;
+public static DecimalFormat GetNumberFormat(int displayType, Language? language, string? pattern)
+public static DecimalFormat GetNumberFormat(int displayType, Language? language)
+public static DecimalFormat GetNumberFormat(int displayType)
+public static SimpleDateFormat GetDateFormat() => GetDateFormat(Date, null);
+public static SimpleDateFormat GetDateFormat(Language? language) => GetDateFormat(Date, language);
+public static SimpleDateFormat GetDateFormat(int displayType) => GetDateFormat(displayType, null);
+public static SimpleDateFormat GetDateFormat(int displayType, Language? language)
+public static SimpleDateFormat GetDateFormat(int displayType, Language? language, string? pattern)
+public static SimpleDateFormat GetDateFormat_Jdbc() => new("yyyy-MM-dd");
+public static SimpleDateFormat GetTimestampFormat_Default() => new("yyyy-MM-dd HH:mm:ss");
+public static Type GetClass(int displayType, bool yesNoAsBoolean)
+public static string GetSQLDataType(int displayType, string columnName, int fieldLength, int referenceValueId)
+public static int GetDBDataLength(int displayType, string columnName, int fieldLength, int referenceValueId)
+public static bool IsSameType(Compiere.Model.MColumn column, DbType dataType, int dataLength)
+public static DbType GetDBDataType(int displayType, string columnName, int fieldLength, int referenceValueId)
+### FILE: Compiere\Util\Env.cs
+public static class Env
+public static readonly string NL = Environment.NewLine;
+public const string LANGUAGE = "#AD_Language";
+public const string AD_USER_ID = "#AD_User_ID";
+public const string AD_ORG_ID = "#AD_Org_ID";
+public const string AD_CLIENT_ID = "#AD_Client_ID";
+public static IDictionary<string, object?> GetCtx()
+public static void SetCtx(IDictionary<string, object?>? context) => Current.Value = context;
+public static void ResetCtx() => Current.Value = null;
+public static string GetContext(IDictionary<string, object?>? ctx, string? context)
+public static string GetContext(IDictionary<string, object?>? ctx, int windowNo, string? context, bool onlyWindow)
+public static string GetContext(IDictionary<string, object?>? ctx, int windowNo, string? context)
+public static string GetAD_Language(IDictionary<string, object?>? ctx)
+public static Language GetLanguage(IDictionary<string, object?>? ctx)
+public static bool IsSOTrx(IDictionary<string, object?>? ctx)
+public static bool IsBaseLanguage(string? adLanguage, string? tableName)
+public static bool IsBaseLanguage(Language language, string? tableName)
+public static bool IsBaseLanguage(IDictionary<string, object?>? ctx, string? tableName)
+public static int GetContextAsInt(IDictionary<string, object?>? ctx, string? context)
+public static int GetAD_Client_ID(IDictionary<string, object?>? ctx) => GetContextAsInt(ctx, AD_CLIENT_ID);
+public static int GetAD_Org_ID(IDictionary<string, object?>? ctx) => GetContextAsInt(ctx, AD_ORG_ID);
+public static int GetAD_User_ID(IDictionary<string, object?>? ctx) => GetContextAsInt(ctx, AD_USER_ID);
+public static int GetAD_Role_ID(IDictionary<string, object?> ctx) => GetContextAsInt(ctx, "#AD_Role_ID");
+public static int CreateWindowNo(object? owner)
+public static int GetWindowNo(object? owner)
+public static void ClearWinContext(object? owner)
+public static void SetContext(IDictionary<string, object?>? ctx, string? context, string? value)
+public static void SetContext(IDictionary<string, object?>? ctx, string? context, int value)
+public static void SetContext(IDictionary<string, object?>? ctx, int windowNo, string? context, string? value)
+public static void SetContext(IDictionary<string, object?>? ctx, int windowNo, string? context, int value)
+public static void SetContext(IDictionary<string, object?>? ctx, int windowNo, int tabNo, string? context,
+public static string GetHeader(IDictionary<string, object?> ctx, int windowNo)
+public static void ClearWinContext(IDictionary<string, object?> ctx, int windowNo)
+public static bool IsMultiLingualDocument(IDictionary<string, object?>? ctx)
+### FILE: Compiere\Util\CLogger.cs
+public class CLogger
+public string Name { get; }
+public static CLogger GetCLogger(string? className)
+public static CLogger GetCLogger(Type? clazz)
+public static CLogger Get() => defaultLogger ??= GetCLogger("org.compiere.default");
+public void Finest(string msg) => Log(LogLevel.Finest, msg);
+public void Finer(string msg) => Log(LogLevel.Finer, msg);
+public void Fine(string msg) => Log(LogLevel.Fine, msg);
+public void Config(string msg) => Log(LogLevel.Config, msg);
+public void Info(string msg) => Log(LogLevel.Info, msg);
+public void Warning(string msg) => Log(LogLevel.Warning, msg);
+public void Severe(string msg) => Log(LogLevel.Severe, msg);
+public void Log(LogLevel level, string msg) => Log(level, msg, null);
+public void Log(LogLevel level, string msg, Exception? exception)
+public bool SaveError(string adMessage, string message) => SaveError(adMessage, message, issueError: true);
+public bool SaveError(string adMessage, Exception exception) => SaveError(adMessage, exception, issueError: true);
+public bool SaveError(string adMessage, Exception exception, bool issueError)
+public bool SaveError(string adMessage, string message, bool issueError)
+public static ValueNamePair? RetrieveError() => Remove(LastError);
+public static string RetrieveErrorString(string defaultMsg)
+public static Exception? RetrieveException()
+public bool SaveWarning(string adMessage, string message)
+public static ValueNamePair? RetrieveWarning() => Remove(LastWarning);
+public bool SaveInfo(string adMessage, string message)
+public static ValueNamePair? RetrieveInfo() => Remove(LastInfo);
+public static void ResetLast()
+public static Exception GetRootCause(Exception exception)
+public override string ToString()
+### FILE: Compiere\Util\SqlStatement.cs
+public sealed class SqlStatement : IDisposable
+public SqlStatement(DbCommand command, TransactionConnection? ownedConnection)
+public DbCommand Command { get; }
+public int ExecuteUpdate() => Command.ExecuteNonQuery();
+public object? ExecuteScalar() => Command.ExecuteScalar();
+public DbDataReader ExecuteReader() => Command.ExecuteReader();
+public void Dispose()
+### FILE: Domains\Models\X_C_Order.cs
+public partial class X_C_Order : PO
+public const string Table_Name = "C_Order";
+public const int Table_ID = 259;
+public X_C_Order(IDictionary<string, object?> ctx, int id, string? trxName = null)
+public X_C_Order(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+protected override POInfo InitPO(IDictionary<string, object?> ctx)
+public const string COLUMNNAME_AD_Client_ID = "AD_Client_ID";
+public int AD_Client_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Client_ID));
+public const string COLUMNNAME_AD_Org_ID = "AD_Org_ID";
+public int AD_Org_ID
+public const string COLUMNNAME_AD_OrgTrx_ID = "AD_OrgTrx_ID";
+public int AD_OrgTrx_ID
+public const string COLUMNNAME_AD_User_ID = "AD_User_ID";
+public int AD_User_ID
+public const string COLUMNNAME_AmountRefunded = "AmountRefunded";
+public decimal? AmountRefunded
+public const string COLUMNNAME_AmountTendered = "AmountTendered";
+public decimal? AmountTendered
+public const string COLUMNNAME_Bill_BPartner_ID = "Bill_BPartner_ID";
+public int Bill_BPartner_ID
+public const string COLUMNNAME_Bill_Location_ID = "Bill_Location_ID";
+public int Bill_Location_ID
+public const string COLUMNNAME_Bill_User_ID = "Bill_User_ID";
+public int Bill_User_ID
+public const string COLUMNNAME_BOMDrop = "BOMDrop";
+public string? BOMDrop
+public const string COLUMNNAME_C_Activity_ID = "C_Activity_ID";
+public int C_Activity_ID
+public const string COLUMNNAME_C_BPartner_ID = "C_BPartner_ID";
+public int C_BPartner_ID
+public const string COLUMNNAME_C_BPartner_Location_ID = "C_BPartner_Location_ID";
+public int C_BPartner_Location_ID
+public const string COLUMNNAME_C_Campaign_ID = "C_Campaign_ID";
+public int C_Campaign_ID
+public const string COLUMNNAME_C_CashLine_ID = "C_CashLine_ID";
+public int C_CashLine_ID
+public const string COLUMNNAME_C_Charge_ID = "C_Charge_ID";
+public int C_Charge_ID
+public const string COLUMNNAME_C_ConversionType_ID = "C_ConversionType_ID";
+public int C_ConversionType_ID
+public const string COLUMNNAME_C_Currency_ID = "C_Currency_ID";
+public int C_Currency_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_Currency_ID));
+public const string COLUMNNAME_C_DocType_ID = "C_DocType_ID";
+public int C_DocType_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_DocType_ID));
+public const string COLUMNNAME_C_DocTypeTarget_ID = "C_DocTypeTarget_ID";
+public int C_DocTypeTarget_ID
+public const string COLUMNNAME_C_Opportunity_ID = "C_Opportunity_ID";
+public int C_Opportunity_ID
+public const string COLUMNNAME_C_Order_ID = "C_Order_ID";
+public int C_Order_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_Order_ID));
+public const string COLUMNNAME_C_OrderSource_ID = "C_OrderSource_ID";
+public int C_OrderSource_ID
+public const string COLUMNNAME_C_Payment_ID = "C_Payment_ID";
+public int C_Payment_ID
+public const string COLUMNNAME_C_PaymentTerm_ID = "C_PaymentTerm_ID";
+public int C_PaymentTerm_ID
+public const string COLUMNNAME_C_POS_ID = "C_POS_ID";
+public int C_POS_ID
+public const string COLUMNNAME_C_Project_ID = "C_Project_ID";
+public int C_Project_ID
+public const string COLUMNNAME_C_SalesRegion_ID = "C_SalesRegion_ID";
+public int C_SalesRegion_ID
+public const string COLUMNNAME_ChargeAmt = "ChargeAmt";
+public decimal? ChargeAmt
+public const string COLUMNNAME_CopyFrom = "CopyFrom";
+public string? CopyFrom
+public const string COLUMNNAME_Created = "Created";
+public DateTime? Created => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Created));
+public const string COLUMNNAME_CreatedBy = "CreatedBy";
+public int CreatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_CreatedBy));
+public const string COLUMNNAME_DateAcct = "DateAcct";
+public DateTime? DateAcct
+public const string COLUMNNAME_DateOrdered = "DateOrdered";
+public DateTime? DateOrdered
+public const string COLUMNNAME_DatePrinted = "DatePrinted";
+public DateTime? DatePrinted
+public const string COLUMNNAME_DatePromised = "DatePromised";
+public DateTime? DatePromised
+public const string COLUMNNAME_DeliveryRule = "DeliveryRule";
+public string? DeliveryRule
+public const string COLUMNNAME_DeliveryViaRule = "DeliveryViaRule";
+public string? DeliveryViaRule
+public const string COLUMNNAME_Description = "Description";
+public string? Description
+public const string COLUMNNAME_DocAction = "DocAction";
+public string? DocAction
+public const string COLUMNNAME_DocStatus = "DocStatus";
+public string? DocStatus
+public const string COLUMNNAME_DocumentNo = "DocumentNo";
+public string? DocumentNo => Get_ValueAsString(GetColumnIndex(COLUMNNAME_DocumentNo));
+public const string COLUMNNAME_DropShip_BPartner_ID = "DropShip_BPartner_ID";
+public int DropShip_BPartner_ID
+public const string COLUMNNAME_DropShip_Location_ID = "DropShip_Location_ID";
+public int DropShip_Location_ID
+public const string COLUMNNAME_DropShip_User_ID = "DropShip_User_ID";
+public int DropShip_User_ID
+public const string COLUMNNAME_FM_Account_ID = "FM_Account_ID";
+public int FM_Account_ID
+public const string COLUMNNAME_FM_Agreement_ID = "FM_Agreement_ID";
+public int FM_Agreement_ID
+public const string COLUMNNAME_FreightAmt = "FreightAmt";
+public decimal? FreightAmt
+public const string COLUMNNAME_FreightCostRule = "FreightCostRule";
+public string? FreightCostRule
+public const string COLUMNNAME_FreightRate = "FreightRate";
+public decimal? FreightRate
+public const string COLUMNNAME_GrandTotal = "GrandTotal";
+public decimal? GrandTotal => Get_ValueAsDecimal(GetColumnIndex(COLUMNNAME_GrandTotal));
+public const string COLUMNNAME_InvoiceRule = "InvoiceRule";
+public string? InvoiceRule
+public const string COLUMNNAME_IsActive = "IsActive";
+public string? IsActive
+public const string COLUMNNAME_IsApproved = "IsApproved";
+public string? IsApproved => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsApproved));
+public const string COLUMNNAME_IsCreditApproved = "IsCreditApproved";
+public string? IsCreditApproved => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsCreditApproved));
+public const string COLUMNNAME_IsDelivered = "IsDelivered";
+public string? IsDelivered => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsDelivered));
+public const string COLUMNNAME_IsDiscountPrinted = "IsDiscountPrinted";
+public string? IsDiscountPrinted
+public const string COLUMNNAME_IsDropShip = "IsDropShip";
+public string? IsDropShip
+public const string COLUMNNAME_IsInvoiced = "IsInvoiced";
+public string? IsInvoiced => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsInvoiced));
+public const string COLUMNNAME_IsPrinted = "IsPrinted";
+public string? IsPrinted => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsPrinted));
+public const string COLUMNNAME_IsSelected = "IsSelected";
+public string? IsSelected
+public const string COLUMNNAME_IsSelfService = "IsSelfService";
+public string? IsSelfService
+public const string COLUMNNAME_IsSOTrx = "IsSOTrx";
+public string? IsSOTrx
+public const string COLUMNNAME_IsTaxIncluded = "IsTaxIncluded";
+public string? IsTaxIncluded
+public const string COLUMNNAME_IsTransferred = "IsTransferred";
+public string? IsTransferred => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsTransferred));
+public const string COLUMNNAME_Link_Order_ID = "Link_Order_ID";
+public int Link_Order_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_Link_Order_ID));
+public const string COLUMNNAME_M_Freight_ID = "M_Freight_ID";
+public int M_Freight_ID
+public const string COLUMNNAME_M_FreightCategory_ID = "M_FreightCategory_ID";
+public int M_FreightCategory_ID
+public const string COLUMNNAME_M_PriceList_ID = "M_PriceList_ID";
+public int M_PriceList_ID
+public const string COLUMNNAME_M_RMAType_ID = "M_RMAType_ID";
+public int M_RMAType_ID
+public const string COLUMNNAME_M_Shipper_ID = "M_Shipper_ID";
+public int M_Shipper_ID
+public const string COLUMNNAME_M_Warehouse_ID = "M_Warehouse_ID";
+public int M_Warehouse_ID
+public const string COLUMNNAME_OrderType = "OrderType";
+public string? OrderType
+public const string COLUMNNAME_Pay_BPartner_ID = "Pay_BPartner_ID";
+public int Pay_BPartner_ID
+public const string COLUMNNAME_Pay_Location_ID = "Pay_Location_ID";
+public int Pay_Location_ID
+public const string COLUMNNAME_PaymentRule = "PaymentRule";
+public string? PaymentRule
+public const string COLUMNNAME_POReference = "POReference";
+public string? POReference
+public const string COLUMNNAME_Posted = "Posted";
+public string? Posted
+public const string COLUMNNAME_PriorityRule = "PriorityRule";
+public string? PriorityRule
+public const string COLUMNNAME_Processed = "Processed";
+public string? Processed => Get_ValueAsString(GetColumnIndex(COLUMNNAME_Processed));
+public const string COLUMNNAME_ProcessedOn = "ProcessedOn";
+public decimal? ProcessedOn
+public const string COLUMNNAME_Processing = "Processing";
+public string? Processing
+public const string COLUMNNAME_PromotionCode = "PromotionCode";
+public string? PromotionCode
+public const string COLUMNNAME_Ref_Order_ID = "Ref_Order_ID";
+public int Ref_Order_ID
+public const string COLUMNNAME_SalesRep_ID = "SalesRep_ID";
+public int SalesRep_ID
+public const string COLUMNNAME_SendEMail = "SendEMail";
+public string? SendEMail
+public const string COLUMNNAME_TotalLines = "TotalLines";
+public decimal? TotalLines => Get_ValueAsDecimal(GetColumnIndex(COLUMNNAME_TotalLines));
+public const string COLUMNNAME_Updated = "Updated";
+public DateTime? Updated => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Updated));
+public const string COLUMNNAME_UpdatedBy = "UpdatedBy";
+public int UpdatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_UpdatedBy));
+public const string COLUMNNAME_User1_ID = "User1_ID";
+public int User1_ID
+public const string COLUMNNAME_User2_ID = "User2_ID";
+public int User2_ID
+public const string COLUMNNAME_User3_ID = "User3_ID";
+public int User3_ID
+public const string COLUMNNAME_User4_ID = "User4_ID";
+public int User4_ID
+public const string COLUMNNAME_UUID = "UUID";
+public string? UUID
+public const string COLUMNNAME_Volume = "Volume";
+public decimal? Volume
+public const string COLUMNNAME_W_Basket_ID = "W_Basket_ID";
+public int W_Basket_ID
+public const string COLUMNNAME_Weight = "Weight";
+public decimal? Weight
+### FILE: Domains\Models\X_C_Invoice.cs
+public partial class X_C_Invoice : PO
+public const string Table_Name = "C_Invoice";
+public const int Table_ID = 318;
+public X_C_Invoice(IDictionary<string, object?> ctx, int id, string? trxName = null)
+public X_C_Invoice(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+protected override POInfo InitPO(IDictionary<string, object?> ctx)
+public const string COLUMNNAME_AD_Client_ID = "AD_Client_ID";
+public int AD_Client_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Client_ID));
+public const string COLUMNNAME_AD_Org_ID = "AD_Org_ID";
+public int AD_Org_ID
+public const string COLUMNNAME_AD_OrgTrx_ID = "AD_OrgTrx_ID";
+public int AD_OrgTrx_ID
+public const string COLUMNNAME_AD_User_ID = "AD_User_ID";
+public int AD_User_ID
+public const string COLUMNNAME_BOMDrop = "BOMDrop";
+public string? BOMDrop
+public const string COLUMNNAME_C_Activity_ID = "C_Activity_ID";
+public int C_Activity_ID
+public const string COLUMNNAME_C_BPartner_ID = "C_BPartner_ID";
+public int C_BPartner_ID
+public const string COLUMNNAME_C_BPartner_Location_ID = "C_BPartner_Location_ID";
+public int C_BPartner_Location_ID
+public const string COLUMNNAME_C_Campaign_ID = "C_Campaign_ID";
+public int C_Campaign_ID
+public const string COLUMNNAME_C_CashLine_ID = "C_CashLine_ID";
+public int C_CashLine_ID
+public const string COLUMNNAME_C_Charge_ID = "C_Charge_ID";
+public int C_Charge_ID
+public const string COLUMNNAME_C_ConversionType_ID = "C_ConversionType_ID";
+public int C_ConversionType_ID
+public const string COLUMNNAME_C_Currency_ID = "C_Currency_ID";
+public int C_Currency_ID
+public const string COLUMNNAME_C_DocType_ID = "C_DocType_ID";
+public int C_DocType_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_DocType_ID));
+public const string COLUMNNAME_C_DocTypeTarget_ID = "C_DocTypeTarget_ID";
+public int C_DocTypeTarget_ID
+public const string COLUMNNAME_C_DunningLevel_ID = "C_DunningLevel_ID";
+public int C_DunningLevel_ID
+public const string COLUMNNAME_C_Invoice_ID = "C_Invoice_ID";
+public int C_Invoice_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_Invoice_ID));
+public const string COLUMNNAME_C_Order_ID = "C_Order_ID";
+public int C_Order_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_Order_ID));
+public const string COLUMNNAME_C_Payment_ID = "C_Payment_ID";
+public int C_Payment_ID
+public const string COLUMNNAME_C_PaymentTerm_ID = "C_PaymentTerm_ID";
+public int C_PaymentTerm_ID
+public const string COLUMNNAME_C_POS_ID = "C_POS_ID";
+public int C_POS_ID
+public const string COLUMNNAME_C_Project_ID = "C_Project_ID";
+public int C_Project_ID
+public const string COLUMNNAME_C_SalesRegion_ID = "C_SalesRegion_ID";
+public int C_SalesRegion_ID
+public const string COLUMNNAME_ChargeAmt = "ChargeAmt";
+public decimal? ChargeAmt
+public const string COLUMNNAME_CopyFrom = "CopyFrom";
+public string? CopyFrom
+public const string COLUMNNAME_Created = "Created";
+public DateTime? Created => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Created));
+public const string COLUMNNAME_CreatedBy = "CreatedBy";
+public int CreatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_CreatedBy));
+public const string COLUMNNAME_CreateFrom = "CreateFrom";
+public string? CreateFrom
+public const string COLUMNNAME_DateAcct = "DateAcct";
+public DateTime? DateAcct
+public const string COLUMNNAME_DateInvoiced = "DateInvoiced";
+public DateTime? DateInvoiced
+public const string COLUMNNAME_DateOrdered = "DateOrdered";
+public DateTime? DateOrdered => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_DateOrdered));
+public const string COLUMNNAME_DatePrinted = "DatePrinted";
+public DateTime? DatePrinted
+public const string COLUMNNAME_Description = "Description";
+public string? Description
+public const string COLUMNNAME_DocAction = "DocAction";
+public string? DocAction
+public const string COLUMNNAME_DocStatus = "DocStatus";
+public string? DocStatus
+public const string COLUMNNAME_DocumentNo = "DocumentNo";
+public string? DocumentNo => Get_ValueAsString(GetColumnIndex(COLUMNNAME_DocumentNo));
+public const string COLUMNNAME_DunningGrace = "DunningGrace";
+public DateTime? DunningGrace
+public const string COLUMNNAME_FM_Account_ID = "FM_Account_ID";
+public int FM_Account_ID
+public const string COLUMNNAME_FM_Agreement_ID = "FM_Agreement_ID";
+public int FM_Agreement_ID
+public const string COLUMNNAME_GenerateTo = "GenerateTo";
+public string? GenerateTo
+public const string COLUMNNAME_GrandTotal = "GrandTotal";
+public decimal? GrandTotal => Get_ValueAsDecimal(GetColumnIndex(COLUMNNAME_GrandTotal));
+public const string COLUMNNAME_InvoiceCollectionType = "InvoiceCollectionType";
+public string? InvoiceCollectionType
+public const string COLUMNNAME_IsActive = "IsActive";
+public string? IsActive
+public const string COLUMNNAME_IsApproved = "IsApproved";
+public string? IsApproved => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsApproved));
+public const string COLUMNNAME_IsDiscountPrinted = "IsDiscountPrinted";
+public string? IsDiscountPrinted
+public const string COLUMNNAME_IsFixedAssetInvoice = "IsFixedAssetInvoice";
+public string? IsFixedAssetInvoice => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsFixedAssetInvoice));
+public const string COLUMNNAME_IsInDispute = "IsInDispute";
+public string? IsInDispute
+public const string COLUMNNAME_IsPaid = "IsPaid";
+public string? IsPaid
+public const string COLUMNNAME_IsPayScheduleValid = "IsPayScheduleValid";
+public string? IsPayScheduleValid => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsPayScheduleValid));
+public const string COLUMNNAME_IsPrinted = "IsPrinted";
+public string? IsPrinted => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsPrinted));
+public const string COLUMNNAME_IsSelfService = "IsSelfService";
+public string? IsSelfService
+public const string COLUMNNAME_IsSOTrx = "IsSOTrx";
+public string? IsSOTrx => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsSOTrx));
+public const string COLUMNNAME_IsTaxIncluded = "IsTaxIncluded";
+public string? IsTaxIncluded
+public const string COLUMNNAME_IsTransferred = "IsTransferred";
+public string? IsTransferred => Get_ValueAsString(GetColumnIndex(COLUMNNAME_IsTransferred));
+public const string COLUMNNAME_M_PriceList_ID = "M_PriceList_ID";
+public int M_PriceList_ID
+public const string COLUMNNAME_M_RMA_ID = "M_RMA_ID";
+public int M_RMA_ID
+public const string COLUMNNAME_PaymentRule = "PaymentRule";
+public string? PaymentRule
+public const string COLUMNNAME_POReference = "POReference";
+public string? POReference
+public const string COLUMNNAME_Posted = "Posted";
+public string? Posted
+public const string COLUMNNAME_Processed = "Processed";
+public string? Processed => Get_ValueAsString(GetColumnIndex(COLUMNNAME_Processed));
+public const string COLUMNNAME_ProcessedOn = "ProcessedOn";
+public decimal? ProcessedOn
+public const string COLUMNNAME_Processing = "Processing";
+public string? Processing
+public const string COLUMNNAME_Ref_Invoice_ID = "Ref_Invoice_ID";
+public int Ref_Invoice_ID
+public const string COLUMNNAME_Reversal_ID = "Reversal_ID";
+public int Reversal_ID
+public const string COLUMNNAME_SalesRep_ID = "SalesRep_ID";
+public int SalesRep_ID
+public const string COLUMNNAME_SendEMail = "SendEMail";
+public string? SendEMail
+public const string COLUMNNAME_TotalLines = "TotalLines";
+public decimal? TotalLines => Get_ValueAsDecimal(GetColumnIndex(COLUMNNAME_TotalLines));
+public const string COLUMNNAME_Updated = "Updated";
+public DateTime? Updated => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Updated));
+public const string COLUMNNAME_UpdatedBy = "UpdatedBy";
+public int UpdatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_UpdatedBy));
+public const string COLUMNNAME_User1_ID = "User1_ID";
+public int User1_ID
+public const string COLUMNNAME_User2_ID = "User2_ID";
+public int User2_ID
+public const string COLUMNNAME_User3_ID = "User3_ID";
+public int User3_ID
+public const string COLUMNNAME_User4_ID = "User4_ID";
+public int User4_ID
+public const string COLUMNNAME_UUID = "UUID";
+public string? UUID
+### FILE: Domains\Models\X_C_Bank.cs
+public partial class X_C_Bank : PO
+public const string Table_Name = "C_Bank";
+public const int Table_ID = 296;
+public X_C_Bank(IDictionary<string, object?> ctx, int id, string? trxName = null)
+public X_C_Bank(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+protected override POInfo InitPO(IDictionary<string, object?> ctx)
+public const string COLUMNNAME_AD_Client_ID = "AD_Client_ID";
+public int AD_Client_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Client_ID));
+public const string COLUMNNAME_AD_Org_ID = "AD_Org_ID";
+public int AD_Org_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Org_ID));
+public const string COLUMNNAME_BankType = "BankType";
+public string? BankType
+public const string COLUMNNAME_C_Bank_ID = "C_Bank_ID";
+public int C_Bank_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_Bank_ID));
+public const string COLUMNNAME_C_BPartner_ID = "C_BPartner_ID";
+public int C_BPartner_ID
+public const string COLUMNNAME_C_Location_ID = "C_Location_ID";
+public int C_Location_ID
+public const string COLUMNNAME_Created = "Created";
+public DateTime? Created => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Created));
+public const string COLUMNNAME_CreatedBy = "CreatedBy";
+public int CreatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_CreatedBy));
+public const string COLUMNNAME_Description = "Description";
+public string? Description
+public const string COLUMNNAME_IsActive = "IsActive";
+public string? IsActive
+public const string COLUMNNAME_IsOwnBank = "IsOwnBank";
+public string? IsOwnBank
+public const string COLUMNNAME_Name = "Name";
+public string? Name
+public const string COLUMNNAME_RoutingNo = "RoutingNo";
+public string? RoutingNo
+public const string COLUMNNAME_SwiftCode = "SwiftCode";
+public string? SwiftCode
+public const string COLUMNNAME_Updated = "Updated";
+public DateTime? Updated => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Updated));
+public const string COLUMNNAME_UpdatedBy = "UpdatedBy";
+public int UpdatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_UpdatedBy));
+public const string COLUMNNAME_UUID = "UUID";
+public string? UUID
+### FILE: Domains\Models\X_PP_Product_BOM.cs
+public partial class X_PP_Product_BOM : PO
+public const string Table_Name = "PP_Product_BOM";
+public const int Table_ID = 53018;
+public X_PP_Product_BOM(IDictionary<string, object?> ctx, int id, string? trxName = null)
+public X_PP_Product_BOM(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+protected override POInfo InitPO(IDictionary<string, object?> ctx)
+public const string COLUMNNAME_AD_Client_ID = "AD_Client_ID";
+public int AD_Client_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Client_ID));
+public const string COLUMNNAME_AD_Org_ID = "AD_Org_ID";
+public int AD_Org_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Org_ID));
+public const string COLUMNNAME_BOMType = "BOMType";
+public string? BOMType
+public const string COLUMNNAME_BOMUse = "BOMUse";
+public string? BOMUse
+public const string COLUMNNAME_C_UOM_ID = "C_UOM_ID";
+public int C_UOM_ID
+public const string COLUMNNAME_CopyFrom = "CopyFrom";
+public string? CopyFrom
+public const string COLUMNNAME_Created = "Created";
+public DateTime? Created => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Created));
+public const string COLUMNNAME_CreatedBy = "CreatedBy";
+public int CreatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_CreatedBy));
+public const string COLUMNNAME_Description = "Description";
+public string? Description
+public const string COLUMNNAME_DocumentNo = "DocumentNo";
+public string? DocumentNo
+public const string COLUMNNAME_Help = "Help";
+public string? Help
+public const string COLUMNNAME_IsActive = "IsActive";
+public string? IsActive
+public const string COLUMNNAME_IsDefault = "IsDefault";
+public string? IsDefault
+public const string COLUMNNAME_M_AttributeSetInstance_ID = "M_AttributeSetInstance_ID";
+public int M_AttributeSetInstance_ID
+public const string COLUMNNAME_M_ChangeNotice_ID = "M_ChangeNotice_ID";
+public int M_ChangeNotice_ID
+public const string COLUMNNAME_M_Product_ID = "M_Product_ID";
+public int M_Product_ID
+public const string COLUMNNAME_Name = "Name";
+public string? Name
+public const string COLUMNNAME_PP_Product_BOM_ID = "PP_Product_BOM_ID";
+public int PP_Product_BOM_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_PP_Product_BOM_ID));
+public const string COLUMNNAME_Processing = "Processing";
+public string? Processing
+public const string COLUMNNAME_Revision = "Revision";
+public string? Revision
+public const string COLUMNNAME_Updated = "Updated";
+public DateTime? Updated => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Updated));
+public const string COLUMNNAME_UpdatedBy = "UpdatedBy";
+public int UpdatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_UpdatedBy));
+public const string COLUMNNAME_UUID = "UUID";
+public string? UUID
+public const string COLUMNNAME_ValidFrom = "ValidFrom";
+public DateTime? ValidFrom
+public const string COLUMNNAME_ValidTo = "ValidTo";
+public DateTime? ValidTo
+public const string COLUMNNAME_Value = "Value";
+public string? Value
+### FILE: Domains\Models\X_PP_Product_BOMLine.cs
+public partial class X_PP_Product_BOMLine : PO
+public const string Table_Name = "PP_Product_BOMLine";
+public const int Table_ID = 53019;
+public X_PP_Product_BOMLine(IDictionary<string, object?> ctx, int id, string? trxName = null)
+public X_PP_Product_BOMLine(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+protected override POInfo InitPO(IDictionary<string, object?> ctx)
+public const string COLUMNNAME_AD_Client_ID = "AD_Client_ID";
+public int AD_Client_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Client_ID));
+public const string COLUMNNAME_AD_Org_ID = "AD_Org_ID";
+public int AD_Org_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Org_ID));
+public const string COLUMNNAME_Assay = "Assay";
+public decimal? Assay
+public const string COLUMNNAME_BackflushGroup = "BackflushGroup";
+public string? BackflushGroup
+public const string COLUMNNAME_C_UOM_ID = "C_UOM_ID";
+public int C_UOM_ID
+public const string COLUMNNAME_ComponentType = "ComponentType";
+public string? ComponentType
+public const string COLUMNNAME_CostAllocationPerc = "CostAllocationPerc";
+public decimal? CostAllocationPerc
+public const string COLUMNNAME_CostStandard = "CostStandard";
+public decimal? CostStandard => Get_ValueAsDecimal(GetColumnIndex(COLUMNNAME_CostStandard));
+public const string COLUMNNAME_CostStandardCumAmt = "CostStandardCumAmt";
+public decimal? CostStandardCumAmt => Get_ValueAsDecimal(GetColumnIndex(COLUMNNAME_CostStandardCumAmt));
+public const string COLUMNNAME_Created = "Created";
+public DateTime? Created => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Created));
+public const string COLUMNNAME_CreatedBy = "CreatedBy";
+public int CreatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_CreatedBy));
+public const string COLUMNNAME_Description = "Description";
+public string? Description
+public const string COLUMNNAME_Feature = "Feature";
+public string? Feature
+public const string COLUMNNAME_Forecast = "Forecast";
+public decimal? Forecast
+public const string COLUMNNAME_Help = "Help";
+public string? Help
+public const string COLUMNNAME_IsActive = "IsActive";
+public string? IsActive
+public const string COLUMNNAME_IsCritical = "IsCritical";
+public string? IsCritical
+public const string COLUMNNAME_IsQtyPercentage = "IsQtyPercentage";
+public string? IsQtyPercentage
+public const string COLUMNNAME_IssueMethod = "IssueMethod";
+public string? IssueMethod
+public const string COLUMNNAME_LeadTimeOffset = "LeadTimeOffset";
+public int LeadTimeOffset
+public const string COLUMNNAME_Line = "Line";
+public int Line
+public const string COLUMNNAME_M_AttributeSetInstance_ID = "M_AttributeSetInstance_ID";
+public int M_AttributeSetInstance_ID
+public const string COLUMNNAME_M_ChangeNotice_ID = "M_ChangeNotice_ID";
+public int M_ChangeNotice_ID
+public const string COLUMNNAME_M_PartType_ID = "M_PartType_ID";
+public int M_PartType_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_M_PartType_ID));
+public const string COLUMNNAME_M_Product_ID = "M_Product_ID";
+public int M_Product_ID
+public const string COLUMNNAME_PP_Product_BOM_ID = "PP_Product_BOM_ID";
+public int PP_Product_BOM_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_PP_Product_BOM_ID));
+public const string COLUMNNAME_PP_Product_BOMLine_ID = "PP_Product_BOMLine_ID";
+public int PP_Product_BOMLine_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_PP_Product_BOMLine_ID));
+public const string COLUMNNAME_QtyBatch = "QtyBatch";
+public decimal? QtyBatch
+public const string COLUMNNAME_QtyBOM = "QtyBOM";
+public decimal? QtyBOM
+public const string COLUMNNAME_Scrap = "Scrap";
+public decimal? Scrap
+public const string COLUMNNAME_Updated = "Updated";
+public DateTime? Updated => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Updated));
+public const string COLUMNNAME_UpdatedBy = "UpdatedBy";
+public int UpdatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_UpdatedBy));
+public const string COLUMNNAME_UUID = "UUID";
+public string? UUID
+public const string COLUMNNAME_ValidFrom = "ValidFrom";
+public DateTime? ValidFrom
+public const string COLUMNNAME_ValidTo = "ValidTo";
+public DateTime? ValidTo
+### FILE: Domains\Models\X_I_BankStatement.cs
+public partial class X_I_BankStatement : PO
+public const string Table_Name = "I_BankStatement";
+public const int Table_ID = 600;
+public X_I_BankStatement(IDictionary<string, object?> ctx, int id, string? trxName = null)
+public X_I_BankStatement(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+protected override POInfo InitPO(IDictionary<string, object?> ctx)
+public const string COLUMNNAME_AD_Client_ID = "AD_Client_ID";
+public int AD_Client_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Client_ID));
+public const string COLUMNNAME_AD_Org_ID = "AD_Org_ID";
+public int AD_Org_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Org_ID));
+public const string COLUMNNAME_BankAccountNo = "BankAccountNo";
+public string? BankAccountNo
+public const string COLUMNNAME_BPartnerValue = "BPartnerValue";
+public string? BPartnerValue
+public const string COLUMNNAME_C_BankAccount_ID = "C_BankAccount_ID";
+public int C_BankAccount_ID
+public const string COLUMNNAME_C_BankStatement_ID = "C_BankStatement_ID";
+public int C_BankStatement_ID
+public const string COLUMNNAME_C_BankStatementLine_ID = "C_BankStatementLine_ID";
+public int C_BankStatementLine_ID
+public const string COLUMNNAME_C_BPartner_ID = "C_BPartner_ID";
+public int C_BPartner_ID
+public const string COLUMNNAME_C_Charge_ID = "C_Charge_ID";
+public int C_Charge_ID
+public const string COLUMNNAME_C_Currency_ID = "C_Currency_ID";
+public int C_Currency_ID
+public const string COLUMNNAME_C_Invoice_ID = "C_Invoice_ID";
+public int C_Invoice_ID
+public const string COLUMNNAME_C_Payment_ID = "C_Payment_ID";
+public int C_Payment_ID
+public const string COLUMNNAME_ChargeAmt = "ChargeAmt";
+public decimal? ChargeAmt
+public const string COLUMNNAME_ChargeName = "ChargeName";
+public string? ChargeName
+public const string COLUMNNAME_Created = "Created";
+public DateTime? Created => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Created));
+public const string COLUMNNAME_CreatedBy = "CreatedBy";
+public int CreatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_CreatedBy));
+public const string COLUMNNAME_CreatePayment = "CreatePayment";
+public string? CreatePayment
+public const string COLUMNNAME_DateAcct = "DateAcct";
+public DateTime? DateAcct
+public const string COLUMNNAME_Description = "Description";
+public string? Description
+public const string COLUMNNAME_EftAmt = "EftAmt";
+public decimal? EftAmt
+public const string COLUMNNAME_EftCheckNo = "EftCheckNo";
+public string? EftCheckNo
+public const string COLUMNNAME_EftCurrency = "EftCurrency";
+public string? EftCurrency
+public const string COLUMNNAME_EftMemo = "EftMemo";
+public string? EftMemo
+public const string COLUMNNAME_EftPayee = "EftPayee";
+public string? EftPayee
+public const string COLUMNNAME_EftPayeeAccount = "EftPayeeAccount";
+public string? EftPayeeAccount
+public const string COLUMNNAME_EftReference = "EftReference";
+public string? EftReference
+public const string COLUMNNAME_EftStatementDate = "EftStatementDate";
+public DateTime? EftStatementDate
+public const string COLUMNNAME_EftStatementLineDate = "EftStatementLineDate";
+public DateTime? EftStatementLineDate
+public const string COLUMNNAME_EftStatementReference = "EftStatementReference";
+public string? EftStatementReference
+public const string COLUMNNAME_EftTrxID = "EftTrxID";
+public string? EftTrxID
+public const string COLUMNNAME_EftTrxType = "EftTrxType";
+public string? EftTrxType
+public const string COLUMNNAME_EftValutaDate = "EftValutaDate";
+public DateTime? EftValutaDate
+public const string COLUMNNAME_I_BankStatement_ID = "I_BankStatement_ID";
+public int I_BankStatement_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_I_BankStatement_ID));
+public const string COLUMNNAME_I_ErrorMsg = "I_ErrorMsg";
+public string? I_ErrorMsg
+public const string COLUMNNAME_I_IsImported = "I_IsImported";
+public string? I_IsImported
+public const string COLUMNNAME_InterestAmt = "InterestAmt";
+public decimal? InterestAmt
+public const string COLUMNNAME_InvoiceDocumentNo = "InvoiceDocumentNo";
+public string? InvoiceDocumentNo
+public const string COLUMNNAME_IsActive = "IsActive";
+public string? IsActive
+public const string COLUMNNAME_ISO_Code = "ISO_Code";
+public string? ISO_Code
+public const string COLUMNNAME_IsReversal = "IsReversal";
+public string? IsReversal
+public const string COLUMNNAME_Line = "Line";
+public int Line
+public const string COLUMNNAME_LineDescription = "LineDescription";
+public string? LineDescription
+public const string COLUMNNAME_MatchStatement = "MatchStatement";
+public string? MatchStatement
+public const string COLUMNNAME_Memo = "Memo";
+public string? Memo
+public const string COLUMNNAME_Name = "Name";
+public string? Name
+public const string COLUMNNAME_PaymentDocumentNo = "PaymentDocumentNo";
+public string? PaymentDocumentNo
+public const string COLUMNNAME_Processed = "Processed";
+public string? Processed
+public const string COLUMNNAME_Processing = "Processing";
+public string? Processing
+public const string COLUMNNAME_ReferenceNo = "ReferenceNo";
+public string? ReferenceNo
+public const string COLUMNNAME_RoutingNo = "RoutingNo";
+public string? RoutingNo
+public const string COLUMNNAME_StatementDate = "StatementDate";
+public DateTime? StatementDate
+public const string COLUMNNAME_StatementLineDate = "StatementLineDate";
+public DateTime? StatementLineDate
+public const string COLUMNNAME_StmtAmt = "StmtAmt";
+public decimal? StmtAmt
+public const string COLUMNNAME_TrxAmt = "TrxAmt";
+public decimal? TrxAmt
+public const string COLUMNNAME_TrxType = "TrxType";
+public string? TrxType
+public const string COLUMNNAME_Updated = "Updated";
+public DateTime? Updated => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Updated));
+public const string COLUMNNAME_UpdatedBy = "UpdatedBy";
+public int UpdatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_UpdatedBy));
+public const string COLUMNNAME_UUID = "UUID";
+public string? UUID
+public const string COLUMNNAME_ValutaDate = "ValutaDate";
+public DateTime? ValutaDate
+### FILE: Domains\Models\X_C_BankStatementLine.cs
+public partial class X_C_BankStatementLine : PO
+public const string Table_Name = "C_BankStatementLine";
+public const int Table_ID = 393;
+public X_C_BankStatementLine(IDictionary<string, object?> ctx, int id, string? trxName = null)
+public X_C_BankStatementLine(IDictionary<string, object?> ctx, DbDataReader reader, string? trxName = null)
+protected override POInfo InitPO(IDictionary<string, object?> ctx)
+public const string COLUMNNAME_AD_Client_ID = "AD_Client_ID";
+public int AD_Client_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Client_ID));
+public const string COLUMNNAME_AD_Org_ID = "AD_Org_ID";
+public int AD_Org_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_AD_Org_ID));
+public const string COLUMNNAME_C_BankStatement_ID = "C_BankStatement_ID";
+public int C_BankStatement_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_BankStatement_ID));
+public const string COLUMNNAME_C_BankStatementLine_ID = "C_BankStatementLine_ID";
+public int C_BankStatementLine_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_C_BankStatementLine_ID));
+public const string COLUMNNAME_C_BPartner_ID = "C_BPartner_ID";
+public int C_BPartner_ID
+public const string COLUMNNAME_C_Charge_ID = "C_Charge_ID";
+public int C_Charge_ID
+public const string COLUMNNAME_C_Currency_ID = "C_Currency_ID";
+public int C_Currency_ID
+public const string COLUMNNAME_C_Invoice_ID = "C_Invoice_ID";
+public int C_Invoice_ID
+public const string COLUMNNAME_C_Payment_ID = "C_Payment_ID";
+public int C_Payment_ID
+public const string COLUMNNAME_ChargeAmt = "ChargeAmt";
+public decimal? ChargeAmt
+public const string COLUMNNAME_Created = "Created";
+public DateTime? Created => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Created));
+public const string COLUMNNAME_CreatedBy = "CreatedBy";
+public int CreatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_CreatedBy));
+public const string COLUMNNAME_CreatePayment = "CreatePayment";
+public string? CreatePayment
+public const string COLUMNNAME_DateAcct = "DateAcct";
+public DateTime? DateAcct
+public const string COLUMNNAME_Description = "Description";
+public string? Description
+public const string COLUMNNAME_EftAmt = "EftAmt";
+public decimal? EftAmt
+public const string COLUMNNAME_EftCheckNo = "EftCheckNo";
+public string? EftCheckNo
+public const string COLUMNNAME_EftCurrency = "EftCurrency";
+public string? EftCurrency
+public const string COLUMNNAME_EftMemo = "EftMemo";
+public string? EftMemo
+public const string COLUMNNAME_EftPayee = "EftPayee";
+public string? EftPayee
+public const string COLUMNNAME_EftPayeeAccount = "EftPayeeAccount";
+public string? EftPayeeAccount
+public const string COLUMNNAME_EftReference = "EftReference";
+public string? EftReference
+public const string COLUMNNAME_EftStatementLineDate = "EftStatementLineDate";
+public DateTime? EftStatementLineDate
+public const string COLUMNNAME_EftTrxID = "EftTrxID";
+public string? EftTrxID
+public const string COLUMNNAME_EftTrxType = "EftTrxType";
+public string? EftTrxType
+public const string COLUMNNAME_EftValutaDate = "EftValutaDate";
+public DateTime? EftValutaDate
+public const string COLUMNNAME_InterestAmt = "InterestAmt";
+public decimal? InterestAmt
+public const string COLUMNNAME_IsActive = "IsActive";
+public string? IsActive
+public const string COLUMNNAME_IsManual = "IsManual";
+public string? IsManual
+public const string COLUMNNAME_IsReversal = "IsReversal";
+public string? IsReversal
+public const string COLUMNNAME_Line = "Line";
+public int Line
+public const string COLUMNNAME_MatchStatement = "MatchStatement";
+public string? MatchStatement
+public const string COLUMNNAME_Memo = "Memo";
+public string? Memo
+public const string COLUMNNAME_Processed = "Processed";
+public string? Processed
+public const string COLUMNNAME_ReferenceNo = "ReferenceNo";
+public string? ReferenceNo
+public const string COLUMNNAME_StatementLineDate = "StatementLineDate";
+public DateTime? StatementLineDate
+public const string COLUMNNAME_StmtAmt = "StmtAmt";
+public decimal? StmtAmt
+public const string COLUMNNAME_TrxAmt = "TrxAmt";
+public decimal? TrxAmt
+public const string COLUMNNAME_Updated = "Updated";
+public DateTime? Updated => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_Updated));
+public const string COLUMNNAME_UpdatedBy = "UpdatedBy";
+public int UpdatedBy => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_UpdatedBy));
+public const string COLUMNNAME_UUID = "UUID";
+public string? UUID
+public const string COLUMNNAME_ValutaDate = "ValutaDate";
+public DateTime? ValutaDate
+

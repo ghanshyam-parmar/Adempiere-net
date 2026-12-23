@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+
+# local runtime output / credentials (not for version control)
+log/
+*.log
+Adempiere.properties
+win-report*.prn
+queue-probe-attachment.txt
+.vs/
+*.pfx
+log-menuopen.txt

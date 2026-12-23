@@ -1,0 +1,104 @@
+namespace Compiere.Plaf;
+
+/// <summary>
+/// Look-and-feel resource bundle (French). Port of <c>org.compiere.plaf.PlafRes_fr</c>.
+/// </summary>
+/// <remarks>
+/// Translation bundle for the look-and-feel texts: it carries only the translated <c>Contents</c> matrix. Java supplies
+/// that matrix through <c>ListResourceBundle.getContents()</c>; the port substitutes the
+/// <see cref="PlafRes.GetContents()"/> override, so the base constructor and <c>GetString(key)</c> resolve within this
+/// language.
+/// </remarks>
+public static class PlafRes_fr
+{
+    /// <summary>Translation content (Java <c>contents</c>).</summary>
+    public static readonly object?[][] Contents =
+    [
+        ["BackColType", "Type de Couleur de Fond"],
+        ["BackColType_Flat", "Flat"],
+        ["BackColType_Gradient", "Gradient"],
+        ["BackColType_Lines", "Lignes"],
+        ["BackColType_Texture", "Texture"],
+        ["LookAndFeelEditor", "Look & Feel Editor"],
+        ["LookAndFeel", "Look & Feel"],
+        ["Theme", "Thème"],
+        ["EditAdempiereTheme", "Editer Thème Adempiere"],
+        ["SetDefault", "Couleur de Fond par Défaut"],
+        ["SetDefaultColor", "Couleur de Fond"],
+        ["ColorBlind", "Couleur Deficiency"],
+        ["Example", "Exemple"],
+        ["Reset", "Remettre"],
+        ["OK", "OK"],
+        ["Cancel", "Annuler"],
+        ["AdempiereThemeEditor", "Editeur de Thème Adempiere"],
+        ["MetalColors", "Couleurs Métal"],
+        ["AdempiereColors", "Couleurs Adempiere"],
+        ["AdempiereFonts", "Polices Adempiere"],
+        ["Primary1Info", "Label Text"],
+        ["Primary1", "Primary 1"],
+        ["Primary2Info", "Focus Line, Selected CheckBox"],
+        ["Primary2", "Primary 2"],
+        ["Primary3Info", "Table Selected Row, Selected Text, ToolTip Background"],
+        ["Primary3", "Primary 3"],
+        ["Secondary1Info", "Border Lines"],
+        ["Secondary1", "Secondary 1"],
+        ["Secondary2Info", "Inactive Tabs, Pressed Fields, Inactive Border + Text"],
+        ["Secondary2", "Secondary 2"],
+        ["Secondary3Info", "Background"],
+        ["Secondary3", "Secondary 3"],
+        ["ControlFontInfo", "Control Font"],
+        ["ControlFont", "Label Font"],
+        ["SystemFontInfo", "Tool Tip, Tree nodes"],
+        ["SystemFont", "System Font"],
+        ["UserFontInfo", "User Entered Data"],
+        ["UserFont", "Field Font"],
+        ["SmallFont", "Small Font"],
+        ["WindowTitleFont", "Title Font"],
+        ["MenuFont", "Menu Font"],
+        ["MandatoryInfo", "Mandatory Field Background"],
+        ["Mandatory", "Mandatory"],
+        ["ErrorInfo", "Error Field Background"],
+        ["Error", "Error"],
+        ["InfoInfo", "Info Field Background"],
+        ["Info", "Info"],
+        ["WhiteInfo", "Lines"],
+        ["White", "White"],
+        ["BlackInfo", "Lines, Text"],
+        ["Black", "Black"],
+        ["InactiveInfo", "Inactive Field Background"],
+        ["Inactive", "Inactive"],
+        ["TextOKInfo", "OK Text Foreground"],
+        ["TextOK", "Text - OK"],
+        ["TextIssueInfo", "Error Text Foreground"],
+        ["TextIssue", "Text - Error"],
+        ["FontChooser", "Font Chooser"],
+        ["Fonts", "Fonts"],
+        ["Plain", "Plain"],
+        ["Italic", "Italic"],
+        ["Bold", "Bold"],
+        ["BoldItalic", "Bold & Italic"],
+        ["Name", "Name"],
+        ["Size", "Size"],
+        ["Style", "Style"],
+        ["TestString", "This is just a Test! The quick brown Fox is doing something. 12,3456.78 LetterLOne = l1 LetterOZero = O0"],
+        ["FontString", "Font"],
+        ["AdempiereColorEditor", "Adempiere Couleur Editor"],
+        ["AdempiereType", "Couleur Type"],
+        ["GradientUpperColor", "Gradient Upper Couleur"],
+        ["GradientLowerColor", "Gradient Lower Couleur"],
+        ["GradientStart", "Gradient Start"],
+        ["GradientDistance", "Gradient Distance"],
+        ["TextureURL", "Texture URL"],
+        ["TextureAlpha", "Texture Alpha"],
+        ["TextureTaintColor", "Texture Taint Couleur"],
+        ["LineColor", "Line Couleur"],
+        ["LineBackColor", "Background Couleur"],
+        ["LineWidth", "Line Width"],
+        ["LineDistance", "Line Distance"],
+        ["FlatColor", "Flat Couleur"],
+    ];
+
+    /// <summary>Returns the translation content (Java <c>getContents()</c>).</summary>
+    /// <returns>the key/value matrix.</returns>
+    public static object?[][] GetContents() => Contents;
+}

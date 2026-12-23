@@ -1,0 +1,238 @@
+APanel '' bounds={X=0,Y=0,Width=1904,Height=961} pref={Width=0, Height=200} dock=Fill vis=True autoSize=False
+  VTabbedPane '' bounds={X=0,Y=100,Width=1904,Height=761} pref={Width=201, Height=-100} dock=Fill vis=True autoSize=False
+    TabPage '<html>Business<br>Partner</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=True autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=True autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=True autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=True autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=True autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=True autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=106} dock=Fill vis=True autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1804,Height=106} pref={Width=206, Height=106} dock=Top vis=True autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1798,Height=100} pref={Width=200, Height=591} dock=Fill vis=True autoSize=False
+                      TabPage 'Business Partner' bounds={X=4,Y=24,Width=1790,Height=72} pref={Width=0, Height=0} dock=None vis=True autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1790,Height=72} pref={Width=4, Height=563} dock=Fill vis=True autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1769,Height=559} pref={Width=0, Height=559} dock=Top vis=True autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1769,Height=559} pref={Width=708, Height=559} dock=Top vis=True autoSize=True
+                      TabPage 'Logo' bounds={X=4,Y=64,Width=-7,Height=32} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=-7,Height=32} pref={Width=24, Height=10} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=12,Y=10,Width=-31,Height=22} pref={Width=0, Height=37} dock=Fill vis=False autoSize=False
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=-31,Height=37} pref={Width=458, Height=37} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=200,Height=631} pref={Width=200, Height=631} dock=Fill vis=False autoSize=False
+                TableColumnControlButton '' bounds={X=124,Y=1,Width=75,Height=23} pref={Width=75, Height=23} dock=None vis=False autoSize=False
+                VTable '' bounds={X=0,Y=0,Width=200,Height=631} pref={Width=1275, Height=466} dock=Fill vis=False autoSize=False
+                  HScrollBar '' bounds={X=0,Y=133,Width=80,Height=17} pref={Width=80, Height=17} dock=None vis=False autoSize=False
+                  VScrollBar '' bounds={X=223,Y=0,Width=17,Height=80} pref={Width=17, Height=80} dock=None vis=False autoSize=False
+    TabPage '<html>Customer<br>&nbsp;</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=475} dock=Fill vis=False autoSize=False
+                      TabPage 'Customer' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=447} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=443} pref={Width=0, Height=443} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=443} pref={Width=708, Height=443} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Vendor<br>&nbsp;</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=272} dock=Fill vis=False autoSize=False
+                      TabPage 'Vendor' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=244} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=240} pref={Width=0, Height=240} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=240} pref={Width=708, Height=240} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Employee<br>&nbsp;</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=156} dock=Fill vis=False autoSize=False
+                      TabPage 'Employee' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=128} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=124} pref={Width=0, Height=124} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=124} pref={Width=708, Height=124} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Bank<br>Account</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=330} dock=Fill vis=False autoSize=False
+                      TabPage 'Bank Account' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=302} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=298} pref={Width=0, Height=298} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=298} pref={Width=708, Height=298} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Location<br>&nbsp;</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=330} dock=Fill vis=False autoSize=False
+                      TabPage 'Location' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=302} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=298} pref={Width=0, Height=298} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=298} pref={Width=708, Height=298} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Contact<br>(User)</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=243} dock=Fill vis=False autoSize=False
+                      TabPage 'Contact (User)' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=215} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=211} pref={Width=0, Height=211} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=211} pref={Width=708, Height=211} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Social<br>Media</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=185} dock=Fill vis=False autoSize=False
+                      TabPage 'Social Media' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=157} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=153} pref={Width=0, Height=153} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=153} pref={Width=708, Height=153} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html><i>BP<br>Access</i></html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=127} dock=Fill vis=False autoSize=False
+                      TabPage 'BP Access' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=99} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=95} pref={Width=0, Height=95} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=95} pref={Width=708, Height=95} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Interest<br>Area</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=156} dock=Fill vis=False autoSize=False
+                      TabPage 'Interest Area' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=128} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=124} pref={Width=0, Height=124} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=124} pref={Width=708, Height=124} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Price<br>&nbsp;</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=272} dock=Fill vis=False autoSize=False
+                      TabPage 'Price' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=244} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=240} pref={Width=0, Height=240} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=240} pref={Width=708, Height=240} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+    TabPage '<html>Memo<br>&nbsp;</html>' bounds={X=96,Y=4,Width=1804,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+      GridController '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+        SplitContainer '' bounds={X=0,Y=0,Width=1804,Height=753} pref={Width=1804, Height=753} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=250,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+          SplitterPanel '' bounds={X=254,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+            CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+              CScrollPane '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+                CPanel '' bounds={X=0,Y=0,Width=1550,Height=753} pref={Width=0, Height=106} dock=Fill vis=False autoSize=False
+                  TableLayoutPanel '' bounds={X=0,Y=0,Width=1550,Height=106} pref={Width=206, Height=106} dock=Top vis=False autoSize=True
+                    VPanel '' bounds={X=3,Y=3,Width=1544,Height=100} pref={Width=200, Height=156} dock=Fill vis=False autoSize=False
+                      TabPage 'Memo' bounds={X=4,Y=24,Width=1536,Height=72} pref={Width=0, Height=0} dock=None vis=False autoSize=False
+                        CPanel '' bounds={X=0,Y=0,Width=1536,Height=72} pref={Width=4, Height=128} dock=Fill vis=False autoSize=False
+                          CPanel '' bounds={X=1,Y=1,Width=1532,Height=124} pref={Width=0, Height=124} dock=Top vis=False autoSize=True
+                            TableLayoutPanel '' bounds={X=0,Y=0,Width=1532,Height=124} pref={Width=708, Height=124} dock=Top vis=False autoSize=True
+              CScrollPane '' bounds={X=0,Y=0,Width=0,Height=100} pref={Width=0, Height=0} dock=Fill vis=False autoSize=False
+  StatusBar '' bounds={X=0,Y=861,Width=1904,Height=100} pref={Width=100, Height=0} dock=Bottom vis=True autoSize=False
+    CLabel ' Navigate or Update record' bounds={X=0,Y=0,Width=1804,Height=100} pref={Width=157, Height=25} dock=Fill vis=True autoSize=False
+    CLabel ' [  1/17 ] ' bounds={X=1804,Y=0,Width=100,Height=100} pref={Width=54, Height=25} dock=Right vis=True autoSize=False
+    CLabel 'info' bounds={X=0,Y=0,Width=200,Height=23} pref={Width=34, Height=26} dock=Top vis=False autoSize=False
+  CPanel '' bounds={X=0,Y=0,Width=1904,Height=100} pref={Width=1265, Height=28} dock=Top vis=True autoSize=False
+    ToolStrip '' bounds={X=0,Y=0,Width=1904,Height=100} pref={Width=1265, Height=28} dock=Fill vis=True autoSize=True
+      CButton 'Undo changes' bounds={X=0,Y=36,Width=28,Height=28} pref={Width=93, Height=28} dock=None vis=True autoSize=False
+      CButton 'Help' bounds={X=34,Y=36,Width=28,Height=28} pref={Width=40, Height=28} dock=None vis=True autoSize=False
+      CButton 'New Record' bounds={X=62,Y=36,Width=28,Height=28} pref={Width=81, Height=28} dock=None vis=True autoSize=False
+      CButton 'Copy Record' bounds={X=90,Y=36,Width=28,Height=28} pref={Width=84, Height=28} dock=None vis=True autoSize=False
+      CButton 'Delete record' bounds={X=118,Y=36,Width=28,Height=28} pref={Width=88, Height=28} dock=None vis=True autoSize=False
+      CButton 'Delete Selected Items' bounds={X=146,Y=36,Width=28,Height=28} pref={Width=132, Height=28} dock=None vis=True autoSize=False
+      CButton 'Save changes' bounds={X=174,Y=36,Width=28,Height=28} pref={Width=88, Height=28} dock=None vis=True autoSize=False
+      CButton 'ReQuery' bounds={X=208,Y=36,Width=28,Height=28} pref={Width=61, Height=28} dock=None vis=True autoSize=False
+      CToggleButton '' bounds={X=236,Y=38,Width=104,Height=24} pref={Width=6, Height=6} dock=None vis=True autoSize=False
+      CToggleButton '' bounds={X=340,Y=38,Width=104,Height=24} pref={Width=6, Height=6} dock=None vis=True autoSize=False
+      CToggleButton '' bounds={X=444,Y=38,Width=104,Height=24} pref={Width=6, Height=6} dock=None vis=True autoSize=False
+      CToggleButton '' bounds={X=548,Y=38,Width=104,Height=24} pref={Width=6, Height=6} dock=None vis=True autoSize=False
+      CToggleButton '' bounds={X=658,Y=38,Width=104,Height=24} pref={Width=6, Height=6} dock=None vis=True autoSize=False
+      CButton 'Menu' bounds={X=762,Y=36,Width=28,Height=28} pref={Width=46, Height=28} dock=None vis=True autoSize=False
+      CButton 'Parent Record' bounds={X=790,Y=36,Width=28,Height=28} pref={Width=91, Height=28} dock=None vis=True autoSize=False
+      CButton 'Detail record' bounds={X=818,Y=36,Width=28,Height=28} pref={Width=85, Height=28} dock=None vis=True autoSize=False
+      CButton 'First record' bounds={X=852,Y=36,Width=28,Height=28} pref={Width=76, Height=28} dock=None vis=True autoSize=False
+      CButton 'Previous record' bounds={X=880,Y=36,Width=28,Height=28} pref={Width=99, Height=28} dock=None vis=True autoSize=False
+      CButton 'Next record' bounds={X=908,Y=36,Width=28,Height=28} pref={Width=79, Height=28} dock=None vis=True autoSize=False
+      CButton 'Last record' bounds={X=936,Y=36,Width=28,Height=28} pref={Width=75, Height=28} dock=None vis=True autoSize=False
+      CButton 'Report' bounds={X=970,Y=36,Width=28,Height=28} pref={Width=51, Height=28} dock=None vis=True autoSize=False
+      CButton 'Archived Documents/Reports' bounds={X=998,Y=36,Width=28,Height=28} pref={Width=175, Height=28} dock=None vis=True autoSize=False
+      CButton 'Print preview' bounds={X=1026,Y=36,Width=28,Height=28} pref={Width=86, Height=28} dock=None vis=True autoSize=False
+      CButton 'Print' bounds={X=1054,Y=36,Width=28,Height=28} pref={Width=40, Height=28} dock=None vis=True autoSize=False
+      CButton 'Zoom Across (where used)' bounds={X=1088,Y=36,Width=28,Height=28} pref={Width=159, Height=28} dock=None vis=True autoSize=False
+      CButton 'Active Workflows' bounds={X=1116,Y=36,Width=28,Height=28} pref={Width=109, Height=28} dock=None vis=True autoSize=False
+      CButton 'Check Requests' bounds={X=1144,Y=36,Width=28,Height=28} pref={Width=100, Height=28} dock=None vis=True autoSize=False
+      CButton 'Process' bounds={X=1172,Y=36,Width=28,Height=28} pref={Width=56, Height=28} dock=None vis=True autoSize=False
+      CButton 'Product Info' bounds={X=1200,Y=36,Width=28,Height=28} pref={Width=82, Height=28} dock=None vis=True autoSize=False
+      CButton 'eXit Window' bounds={X=1234,Y=36,Width=28,Height=28} pref={Width=84, Height=28} dock=None vis=True autoSize=False

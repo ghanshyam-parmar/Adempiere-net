@@ -1,0 +1,97 @@
+window 'Adempiere Server Setup' 935x956
+Window 'Adempiere Server Setup' @1452,578 935x956
+  Pane '' @1463,659 913x864
+    Text ' ' @1463,1494 913x29
+    Pane ' ' @1463,659 913x830
+      Text '.NET' @1493,669 47x25
+      Pane '' @1478,709 887x2
+      Text '.NET Root' @1602,731 90x25
+      Edit '.NET Root' @1699,726 172x31
+      CheckBox '' @1881,730 22x21
+      Button '...' @1905,721 75x45
+      Text 'Adempiere' @1493,771 99x25
+      Pane '' @1478,801 887x2
+      Text 'Adempiere Home' @1539,823 153x25
+      Edit 'Adempiere Home' @1699,818 175x31
+      CheckBox '' @1881,822 22x21
+      Button '...' @1905,813 75x45
+      Text 'KeyStore Password' @1988,823 161x25
+      Edit 'KeyStore Password' @2162,822 172x31
+      CheckBox '' @2341,825 22x21
+      Text 'Application Server' @1493,863 156x25
+      Pane '' @1478,893 887x2
+      Text 'Application Server' @1522,911 170x25
+      Edit 'Application Server' @1699,910 175x31
+      CheckBox '' @1881,911 22x21
+      Text 'Server Type' @2052,911 103x25
+      ComboBox 'Server Type' @2162,910 172x33
+        Edit 'Server Type' @2165,913 140x27
+        Button 'Open' @2309,911 24x31
+      Text 'Application Server Folder' @1481,953 211x25
+      Edit 'Application Server Folder' @1696,948 178x31
+      CheckBox '' @1878,952 22x21
+      Button '...' @1905,943 75x45
+      Text 'HTTP Port' @1602,994 90x25
+      Edit 'HTTP Port' @1696,993 178x31
+      CheckBox '' @1878,993 22x21
+      Text 'HTTPS Port' @2055,994 100x25
+      Edit 'HTTPS Port' @2159,993 175x31
+      CheckBox '' @2338,993 22x21
+      Text 'Database Server' @1493,1030 140x25
+      Pane '' @1478,1060 887x2
+      Text 'Database Server' @1541,1078 151x25
+      Edit 'Database Server' @1699,1077 175x31
+      CheckBox '' @1881,1078 22x21
+      Text 'Database Type' @2027,1078 128x25
+      ComboBox 'Database Type' @2162,1077 172x33
+        Edit 'Database Type' @2165,1080 140x27
+        Button 'Open' @2309,1078 24x31
+      Text 'Database Name' @1554,1116 138x25
+      Edit 'Database Name' @1696,1115 178x31
+      CheckBox '' @1878,1116 22x21
+      Text 'Database Search' @2012,1114 143x25
+      ComboBox 'Database Search' @2159,1115 175x33
+        Edit 'Database Search' @2162,1118 143x27
+        Button 'Open' @2309,1116 24x31
+      Text 'Database Port' @1569,1154 123x25
+      Edit 'Database Port' @1696,1153 178x31
+      Text 'DB Admin Password' @1982,1154 173x25
+      Edit 'DB Admin Password' @2159,1153 175x31
+      CheckBox '' @2338,1153 22x21
+      Text 'Database User' @1566,1191 126x25
+      Edit 'Database User' @1696,1190 178x31
+      Text 'Database Password' @1989,1191 166x25
+      Edit 'Database Password' @2159,1190 175x31
+      CheckBox '' @2338,1190 22x21
+      Text 'Mail Server' @1493,1227 99x25
+      Pane '' @1478,1257 887x2
+      Text 'Mail Server' @1583,1275 109x25
+      Edit 'Mail Server' @1699,1274 175x31
+      Text 'Port' @2111,1275 44x25
+      Edit 'Port' @2159,1274 175x31
+      CheckBox '' @2341,1274 22x21
+      Text 'Protocol' @1613,1315 79x25
+      ComboBox 'Protocol' @1699,1311 175x33
+        Edit 'Protocol' @1702,1314 143x27
+        Button 'Open' @1849,1312 24x31
+      Text 'Admin EMail' @2043,1315 112x25
+      Edit 'Admin EMail' @2162,1314 172x31
+      Text 'Encryption Type' @1554,1358 138x25
+      ComboBox 'Encryption Type' @1696,1354 178x33
+        Edit 'Encryption Type' @1699,1357 146x27
+        Button 'Open' @1849,1355 24x31
+      Text 'Auth. Mechanism' @2006,1358 149x25
+      ComboBox 'Auth. Mechanism' @2159,1354 175x33
+        Edit 'Auth. Mechanism' @2162,1357 143x27
+        Button 'Open' @2309,1355 24x31
+      Text 'Mail User' @1607,1398 85x25
+      Edit 'Mail User' @1696,1397 178x31
+      Text 'Mail Password' @2030,1398 125x25
+      Edit 'Mail Password' @2159,1397 175x31
+      CheckBox '' @2338,1397 22x21
+      Button 'Test' @1493,1439 75x35
+      Button 'Help' @1920,1439 75x35
+      Button 'Save' @2280,1439 75x35
+  MenuBar '' @1463,623 913x36
+    MenuItem 'File' @1472,626 54x30
+    MenuItem 'Help' @1526,626 65x30

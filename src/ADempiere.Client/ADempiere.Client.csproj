@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Java client packages are reproduced verbatim: org.compiere.* -> Compiere.*. -->
+    <RootNamespace>Compiere</RootNamespace>
+    <AssemblyName>ADempiere.Client</AssemblyName>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ADempiere.Core\ADempiere.Core.csproj" />
+  </ItemGroup>
+
+  <!-- The ported client code draws with the portable System.Drawing primitives (Color/Point/Size/Rectangle). -->
+  <ItemGroup>
+    <Using Include="System.Drawing" />
+  </ItemGroup>
+
+</Project>

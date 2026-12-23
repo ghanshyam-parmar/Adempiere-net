@@ -1,0 +1,194 @@
+syntax = "proto3";
+
+option csharp_namespace = "Adempiere.Server.Grpc";
+
+package adempiere.server;
+
+// The ported application-server contract (org.compiere.interfaces.Server / ServerBean) exposed over gRPC.
+// Java exposes the same calls through RMI/EJB + JNDI; .NET has no RMI, so the port uses gRPC (see docs).
+service AdempiereServer {
+  // Liveness + bean/status information.
+  rpc GetStatus (StatusRequest) returns (StatusReply);
+  // Posts a document immediately (Server.postImmediate).
+  rpc PostImmediate (PostImmediateRequest) returns (PostImmediateReply);
+  // Runs a dictionary process (Server.process).
+  rpc RunProcess (RunProcessRequest) returns (RunProcessReply);
+  // Resets the caches (Server.cacheReset).
+  rpc CacheReset (CacheResetRequest) returns (CacheResetReply);
+  // Runs a workflow (Server.workflow).
+  rpc RunWorkflow (RunWorkflowRequest) returns (RunProcessReply);
+  // Runs a database procedure/process (Server.dbProcess).
+  rpc DbProcess (DbProcessRequest) returns (RunProcessReply);
+  // Executes a task (Server.executeTask).
+  rpc ExecuteTask (ExecuteTaskRequest) returns (TextReply);
+  // Builds an e-mail on the server (Server.createEMail): the reply carries the configured mail, not an EMail object.
+  rpc CreateEMail (CreateEMailRequest) returns (EMailReply);
+}
+
+// Remote SQL transport (the port's substitute for Java's JDBC statement/result-set proxies). A separate gRPC service so it can be
+// hosted next to AdempiereServer without an endpoint conflict.
+service AdempiereSql {
+  // Opens a server-side transaction; the returned session id is carried by every statement of that transaction.
+  rpc SqlBegin (SqlSessionRequest) returns (SqlBeginReply);
+  rpc SqlCommit (SqlSessionRequest) returns (SqlResultReply);
+  rpc SqlRollback (SqlSessionRequest) returns (SqlResultReply);
+  rpc SqlSavepoint (SqlSavepointRequest) returns (SqlResultReply);
+  rpc SqlRollbackToSavepoint (SqlSavepointRequest) returns (SqlResultReply);
+  // Runs a non-query statement; without a session it runs auto-committed.
+  rpc SqlExecuteUpdate (SqlRequest) returns (SqlUpdateReply);
+  // Runs a query and returns the materialised rows (no cursor paging yet).
+  rpc SqlExecuteQuery (SqlRequest) returns (SqlQueryReply);
+}
+
+message StatusRequest {}
+
+message StatusReply {
+  bool ok = 1;
+  string status = 2;       // ServerBean[...] counter line
+  int32 servers = 3;       // number of running background servers
+  string version = 4;      // product version
+  string database = 5;     // database info
+}
+
+message PostImmediateRequest {
+  int32 client_id = 1;
+  int32 table_id = 2;
+  int32 record_id = 3;
+  bool force = 4;
+}
+
+message PostImmediateReply {
+  bool ok = 1;
+  string result = 2;       // post error message, empty on success
+}
+
+message RunProcessRequest {
+  int32 process_id = 1;
+  int32 table_id = 2;
+  int32 record_id = 3;
+}
+
+message RunProcessReply {
+  bool ok = 1;
+  bool error = 2;
+  string summary = 3;
+  int32 instance_id = 4;
+}
+
+message CacheResetRequest {
+  string table = 1;
+  int32 record_id = 2;
+}
+
+message CacheResetReply {
+  bool ok = 1;
+  int32 count = 2;
+}
+
+message RunWorkflowRequest {
+  int32 process_id = 1;
+  int32 table_id = 2;
+  int32 record_id = 3;
+  int32 workflow_id = 4;
+}
+
+message DbProcessRequest {
+  int32 process_id = 1;
+  int32 table_id = 2;
+  int32 record_id = 3;
+  string procedure_name = 4;
+}
+
+message ExecuteTaskRequest {
+  int32 task_id = 1;
+}
+
+message TextReply {
+  bool ok = 1;
+  string text = 2;
+}
+
+message CreateEMailRequest {
+  int32 client_id = 1;
+  int32 user_id = 2;
+  string to = 3;
+  string subject = 4;
+  string message = 5;
+}
+
+message EMailReply {
+  bool ok = 1;
+  string smtp_host = 2;
+  int32 smtp_port = 3;
+  string protocol = 4;
+  string encryption_type = 5;
+  string auth_mechanism = 6;
+  string from = 7;
+  string to = 8;
+  string subject = 9;
+  string message = 10;
+  bool html = 11;
+}
+
+// --- SQL transport messages ---
+
+// A typed SQL parameter / result value.
+message SqlValue {
+  oneof value {
+    bool null_value = 1;
+    int64 int_value = 2;
+    double double_value = 3;
+    string decimal_value = 4;
+    bool bool_value = 5;
+    string string_value = 6;
+    bytes bytes_value = 7;
+    int64 timestamp_ms = 8;
+    string guid_value = 9;
+  }
+}
+
+message SqlRequest {
+  string session_id = 1;            // empty: auto-committed statement on a fresh server connection
+  string sql = 2;
+  repeated SqlValue parameters = 3;
+  int32 timeout_seconds = 4;
+  int32 max_rows = 5;               // 0: no limit
+  repeated string parameter_names = 6;   // parallel to parameters (e.g. @p0); empty entry -> positional "@pN"
+}
+
+message SqlSessionRequest {
+  string session_id = 1;
+}
+
+message SqlSavepointRequest {
+  string session_id = 1;
+  string name = 2;
+}
+
+message SqlBeginReply {
+  bool ok = 1;
+  string session_id = 2;
+  string error = 3;
+}
+
+message SqlResultReply {
+  bool ok = 1;
+  string error = 2;
+}
+
+message SqlUpdateReply {
+  bool ok = 1;
+  int32 count = 2;
+  string error = 3;
+}
+
+message SqlRow {
+  repeated SqlValue values = 1;
+}
+
+message SqlQueryReply {
+  bool ok = 1;
+  repeated string columns = 2;
+  repeated SqlRow rows = 3;
+  string error = 4;
+}

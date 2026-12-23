@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="8.0.6" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.6.1" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Adempiere</RootNamespace>
+    <AssemblyName>ADempiere.Core</AssemblyName>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- Product images: Java reads them from the class path (org/compiere/images/*.png); the port embeds the same files so
+       Adempiere.getImage16/getImageLogo/... work from any working directory. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\images\*.png" />
+  </ItemGroup>
+
+  <!-- Temporary: workers stage new classes here; removed at integration. -->
+  <ItemGroup>
+  </ItemGroup>
+  <!-- Temporary: workers stage new classes here; removed at integration. -->
+  <ItemGroup>
+  </ItemGroup>
+  <!-- Temporary: workers stage new classes here; removed at integration. -->
+  <ItemGroup>
+  </ItemGroup>
+  <!-- Temporary: workers stage new classes here; removed at integration. -->
+  <ItemGroup>
+  </ItemGroup>
+</Project>

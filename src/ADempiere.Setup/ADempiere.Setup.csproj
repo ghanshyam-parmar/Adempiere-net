@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Java package org.compiere.install is reproduced verbatim: namespace Compiere.Install. -->
+    <RootNamespace>Compiere</RootNamespace>
+    <AssemblyName>ADempiere.Setup</AssemblyName>
+    <!-- org.compiere.install.Setup.main -> Compiere.Install.Setup.Main. SilentSetup is reached with the silent switch. -->
+    <StartupObject>Compiere.Install.Setup</StartupObject>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ADempiere.Core\ADempiere.Core.csproj" />
+    <ProjectReference Include="..\ADempiere.Client.WinForms\ADempiere.Client.WinForms.csproj" />
+  </ItemGroup>
+
+  <!-- The .NET environment template the wizard writes (replaces install/Adempiere/AdempiereEnvTemplate.properties). -->
+  <ItemGroup>
+    <None Update="AdempiereEnvTemplate.properties" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
