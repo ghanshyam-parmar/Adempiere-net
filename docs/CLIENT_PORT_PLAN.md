@@ -9832,3 +9832,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Value/Readonly/Disabled/Name/ErrorMessage, getTextBox), ADButtonTabList 178 (partial: IADTabList - TabPlacement, SelectedIndex,
   SetItems, Refresh).
 - component 54 of 80; total 94/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 11: component - ConfirmPanel)
+
+- `Webui/Component/ConfirmPanel.cs`: ConfirmPanel 574 (partial) - the 17 button-name constants (A_OK..A_IGNORE), Buttons/Left/Center/Right
+  collections, ConfirmPanel(withCancel)/ConfirmPanel(), CreateButton(name) -> Button, AddComponentsLeft/Center/Right.
+- component 55 of 80; total 95/323.
