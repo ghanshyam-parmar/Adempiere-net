@@ -1,0 +1,27 @@
+@namespace Adempiere.Server.Components
+
+@if (Item.Items.Count > 0)
+{
+    <details>
+        <summary>@Item.Name</summary>
+        <div class="menu-children">
+            @foreach (var child in Item.Items)
+            {
+                <MenuNode Item="child" OnWindow="OnWindow" />
+            }
+        </div>
+    </details>
+}
+else if (Item.Type == "Window" && Item.WindowId > 0)
+{
+    <a class="mitem" href="#" @onclick="() => OnWindow.InvokeAsync(Item.WindowId)" @onclick:preventDefault>@Item.Name</a>
+}
+else
+{
+    <span class="mitem" title="@(Item.Type) @Item.ProcessId">@Item.Name</span>
+}
+
+@code {
+    [Parameter] public WebMenuItem Item { get; set; } = default!;
+    [Parameter] public EventCallback<int> OnWindow { get; set; }
+}

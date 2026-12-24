@@ -1,0 +1,213 @@
+@namespace Adempiere.Server.Components
+@inject WebSession Session
+
+@if (window is not null)
+{
+    <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " — " + window.GetDescription())</h2>
+    <div class="wtabs">
+        @for (var i = 0; i < tabNames.Count; i++)
+        {
+            var index = i;
+            <button class="@(index == currentTab ? "active" : "")" @onclick="() => SelectTab(index)">@tabNames[index]</button>
+        }
+    </div>
+    @if (message is not null)
+    {
+        <div class="err">@message</div>
+    }
+    @if (columns is not null)
+    {
+        <div class="gridwrap">
+            <table class="grid">
+                <thead>
+                    <tr>
+                        @foreach (var c in columns)
+                        {
+                            <th title="@c.ColumnName">@c.Header</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in rows)
+                    {
+                        <tr>
+                            @foreach (var cell in row)
+                            {
+                                <td>@cell</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="pager">
+            <span>@tabName — rows @(start + 1)–@(start + rows.Count) of @rowCount &nbsp;</span>
+            <button @onclick="Prev" disabled="@(start <= 0)">◀ Prev</button>
+            <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next ▶</button>
+            <small> &nbsp;@columns.Count columns</small>
+        </div>
+    }
+}
+
+@code {
+    [Parameter] public int WindowId { get; set; }
+
+    private GridWindow? window;
+    private int loadedWindow;
+    private int currentTab;
+    private int start;
+    private const int PageSize = 100;
+    private List<string> tabNames = [];
+    private List<ColumnInfo>? columns;
+    private List<List<string?>> rows = [];
+    private int rowCount;
+    private string tabName = string.Empty;
+    private string? message;
+
+    private sealed class ColumnInfo
+    {
+        public int Index;
+        public string ColumnName = string.Empty;
+        public string Header = string.Empty;
+        public GridField? Field;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (WindowId > 0 && WindowId != loadedWindow)
+        {
+            await LoadWindow();
+        }
+    }
+
+    private async Task LoadWindow()
+    {
+        message = null;
+        columns = null;
+        rows = [];
+        start = 0;
+        currentTab = 0;
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            window?.Dispose();
+            window = GridWindow.Get(Session.Ctx!, 1, WindowId);
+            loadedWindow = WindowId;
+            if (window is null)
+            {
+                message = "Window not found: " + WindowId;
+                return;
+            }
+
+            tabNames = [];
+            for (var i = 0; i < window.GetTabCount(); i++)
+            {
+                tabNames.Add(window.GetTab(i)?.GetName() ?? string.Empty);
+            }
+
+            await LoadTab();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private Task SelectTab(int index)
+    {
+        currentTab = index;
+        start = 0;
+        return LoadTab();
+    }
+
+    private Task Prev()
+    {
+        start = Math.Max(0, start - PageSize);
+        return LoadTab();
+    }
+
+    private Task Next()
+    {
+        start += PageSize;
+        return LoadTab();
+    }
+
+    private Task LoadTab()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            if (window is null)
+            {
+                return Task.CompletedTask;
+            }
+
+            window.InitTab(currentTab);
+            var tab = window.GetTab(currentTab);
+            if (tab is null)
+            {
+                message = "Tab not initialised";
+                return Task.CompletedTask;
+            }
+
+            tab.Query(false, 0, 0);
+            var table = tab.GetTableModel();
+            rowCount = table.GetRowCount();
+            tabName = tab.GetName() ?? string.Empty;
+            columns = [];
+            for (var col = 0; col < table.GetFieldCount(); col++)
+            {
+                var field = table.GetField(col);
+                if (field is null || !field.IsDisplayed())
+                {
+                    continue;
+                }
+
+                columns.Add(new ColumnInfo
+                {
+                    Index = col,
+                    ColumnName = field.GetColumnName() ?? string.Empty,
+                    Header = field.GetHeader(),
+                    Field = field,
+                });
+            }
+
+            rows = [];
+            var end = Math.Min(rowCount, start + PageSize);
+            for (var r = start; r < end; r++)
+            {
+                var row = new List<string?>();
+                foreach (var column in columns)
+                {
+                    var value = table.GetValueAt(r, column.Index);
+                    string? text;
+                    if (value is null)
+                    {
+                        text = null;
+                    }
+                    else if (column.Field is not null && DisplayType.IsLookup(column.Field.GetDisplayType()))
+                    {
+                        text = column.Field.GetLookup()?.GetDisplay(value)
+                               ?? Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
+                    }
+                    else
+                    {
+                        text = Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
+                    row.Add(text);
+                }
+
+                rows.Add(row);
+            }
+
+            message = null;
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+
+        return Task.CompletedTask;
+    }
+}

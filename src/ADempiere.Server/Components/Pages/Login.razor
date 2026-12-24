@@ -3,32 +3,71 @@
 @inject Adempiere.Server.Components.WebSession Session
 
 <style>
-    .ui-login { max-width: 430px; margin: 60px auto; background: #fff; border: 1px solid #c6ced6; border-radius: 6px; padding: 24px 28px;
-                font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; background: #f5f6f8; }
+    .ui-login { max-width: 430px; margin: 60px auto; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; }
     .ui-login .card { background: #fff; border: 1px solid #c6ced6; border-radius: 6px; padding: 24px 28px; }
     .ui-login h1 { font-size: 20px; margin: 0 0 16px; }
     .ui-login label { display: block; margin: 8px 0; }
     .ui-login span.lbl { display: inline-block; width: 100px; }
     .ui-login input, .ui-login select { font: inherit; padding: 4px 6px; border: 1px solid #9aa7b1; border-radius: 3px; width: 270px; }
-    .ui-login button { cursor: pointer; font: inherit; padding: 4px 10px; border: 1px solid #9aa7b1; background: #fff; border-radius: 3px; }
+    .ui-login button, .ui-app button { cursor: pointer; font: inherit; padding: 4px 10px; border: 1px solid #9aa7b1; background: #fff; border-radius: 3px; }
     .ui-login button.primary { background: #2d6da3; color: #fff; border-color: #245a88; }
-    .ui-login .err { margin-top: 10px; color: #b03a2e; white-space: pre-wrap; }
-    .ui-login .info { margin-top: 10px; color: #2d6da3; }
+    .ui-login .err, .ui-app .err { margin-top: 10px; color: #b03a2e; white-space: pre-wrap; }
+    .ui-app { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; }
+    .uibar { background: #2d6da3; color: #fff; padding: 6px 14px; display: flex; gap: 12px; align-items: center; }
+    .uibar .spacer { flex: 1; }
+    .uilayout { display: flex; min-height: 70vh; }
+    .uimenu { width: 320px; overflow: auto; background: #fff; border-right: 1px solid #c6ced6; padding: 8px; }
+    .uimenu details { margin: 1px 0 1px 8px; }
+    .uimenu summary { cursor: pointer; font-weight: 600; }
+    .uimenu a.mitem { display: block; padding: 2px 6px; margin-left: 10px; color: #1a4d73; text-decoration: none; }
+    .uimenu a.mitem:hover { background: #e8f0f8; text-decoration: underline; }
+    .uimenu span.mitem { display: block; padding: 2px 6px; margin-left: 10px; color: #667; }
+    .uicontent { flex: 1; padding: 10px 14px; min-width: 0; overflow: auto; }
+    .uicontent h2 { font-size: 17px; margin: 0 0 8px; }
+    .wtabs button { margin: 0 4px 4px 0; }
+    .wtabs button.active { background: #2d6da3; color: #fff; border-color: #245a88; }
+    table.grid { border-collapse: collapse; background: #fff; }
+    table.grid th, table.grid td { border: 1px solid #c6ced6; padding: 2px 6px; white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+    table.grid th { background: #e9eef4; text-align: left; font-weight: 600; }
+    .gridwrap { overflow: auto; margin-top: 6px; }
+    .pager { margin-top: 6px; }
 </style>
 
-<div class="ui-login">
-    @if (Session.LoggedIn)
-    {
-        <div class="card">
-            <h1>ADempiere .NET Web Client</h1>
-            <p>Signed in: user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId ·
-                warehouse @Session.WarehouseId · @Session.Language</p>
-            <p><a href="/webclient/">Open the window client (SPA)</a></p>
+@if (Session.LoggedIn)
+{
+    <div class="ui-app">
+        <div class="uibar">
+            <b>ADempiere .NET Web Client</b>
+            <span>user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId · warehouse @Session.WarehouseId · @Session.Language</span>
+            <span class="spacer"></span>
             <button @onclick="Logout">Logout</button>
         </div>
-    }
-    else
-    {
+        <div class="uilayout">
+            <div class="uimenu">
+                @if (menuItems is not null)
+                {
+                    @foreach (var item in menuItems)
+                    {
+                        <MenuNode Item="item" OnWindow="OpenWindow" />
+                    }
+                }
+            </div>
+            <div class="uicontent">
+                @if (windowId > 0)
+                {
+                    <WindowView WindowId="windowId" />
+                }
+                else
+                {
+                    <p>Select a window in the menu.</p>
+                }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="ui-login">
         <div class="card">
             <h1>ADempiere .NET Web Client</h1>
             <label><span class="lbl">User</span><input @bind="user" autocomplete="username" /></label>
@@ -92,8 +131,8 @@
                 <div class="err">@message</div>
             }
         </div>
-    }
-</div>
+    </div>
+}
 
 @code {
     private string user = "GardenAdmin";
@@ -112,6 +151,8 @@
     private global::Compiere.Util.Login? login;
     private string? message;
     private bool loaded;
+    private List<WebMenuItem>? menuItems;
+    private int windowId;
 
     protected override void OnInitialized()
     {
@@ -268,6 +309,8 @@
             Session.OrgId = orgId;
             Session.WarehouseId = warehouse?.Key ?? 0;
             Session.Language = lang;
+            try { menuItems = WebMenu.Load(ctx); } catch (Exception) { menuItems = []; }
+            windowId = 0;
             if (!string.IsNullOrEmpty(preferencesMessage))
             {
                 message = preferencesMessage;
@@ -281,6 +324,8 @@
         await Task.CompletedTask;
     }
 
+    private void OpenWindow(int id) => windowId = id;
+
     private void Logout()
     {
         Session.Logout();
@@ -291,5 +336,7 @@
         warehouses = [];
         login = null;
         message = null;
+        menuItems = null;
+        windowId = 0;
     }
 }

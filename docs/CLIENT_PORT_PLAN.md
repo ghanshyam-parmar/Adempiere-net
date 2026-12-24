@@ -9503,3 +9503,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Verified**: `GET /ui` -> 200 (serverbound prerender), `_framework/blazor.web.js` -> 200; Edge headless --dump-dom of /ui shows the
   form: "ADempiere .NET Web Client", "Load roles", user input, blazor.web.js script, 42 language options (OnInitialized ran).
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN** (the existing SPA at /webclient/ is unchanged).
+
+### 2026-12-24 (Blazor Server web client increment 2: menu tree + window tabs/grid)
+
+- New `Components/WebMenu.cs` (same code as the JSON `/api/v1/menu`: role's menu tree id, `MTree`, prune task/workbench/workflow + node 383,
+  `TrimTree`, nested items with the AD_Menu targets from `MMenu.GetFromId`), `Components/MenuNode.razor` (recursive: summaries are
+  <details>, Window leaves are links with `@onclick:preventDefault` - without it the href="#"-navigation hit the Blazor router's
+  "Page not found"), `Components/WindowView.razor` (`GridWindow.Get(ctx, 1, WindowId)` -> tab buttons -> `window.InitTab(index)` +
+  `GridTab.Query(false,0,0)` -> the displayed `GridField` columns of the `GridTable` with header and cell values (lookups through the
+  field lookup display), Prev/Next page of 100, "rows x-y of N").
+- `Login.razor` post-login view is now the app shell: top bar (user/role/client/org/warehouse/lang + Logout), left menu (after login
+  `WebMenu.Load(ctx)`), right `WindowView`; `OpenWindow(windowId)`.
+- **Verified in a browser (Edge headless + CDP)**: filled the password, clicked "Load roles" -> Role/Client/Organization combos populated by
+  the ported Login methods (GardenWorld Admin/GardenWorld User, GardenWorld client, the org list); clicked "Sign in" -> session line
+  (user 101, role 102, client 11) + 19 top-level menu summaries; clicked the first Window leaf ("Menu") -> window "Menu — Maintain Menu"
+  rendered with its tabs and the grid columns (Client, Organization, Name, Description, Active, Entity Type, Centrally maintained, ...).
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
