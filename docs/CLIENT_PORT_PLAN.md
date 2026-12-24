@@ -9595,3 +9595,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   EditRow(current row)); `ADWindowPanel.ToolbarNew` calls it. Verified via CDP: after New the editor shows "Edit record — row 2" with the
   editable fields and the status bar says "New record".
 - Build 0/0, gate 6/6 GREEN.
+
+### 2026-12-24 (zkwebui port, package 1: event - 15 Java files)
+
+- **Port of `org.adempiere.webui.event`** -> `src/ADempiere.Server/Webui/Event/WebuiEvent.cs` (namespace `Adempiere.Server.Webui.Event`):
+  ActionEvent/ActionListener, ContextMenuEvent/ContextMenuListener, DrillEvent, MenuListener, ValueChangeEvent/ValueChangeListener,
+  TableValueChangeEvent/TableValueChangeListener, TokenEvent, ZoomEvent, ToolbarListener (the window-toolbar callbacks), WTableModelEvent/
+  WTableModelListener.
+- Substitutions: ZK's `org.zkoss.zk.ui.event.Event` / `org.zkoss.zul.event.ListDataEvent` have no .NET counterpart - the port carries
+  `ZkEvent` (Name/Target/Data) and `ZkListDataEvent` (CONTENTS_CHANGED/INTERVAL_ADDED/INTERVAL_REMOVED + Type) bases.
+  `WTableModelEvent.getType()` is `GetEventType()` in C# (`object.GetType()` exists); the constructors are overloaded like Java's.
+- Build 0/0, 154 checks, gate 6/6 GREEN. This is the first of the 323 zkwebui files (94,260 lines); next: `theme`/`util` (theme 2, util 14).
