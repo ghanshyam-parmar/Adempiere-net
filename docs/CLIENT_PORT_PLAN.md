@@ -10003,3 +10003,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Editor/EditorBase3.cs`: WTimeEditor 219 (component object - no Timebox class yet), WDatetimeEditor 223 (DatetimeBox),
   WAccountEditor 227 (Combinationbox), WRadioEditor 171 (LISTENER_EVENTS, Radio). All with value/display/component basics.
 - editor 12 of 28; total 132/323.
+
+### 2026-12-24 (zkwebui port, package 6 part 4: editor - WAssignmentEditor, WUrlEditor, WImageEditor, WFilenameEditor, WFileDirectoryEditor, WBinaryEditor)
+
+- `Webui/Editor/EditorBase4.cs`: the six small editors with their component type (EditorBox/Urlbox/Image(object)/FilenameBox x2/Button)
+  and value/display/mandatory surface.
+- editor 18 of 28; total 138/323.
