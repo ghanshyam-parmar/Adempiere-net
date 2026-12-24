@@ -10147,3 +10147,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Apps/AppsBase11.cs`: Apps.AEnv 793 (static show/zoom/exit/logout helpers), Apps.ProcessPanel 744, Form.WFactReconcile 861,
   Form.WPayment 1106, Form.WTrialBalance 740, Wf.WWFActivity 719.
 - **apps: all 52 Java classes now have a C# counterpart. Total 231/323.**
+
+### 2026-12-24 (zkwebui port, package 9 part 1: panel - interfaces, CustomForm, small panels)
+
+- `Webui/Panel/PanelsBase.cs` (namespace Adempiere.Server.Webui.Panel): IFormLauncher 6, IFormController 11, ITabOnCloseHandler 25,
+  InfoPanelFactory 26, CustomForm 12, RequestNoticePanel 39, ConfigurationPanel 39, ChatPanel 39, LogoPanel 49, SidePanel 53,
+  FooterPanel 59, LogoutPanel 62; ADForm + InfoPanel stubs.
+- panel 12 of 47 (of 47 Java files incl. interfaces); total 243/323.
