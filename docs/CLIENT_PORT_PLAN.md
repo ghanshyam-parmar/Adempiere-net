@@ -9997,3 +9997,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WNumberEditor 234 (LISTENER_EVENTS, MAX/MIN_DISPLAY_LENGTH, NumberBox component, ctors, GetDisplay/GetValue/SetValue),
   WDateEditor 264 (Datebox component, ctors, GetDisplay/GetValue/SetValue/GetComponent).
 - editor 8 of 28; total 128/323.
+
+### 2026-12-24 (zkwebui port, package 6 part 3: editor - WTimeEditor, WDatetimeEditor, WAccountEditor, WRadioEditor)
+
+- `Webui/Editor/EditorBase3.cs`: WTimeEditor 219 (component object - no Timebox class yet), WDatetimeEditor 223 (DatetimeBox),
+  WAccountEditor 227 (Combinationbox), WRadioEditor 171 (LISTENER_EVENTS, Radio). All with value/display/component basics.
+- editor 12 of 28; total 132/323.
