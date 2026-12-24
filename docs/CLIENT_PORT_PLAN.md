@@ -10166,3 +10166,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Panel/PanelsBase3.cs`: MenuPanel 281 (MENU_ITEM_DRAGGABLE_TYPE, listener list), TreeSearchPanel 289, ADWindowPanel 289
   (extends the AbstractADWindowPanel stub: ctx, gridWindow, InitPanel, OnSelect), NewPassPanel 361.
 - panel 24 of 47; total 255/323.
+
+### 2026-12-24 (zkwebui port, package 9 part 4: panel - StatusBarPanel, WDocActionPanel, ADForm, InfoAssetPanel, InfoAssignmentPanel, InfoPAttributeInstancePanel, InfoInOutPanel)
+
+- `Webui/Panel/PanelsBase4.cs`: StatusBarPanel 369, WDocActionPanel 386, InfoAssetPanel 365, InfoAssignmentPanel 414,
+  InfoPAttributeInstancePanel 418, InfoInOutPanel 479. `PanelsBase.cs`: ADForm 411 upgraded from stub to partial port
+  (abstract, WindowNo, form id, Init, GetFormName).
+- panel 31 of 47; total 262/323.
