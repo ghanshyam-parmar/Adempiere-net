@@ -9661,3 +9661,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Not yet ported (remaining 8 util files): BrowserToken 140, DocumentSearch 51, GridTabDataBinder 216, OSTask 209, ReaderInputStream 204,
   ServerPushTemplate 75, TreeUtils 129, UserPreference 250.
 - Verified: build 0/0, 154 checks, web gate GREEN (/ui 200, login stage 0/2, menu 19). Republished to C:\ADempiereNetServer, restarted hidden.
+
+### 2026-12-24 (zkwebui port, package 3 part 2: util - ReaderInputStream)
+
+- **`ReaderInputStream`** (204 J, adapted from Ant's ReaderInputStream) -> `src/ADempiere.Server/Webui/Util/ReaderInputStream.cs`: a
+  `Stream` over a `TextReader` with an encoding (ctor default = `Encoding.Default` (Java file.encoding) / named encoding), byte-at-a
+  time and buffer reads via the slack buffer, `Available()`; mark/reset not supported in .NET streams (`MarkSupported()` false).
+  Java `read()` is the `Stream.ReadByte()` override in C#.
+- util now 7 of 14 files. Remaining: BrowserToken 140, DocumentSearch 51, GridTabDataBinder 216, OSTask 209, ServerPushTemplate 75,
+  TreeUtils 129, UserPreference 250.
+- Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
