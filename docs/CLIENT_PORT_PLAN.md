@@ -9723,3 +9723,21 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `IWEditor` (GetGridField/IsReadWrite) until the editor package is ported; Trx.GetTrxName -> Trx.TrxName.
 - **util package complete: 14/14 files**. Total zkwebui progress: 31 of 323 files (event 15, theme 2, util 14).
 - Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
+
+### 2026-12-24 (zkwebui port, package 4 part 1: root webui - ClientInfo, IWebClient, id generators)
+
+- **Root `org.adempiere.webui` package, first 6 of 16 files** -> `src/ADempiere.Server/Webui/WebuiRoot.cs` (namespace Adempiere.Server.Webui):
+  * `ClientInfo` (35 J): the 7 int fields + timeZone (Java TimeZone -> TimeZoneInfo).
+  * `IWebClient` (59 J): LoginCompleted/Logout/GetApplicationDesktop/ChangeRole(MUser)/GetPage/GetChildren/Detach/ClearDesktop/GetKeylistener;
+    the ZK types (IDesktop, Page, Keylistener) are object in the port, List -> System.Collections.IList.
+  * `IIdGenerator` / `IDesktopAttributes` / `IComponentAttributes`: substitutes for org.zkoss.zk.ui.util.IdGenerator, Desktop and Component
+    attribute access.
+  * `AdempiereIdGenerator` (88 J): SYSCONFIG_IdGenerator / _Default / ZK_COMPONENT_PREFIX_ATTRIBUTE, SetIdGenerator/GetIdGenerator
+    (MSysConfig lookup, Java class-name -> port type: SahiIdGenerator, SahiIdGenerator_v1, AdempiereIdGenerator; else Type.GetType),
+    delegating NextComponentUuid/NextDesktopId/NextPageUuid.
+  * `SahiIdGenerator` (62 J): zk_comp_N via the Id_Num desktop attribute; NextDesktopId initialises Id_Num="0";
+    `SahiIdGenerator_v1` (65 J): zk_component_ID with suffix (Java's desktop.getComponentByUuidIfAny uniqueness check has no registry in
+    the port -> the id gets the suffix), zk_component_prefix.
+- Root webui now 6 of 16. Remaining: AdempiereWebUI 475, ValuePreference 540, WLogin 222, WArchive 171, WRequest 166, WSearch 163,
+  WZoomAcross 125, TimelineEventFeed 132, ZkContextProvider 76, LayoutUtils 75, ServerContextCallback 53.
+- Verified: build 0/0, 154 checks, web gate GREEN; republished C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
