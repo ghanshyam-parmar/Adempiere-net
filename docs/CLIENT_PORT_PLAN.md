@@ -9816,3 +9816,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ctor format omitted - AEnv is WinForms only), ADTabListModel 90 + ADTabLabel (GetElementAt/GetSize, label/tabLevel/description),
   Textbox 159 (partial: Value/Enabled/ObscureType/Infocus/oldValue), SimpleListModel 171 (GetElementAt/GetSize/Truncate).
 - component 46 of 80; total 86/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 9: component - DatetimeBox, AutoCompleter, Accordion, Locationbox)
+
+- `Webui/Component/ComponentWrappers8.cs`: DatetimeBox 149 (Value/Text/Enabled/DateFormat, date+time boxes),
+  AutoCompleter 156 (partial: DEFAULT_PopupMinimumChars, ITEM_More, DEFAULT_MaxItems, popupMinimumChars, maxItems, searchText,
+  userObject), Accordion 160 (partial: add/setLabel/setSelectedIndex/setTooltiptext/getHeader over the Borderlayout), Locationbox 164
+  (EditorBox + url/route-url buttons, setButtonUrlImage, enabled).
+- component 50 of 80; total 90/323.
