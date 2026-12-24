@@ -9463,3 +9463,27 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   does not support. The row was restored to IsActive='N' (original state) and the server restarted: `background servers=5`.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**. With this both missing Java background worker servers (IMP/Replication and
   LDAP) are ported and wired - the worker set now matches Java's serverRoot list.
+
+### 2026-12-24 (web client increment 1: browser SPA at /webclient/ - login, menu tree, window tabs + grid)
+
+- **Java relation**: the Java browser UI is `zkwebui` (ZK framework, 370 files / ~100k lines) - not ported. Following the port's
+  substitution pattern (WinForms for Swing, gRPC for EJB, Kestrel for the servlet), the web client is a static single-page app built on the
+  ported Core through the JSON web service (the ADService contract): the view layer is new, the model/logic (Login, MRole, MTree,
+  GridWindow/GridTab/GridTable) is the ported Java code. Login fields/flow follow zkwebui's LoginPanel order: language, user, password,
+  role, client, organization, warehouse.
+- **New**: `src/ADempiere.Server/wwwroot/webclient/index.html` - one-file HTML/CSS/JS app (no external libraries).
+  * login: languages from `POST /api/v1/login {stage:0}`; stage 1 lists roles/clients/orgs/warehouses with cascading selects
+    (changing role/client/org re-runs stage 1, as the Java dialog's combo listeners do); stage 2 login -> token; session bar + logout.
+  * menu: `GET /api/v1/menu` tree (summaries are <details>); Window entries open the window via the new `windowId` field; process entries
+    are shown with their id (process execution is a later increment).
+  * window: `GET /api/v1/window/{id}` -> tab buttons; `GET tab/{n}?start=&count=` -> grid of the displayed columns (header + cell values),
+    pager (Prev/Next, "rows x–y of N"), row count.
+  * server: static files from `wwwroot` (`UseStaticFiles` with an explicit `PhysicalFileProvider(AppContext.BaseDirectory/wwwroot)`);
+    `GET /webclient` (with or without trailing slash - one route, an earlier pair of routes made ASP.NET report an
+    AmbiguousMatchException 500) redirects to `/webclient/index.html`. Status page links /webclient/.
+  * `GET /api/v1/menu` items gained the AD_Menu targets (action, windowId, processId, workflowId, formId, taskId, browseId) via
+    `MMenu.GetFromId` - the tree node only carries the AD_Menu_ID.
+- **Verified**: Edge headless --dump-dom of http://127.0.0.1:8080/webclient/ -> title "ADempiere .NET Web Client", 42 language options
+  populated by the page JS (the stage-0 API), loginMsg empty (no JS error); /webclient/ 302 -> index.html 200 (12465 bytes).
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

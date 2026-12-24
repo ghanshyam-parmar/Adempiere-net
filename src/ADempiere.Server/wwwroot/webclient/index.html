@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADempiere .NET Web Client</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; background: #f5f6f8; }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  button { cursor: pointer; font: inherit; padding: 4px 10px; border: 1px solid #9aa7b1; background: #fff; border-radius: 3px; }
+  button:hover { background: #e8f0f8; }
+  button.primary { background: #2d6da3; color: #fff; border-color: #245a88; }
+  input, select { font: inherit; padding: 4px 6px; border: 1px solid #9aa7b1; border-radius: 3px; }
+
+  #login { max-width: 420px; margin: 60px auto; background: #fff; border: 1px solid #c6ced6; border-radius: 6px; padding: 24px 28px; }
+  #login label { display: block; margin: 8px 0; }
+  #login span.lbl { display: inline-block; width: 100px; }
+  #login input, #login select { width: 270px; }
+  #login button { margin-top: 14px; }
+  #loginMsg { margin-top: 10px; color: #b03a2e; white-space: pre-wrap; }
+
+  #app { display: none; height: 100vh; flex-direction: column; }
+  #topbar { background: #2d6da3; color: #fff; padding: 6px 14px; display: flex; align-items: center; gap: 12px; }
+  #topbar .title { font-weight: 600; font-size: 15px; }
+  #topbar .spacer { flex: 1; }
+  #main { flex: 1; display: flex; min-height: 0; }
+  #menu { width: 320px; overflow: auto; background: #fff; border-right: 1px solid #c6ced6; padding: 8px; }
+  #content { flex: 1; overflow: auto; padding: 10px 14px; min-width: 0; }
+  #menu details { margin: 1px 0 1px 8px; }
+  #menu summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+  #menu a.mitem { display: block; padding: 2px 6px; margin-left: 10px; color: #1a4d73; text-decoration: none; }
+  #menu a.mitem:hover { background: #e8f0f8; text-decoration: underline; }
+  #menu span.mitem { display: block; padding: 2px 6px; margin-left: 10px; color: #667; }
+  #winTitle { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  #tabs button { margin: 0 4px 4px 0; }
+  #tabs button.active { background: #2d6da3; color: #fff; border-color: #245a88; }
+  #grid { margin-top: 8px; overflow: auto; }
+  table.grid { border-collapse: collapse; background: #fff; }
+  table.grid th, table.grid td { border: 1px solid #c6ced6; padding: 2px 6px; white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+  table.grid th { background: #e9eef4; position: sticky; top: 0; text-align: left; font-weight: 600; }
+  #pager { margin-top: 6px; }
+  #msg { margin-top: 8px; color: #b03a2e; white-space: pre-wrap; }
+  small { color: #667; }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1>ADempiere .NET Web Client</h1>
+  <label><span class="lbl">User</span><input id="user" value="GardenAdmin" autocomplete="username"></label>
+  <label><span class="lbl">Password</span><input id="pass" type="password" autocomplete="current-password"></label>
+  <label><span class="lbl">Language</span><select id="lang"></select></label>
+  <label><span class="lbl">Role</span><select id="role"></select></label>
+  <label><span class="lbl">Client</span><select id="client"></select></label>
+  <label><span class="lbl">Organization</span><select id="org"></select></label>
+  <label><span class="lbl">Warehouse</span><select id="warehouse"></select></label>
+  <button id="btnLogin" class="primary">Load roles</button>
+  <div id="loginMsg"></div>
+</div>
+
+<div id="app">
+  <div id="topbar">
+    <span class="title">ADempiere .NET Web Client</span>
+    <span id="who"></span>
+    <span class="spacer"></span>
+    <button id="btnLogout">Logout</button>
+  </div>
+  <div id="main">
+    <div id="menu"></div>
+    <div id="content">
+      <div id="winTitle"></div>
+      <div id="tabs"></div>
+      <div id="pager"></div>
+      <div id="grid"></div>
+      <div id="msg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+let token = null;
+let loginData = null;        // last /api/v1/login stage-1 response
+let menuData = null;
+let currentWindow = 0;       // AD_Window_ID
+let currentTab = 0;
+let currentStart = 0;
+let pageSize = 100;
+
+const $ = id => document.getElementById(id);
+
+async function postJson(path, body) {
+  const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || ("HTTP " + res.status));
+  return data;
+}
+
+async function getApi(path) {
+  const url = path + (path.indexOf("?") >= 0 ? "&" : "?") + "token=" + encodeURIComponent(token);
+  const res = await fetch(url);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || ("HTTP " + res.status));
+  return data;
+}
+
+function num(v) { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
+
+function fill(select, pairs, keep) {
+  const old = keep !== undefined ? String(keep) : select.value;
+  select.innerHTML = "";
+  (pairs || []).forEach(p => {
+    const o = document.createElement("option");
+    o.value = p.key;
+    o.textContent = p.val;
+    select.appendChild(o);
+  });
+  if (old && Array.from(select.options).some(o => o.value === old)) select.value = old;
+}
+
+// ---- login ----
+async function initLogin() {
+  try {
+    const d = await postJson("/api/v1/login", { stage: 0 });
+    fill($("lang"), d.langs || [], "en_US");
+  } catch (e) { $("loginMsg").textContent = e.message; }
+}
+
+async function loadLists(changed) {
+  const body = {
+    stage: 1, user: $("user").value, pass: $("pass").value, lang: $("lang").value,
+    RoleID: num($("role").value), ClientID: num($("client").value), OrgID: num($("org").value)
+  };
+  const d = await postJson("/api/v1/login", body);
+  if (d.status !== 0) throw new Error(d.message || "Login failed");
+  loginData = d;
+  fill($("role"), d.roles, body.RoleID || 0);
+  fill($("client"), d.clients, body.ClientID || 0);
+  fill($("org"), d.orgs, body.OrgID || 0);
+  fill($("warehouse"), d.warehouses, $("warehouse").value);
+}
+
+$("btnLogin").addEventListener("click", async () => {
+  const msg = $("loginMsg");
+  msg.textContent = "";
+  try {
+    if ($("role").options.length === 0) {
+      await loadLists("init");
+      $("btnLogin").textContent = "Sign in";
+      msg.style.color = "#2d6da3";
+      msg.textContent = "Choose role / client / organization / warehouse, then click Sign in.";
+      return;
+    }
+    const body = {
+      stage: 2, user: $("user").value, pass: $("pass").value, lang: $("lang").value,
+      RoleID: num($("role").value), ClientID: num($("client").value), OrgID: num($("org").value),
+      WarehouseID: num($("warehouse").value)
+    };
+    const d = await postJson("/api/v1/login", body);
+    if (d.status !== 0) throw new Error(d.message || "Login failed");
+    token = d.token;
+    $("who").textContent = "user " + d.userId + " · role " + d.roleId + " · client " + d.clientId
+      + " · org " + d.orgId + " · warehouse " + d.warehouseId + " · " + d.lang;
+    $("login").style.display = "none";
+    $("app").style.display = "flex";
+    await loadMenu();
+  } catch (e) { msg.style.color = "#b03a2e"; msg.textContent = e.message; }
+});
+
+["role", "client", "org"].forEach(id => {
+  $(id).addEventListener("change", async () => {
+    try { await loadLists(id); } catch (e) { $("loginMsg").textContent = e.message; }
+  });
+});
+
+$("btnLogout").addEventListener("click", async () => {
+  try { await postJson("/api/v1/logout", { token: token }); } catch (e) { /* ignore */ }
+  token = null;
+  $("app").style.display = "none";
+  $("login").style.display = "block";
+  $("btnLogin").textContent = "Load roles";
+  $("menu").innerHTML = "";
+  $("grid").innerHTML = "";
+  $("tabs").innerHTML = "";
+  $("winTitle").textContent = "";
+});
+
+// ---- menu ----
+async function loadMenu() {
+  const menu = $("menu");
+  menu.innerHTML = "<small>Loading menu…</small>";
+  try {
+    menuData = await getApi("/api/v1/menu");
+    menu.innerHTML = "";
+    renderMenu(menuData.items || [], menu);
+  } catch (e) { menu.innerHTML = ""; $("msg").textContent = e.message; }
+}
+
+function renderMenu(items, parent) {
+  items.forEach(it => {
+    if (it.items && it.items.length) {
+      const det = document.createElement("details");
+      const sum = document.createElement("summary");
+      sum.textContent = it.name;
+      det.appendChild(sum);
+      const inner = document.createElement("div");
+      renderMenu(it.items, inner);
+      det.appendChild(inner);
+      parent.appendChild(det);
+    } else if (it.type === "Window" && it.windowId > 0) {
+      const a = document.createElement("a");
+      a.className = "mitem";
+      a.href = "#";
+      a.textContent = it.name;
+      a.addEventListener("click", ev => { ev.preventDefault(); openWindow(it.windowId, it.name); });
+      parent.appendChild(a);
+    } else if (it.type === "Process" && it.processId > 0) {
+      const s = document.createElement("span");
+      s.className = "mitem";
+      s.textContent = it.name + " (process " + it.processId + ")";
+      s.title = "Process execution is not part of web client increment 1";
+      parent.appendChild(s);
+    } else {
+      const s = document.createElement("span");
+      s.className = "mitem";
+      s.textContent = it.name + (it.type ? " [" + it.type + "]" : "");
+      parent.appendChild(s);
+    }
+  });
+}
+
+// ---- window / tabs / grid ----
+async function openWindow(windowId, name) {
+  currentWindow = windowId;
+  currentTab = 0;
+  currentStart = 0;
+  $("msg").textContent = "";
+  try {
+    const w = await getApi("/api/v1/window/" + windowId);
+    $("winTitle").textContent = w.name + (w.description ? " — " + w.description : "");
+    const tabs = $("tabs");
+    tabs.innerHTML = "";
+    (w.tabs || []).forEach(t => {
+      const b = document.createElement("button");
+      b.textContent = t.name;
+      b.addEventListener("click", () => { currentTab = t.index; currentStart = 0; loadTab(); });
+      tabs.appendChild(b);
+    });
+    await loadTab();
+  } catch (e) { $("msg").textContent = e.message; }
+}
+
+async function loadTab() {
+  $("msg").textContent = "";
+  try {
+    const d = await getApi("/api/v1/window/" + currentWindow + "/tab/" + currentTab
+      + "?start=" + currentStart + "&count=" + pageSize);
+    markActiveTab();
+    renderGrid(d);
+  } catch (e) { $("msg").textContent = e.message; }
+}
+
+function markActiveTab() {
+  const btns = $("tabs").children;
+  for (let i = 0; i < btns.length; i++) btns[i].className = (i === currentTab) ? "active" : "";
+}
+
+function renderGrid(d) {
+  const cols = (d.columns || []).filter(c => c.displayed);
+  const use = cols.length ? cols : (d.columns || []);
+  const table = document.createElement("table");
+  table.className = "grid";
+  const hr = document.createElement("tr");
+  use.forEach(c => {
+    const th = document.createElement("th");
+    th.textContent = c.header || c.columnName;
+    th.title = c.columnName;
+    hr.appendChild(th);
+  });
+  table.appendChild(hr);
+  (d.rows || []).forEach(r => {
+    const tr = document.createElement("tr");
+    use.forEach(c => {
+      const td = document.createElement("td");
+      const v = r.values ? r.values[c.columnName] : null;
+      td.textContent = (v === null || v === undefined) ? "" : v;
+      td.title = c.columnName + " = " + td.textContent;
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+  const grid = $("grid");
+  grid.innerHTML = "";
+  grid.appendChild(table);
+
+  const pager = $("pager");
+  pager.innerHTML = "";
+  const info = document.createElement("span");
+  info.textContent = "Tab: " + d.name + " · rows " + (d.start + 1) + "–" + (d.start + d.count) + " of " + d.rowCount + "   ";
+  pager.appendChild(info);
+  if (d.start > 0) {
+    const prev = document.createElement("button");
+    prev.textContent = "◀ Prev";
+    prev.addEventListener("click", () => { currentStart = Math.max(0, currentStart - pageSize); loadTab(); });
+    pager.appendChild(prev);
+  }
+  if (d.start + d.count < d.rowCount) {
+    const next = document.createElement("button");
+    next.textContent = "Next ▶";
+    next.addEventListener("click", () => { currentStart += pageSize; loadTab(); });
+    pager.appendChild(next);
+  }
+  pager.appendChild(document.createTextNode("   "));
+  const cnt = document.createElement("small");
+  cnt.textContent = d.columns.length + " columns (" + use.length + " displayed)";
+  pager.appendChild(cnt);
+}
+
+initLogin();
+</script>
+</body>
+</html>

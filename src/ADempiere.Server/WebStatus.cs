@@ -63,7 +63,7 @@ public static class WebStatus
         }
 
         _ = sb.Append("</table>");
-        _ = sb.Append("<h2>Pages</h2><p><a href=\"/\">/</a> &middot; <a href=\"/status\">/status</a> &middot; <a href=\"/health\">/health</a> (JSON)</p>");
+        _ = sb.Append("<h2>Pages</h2><p><a href=\"/\">/</a> &middot; <a href=\"/status\">/status</a> &middot; <a href=\"/health\">/health</a> (JSON) &middot; <a href=\"/webclient/\">/webclient/</a> (web client)</p>");
         _ = sb.Append("<p><small>Port of <code>org.compiere.web.StatusInfo</code> (serverRoot). The Java ZK web client (zkwebui) is not ported; "
                       + "this page is the browser-visible status of the .NET application server.</small></p>");
         _ = sb.Append("</body></html>");

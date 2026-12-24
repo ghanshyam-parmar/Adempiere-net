@@ -869,12 +869,21 @@ public static class WebApi
                 : child.IsWorkbench() ? "Workbench"
                 : child.IsWorkFlow() ? "Workbench"
                 : string.Empty;
+            //	The menu node's AD_Menu row gives the target (the web client needs the window/process id to open the entry).
+            var menu = MMenu.GetFromId(Env.GetCtx(), child.GetNode_ID());
             items.Add(new
             {
                 name = child.Name,
                 description = child.GetDescription(),
                 adMenuID = child.GetNode_ID(),
                 type,
+                action = menu?.Action ?? string.Empty,
+                windowId = menu?.AD_Window_ID ?? 0,
+                processId = menu?.AD_Process_ID ?? 0,
+                workflowId = menu?.AD_Workflow_ID ?? 0,
+                formId = menu?.AD_Form_ID ?? 0,
+                taskId = menu?.AD_Task_ID ?? 0,
+                browseId = menu?.AD_Browse_ID ?? 0,
                 items = BuildMenuItems(child),
             });
         }

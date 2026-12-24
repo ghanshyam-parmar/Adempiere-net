@@ -149,6 +149,19 @@ public static class Program
 
         //	JSON web service (Java org.adempiere.webservice ADService contract, increment 1: login + window/tab data).
         WebApi.Map(app);
+
+        //	Web client: a static single-page app over the JSON web service, served from wwwroot/webclient at /webclient/.
+        var webRoot = Path.Combine(AppContext.BaseDirectory, "wwwroot");
+        if (Directory.Exists(webRoot))
+        {
+            var fileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(webRoot);
+            _ = app.UseStaticFiles(new Microsoft.AspNetCore.Builder.StaticFileOptions { FileProvider = fileProvider });
+            //	Explicit index routes (UseDefaultFiles with RequestPath did not rewrite /webclient/ in the publish folder): redirect to the
+            //	static index.html the static-file middleware serves.
+            //	Razor: the route "/webclient" (with or without the trailing slash - ASP.NET treats it as the same route) redirects to the
+            //	static index.html served by the static-file middleware.
+            _ = app.MapGet("/webclient", () => Results.Redirect("/webclient/index.html"));
+        }
         if (webPort > 0)
         {
             WriteLine("server: browser status on http://" + (bindToAllAddresses ? "0.0.0.0" : "127.0.0.1") + ":" + webPort + "/");
