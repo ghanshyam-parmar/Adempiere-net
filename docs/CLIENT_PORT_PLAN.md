@@ -9935,3 +9935,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Component/GridTabListItemRenderer.cs`: GridTabListItemRenderer 376 (partial) - GridTab/WindowNo, Editors, Paging, Initialize,
   StopEditing, GetControls, NewListcell, NewListitem, IsInitialize, GetEditors, SetPaging, DoCatch/DoFinally/DoTry.
 - component 70 of 80; total 110/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 27: component - WListItemRenderer)
+
+- `Webui/Component/WListItemRenderer.cs`: WListItemRenderer 955 (partial) - columns/headers/read-only flags, m_listeners,
+  headerValue/minWidth/maxWidth/preferredWidth, ctors, GetColumn, UpdateColumn, AddColumn, GetNoColumns, SetRO, SetListHeader,
+  GetHeaders, GetColumnComparator + ColumnComparator. ZK Listitem render/event plumbing + editor creation not ported.
+- component 71 of 80; total 111/323.
