@@ -10113,3 +10113,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Apps/AppsBase5.cs`: Graph.WPerformanceIndicator 206, Form.WCreateFromWindow 224, Form.WInvoiceGen 225,
   Form.WCreateFromRMAUI 231, Form.WInvoiceGenFromShipment 233 (partials: the form state/method surface).
 - apps 24 of 52; total 204/323.
+
+### 2026-12-24 (zkwebui port, package 8 part 5: apps/form - WInOutGen, WCreateFromPanel, WTrxMaterial, WStocktake)
+
+- `Webui/Apps/AppsBase6.cs`: Form.WInOutGen 238, Form.WCreateFromPanel 240 (SELECT_ALL, Run/Save/Info), Form.WTrxMaterial 285,
+  Form.WStocktake 285.
+- apps 28 of 52; total 208/323.
