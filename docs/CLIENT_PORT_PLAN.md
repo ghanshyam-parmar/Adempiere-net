@@ -10035,3 +10035,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WSearchEditor 1206 (Searchbox component, action listeners, value/display, popup menu), WSearchEditorAutoComplete 361 (extends
   AutoCompleter, FUNC_unaccent_string, editor ref, UpdateListData/GetSelectSQL stubs).
 - **editor: all 28 Java classes now have a C# counterpart. Total 148/323.**
+
+### 2026-12-24 (zkwebui port, package 7 part 1: window - ZkJRViewerProvider, SimplePDFViewer, WAlertDialog, WContext, ADWindow, ZkJRViewer stub)
+
+- `Webui/Window/WindowBase.cs` (namespace Adempiere.Server.Webui.Window - the Component.Window base is qualified because of the name clash):
+  ZkJRViewerProvider 21, SimplePDFViewer 59, WAlertDialog 84, WContext 108, ADWindow 101 (fields/ctors), ZkJRViewer stub
+  (jasperPrint/title/attributes).
+- window 6 of 31; total 154/323.
