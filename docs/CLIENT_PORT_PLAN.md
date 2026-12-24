@@ -9970,3 +9970,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   INFO_DOUBLECLICKTOGGLESSELECTION, m_keyColumnIndex, AutoResize, Model, SetData(model, columnNames), SetModel/GetModel,
   AddColumn, Clear, GetSelectedRow. ZK rendering / TableValueChangeListener plumbing not ported.
 - component 75 of 80; total 115/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 32: component - GridPanel)
+
+- `Webui/Component/GridPanel.cs`: GridPanel 1184 (partial) - Borderlayout subclass, CNTRL_KEYS, PAGE_SIZE_KEY, MODE_LESS_KEY,
+  ADTabPanel, WindowNo, PageSize, Init/IsInit, Activate/Refresh, Clear/ShowGrid/Deactivate, GetListbox, RepaintComponents,
+  SetWindowNo, Focus, OnEnterKey.
+- component 76 of 80; total 116/323.
