@@ -43,8 +43,29 @@
             <img src="/Logo.png" alt="ADempiere" style="height:28px; vertical-align:middle" /> <b>Web Client · .NET</b>
             <span>user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId · warehouse @Session.WarehouseId · @Session.Language</span>
             <span class="spacer"></span>
+            <button @onclick="OpenPrefs"><i class="fa-solid fa-gear"></i> Preferences</button>
             <button @onclick="Logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
         </div>
+        @if (showPrefs)
+        {
+            <div class="prefdialog">
+                <h4>User Preferences</h4>
+                @for (var i = 0; i < prefValues.Count; i++)
+                {
+                    var pi = i;
+                    <div class="erow">
+                        <label>@prefValues[pi].Label</label>
+                        <input @bind="prefValues[pi].Value" />
+                    </div>
+                }
+                <button @onclick="SavePrefs"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                <button @onclick="ClosePrefs">Close</button>
+                @if (prefMessage is not null)
+                {
+                    <div class="err">@prefMessage</div>
+                }
+            </div>
+        }
         <div class="uilayout">
             <div class="uimenu">
                 @if (menuItems is not null)
@@ -162,6 +183,16 @@ else
     private List<WebMenuItem>? menuItems;
     private int windowId;
     private int processId;
+    private bool showPrefs;
+    private string? prefMessage;
+    private List<PrefValue> prefValues = [];
+
+    private sealed class PrefValue
+    {
+        public string Key = string.Empty;
+        public string Label = string.Empty;
+        public string Value = string.Empty;
+    }
 
     protected override void OnInitialized()
     {
@@ -336,6 +367,65 @@ else
     private void OpenWindow(int id) { windowId = id; processId = 0; }
 
     private void OpenProcess(int id) { processId = id; windowId = 0; }
+
+    //	User preferences dialog (zkwebui UserPreference): load the user's AD_Preference values, edit them, save via UserPreference.SavePreference().
+    private void OpenPrefs()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var userId = Env.GetAD_User_ID(Session.Ctx);
+            var prefs = new Adempiere.Server.Webui.Util.UserPreference();
+            prefs.LoadPreference(userId);
+            prefValues = [];
+            void Add(string key, string label)
+            {
+                prefValues.Add(new PrefValue { Key = key, Label = label, Value = prefs.GetProperty(key) });
+            }
+
+            Add(Adempiere.Server.Webui.Util.UserPreference.P_AUTO_COMMIT, "AutoCommit (Y/N)");
+            Add(Adempiere.Server.Webui.Util.UserPreference.P_AUTO_NEW, "AutoNew (Y/N)");
+            Add(Adempiere.Server.Webui.Util.UserPreference.P_WINDOW_TAB_PLACEMENT, "WindowTabPlacement");
+            Add(Adempiere.Server.Webui.Util.UserPreference.P_WINDOW_TAB_COLLAPSIBLE, "WindowTabCollapsible (Y/N)");
+            Add(Adempiere.Server.Webui.Util.UserPreference.P_MENU_COLLAPSED, "MenuCollapsed (Y/N)");
+            Add(Adempiere.Server.Webui.Util.UserPreference.P_LANGUAGE, "Language");
+            prefMessage = null;
+            showPrefs = true;
+        }
+        catch (Exception exception)
+        {
+            prefMessage = exception.Message;
+            showPrefs = true;
+        }
+    }
+
+    private void ClosePrefs()
+    {
+        showPrefs = false;
+        prefMessage = null;
+    }
+
+    private void SavePrefs()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var userId = Env.GetAD_User_ID(Session.Ctx);
+            var prefs = new Adempiere.Server.Webui.Util.UserPreference();
+            prefs.LoadPreference(userId);
+            foreach (var item in prefValues)
+            {
+                prefs.SetProperty(item.Key, item.Value);
+            }
+
+            prefs.SavePreference();
+            prefMessage = "Preferences saved";
+        }
+        catch (Exception exception)
+        {
+            prefMessage = exception.Message;
+        }
+    }
 
     private void Logout()
     {

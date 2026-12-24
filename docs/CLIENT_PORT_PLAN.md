@@ -10303,3 +10303,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Info buttons=11 -> Info on Client -> infodialog rows=2, "2 of 2 entries", h4 "Info: Client" -> search "Garden" -> 1 of 2 entries
   -> Select -> dialog closed, editor select value=11.
 - commit 5bcd29b (Info dialog) was the previous round; this round adds no code change (docs + data cleanup).
+
+### 2026-12-24 (Blazor client: User Preferences dialog)
+
+- `Login.razor` top bar gained a **Preferences** button; it opens a `prefdialog` with six editable UserPreference values (AutoCommit, AutoNew,
+  WindowTabPlacement, WindowTabCollapsible, MenuCollapsed, Language) loaded by `UserPreference.LoadPreference(Env.GetAD_User_ID(ctx))`;
+  **Save** sets all values (SetProperty) and calls `UserPreference.SavePreference()` -> AD_Preference rows via MUserPreference; Close
+  dismisses; message line shows "Preferences saved" or the exception.
+- **Browser-verified (Edge CDP)**: login -> Preferences -> dialog rows=6: AutoCommit Y, AutoNew Y, WindowTabPlacement Left,
+  WindowTabCollapsible N, MenuCollapsed N, Language en_IN -> toggle MenuCollapsed to Y -> Save -> msg "Preferences saved";
+  DB: 6 AD_Preference rows for user 101 (AutoCommit Y, AutoNew Y, Language en_IN, MenuCollapsed Y, WindowTabCollapsible N,
+  WindowTabPlacement Left; AD_Client_ID/AD_Org_ID 0). Rows restored/deleted afterwards (baseline had none).
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 16244), /webclient/ 200.
