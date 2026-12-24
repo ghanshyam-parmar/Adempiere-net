@@ -10094,3 +10094,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WViewPI 18; `AppsBase2.cs`: Apps.Graph.WPerformanceDetail 39, Apps.Form.WMergeUI 41 (+ WMerge stub), Apps.Form.WCreateFromFactory 91
   (registry dict RegisterClass/GetClass).
 - apps 7 of 52 (the earlier stats counted apps incl. apps/form 30, apps/graph 7, apps/wf 6); total 187/323.
+
+### 2026-12-24 (zkwebui port, package 8 part 2: apps - graph WPAPanel/WDocumentStatusPanel/WDocumentStatusIndicator, wf WFNode/WWFIcon, WProcessCtl, ProcessDialog)
+
+- `Webui/Apps/AppsBase3.cs`: Apps.Graph: WPAPanel 93, WDocumentStatusPanel 120, WDocumentStatusIndicator 124; Apps.Wf: WFNode 108,
+  WWFIcon 112; Apps: WProcessCtl 133, ProcessDialog 164 (IZKProcessDialog: Init/IsValid/IsUILocked/IsEmbedded/RunProcess).
+- apps 14 of 52; total 194/323.
