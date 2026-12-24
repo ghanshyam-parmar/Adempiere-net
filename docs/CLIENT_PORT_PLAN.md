@@ -10049,3 +10049,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   OpenViewer overloads; the title+stream one opens SimplePDFViewer), WDeleteSelection 139 (tab, ShowDialog, OnEvent),
   WPreference 140 (popup).
 - window 10 of 31; total 158/323.
+
+### 2026-12-24 (zkwebui port, package 7 part 3: window - WChat, WTask, WRecordInfo)
+
+- `Webui/Window/WindowBase3.cs`: WChat 185 (WindowNo, CM_Chat_ID), WTask 203 (MTask, Start/ExecuteTask), WRecordInfo 218
+  (title, gridField, Start, AddMenu).
+- window 13 of 31; total 161/323.
