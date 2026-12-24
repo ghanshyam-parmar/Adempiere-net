@@ -9990,3 +9990,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Editor/EditorBase.cs`: IZoomableEditor 24; WEditor 752 (first part: GridField, IsReadWrite); WStringEditor 305 (first part:
   TypePassword, Readonly, setTypePassword, getComponent substitute); WPasswordEditor 37; WUnknownEditor 40.
 - editor 5 of 28; total 125/323.
+
+### 2026-12-24 (zkwebui port, package 6 part 2: editor - WYesNoEditor, WNumberEditor, WDateEditor)
+
+- `Webui/Editor/EditorBase2.cs`: WYesNoEditor 175 (LISTENER_EVENTS, Checkbox component, GetDisplay/GetValue/SetValue/GetComponent),
+  WNumberEditor 234 (LISTENER_EVENTS, MAX/MIN_DISPLAY_LENGTH, NumberBox component, ctors, GetDisplay/GetValue/SetValue),
+  WDateEditor 264 (Datebox component, ctors, GetDisplay/GetValue/SetValue/GetComponent).
+- editor 8 of 28; total 128/323.
