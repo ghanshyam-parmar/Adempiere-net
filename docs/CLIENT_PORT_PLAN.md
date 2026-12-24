@@ -9697,3 +9697,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `WindowOpenRequested` event for the UI (session package not yet ported).
 - util now 11 of 14. Remaining util: GridTabDataBinder 216, OSTask 209, UserPreference 250.
 - Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
+
+### 2026-12-24 (zkwebui port, package 3 part 5: util - UserPreference)
+
+- **`UserPreference`** (250 J) -> `src/ADempiere.Server/Webui/Util/UserPreference.cs`: the ten preference constants (Language, Role, Client,
+  Organization, Warehouse, AutoCommit, AutoNew, WindowTabPlacement, WindowTabCollapsible, MenuCollapsed), PROPERTIES/VALUES defaults,
+  SavePreference (AD_Preference rows: new MUserPreference when missing, MUserPreference re-read when client/org > 0, SaveEx),
+  LoadPreference, DeletePreference, SetProperty(string|bool|int), GetProperty, IsPropertyBool.
+  Port API differences: PO has properties instead of setAD_User_ID/setAttribute/setValue -> `preference.AD_User_ID` / `.Attribute` /
+  `.Value`; `DeleteEx(true)` -> `Delete(true)`; Query.firstOnly() -> `First<MPreference>()`; default language from
+  CultureInfo.CurrentCulture via Language.GetLanguage (fallback en_US) instead of System.getProperty(user.language/country).
+- util now 12 of 14. Remaining util: GridTabDataBinder 216, OSTask 209.
+- Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
