@@ -9929,3 +9929,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Component/ADTreeOnDropListener.cs`: ADTreeOnDropListener 269 (partial) - ctor (tree, SimpleTreeModel, MTree, windowNo),
   OnEvent (logs; the ZK DropEvent data/move logic not ported).
 - component 69 of 80; total 109/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 26: component - GridTabListItemRenderer)
+
+- `Webui/Component/GridTabListItemRenderer.cs`: GridTabListItemRenderer 376 (partial) - GridTab/WindowNo, Editors, Paging, Initialize,
+  StopEditing, GetControls, NewListcell, NewListitem, IsInitialize, GetEditors, SetPaging, DoCatch/DoFinally/DoTry.
+- component 70 of 80; total 110/323.
