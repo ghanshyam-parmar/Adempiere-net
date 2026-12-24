@@ -9809,3 +9809,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Radio 110 (Enabled/Text/Value/getValue, oldValue + set_oldValue/get_oldValue/hasChanged), Borderlayout 84 (appendNorth/West/South/East/
   Center returning the layout), Tabpanel 89 (Enabled, TabLevel, onClose + OnCloseHandler action).
 - component 42 of 80; total 82/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 8: component - Datebox, ADTabListModel, Textbox, SimpleListModel)
+
+- `Webui/Component/ComponentWrappers7.cs`: Datebox 91 (Value/Readonly/Format, setEnabled/isEnabled, set_oldValue/get_oldValue/hasChanged;
+  ctor format omitted - AEnv is WinForms only), ADTabListModel 90 + ADTabLabel (GetElementAt/GetSize, label/tabLevel/description),
+  Textbox 159 (partial: Value/Enabled/ObscureType/Infocus/oldValue), SimpleListModel 171 (GetElementAt/GetSize/Truncate).
+- component 46 of 80; total 86/323.
