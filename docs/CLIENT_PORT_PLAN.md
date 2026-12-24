@@ -9647,3 +9647,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Cancel `fa-xmark`, pager Prev/Next chevrons.
 - Verified: web gate GREEN (build 0/0, 154 checks, /ui 200, login stage 0/2, menu 19), /lib/fontawesome/css/all.min.css 200 (103009),
   fa-solid-900.woff2 200 (156400), the /ui page contains the CSS link and fa-solid icons. Server republished + restarted hidden.
+
+### 2026-12-24 (zkwebui port, package 3 part 1: util - ADClassNameMap, IServerPushCallback, TreeItemAction, TreeNodeAction, MUserPreference, SortComparator)
+
+- **Port of `org.adempiere.webui.util` (first 6 of 14 files)** -> `src/ADempiere.Server/Webui/Util/WebuiUtil.cs` and `SortComparator.cs`:
+  * `ADClassNameMap` (31 J): static map, entry `org.compiere.apps.wf.WFPanel` -> `org.adempiere.webui.apps.wf.WFEditor`, Get/Add.
+  * `IServerPushCallback` (29 J): UpdateUI().
+  * `TreeItemAction` / `TreeNodeAction` (30 J each): Run(object?) - Java's `org.zkoss.zul.Treeitem` / `SimpleTreeNode` parameters have no .NET
+    counterpart (documented, object parameter).
+  * `MUserPreference` (33 J): extends MPreference, ctor sets client/org 0/0.
+  * `SortComparator` (146 J): `IComparer<object?>` with the Java compare (NamePair -> Name, nulls by multiplier, String via the login
+    language CompareInfo (the Java Collator), DateTime, decimal, int, double, then ToString compare).
+- Not yet ported (remaining 8 util files): BrowserToken 140, DocumentSearch 51, GridTabDataBinder 216, OSTask 209, ReaderInputStream 204,
+  ServerPushTemplate 75, TreeUtils 129, UserPreference 250.
+- Verified: build 0/0, 154 checks, web gate GREEN (/ui 200, login stage 0/2, menu 19). Republished to C:\ADempiereNetServer, restarted hidden.
