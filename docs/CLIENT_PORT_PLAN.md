@@ -10022,3 +10022,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Editor/EditorBase6.cs`: WChartEditor 257 (WindowNo, Panel component, CreateChart, ChartMouseClicked, Mandatory),
   WLocationEditor 262 (Locationbox component, GetC_Location_ID, value/display).
 - editor 23 of 28; total 143/323.
+
+### 2026-12-24 (zkwebui port, package 6 part 7: editor - WTableDirEditor, WLocatorEditor)
+
+- `Webui/Editor/EditorBase7.cs`: WTableDirEditor 470 (partial: LISTENER_EVENTS, Combobox component, value/display, DynamicDisplay),
+  WLocatorEditor 526 (partial: ctors, EditorBox component substitute, GetM_Locator_ID, value/display, GetEvents).
+- editor 25 of 28; total 145/323.
