@@ -9709,3 +9709,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   CultureInfo.CurrentCulture via Language.GetLanguage (fallback en_US) instead of System.getProperty(user.language/country).
 - util now 12 of 14. Remaining util: GridTabDataBinder 216, OSTask 209.
 - Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
+
+### 2026-12-24 (zkwebui port, package 3 final: util - OSTask, GridTabDataBinder; util package complete 14/14)
+
+- **`OSTask`** (209 J) -> `src/ADempiere.Server/Webui/Util/OSTask.cs`: m_cmd/m_child/m_out/m_err + the three streams; Run() starts the
+  command (System.Diagnostics.Process - cmd /c on Windows), two reader threads (ReadStream) append chars to thread-safe StringBuilder;
+  Start()/Interrupt()/CheckInterrupted (kills the child, disposes streams); GetOut()/GetErr()/GetInStream(). Documented: Java Thread
+  interrupt -> a volatile flag + Interrupt(); StringBuffer -> StringBuilder; `Process` is qualified as System.Diagnostics.Process because
+  the port has a Compiere.Process namespace.
+- **`GridTabDataBinder`** (216 J) -> `GridTabDataBinder.cs`: implements the ported webui ValueChangeListener; the Java valueChange logic
+  (isProcessed + WEditor gridfield editable check, table findColumn, null/"" handling, int[] multi-ID split, S_ResourceAssignment_ID
+  callout via ProcessFieldChange, DataSave + Trx + SaveMultipleRecords cloning per ID + DataRefreshAll). Substitutes: `WEditor` ->
+  `IWEditor` (GetGridField/IsReadWrite) until the editor package is ported; Trx.GetTrxName -> Trx.TrxName.
+- **util package complete: 14/14 files**. Total zkwebui progress: 31 of 323 files (event 15, theme 2, util 14).
+- Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
