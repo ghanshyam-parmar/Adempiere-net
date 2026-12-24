@@ -10107,3 +10107,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WReport 273 (AD_Table_ID, Query, WindowNo, GetAD_Table_ID), Wf.WFEditor 152, Wf.WFNodeContainer 215 (nodes/lines, SetWorkflow,
   Add/RemoveAll/GetNodes), Wf.WFPanel 264 (Load(AD_Workflow_ID), GetWorkflow).
 - apps 19 of 52; total 199/323.
+
+### 2026-12-24 (zkwebui port, package 8 part 4: apps - graph WPerformanceIndicator, form WCreateFromWindow/WInvoiceGen/WCreateFromRMAUI/WInvoiceGenFromShipment)
+
+- `Webui/Apps/AppsBase5.cs`: Graph.WPerformanceIndicator 206, Form.WCreateFromWindow 224, Form.WInvoiceGen 225,
+  Form.WCreateFromRMAUI 231, Form.WInvoiceGenFromShipment 233 (partials: the form state/method surface).
+- apps 24 of 52; total 204/323.
