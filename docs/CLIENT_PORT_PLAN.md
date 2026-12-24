@@ -9785,3 +9785,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   item), Grid + GridFactory 31 (NewGridLayout makeNoStrip), ToolBar 30, Searchbox 30, Column 38 (Label, Column()/Column(str)),
   Rows 65 (Children, NewRow, SetNoStrip -> Row.Style "border: none"), DesktopTabpanel 29. Row gained Style (for Rows.setNoStrip).
 - component 24 of 80; total 64/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 5: component - Button, ToolBarButton, Label, Checkbox, Combobox)
+
+- `Webui/Component/ComponentWrappers4.cs`: Button 74 (Label/Name/Enabled, ctors, SetName/GetName/SetEnabled/IsEnabled),
+  ToolBarButton 84 (Name/Label/Disabled/Pressed + ISclassComponent; SetDisabled adds/removes disableFilter, SetPressed adds/removes
+  depressed via LayoutUtils.AddSclass), Label 122 (Value strips '&' in the String ctor, Mandatory -> mandatory-field-label sclass,
+  Decorator), Checkbox 124 (Enabled, SetText strips '&', Selected), Combobox 138 (Enabled, AppendItem(label), RemoveAllItems,
+  GetItemCount, Items).
+- component 29 of 80; total 69/323.
