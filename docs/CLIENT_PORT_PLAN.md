@@ -9755,3 +9755,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Root webui now 9 of 16. Remaining: AdempiereWebUI 475, ValuePreference 540, WLogin 222, WArchive 171, WRequest 166, WSearch 163,
   WZoomAcross 125, TimelineEventFeed 132. Total 40/323.
 - Verified: build 0/0, 154 checks, web gate GREEN; republished and restarted hidden; /webclient/ 200.
+
+### 2026-12-24 (zkwebui port, package 5 part 1: component - IADTabList, BackgroundColours + the empty ZK wrapper subclasses)
+
+- Root webui remaining files are ZK window/servlet classes blocked on the ZK UI layer -> switching to **component** (80 files) as advised.
+- First component files -> \src/ADempiere.Server/Webui/Component/ComponentWrappers.cs\: IADTabList (16 J: GetSelectedIndex/SetSelectedIndex/Refresh), BackgroundColours (27 J: MANDATORY/ERROR/CORRECT), and the empty ZK wrapper subclasses ListHead 26, Columns 27, VerticalBox 32, Row 32, ListCell 34 (Value + two ctors), ListHeader 35 - marker classes, documented that ZK's concrete components have no .NET counterpart and the Blazor counterparts are Razor components.
+- component 7 of 80; total 47/323.
+
