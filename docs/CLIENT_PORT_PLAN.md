@@ -9552,3 +9552,6 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - WindowView editor: a lookup column (DisplayType.IsLookup) now renders a select with the field lookup data (field.GetLookup().GetData(true,false,false,false) - NamePair key/name); other columns stay text inputs. Saving uses the selected key.
 - Build 0/0, gate 6/6 GREEN.
 
+
+- Browser verification (Edge headless + CDP) of increments 5-6: after login a WindowView shows the toolbar [New, Delete, Ignore, Save, Refresh, Find] and the status bar; Edit opens the record editor with 11 lookup selects + 7 text inputs. A Process menu entry opens ProcessView (e.g. Create Sales Orders from Expense -> Business Partner, Expense Date, Run).
+
