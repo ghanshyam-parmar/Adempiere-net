@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Component;
+﻿namespace Adempiere.Server.Webui.Component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.IADTabList</c> (16 J): the tab-list contract.</summary>
 public interface IADTabList
@@ -53,6 +53,8 @@ public class VerticalBox
 /// <summary>Port of <c>Row</c> (32 J, ZK Row subclass).</summary>
 public class Row
 {
+    /// <summary>The row style (Java setStyle, used by Rows.setNoStrip).</summary>
+    public string? Style { get; set; }
 }
 
 /// <summary>Port of <c>ListCell</c> (34 J, ZK Listcell subclass with the String/empty constructors).</summary>
@@ -77,3 +79,4 @@ public class ListCell
 public class ListHeader
 {
 }
+
