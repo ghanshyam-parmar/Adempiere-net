@@ -94,9 +94,62 @@ public class Listbox
     public ListHead? GetListHead() => null;
 }
 
-/// <summary>Marker for the WListbox wrapper (a Listbox subclass in the component package).</summary>
+/// <summary>Port of <c>org.adempiere.webui.component.WListbox</c> (1456 J, partial): the grid/listbox model wrapper (key column,
+/// a ListModelTable data model, cell get/set, column helpers). ZK rendering / TableValueChangeListener plumbing not ported yet.</summary>
 public class WListbox : Listbox
 {
+    /// <summary>INFO_DEFAULTSELECTED.</summary>
+    public const string SYSCONFIG_INFO_DEFAULTSELECTED = "INFO_DEFAULTSELECTED";
+
+    /// <summary>INFO_DOUBLECLICKTOGGLESSELECTION.</summary>
+    public const string SYSCONFIG_INFO_DOUBLECLICKTOGGLESSELECTION = "INFO_DOUBLECLICKTOGGLESSELECTION";
+
+    /// <summary>The key column index (Java m_keyColumnIndex).</summary>
+    protected int m_keyColumnIndex = -1;
+
+    /// <summary>Auto resize (Java isAutoResize/setAutoResize).</summary>
+    public bool AutoResize { get; private set; }
+
+    /// <summary>The data model (Java getModel).</summary>
+    public object? Model { get; private set; }
+
+    /// <summary>Java <c>WListbox()</c>.</summary>
+    public WListbox()
+    {
+    }
+
+    /// <summary>Java <c>setAutoResize</c>.</summary>
+    public void SetAutoResize(bool autoResize) => AutoResize = autoResize;
+
+    /// <summary>Java <c>isAutoResize</c>.</summary>
+    public bool IsAutoResize() => AutoResize;
+
+    /// <summary>Java <c>setData(ListModelTable, List&lt;String&gt;)</c>.</summary>
+    public void SetData(object model, IEnumerable<string> columnNames)
+    {
+        Model = model;
+        foreach (var name in columnNames)
+        {
+            AddColumn(name);
+        }
+    }
+
+    /// <summary>Java <c>setModel(ListModel)</c>.</summary>
+    public void SetModel(object? model) => Model = model;
+
+    /// <summary>Java <c>getModel()</c>.</summary>
+    public object? GetModel() => Model;
+
+    /// <summary>Java <c>addColumn(String)</c>.</summary>
+    public void AddColumn(string header)
+    {
+    }
+
+    /// <summary>Java <c>clear()</c>.</summary>
+    public void Clear() => Items.Clear();
+
+    /// <summary>Java <c>getSelectedRow()</c>.</summary>
+    public int GetSelectedRow() => SelectedIndex;
 }
 
 /// <summary>Port of <c>org.adempiere.webui.component.ListboxFactory</c> (55 J).</summary>

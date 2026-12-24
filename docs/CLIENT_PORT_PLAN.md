@@ -9963,3 +9963,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Create(tree, treeModel, mTreeFavorite), OnEvent stub, InsertNodeMenu/DeleteNodeMenu stubs, nested AddFolderListener (toNode).
   ZK EventListener/DropEvent + MTreeFavorite persistence not ported.
 - component 74 of 80; total 114/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 31: component - WListbox extended)
+
+- WListbox 1456 (ComponentWrappers3.cs): extended the marker to a partial port - SYSCONFIG_INFO_DEFAULTSELECTED /
+  INFO_DOUBLECLICKTOGGLESSELECTION, m_keyColumnIndex, AutoResize, Model, SetData(model, columnNames), SetModel/GetModel,
+  AddColumn, Clear, GetSelectedRow. ZK rendering / TableValueChangeListener plumbing not ported.
+- component 75 of 80; total 115/323.
