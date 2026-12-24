@@ -10080,3 +10080,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Window/WindowBase7.cs`: AboutWindow 533, WEMailDialog 541 (From/To/Cc/Subject/Message + setters), WLocatorDialog 562
   (Value, Changed), InfoSchedule 579 (MResourceAssignment, CreateNew, callbacks).
 - window 27 of 31; total 175/323.
+
+### 2026-12-24 (zkwebui port, package 7 final: window complete - WLocationDialog, WPAttributeDialog, WAccountDialog, ZkReportViewer, FindWindow)
+
+- `Webui/Window/WindowBase8.cs`: WLocationDialog 748 (MLocation value, changed), WPAttributeDialog 889 (asi id/name, locator, changed),
+  WAccountDialog 1186 (value, changed, dataStatusChanged/valueChange), ZkReportViewer 1319 (ReportEngine, close/events),
+  FindWindow 2234 (partial: TABNO, FIELDLENGTH, AD_REFERENCE_ID_YESNO, the 7 INDEX_* constants, TargetWindowNo, AddSelectionColumn).
+- **window: all 31 Java classes now have a C# counterpart. Total 180/323.**
