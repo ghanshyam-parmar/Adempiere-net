@@ -9852,3 +9852,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   GetTextbox, GetButton, SetEnabled(enabled[,keepButton]), IsEnabled, SetToolTipText. Locationbox's duplicated Enabled/SetEnabled removed
   (base provides them).
 - component 57 of 80; total 97/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 14: component - AbstractADTab)
+
+- `Webui/Component/AbstractADTab.cs`: AbstractADTab 377 (partial) - tabPanelList, adWindowPanel, AddTab + abstract DoAddTab,
+  IsEnabledAt, UpdateSelectedIndex + abstract DoTabSelectionChanged, IsReadOnly, IsDisplay, CanNavigateTo, GetPath, Evaluate,
+  abstract UpdateTabState, GetTabCount, GetADTabpanel, SetSelectedIndex, SetADWindowPanel. ZK UIPart/IADTabPanel not ported yet ->
+  object parameters documented.
+- component 58 of 80; total 98/323.
