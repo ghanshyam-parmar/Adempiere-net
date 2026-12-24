@@ -9860,3 +9860,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   abstract UpdateTabState, GetTabCount, GetADTabpanel, SetSelectedIndex, SetADWindowPanel. ZK UIPart/IADTabPanel not ported yet ->
   object parameters documented.
 - component 58 of 80; total 98/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 15: component - Messagebox)
+
+- `Webui/Component/Messagebox.cs`: Messagebox 322 (partial) - OK/CANCEL/YES/NO/ABORT/RETRY/IGNORE constants, the 4 icon constants,
+  Show/ShowDialog record LastMessage/LastTitle/LastButtons/LastIcon and return the default button for the mask (documented: no ZK modal
+  window in Blazor; the UI layer raises the dialog).
+- component 59 of 80; total 99/323.
