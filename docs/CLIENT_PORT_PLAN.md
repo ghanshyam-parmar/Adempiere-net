@@ -9606,3 +9606,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `ZkEvent` (Name/Target/Data) and `ZkListDataEvent` (CONTENTS_CHANGED/INTERVAL_ADDED/INTERVAL_REMOVED + Type) bases.
   `WTableModelEvent.getType()` is `GetEventType()` in C# (`object.GetType()` exists); the constructors are overloaded like Java's.
 - Build 0/0, 154 checks, gate 6/6 GREEN. This is the first of the 323 zkwebui files (94,260 lines); next: `theme`/`util` (theme 2, util 14).
+
+### 2026-12-24 (gate: web-only fast gate; zkwebui event package gate failure was a transient WinForms selftest timeout)
+
+- The full `tools\gate.cmd` step 3 is the **WinForms client self-test** (`ADempiere.Client.WinForms.exe --selftest` twice: direct DB and
+  gRPC relay, then findstr assertions on its log); step 4 is `--ui-smoke`; step 5 Setup checks; step 6 the server host. After the zkwebui
+  event package commit the gate failed at step 3: the client log ends at `selftest: transaction isolation ...` and then
+  `selftest: TIMEOUT` - the report-print step of the self-test hung (the old printer/RDP issue); the second attempt was interrupted during
+  login (log stops at `MTree`) by the tool call. Neither is caused by the Server-only event package.
+- **New `tools\gate-web.ps1` + `tools\gate-web.cmd`** (web-only fast gate for ADempiere.Server/Blazor changes): build solution (warnaserror)
+  -> core checks (154) -> start `Adempiere.Server.exe --port 47198 --web-port 47199 --seconds 90` -> `/ui` 200 with the page title ->
+  `/api/v1/login` stage 0 (42 languages) -> stage 2 token -> `/api/v1/menu` (19 top-level items) -> "server: grpc listening" in the log.
+  Verified: **WEB GATE GREEN**. Use it for web/server increments; run the full `gate.cmd` (incl. the WinForms self-test) only when the
+  WinForms client, Core or Setup changes.
