@@ -166,9 +166,6 @@ public static class Program
             _ = app.UseStaticFiles(new Microsoft.AspNetCore.Builder.StaticFileOptions { FileProvider = fileProvider });
             //	Explicit index routes (UseDefaultFiles with RequestPath did not rewrite /webclient/ in the publish folder): redirect to the
             //	static index.html the static-file middleware serves.
-            //	Razor: the route "/webclient" (with or without the trailing slash - ASP.NET treats it as the same route) redirects to the
-            //	static index.html served by the static-file middleware.
-            _ = app.MapGet("/webclient", () => Results.Redirect("/webclient/index.html"));
         }
         if (webPort > 0)
         {

@@ -21,6 +21,7 @@
             <table class="grid">
                 <thead>
                     <tr>
+                        <th></th>
                         @foreach (var c in columns)
                         {
                             <th title="@c.ColumnName">@c.Header</th>
@@ -28,10 +29,12 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var row in rows)
+                    @for (var r = 0; r < rows.Count; r++)
                     {
+                        var rowIndex = start + r;
                         <tr>
-                            @foreach (var cell in row)
+                            <td><button @onclick="() => EditRow(rowIndex)">Edit</button></td>
+                            @foreach (var cell in rows[r])
                             {
                                 <td>@cell</td>
                             }
@@ -46,6 +49,22 @@
             <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next ▶</button>
             <small> &nbsp;@columns.Count columns</small>
         </div>
+        @if (editFields is not null)
+        {
+            <div class="editor">
+                <h3>Edit record — row @(editingRow + 1)</h3>
+                @for (var i = 0; i < editFields.Count; i++)
+                {
+                    var fieldIndex = i;
+                    <div class="erow">
+                        <label>@editFields[fieldIndex].Header</label>
+                        <input @bind="editFields[fieldIndex].Text" />
+                    </div>
+                }
+                <button @onclick="SaveEdit">Save</button>
+                <button @onclick="CancelEdit">Cancel</button>
+            </div>
+        }
     }
 }
 
@@ -63,6 +82,141 @@
     private int rowCount;
     private string tabName = string.Empty;
     private string? message;
+    private int editingRow = -1;
+    private List<EditField>? editFields;
+
+    private sealed class EditField
+    {
+        public GridField? Field;
+        public string Header = string.Empty;
+        public string? Text;
+        public string? OriginalText;
+    }
+
+    private void EditRow(int row)
+    {
+        message = null;
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            var table = tab?.GetTableModel();
+            if (tab is null || table is null)
+            {
+                message = "No tab";
+                return;
+            }
+
+            editingRow = row;
+            editFields = [];
+            for (var col = 0; col < table.GetFieldCount(); col++)
+            {
+                var field = table.GetField(col);
+                if (field is null || !field.IsDisplayed() || field.IsReadOnly())
+                {
+                    continue;
+                }
+
+                var value = table.GetValueAt(row, col);
+                var text = value is null ? string.Empty : Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
+                editFields.Add(new EditField
+                {
+                    Field = field,
+                    Header = field.GetHeader(),
+                    Text = text,
+                    OriginalText = text,
+                });
+            }
+        }
+        catch (Exception exception)
+        {
+            Compiere.Util.CLogger.GetCLogger(typeof(WindowView)).Log(Compiere.Util.LogLevel.Severe, "EditRow " + exception, exception);
+            message = exception.Message;
+        }
+    }
+
+    private void CancelEdit()
+    {
+        editingRow = -1;
+        editFields = null;
+    }
+
+    private async Task SaveEdit()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            if (tab is null || editFields is null)
+            {
+                return;
+            }
+
+            //\tOnly changed fields are set (Java's grid save happens when needSave is true; GridTable.dataSave returns SAVE_ERROR when
+            //\tnothing changed and manualCmd is true).
+            var changed = editFields.Where(f => f.Text != f.OriginalText).ToList();
+            if (changed.Count == 0)
+            {
+                editingRow = -1;
+                editFields = null;
+                message = null;
+                return;
+            }
+
+            tab.SetCurrentRow(editingRow);
+            foreach (var field in changed)
+            {
+                if (field.Field is not null)
+                {
+                    _ = tab.SetValue(field.Field, ToFieldValue(field.Field, field.Text));
+                }
+            }
+
+            var saved = tab.DataSave(true);
+            if (!saved)
+            {
+                message = CLogger.RetrieveErrorString("Save failed");
+                Compiere.Util.CLogger.GetCLogger(typeof(WindowView)).Warning("SaveEdit dataSave=false message=" + message);
+                return;
+            }
+
+            editingRow = -1;
+            editFields = null;
+            message = null;
+            await LoadTab();
+        }
+        catch (Exception exception)
+        {
+            Compiere.Util.CLogger.GetCLogger(typeof(WindowView)).Log(Compiere.Util.LogLevel.Severe, "SaveEdit " + exception, exception);
+            message = exception.Message;
+        }
+    }
+
+    private static object? ToFieldValue(GridField field, string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return null;
+        }
+
+        var displayType = field.GetDisplayType();
+        if (displayType == DisplayType.Integer || DisplayType.IsID(displayType))
+        {
+            return int.TryParse(text, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var integer) ? integer : text;
+        }
+
+        if (DisplayType.IsNumeric(displayType))
+        {
+            return decimal.TryParse(text, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var number) ? number : text;
+        }
+
+        if (DisplayType.IsDate(displayType))
+        {
+            return DateTime.TryParse(text, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var date) ? date : text;
+        }
+
+        return text;
+    }
 
     private sealed class ColumnInfo
     {

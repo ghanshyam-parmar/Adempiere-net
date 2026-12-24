@@ -9519,3 +9519,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (user 101, role 102, client 11) + 19 top-level menu summaries; clicked the first Window leaf ("Menu") -> window "Menu — Maintain Menu"
   rendered with its tabs and the grid columns (Client, Organization, Name, Description, Active, Entity Type, Centrally maintained, ...).
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+
+### 2026-12-24 (Blazor Server web client increment 3: record edit/save; the Blazor client now also at /webclient/)
+
+- `WindowView.razor`: an **Edit** button per grid row opens the record editor (the displayed, non-read-only `GridField`s of the current row with
+  their raw values as text); **Save** -> `GridTab.SetCurrentRow(row)` -> `tab.SetValue(field, value)` for the changed fields only ->
+  `tab.DataSave(true)`; on success the grid reloads; on failure `CLogger.RetrieveErrorString` is shown; **Cancel** closes the editor.
+  Values are converted back by display type (Integer/ID -> int, numeric -> decimal, date -> DateTime, else text). Found by the browser test:
+  sending *all* fields to `SetValue`/`DataSave(true)` returns SAVE_ERROR when nothing actually changed (GridTable.dataSave: m_rowChanged==-1 + manualCmd)
+  - so only changed fields are set and an unchanged edit just closes the editor.
+- `Login.razor` now has two routes: `/ui` and **`/webclient`** (user-supplied URL): the old `/webclient` redirect was removed, so the Blazor
+  client answers `http://127.0.0.1:8080/webclient/`; the earlier static SPA is still at `/webclient/index.html`.
+- **Verified in the browser (CDP)**: Sales Order window -> Edit -> changed the Description text -> Save -> no error, editor closed; the DB row
+  C_Order 102 has the new Description (Updated 13:24:42) - the change was restored afterwards via SQL
+  (`regexp_replace(..., ' [webclient test]', '')`), 0 rows left.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
