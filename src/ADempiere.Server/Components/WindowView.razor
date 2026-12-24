@@ -67,7 +67,20 @@
                     var fieldIndex = i;
                     <div class="erow">
                         <label>@editFields[fieldIndex].Header</label>
-                        <input @bind="editFields[fieldIndex].Text" />
+                        @if (editFields[fieldIndex].Options is not null)
+                        {
+                            <select @bind="editFields[fieldIndex].Text">
+                                <option value="">—</option>
+                                @foreach (var option in editFields[fieldIndex].Options!)
+                                {
+                                    <option value="@option.Key">@option.Name</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            <input @bind="editFields[fieldIndex].Text" />
+                        }
                     </div>
                 }
                 <button @onclick="SaveEdit">Save</button>
@@ -101,6 +114,13 @@
         public string Header = string.Empty;
         public string? Text;
         public string? OriginalText;
+        public List<LookupOption>? Options;
+    }
+
+    private sealed class LookupOption
+    {
+        public string Key = string.Empty;
+        public string Name = string.Empty;
     }
 
     private void EditRow(int row)
@@ -129,12 +149,34 @@
 
                 var value = table.GetValueAt(row, col);
                 var text = value is null ? string.Empty : Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
+                //	Lookup fields get the select list of the field's lookup (Java lookup dialog data; Lookup.GetData(mandatory, onlyValidated, onlyActive, temporary)).
+                List<LookupOption>? options = null;
+                if (DisplayType.IsLookup(field.GetDisplayType()) && field.GetLookup() is { } lookup)
+                {
+                    try
+                    {
+                        options = [];
+                        foreach (var item in lookup.GetData(true, false, false, false))
+                        {
+                            if (item is NamePair pair)
+                            {
+                                options.Add(new LookupOption { Key = pair.GetID() ?? string.Empty, Name = pair.Name });
+                            }
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        options = null;
+                    }
+                }
+
                 editFields.Add(new EditField
                 {
                     Field = field,
                     Header = field.GetHeader(),
                     Text = text,
                     OriginalText = text,
+                    Options = options,
                 });
             }
         }

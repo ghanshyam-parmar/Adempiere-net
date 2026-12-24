@@ -9546,3 +9546,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - WindowView now has the CWindowToolbar subset above the tabs: New (GridTab.DataNew(false), opens the editor on the new row), Delete (DataDelete), Ignore (DataIgnore), Save (SaveEdit of the editor), Refresh (reload tab); Find button disabled (next increment); statusbar line under the grid shows the action status / message.
 - Build 0/0, gate 6/6 GREEN.
 
+
+### 2026-12-24 (Blazor client increment 6: lookup fields in the record editor)
+
+- WindowView editor: a lookup column (DisplayType.IsLookup) now renders a select with the field lookup data (field.GetLookup().GetData(true,false,false,false) - NamePair key/name); other columns stay text inputs. Saving uses the selected key.
+- Build 0/0, gate 6/6 GREEN.
+
