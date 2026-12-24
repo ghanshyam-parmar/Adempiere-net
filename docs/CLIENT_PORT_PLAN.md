@@ -9867,3 +9867,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Show/ShowDialog record LastMessage/LastTitle/LastButtons/LastIcon and return the default button for the mask (documented: no ZK modal
   window in Blazor; the UI layer raises the dialog).
 - component 59 of 80; total 99/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 16: component - SimpleTreeModel, SimpleTreeNode)
+
+- `Webui/Component/SimpleTreeModel.cs`: SimpleTreeModel 319 (partial: root, GetChild, AddNode, RemoveNode, GetParent, Find,
+  ItemDraggable) + SimpleTreeNode substitute (Data/Name/RecordId/Children). Not ported yet: the ZK renderer half and the
+  initADTree/createFrom(MTreeNode) static factories.
+- component 60 of 80; total 100/323.
