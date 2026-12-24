@@ -10235,3 +10235,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Process/ProcessBase.cs`: CacheReset 49 (SvrProcess), InvoicePrint 375 (SvrProcess), WProcessInfo 134 (ProcessInfo subclass;
   setClassName inherited from the ported ProcessInfo).
 - process 3 of 3 complete; total 310/323.
+
+### 2026-12-24 (zkwebui port, package 15: acct, grid, exception, install, report - the last small packages)
+
+- `Webui/Acct/AcctBase.cs`: Acct.WAcctViewer 1516, Acct.WAcctViewerData 649, Grid.WBPartner 584, Exceptions.ApplicationException 42,
+  Install.WTranslationDialog 251, Report.HTMLExtension 141.
+- Note: the Java package `org.adempiere.webui.exception` became namespace `Adempiere.Server.Webui.Exceptions` (plural) because a
+  namespace named `Exception` breaks every `catch (Exception ...)` in the sibling Webui namespaces (CS0118).
+- acct 2/2, grid 1/1, exception 1/1, install 1/1, report 1/1 complete; total 316/323. Only root webui (7) left.
