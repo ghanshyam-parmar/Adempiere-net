@@ -10119,3 +10119,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Apps/AppsBase6.cs`: Form.WInOutGen 238, Form.WCreateFromPanel 240 (SELECT_ALL, Run/Save/Info), Form.WTrxMaterial 285,
   Form.WStocktake 285.
 - apps 28 of 52; total 208/323.
+
+### 2026-12-24 (zkwebui port, package 8 part 6: apps/form - WCreateFromStatementUI, WDeleteEntity, WTreeMaintenance, WQuickEntrySheet)
+
+- `Webui/Apps/AppsBase7.cs`: Form.WCreateFromStatementUI 332, Form.WDeleteEntity 394, Form.WTreeMaintenance 415,
+  Form.WQuickEntrySheet 420 (CNTRL_KEYS, Trx, ctors).
+- apps 32 of 52; total 212/323.
