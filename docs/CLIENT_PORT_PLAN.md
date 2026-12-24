@@ -9977,3 +9977,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ADTabPanel, WindowNo, PageSize, Init/IsInit, Activate/Refresh, Clear/ShowGrid/Deactivate, GetListbox, RepaintComponents,
   SetWindowNo, Focus, OnEnterKey.
 - component 76 of 80; total 116/323.
+
+### 2026-12-24 (zkwebui port, package 5 final: component complete - IADTab, CompositeADTab, WAppsAction, the three commands)
+
+- `Webui/Component/ComponentWrappers10.cs`: WAppsAction 155 (Name/Accelerator/ToolTipText/Button, GetName/GetButton/GetCtrlKeys),
+  Command base + TokenCommand 50 / ZoomCommand 72 / DrillCommand 58 (id/flags + Process stub), IADTab 127 interface (14 methods),
+  CompositeADTab 163 (extends AbstractADTab, TabList, DoAddTab/DoTabSelectionChanged/UpdateTabState, SetTabplacement, GetComponent).
+- **component: all 80 Java classes now have a C# counterpart** (the earlier missing-6 check is resolved). Total 120/323.
