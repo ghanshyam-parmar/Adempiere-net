@@ -9838,3 +9838,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Component/ConfirmPanel.cs`: ConfirmPanel 574 (partial) - the 17 button-name constants (A_OK..A_IGNORE), Buttons/Left/Center/Right
   collections, ConfirmPanel(withCancel)/ConfirmPanel(), CreateButton(name) -> Button, AddComponentsLeft/Center/Right.
 - component 55 of 80; total 95/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 12: component - CWindowToolbar)
+
+- `Webui/Component/CWindowToolbar.cs`: CWindowToolbar 710 (partial) - VK_A..VK_Z constants, Embedded, CurrentPanel/PreviousPanel,
+  HistoryRecords/Navigation/TabNavigation enabled flags, CreateButton/GetButton registry, AddListener/RemoveListener of the ported
+  ToolbarListener. Remarks: the Blazor counterpart is the Razor CWindowToolbar component; this is the data-model port.
+- component 56 of 80; total 96/323.
