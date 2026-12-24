@@ -10209,3 +10209,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Dashboard/DashboardBase.cs`: IDashboardPanel 34, DashboardPanel 41 (abstract), DPCalendar 39, DPPerformance 37,
   DPDocumentStatus 51, DashboardRunnable 172 (start/stop/interrupt/isRunning/isStopped).
 - dashboard 6 of 12; total 289/323. (Round 80 -> goal 80-round cap reached again.)
+
+### 2026-12-24 (zkwebui port, package 11 final: dashboard complete - DPActivities, DPFavourites, DPRecentItems, DPUserFavorites, DPViews, DynamicDashBoard)
+
+- `Webui/Dashboard/DashboardBase2.cs`: DPActivities 225, DPFavourites 275, DPRecentItems 317, DPUserFavorites 399, DPViews 210,
+  DynamicDashBoard 553.
+- **dashboard: all 12 Java classes now have a C# counterpart. Total 295/323.** (goal resumed after the 80-round cap: maxGoalRounds 80 -> 160)
