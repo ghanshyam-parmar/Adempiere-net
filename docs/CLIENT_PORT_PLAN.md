@@ -10154,3 +10154,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   InfoPanelFactory 26, CustomForm 12, RequestNoticePanel 39, ConfigurationPanel 39, ChatPanel 39, LogoPanel 49, SidePanel 53,
   FooterPanel 59, LogoutPanel 62; ADForm + InfoPanel stubs.
 - panel 12 of 47 (of 47 Java files incl. interfaces); total 243/323.
+
+### 2026-12-24 (zkwebui port, package 9 part 2: panel - HeaderPanel, WProcessAction, IADTabPanel, WOnlyCurrentDays, WSchedule, PassResetPanel, ADTreePanel, UserPanel)
+
+- `Webui/Panel/PanelsBase2.cs`: HeaderPanel 106, WProcessAction 110, IADTabPanel 144 (interface), WOnlyCurrentDays 153,
+  WSchedule 205, PassResetPanel 209, ADTreePanel 245, UserPanel 255.
+- panel 20 of 47; total 251/323.
