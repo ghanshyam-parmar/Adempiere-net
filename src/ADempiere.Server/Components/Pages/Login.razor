@@ -14,7 +14,9 @@
     .ui-login button.primary { background: #2d6da3; color: #fff; border-color: #245a88; }
     .ui-login .err, .ui-app .err { margin-top: 10px; color: #b03a2e; white-space: pre-wrap; }
     .ui-app { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; }
-    .uibar { background: #2d6da3; color: #fff; padding: 6px 14px; display: flex; gap: 12px; align-items: center; }
+    body { background: #f0f2f5; }
+    .uibar { background: linear-gradient(#3a7cb0, #22506f); color: #fff; padding: 8px 16px; display: flex; gap: 12px; align-items: center; font-size: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    .uibar b { font-size: 16px; letter-spacing: .3px; }
     .uibar .spacer { flex: 1; }
     .uilayout { display: flex; min-height: 70vh; }
     .uimenu { width: 320px; overflow: auto; background: #fff; border-right: 1px solid #c6ced6; padding: 8px; }
@@ -38,7 +40,7 @@
 {
     <div class="ui-app">
         <div class="uibar">
-            <b>ADempiere .NET Web Client</b>
+            <b>iDempiere-style Web Client · .NET</b>
             <span>user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId · warehouse @Session.WarehouseId · @Session.Language</span>
             <span class="spacer"></span>
             <button @onclick="Logout">Logout</button>
