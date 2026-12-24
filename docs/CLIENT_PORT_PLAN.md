@@ -9905,3 +9905,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   GetDataAt/SetDataAt, SetNoRows, AddTableModelListener/RemoveTableModelListener (WTableModelListener), GetValueAt/SetValueAt,
   GetRowCount, UpdateComponent(row[,toRow]).
 - component 65 of 80; total 105/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 22: component - FolderBrowser)
+
+- `Webui/Component/FolderBrowser.cs`: FolderBrowser 187 (partial) - Window subclass, ShowDirOnly, both ctors, GetPath/SetPath; ZK listbox/tree
+  and onEvent navigation not ported yet.
+- component 66 of 80; total 106/323.
