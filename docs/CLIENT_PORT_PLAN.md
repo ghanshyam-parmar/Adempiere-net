@@ -9898,3 +9898,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Listbox 394 (ComponentWrappers3.cs): added Enabled, SelectedIndex, Value, ItemDraggable, Listbox(pairs) ctor, AppendItem(label,value),
   GetItemAtIndex, GetSelectedItem, GetItems, RemoveAllItems, GetListHead; Items is now List<ListItem>.
 - component 64 of 80; total 104/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 21: component - ListModelTable)
+
+- `Webui/Component/ListModelTable.cs`: ListModelTable<T> 396 (partial) - rows x columns model, AddColumn/SetNoColumns, GetNoRows,
+  GetDataAt/SetDataAt, SetNoRows, AddTableModelListener/RemoveTableModelListener (WTableModelListener), GetValueAt/SetValueAt,
+  GetRowCount, UpdateComponent(row[,toRow]).
+- component 65 of 80; total 105/323.
