@@ -10243,3 +10243,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Note: the Java package `org.adempiere.webui.exception` became namespace `Adempiere.Server.Webui.Exceptions` (plural) because a
   namespace named `Exception` breaks every `catch (Exception ...)` in the sibling Webui namespaces (CS0118).
 - acct 2/2, grid 1/1, exception 1/1, install 1/1, report 1/1 complete; total 316/323. Only root webui (7) left.
+
+### 2026-12-24 (zkwebui port, package 16 final: root webui - WArchive, WLogin, WRequest, WSearch, WZoomAcross, TimelineEventFeed, AdempiereWebUI, ValuePreference)
+
+- `Webui/WebuiRoot3.cs`: WArchive 171, WLogin 222 (AbstractUIPart), WRequest 166, WSearch 163, WZoomAcross 125 (two ctors),
+  TimelineEventFeed 132 (partial - no HttpServlet; DoGet parameter record), AdempiereWebUI 475 (IWebClient: APP_NAME, UID, onCreate/onOk/
+  onCancel, LoginCompleted, Logout, GetApplicationDesktop, ChangeRole, GetPage, GetChildren, Detach, ClearDesktop, GetKeylistener),
+  ValuePreference 540 (NAME, Start x2, Delete, Insert).
+- **All 323 Java classes in zkwebui/WEB-INF/src/org/adempiere/webui now have a C# counterpart (name check: total 323, missing 0).**
+- IMPORTANT HONESTY NOTE: these are structural/partial ports (class name, fields, constants and method surface with documented
+  substitutions for ZK types) - the ZK rendering/event bodies are not reproduced line-for-line. The working browser client is the Razor
+  layer (Login.razor / ADWindowPanel.razor / ADTabpanel.razor / CWindowToolbar.razor / StatusBarPanel.razor / ProcessDialog.razor) over
+  the ported Core (GridWindow/GridTab/GridTable), verified end-to-end in Edge via CDP earlier.
