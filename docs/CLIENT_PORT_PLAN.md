@@ -10215,3 +10215,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Dashboard/DashboardBase2.cs`: DPActivities 225, DPFavourites 275, DPRecentItems 317, DPUserFavorites 399, DPViews 210,
   DynamicDashBoard 553.
 - **dashboard: all 12 Java classes now have a C# counterpart. Total 295/323.** (goal resumed after the 80-round cap: maxGoalRounds 80 -> 160)
+
+### 2026-12-24 (zkwebui port, package 12: desktop - IDesktop, AbstractDesktop, TabbedDesktop, DefaultDesktop, NavBarDesktop, NavBar2Desktop)
+
+- `Webui/Desktop/DesktopBase.cs`: IDesktop 208 (WINDOWNO_ATTRIBUTE, CLASS_NAME_KEY, register/find/close window, showURL),
+  AbstractDesktop 276, TabbedDesktop 353 (openWindow/ProcessDialog/Form/Browse/Workflow/Task), DefaultDesktop 527, NavBarDesktop 519,
+  NavBar2Desktop 499.
+- desktop 6 of 6 complete; total 301/323.
