@@ -10062,3 +10062,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   subclass: LoginOk, ResetPassword, NewPassword, LoginCompleted, LoginCancelled, TypedPassword), WAutoCompleterCity 245 (AutoComplete
   subclass: WindowNo, city ids, RefreshData, FillList), WImageDialog 253 (MImage, Cancel, ImageId).
 - window 17 of 31; total 165/323.
+
+### 2026-12-24 (zkwebui port, package 7 part 5: window - FDialog, WMediaDialog, ZkJRViewer methods)
+
+- `Webui/Window/WindowBase5.cs`: FDialog 349 (partial: Warn/Error/Ask/Info overloads record LastMessage/LastTitle, Ask returns false),
+  WMediaDialog 375 (Data/Cancel/Change, ctors, OnEvent); ZkJRViewer stub gained ActionPerformed/OnEvent.
+- window 20 of 31; total 168/323.

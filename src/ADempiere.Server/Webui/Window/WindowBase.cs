@@ -1,4 +1,4 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 
 namespace Adempiere.Server.Webui.Window;
 
@@ -111,5 +111,15 @@ public class ZkJRViewer
 
     /// <summary>Java <c>getAttribute(String)</c>.</summary>
     public object? GetAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java <c>actionPerformed(Event)</c>.</summary>
+    public void ActionPerformed(object? e)
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event)</c>.</summary>
+    public void OnEvent(object? e)
+    {
+    }
 }
 
