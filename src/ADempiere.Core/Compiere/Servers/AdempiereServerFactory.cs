@@ -40,6 +40,8 @@ public static class AdempiereServerFactory
                 return new ProjectProcessor(projectProcessor);
             case MIMPProcessor impProcessor:
                 return new ReplicationProcessor(impProcessor);
+            case MLdapProcessor ldapProcessor:
+                return new LdapProcessor(ldapProcessor);
             case null:
                 return null;
             default:

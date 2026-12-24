@@ -9440,3 +9440,26 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   as before (background servers=5, no errors).
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-24 (background worker server: LdapProcessor + LdapConnectionHandler/LdapMessage/LdapResult ported and wired)
+
+- **New LDAP worker (serverRoot org.compiere.ldap, 4 Java files, ~1000 lines)**:
+  * `Compiere.Servers.Ldap.BerCodec` - minimal BER decoder/encoder (port substitute for the JDK-internal
+    `com.sun.jndi.ldap.BerDecoder` / `BerEncoder`; the same method names the ported message/result classes call: parseSeq/parseInt/parseString/
+    parseEnumeration/parseBoolean/peekByte/parseStringWithTag and beginSeq/encodeInt/encodeString/endSeq/getTrimmedBuf).
+  * `LdapMessage` (336 J): bind/unbind/search request decoding (version 3, simple authentication, cn/o/ou DN parts, equality/AND filter,
+    the protocol error codes).
+  * `LdapResult` (308 J): bind/search responses, anonymous bind, MLdapProcessor.Authenticate + password check, LDAP error table, getDone().
+  * `LdapConnectionHandler` (208 J): per-socket loop (512-byte receive, decode, respond, close on unbind/done) on a background thread.
+  * `LdapProcessor` (146 J): AdempiereServer with 300 s nap, TcpListener on `LdapPort`, accept loop -> `LdapConnectionHandler`,
+    `DeleteLog` + the `AD_LdapProcessorLog` row (Java `Trx.run` when no trx).
+  * `MLdapProcessorLog` gained Java's model constructor (parent, summary, trxName).
+  * Wiring: `AdempiereServerFactory` maps `MLdapProcessor` -> `LdapProcessor`; `AdempiereServerMgr` starts the active
+    `MLdapProcessor` rows; start message: `.../replication/ldap server(s) started`.
+- **Tested live**: temporarily set `AD_LdapProcessor` 100 IsActive='Y' -> server log: `#6 ... server(s) started`,
+  `AdempiereServer: Opened Port=389`, `Alive: LdapProcessor[Adempiere LDAP Server ...]`, `background servers=6`. A raw LDAP anonymous bind
+  (`300C020101600702010304008000`) got `300C02010161070A010004000400` (BIND_RESPONSE, result 0, empty matchedDN/message), and the
+  unbind was decoded. The .NET `LdapConnection` client's first request is a "present"-filter search which Java's simple filter parser also
+  does not support. The row was restored to IsActive='N' (original state) and the server restarted: `background servers=5`.
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**. With this both missing Java background worker servers (IMP/Replication and
+  LDAP) are ported and wired - the worker set now matches Java's serverRoot list.

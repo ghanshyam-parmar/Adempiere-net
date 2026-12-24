@@ -21,6 +21,18 @@ public class MLdapProcessorLog  : X_AD_LdapProcessorLog, AdempiereProcessorLog
     {
     }
 
+    /// <summary>Creates the log row of a processor run (Java <c>MLdapProcessorLog(MLdapProcessor, String, String)</c>).</summary>
+    /// <param name="parent">the AD_LdapProcessor row.</param>
+    /// <param name="summary">the summary text.</param>
+    /// <param name="trxName">the transaction name, or <see langword="null"/>.</param>
+    public MLdapProcessorLog(MLdapProcessor parent, string? summary, string? trxName)
+        : base(parent.GetCtx(), 0, trxName)
+    {
+        SetClientOrg(parent);
+        Set_ValueNoCheck("AD_LdapProcessor_ID", parent.AD_LdapProcessor_ID);
+        Summary = summary;
+    }
+
     DateTime? AdempiereProcessorLog.GetCreated() => Created;
 
     string? AdempiereProcessorLog.GetSummary() => Summary;

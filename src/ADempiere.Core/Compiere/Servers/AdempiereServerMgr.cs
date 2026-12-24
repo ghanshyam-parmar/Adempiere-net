@@ -182,7 +182,20 @@ public class AdempiereServerMgr
             m_servers.Add(impServer);
         }
 
-        Log.Info("#" + m_servers.Count + " scheduler/accounting/workflow/alert/request/project/replication server(s) started");
+        var ldapModels = MLdapProcessor.GetActive(Env.GetCtx());
+        foreach (var ldapModel in ldapModels)
+        {
+            var ldapServer = AdempiereServerFactory.Create(ldapModel);
+            if (ldapServer is null)
+            {
+                continue;
+            }
+
+            ldapServer.Start();
+            m_servers.Add(ldapServer);
+        }
+
+        Log.Info("#" + m_servers.Count + " scheduler/accounting/workflow/alert/request/project/replication/ldap server(s) started");
         return StartAll();
     }
 
