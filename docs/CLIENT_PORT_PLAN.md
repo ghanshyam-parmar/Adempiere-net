@@ -9671,3 +9671,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - util now 7 of 14 files. Remaining: BrowserToken 140, DocumentSearch 51, GridTabDataBinder 216, OSTask 209, ServerPushTemplate 75,
   TreeUtils 129, UserPreference 250.
 - Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
+
+### 2026-12-24 (zkwebui port, package 3 part 3: util - ServerPushTemplate, TreeUtils)
+
+- **`ServerPushTemplate`** (75 J) -> `src/ADempiere.Server/Webui/Util/ServerPushTemplate.cs`: the Java shape (desktop handle, Execute,
+  GetDesktop); ZK `Executions.activate(desktop, 10min)` is substituted by an optional Blazor dispatcher (`Action<Action>` - the circuit's
+  SynchronizationContext / InvokeAsync); without a dispatcher `callback.UpdateUI()` runs on the calling thread (documented).
+- **`TreeUtils`** (129 J) -> `TreeUtils.cs`: CollapseAll / ExpandAll / Traverse(ITree) / Traverse(ITreechildren) / Traverse(ITreeModel)
+  / Traverse(ITreeModel, parent); with minimal ZK substitutes `ITree`, `ITreechildren`, `ITreeitem` (SetOpen/GetChildren),
+  `ITreeModel` (GetChildCount/GetChild/GetRoot), `ISimpleTreeNode` (marker) - the same recursion as Java, including the
+  `child instanceof SimpleTreeNode` guard.
+- util now 9 of 14. Remaining: BrowserToken 140, DocumentSearch 51, GridTabDataBinder 216, OSTask 209, UserPreference 250.
+- Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
