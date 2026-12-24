@@ -21,6 +21,18 @@ public class MIMPProcessorLog : X_IMP_ProcessorLog, AdempiereProcessorLog
     {
     }
 
+    /// <summary>Creates the log row of a processor run (Java <c>MIMPProcessorLog(MIMPProcessor, String, String)</c>).</summary>
+    /// <param name="parent">the IMP_Processor row.</param>
+    /// <param name="summary">the summary text.</param>
+    /// <param name="trxName">the transaction name, or <see langword="null"/>.</param>
+    public MIMPProcessorLog(MIMPProcessor parent, string? summary, string? trxName)
+        : base(parent.GetCtx(), 0, trxName)
+    {
+        SetClientOrg(parent);
+        Set_ValueNoCheck("IMP_Processor_ID", parent.IMP_Processor_ID);
+        Summary = summary;
+    }
+
     DateTime? AdempiereProcessorLog.GetCreated() => Created;
 
     string? AdempiereProcessorLog.GetSummary() => Summary;

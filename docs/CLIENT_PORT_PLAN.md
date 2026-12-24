@@ -9421,3 +9421,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (before the fix every cycle left one).
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-24 (background worker server: ReplicationProcessor (IMP) ported and wired)
+
+- New `Adempiere.Server.Rpl.IImportProcessor` (port of `org.adempiere.server.rpl.IImportProcessor`: `Process(ctx, ReplicationProcessor, trxName)`,
+  `Stop()`).
+- New `Compiere.Servers.ReplicationProcessor` (port of serverRoot `org.compiere.server.ReplicationProcessor`, 184 Java lines): constructor
+  for the <c>IMP_Processor</c> row (`super(model, 30)` → 30 s), `CanDoWork` from `MIMPProcessor.GetDateNextRun(true)`; `DoWork` reads
+  `X_IMP_Processor_Type` (`IMP_Processor_Type_ID`), resolves `JavaClass` with `JavaClassNameMapper.Resolve`, calls
+  `IImportProcessor.Process`; on an exception writes the error `MIMPProcessorLog` row (reference `#workCount - elapsed`), calls
+  `Stop()` / its error log, then `m_importProcessor.DeleteLog()` and the run log row; `GetServerInfo` / `IsProcessRunning` /
+  `SetProcessRunning`. New `MIMPProcessorLog(MIMPProcessor parent, summary, trxName)` constructor (Java's model constructor).
+- Wired: `AdempiereServerFactory` maps `MIMPProcessor` → `ReplicationProcessor`; `AdempiereServerMgr` starts the active
+  `MIMPProcessor` models (Java's server list now scheduler/accounting/workflow/alert/request/project/replication).
+- **Reduced**: the Java plugin implementations `FileImportProcessor` / `TopicImportProcessor` and their ImportHelper/XMLHelper/JMS
+  replication support are not ported - an active IMP processor whose type names them logs `Class not found: ...` (Java logs the same when
+  the class cannot be instantiated). DB state: the two `IMP_Processor` rows (50000/50001) are IsActive='N', so no worker starts; server boots
+  as before (background servers=5, no errors).
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

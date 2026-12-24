@@ -1,4 +1,4 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 using Compiere.Util;
 
 namespace Compiere.Servers;
@@ -169,7 +169,20 @@ public class AdempiereServerMgr
             m_servers.Add(projectServer);
         }
 
-        Log.Info("#" + m_servers.Count + " scheduler/accounting/workflow/alert/request/project server(s) started");
+        var impModels = MIMPProcessor.GetActive(Env.GetCtx());
+        foreach (var impModel in impModels)
+        {
+            var impServer = AdempiereServerFactory.Create(impModel);
+            if (impServer is null)
+            {
+                continue;
+            }
+
+            impServer.Start();
+            m_servers.Add(impServer);
+        }
+
+        Log.Info("#" + m_servers.Count + " scheduler/accounting/workflow/alert/request/project/replication server(s) started");
         return StartAll();
     }
 

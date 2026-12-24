@@ -11,7 +11,7 @@ namespace Compiere.Servers;
 /// <remarks>
 /// Java's <c>AdempiereServer.create</c> maps every processor model to its server class (<c>RequestProcessor</c>, <c>WorkflowProcessor</c>,
 /// <c>AcctProcessor</c>, <c>AlertProcessor</c>, <c>Scheduler</c>, <c>LdapProcessor</c>, <c>ImpProcessor</c>, <c>ProjectProcessor</c>).
-/// Only <see cref="Scheduler"/>, <see cref="AcctProcessor"/>, <see cref="WorkflowProcessor"/>, <see cref="AlertProcessor"/>, <see cref="RequestProcessor"/> and <see cref="ProjectProcessor"/> are implemented in this port so far; the other processor types are reported as not ported instead of
+/// Java's mapping includes the replication processor (MIMPProcessor -> ReplicationProcessor) and <see cref="Scheduler"/>, <see cref="AcctProcessor"/>, <see cref="WorkflowProcessor"/>, <see cref="AlertProcessor"/>, <see cref="RequestProcessor"/> and <see cref="ProjectProcessor"/> are implemented in this port so far; the other processor types are reported as not ported instead of
 /// returning a server that would silently do nothing.
 /// </remarks>
 public static class AdempiereServerFactory
@@ -38,6 +38,8 @@ public static class AdempiereServerFactory
                 return new RequestProcessor(requestProcessor);
             case MProjectProcessor projectProcessor:
                 return new ProjectProcessor(projectProcessor);
+            case MIMPProcessor impProcessor:
+                return new ReplicationProcessor(impProcessor);
             case null:
                 return null;
             default:
