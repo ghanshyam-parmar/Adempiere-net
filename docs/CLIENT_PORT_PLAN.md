@@ -10173,3 +10173,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   InfoPAttributeInstancePanel 418, InfoInOutPanel 479. `PanelsBase.cs`: ADForm 411 upgraded from stub to partial port
   (abstract, WindowNo, form id, Init, GetFormName).
 - panel 31 of 47; total 262/323.
+
+### 2026-12-24 (zkwebui port, package 9 part 5: panel - InfoGeneralPanel, RolePanel, LoginPanel, InfoOrderPanel, WAttachment, InfoPaymentPanel)
+
+- `Webui/Panel/PanelsBase5.cs`: InfoGeneralPanel 506, RolePanel 555, LoginPanel 574, InfoOrderPanel 575, WAttachment 587,
+  InfoPaymentPanel 601.
+- panel 37 of 47; total 268/323.
