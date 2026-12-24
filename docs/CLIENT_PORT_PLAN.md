@@ -9874,3 +9874,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ItemDraggable) + SimpleTreeNode substitute (Data/Name/RecordId/Children). Not ported yet: the ZK renderer half and the
   initADTree/createFrom(MTreeNode) static factories.
 - component 60 of 80; total 100/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 17: component - NumberBox)
+
+- `Webui/Component/NumberBox.cs`: NumberBox 500 (partial) - Integral, Format, Value/Text, Enabled/Readonly, CalculatorEnabled,
+  SetValue(Object)/SetValue(String), GetValue (decimal?), oldValue/hasChanged. ZK Decimalbox/Popup/event plumbing not ported yet.
+- component 61 of 80; total 101/323.
