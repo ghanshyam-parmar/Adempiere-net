@@ -10326,3 +10326,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Sales Order window -> Find DocumentNo = 80002 -> 1 row -> Attachment -> "Attachments — C_Order #102 | 0 attachment(s)".
   (DB: AD_Attachment 100 Title Distribution.gif for C_Order 102; the DB has no AD_Attachment_Entry rows -> GetEntryCount()=0.)
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 23020), /webclient/ 200.
+
+### 2026-12-24 (Blazor client: Dashboard panel)
+
+- `Login.razor`: top bar **Dashboard** button toggles a `dashpanel` (zkwebui DPActivities/DPViews style) showing counts via DB.GetSQLValue:
+  Notices (AD_Note), Requests (R_Request), Workflow activities (AD_WF_Activity), Active sessions (AD_Session IsActive='Y'); Close; message line.
+- **Browser-verified (Edge CDP)**: login -> Dashboard -> "Dashboard | Notices: 9 | Requests: 1 | Workflow activities: 9 |
+  Active sessions: 6 | Close" — matches the DB counts 9|1|9|6.
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 8444), /webclient/ 200.

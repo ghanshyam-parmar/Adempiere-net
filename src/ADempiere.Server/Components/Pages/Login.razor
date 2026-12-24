@@ -43,9 +43,25 @@
             <img src="/Logo.png" alt="ADempiere" style="height:28px; vertical-align:middle" /> <b>Web Client · .NET</b>
             <span>user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId · warehouse @Session.WarehouseId · @Session.Language</span>
             <span class="spacer"></span>
+            <button @onclick="ToggleDashboard"><i class="fa-solid fa-gauge"></i> Dashboard</button>
             <button @onclick="OpenPrefs"><i class="fa-solid fa-gear"></i> Preferences</button>
             <button @onclick="Logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
         </div>
+        @if (showDashboard)
+        {
+            <div class="dashpanel">
+                <h4>Dashboard</h4>
+                <div>Notices: @dashNotices</div>
+                <div>Requests: @dashRequests</div>
+                <div>Workflow activities: @dashWorkflows</div>
+                <div>Active sessions: @dashSessions</div>
+                <button @onclick="ToggleDashboard">Close</button>
+                @if (dashboardMessage is not null)
+                {
+                    <div class="err">@dashboardMessage</div>
+                }
+            </div>
+        }
         @if (showPrefs)
         {
             <div class="prefdialog">
@@ -184,6 +200,12 @@ else
     private int windowId;
     private int processId;
     private bool showPrefs;
+    private bool showDashboard;
+    private string? dashboardMessage;
+    private int dashNotices;
+    private int dashRequests;
+    private int dashWorkflows;
+    private int dashSessions;
     private string? prefMessage;
     private List<PrefValue> prefValues = [];
 
@@ -367,6 +389,30 @@ else
     private void OpenWindow(int id) { windowId = id; processId = 0; }
 
     private void OpenProcess(int id) { processId = id; windowId = 0; }
+
+    //	Dashboard (zkwebui DPActivities / DPViews style): counts of notices, requests, workflow activities and active sessions.
+    private void ToggleDashboard()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            showDashboard = !showDashboard;
+            if (!showDashboard)
+            {
+                return;
+            }
+
+            dashboardMessage = null;
+            dashNotices = DB.GetSQLValue(null, "SELECT COUNT(*) FROM AD_Note");
+            dashRequests = DB.GetSQLValue(null, "SELECT COUNT(*) FROM R_Request");
+            dashWorkflows = DB.GetSQLValue(null, "SELECT COUNT(*) FROM AD_WF_Activity");
+            dashSessions = DB.GetSQLValue(null, "SELECT COUNT(*) FROM AD_Session WHERE IsActive='Y'");
+        }
+        catch (Exception exception)
+        {
+            dashboardMessage = exception.Message;
+        }
+    }
 
     //	User preferences dialog (zkwebui UserPreference): load the user's AD_Preference values, edit them, save via UserPreference.SavePreference().
     private void OpenPrefs()
