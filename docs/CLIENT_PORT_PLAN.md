@@ -9741,3 +9741,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Root webui now 6 of 16. Remaining: AdempiereWebUI 475, ValuePreference 540, WLogin 222, WArchive 171, WRequest 166, WSearch 163,
   WZoomAcross 125, TimelineEventFeed 132, ZkContextProvider 76, LayoutUtils 75, ServerContextCallback 53.
 - Verified: build 0/0, 154 checks, web gate GREEN; republished C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
+
+### 2026-12-24 (zkwebui port, package 4 part 2: root webui - LayoutUtils, ServerContextCallback, ZkContextProvider)
+
+- **`LayoutUtils`** (75 J): SendDeferLayoutEvent returns the Java `ad_deferRenderBorderLayout('<uuid>',timeout);` script (AuScript ->
+  returned string), AddSclass/HasSclass over `ISclassComponent` (GetSclass/SetSclass), MakeRightAlign returns the RightAlignedDiv
+  descriptor (label, Style "text-align: right").
+- **`ServerContextCallback`** (53 J): Java InvocationHandler/ByteBuddy proxy -> an `Invoke(context, methodName, args)` over the context
+  dictionary with the two fast paths getProperty(String) / getProperty(String, String); other methods null.
+- **`ZkContextProvider`** (76 J): IContextProvider (GetContext, ShowURL x2) with a Dictionary context + ServerContextCallback;
+  showURL (Java SessionManager...showURL(url,title,true)) records LastShowUrl/LastShowUrlTitle and raises ShowUrlRequested.
+  Substitutes: IContextProvider, ILayoutComponent (Uuid), ISclassComponent.
+- Root webui now 9 of 16. Remaining: AdempiereWebUI 475, ValuePreference 540, WLogin 222, WArchive 171, WRequest 166, WSearch 163,
+  WZoomAcross 125, TimelineEventFeed 132. Total 40/323.
+- Verified: build 0/0, 154 checks, web gate GREEN; republished and restarted hidden; /webclient/ 200.
