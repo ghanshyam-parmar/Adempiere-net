@@ -10068,3 +10068,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Window/WindowBase5.cs`: FDialog 349 (partial: Warn/Error/Ask/Info overloads record LastMessage/LastTitle, Ask returns false),
   WMediaDialog 375 (Data/Cancel/Change, ctors, OnEvent); ZkJRViewer stub gained ActionPerformed/OnEvent.
 - window 20 of 31; total 168/323.
+
+### 2026-12-24 (zkwebui port, package 7 part 6: window - WPAttributeInstance, WRecordAccessDialog, WAssignmentDialog)
+
+- `Webui/Window/WindowBase6.cs`: WPAttributeInstance 389 (AttributeSetInstance id/name, locator id), WRecordAccessDialog 394 (table/record
+  ids), WAssignmentDialog 430 (MResourceAssignment, Cancelled).
+- window 23 of 31; total 171/323.
