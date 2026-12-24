@@ -6842,13 +6842,17 @@ GREEN**; `AutoLogin` unchanged.
   |---|---|---|
   | Avalonia --flow | 0 | low: login OK -> shell open windows=1 |
   | Avalonia --find-flow | 0 | ind-flow: rows=2 selected='GardenUser BP' window=open |
-  | Avalonia --record-flow | 0 | ecord-flow: newId=1000000 before=17 inside=18 … leftover=0 |
-  | Avalonia --report-check | 0 | eport viewer: opened file test-report.pdf (27 bytes) |
-  | Avalonia --report-engine | 0 | eport-engine: printdata rows=17 columns=64 |
+  | Avalonia --record-flow | 0 | 
+ecord-flow: newId=1000000 before=17 inside=18 … leftover=0 |
+  | Avalonia --report-check | 0 | 
+eport viewer: opened file test-report.pdf (27 bytes) |
+  | Avalonia --report-engine | 0 | 
+eport-engine: printdata rows=17 columns=64 |
   | Avalonia --autologin | 0 | utologin: environment=True databaseOK=True connection='GHANSHYAM-PC{server-xe-adempiere}' |
   | Avalonia --find-live | 0 | ind-live: simple criteria=1 rows=2 |
   | Avalonia --window-live | 0 | window-live: window='Business Partner' … rows=17 |
-  | Avalonia --render, --report-pdf | 0 | rendered / eport-pdf … pages=2 |
+  | Avalonia --render, --report-pdf | 0 | rendered / 
+eport-pdf … pages=2 |
   | WinForms --selftest, --ui-smoke, --printers, --report-print | 0 | selftest ok / ui-smoke ok / 4 printers / 3237-byte spool |
   | Setup --check | 0 | setup-check: OK |
 
@@ -9774,3 +9778,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - ZkCssHelper (177 J) -> \Webui/Component/ZkCssHelper.cs\: STYLE_* constants, CreateHexColorString (System.Drawing.Color -> RRGGBB), AppendStyle/AppendStyleColor/SetStyleColor/AppendStyleBackgroundColor/SetStyleBackgroundColor over an IStyleComponent (getStyle/setStyle) substitute for ZK HtmlBasedComponent.
 - component 14 of 80; total 54/323.
 
+### 2026-12-24 (zkwebui port, package 5 part 4: component - ListboxFactory, ListItem, WListbox, Grid, GridFactory, ToolBar, Searchbox, Column, Rows, DesktopTabpanel)
+
+- `Webui/Component/ComponentWrappers3.cs`: ListItem (label/value), Listbox marker (Mold/Width/Height/FixedLayout/Vflex/Items), WListbox,
+  ListboxFactory 55 (NewDropdownListbox mold select, NewDataTable 100%x100% fixedLayout vflex, NewDropdownListbox(items) ListItem per
+  item), Grid + GridFactory 31 (NewGridLayout makeNoStrip), ToolBar 30, Searchbox 30, Column 38 (Label, Column()/Column(str)),
+  Rows 65 (Children, NewRow, SetNoStrip -> Row.Style "border: none"), DesktopTabpanel 29. Row gained Style (for Rows.setNoStrip).
+- component 24 of 80; total 64/323.
