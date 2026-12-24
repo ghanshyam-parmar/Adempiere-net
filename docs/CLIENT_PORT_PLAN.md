@@ -10074,3 +10074,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Window/WindowBase6.cs`: WPAttributeInstance 389 (AttributeSetInstance id/name, locator id), WRecordAccessDialog 394 (table/record
   ids), WAssignmentDialog 430 (MResourceAssignment, Cancelled).
 - window 23 of 31; total 171/323.
+
+### 2026-12-24 (zkwebui port, package 7 part 7: window - AboutWindow, WEMailDialog, WLocatorDialog, InfoSchedule)
+
+- `Webui/Window/WindowBase7.cs`: AboutWindow 533, WEMailDialog 541 (From/To/Cc/Subject/Message + setters), WLocatorDialog 562
+  (Value, Changed), InfoSchedule 579 (MResourceAssignment, CreateNew, callbacks).
+- window 27 of 31; total 175/323.
