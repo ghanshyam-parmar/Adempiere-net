@@ -9949,3 +9949,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   CurrentRowIndex, GridPanel, Grid; page index helpers, StopColEditing, SetFocusToEditor, DoCatch/DoFinally/DoTry. ZK Row render /
   editor creation / event plumbing not ported.
 - component 72 of 80; total 112/323. (Goal resumed after hitting the 40-round limit: maxGoalRounds 40 -> 80.)
+
+### 2026-12-24 (zkwebui port, package 5 part 29: component - SimpleFavoriteTreeModel)
+
+- `Webui/Component/SimpleFavoriteTreeModel.cs`: SimpleFavoriteTreeModel 443 (partial) - extends SimpleTreeModel (base members now
+  virtual), USER_FAVORITE_DRAGGABLE_TYPE, static Listener, SelectedFolderID, RenameNode, AddNode(newParent,newNode,index),
+  AddOnDropEventListener, RemoveNode/AddNode overrides.
+- component 73 of 80; total 113/323.

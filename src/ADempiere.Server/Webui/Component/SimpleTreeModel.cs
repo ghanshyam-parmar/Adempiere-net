@@ -40,20 +40,20 @@ public class SimpleTreeModel
     }
 
     /// <summary>The root (Java getRoot).</summary>
-    public SimpleTreeNode? GetRoot() => root;
+    public virtual SimpleTreeNode? GetRoot() => root;
 
     /// <summary>The child at index (Java getChild).</summary>
-    public SimpleTreeNode? GetChild(object? parent, int index)
+    public virtual SimpleTreeNode? GetChild(object? parent, int index)
     {
         var node = parent as SimpleTreeNode ?? root;
         return node is not null && index >= 0 && index < node.Children.Count ? node.Children[index] : null;
     }
 
     /// <summary>Java <c>addNode(SimpleTreeNode newNode)</c>: appends to the root's children.</summary>
-    public void AddNode(SimpleTreeNode newNode) => (root ??= newNode).Children.Add(newNode);
+    public virtual void AddNode(SimpleTreeNode newNode) => (root ??= newNode).Children.Add(newNode);
 
     /// <summary>Java <c>removeNode(SimpleTreeNode)</c>.</summary>
-    public void RemoveNode(SimpleTreeNode treeNode)
+    public virtual void RemoveNode(SimpleTreeNode treeNode)
     {
         foreach (var child in AllNodes())
         {
@@ -65,7 +65,7 @@ public class SimpleTreeModel
     }
 
     /// <summary>Java <c>getParent(SimpleTreeNode)</c>.</summary>
-    public SimpleTreeNode? GetParent(SimpleTreeNode treeNode)
+    public virtual SimpleTreeNode? GetParent(SimpleTreeNode treeNode)
     {
         foreach (var child in AllNodes())
         {
@@ -79,7 +79,7 @@ public class SimpleTreeModel
     }
 
     /// <summary>Java <c>find(SimpleTreeNode fromNode, int recordId)</c>.</summary>
-    public SimpleTreeNode? Find(SimpleTreeNode? fromNode, int recordId)
+    public virtual SimpleTreeNode? Find(SimpleTreeNode? fromNode, int recordId)
     {
         var start = fromNode ?? root;
         if (start is null)
@@ -105,10 +105,10 @@ public class SimpleTreeModel
     }
 
     /// <summary>Java <c>setItemDraggable(boolean)</c>.</summary>
-    public void SetItemDraggable(bool b) => ItemDraggable = b;
+    public virtual void SetItemDraggable(bool b) => ItemDraggable = b;
 
     /// <summary>Java <c>isItemDraggable()</c>.</summary>
-    public bool IsItemDraggable() => ItemDraggable;
+    public virtual bool IsItemDraggable() => ItemDraggable;
 
     /// <summary>The draggable flag.</summary>
     public bool ItemDraggable { get; private set; }
