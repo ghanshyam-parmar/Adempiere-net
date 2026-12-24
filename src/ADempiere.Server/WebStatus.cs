@@ -28,6 +28,7 @@ public static class WebStatus
         _ = sb.Append("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Status Info - ADempiere .NET Server</title>");
         _ = sb.Append("<style>body{font-family:Segoe UI,Arial,sans-serif;margin:24px;color:#222}h1{font-size:20px}h2{font-size:15px;margin-top:22px}table{border-collapse:collapse}td{padding:2px 14px 2px 0;vertical-align:top}code{background:#f4f4f4;padding:1px 4px}small{color:#666}</style>");
         _ = sb.Append("</head><body>");
+        _ = sb.Append("<p><img src=\"/Logo.png\" alt=\"ADempiere\" style=\"height:48px\" /></p>");
         _ = sb.Append("<h1>ADempiere .NET Server &mdash; Status Info</h1>");
 
         _ = sb.Append("<h2>Status</h2><p>").Append(HtmlEncode(serverStatus)).Append("</p>");

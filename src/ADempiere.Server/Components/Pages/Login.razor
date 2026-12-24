@@ -40,7 +40,7 @@
 {
     <div class="ui-app">
         <div class="uibar">
-            <b>iDempiere-style Web Client · .NET</b>
+            <img src="/Logo.png" alt="ADempiere" style="height:28px; vertical-align:middle" /> <b>Web Client · .NET</b>
             <span>user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId · warehouse @Session.WarehouseId · @Session.Language</span>
             <span class="spacer"></span>
             <button @onclick="Logout">Logout</button>
@@ -72,6 +72,7 @@ else
 {
     <div class="ui-login">
         <div class="card">
+            <p><img src="/Logo.png" alt="ADempiere" style="height:48px" /></p>
             <h1>ADempiere .NET Web Client</h1>
             <label><span class="lbl">User</span><input @bind="user" autocomplete="username" /></label>
             <label><span class="lbl">Password</span><input @bind="pass" type="password" autocomplete="current-password" /></label>
