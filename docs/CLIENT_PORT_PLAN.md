@@ -9942,3 +9942,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   headerValue/minWidth/maxWidth/preferredWidth, ctors, GetColumn, UpdateColumn, AddColumn, GetNoColumns, SetRO, SetListHeader,
   GetHeaders, GetColumnComparator + ColumnComparator. ZK Listitem render/event plumbing + editor creation not ported.
 - component 71 of 80; total 111/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 28: component - GridTabRowRenderer)
+
+- `Webui/Component/GridTabRowRenderer.cs`: GridTabRowRenderer 879 (partial) - GridTab/WindowNo, Editors, Paging, CurrentRow/
+  CurrentRowIndex, GridPanel, Grid; page index helpers, StopColEditing, SetFocusToEditor, DoCatch/DoFinally/DoTry. ZK Row render /
+  editor creation / event plumbing not ported.
+- component 72 of 80; total 112/323. (Goal resumed after hitting the 40-round limit: maxGoalRounds 40 -> 80.)
