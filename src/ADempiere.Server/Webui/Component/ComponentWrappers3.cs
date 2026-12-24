@@ -75,18 +75,17 @@ public class ListboxFactory
     }
 }
 
-/// <summary>Marker for ZK's Grid (GridFactory sets makeNoStrip).</summary>
-public class Grid
-{
-    /// <summary>Whether the grid is markup as no-strip (Java makeNoStrip).</summary>
-    public bool NoStrip { get; set; }
-}
 
 /// <summary>Port of <c>org.adempiere.webui.component.GridFactory</c> (31 J): a Grid with makeNoStrip.</summary>
 public class GridFactory
 {
     /// <summary>Java <c>newGridLayout()</c>.</summary>
-    public static Grid NewGridLayout() => new() { NoStrip = true };
+    public static Grid NewGridLayout()
+    {
+        var grid = new Grid();
+        grid.MakeNoStrip();
+        return grid;
+    }
 }
 
 /// <summary>Port of <c>org.adempiere.webui.component.ToolBar</c> (30 J, ZK Toolbar subclass).</summary>

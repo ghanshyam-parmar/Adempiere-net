@@ -9824,3 +9824,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   userObject), Accordion 160 (partial: add/setLabel/setSelectedIndex/setTooltiptext/getHeader over the Borderlayout), Locationbox 164
   (EditorBox + url/route-url buttons, setButtonUrlImage, enabled).
 - component 50 of 80; total 90/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 10: component - AutoComplete, Grid, StringBox, ADButtonTabList)
+
+- `Webui/Component/ComponentWrappers9.cs`: AutoComplete 154 (Combobox + Dict/Description/Value), Grid 179 (NoStrip via MakeNoStrip,
+  NewRows, OddRowSclass; replaces the Grid marker in ComponentWrappers3 and GridFactory now calls MakeNoStrip), StringBox 292 (partial:
+  Value/Readonly/Disabled/Name/ErrorMessage, getTextBox), ADButtonTabList 178 (partial: IADTabList - TabPlacement, SelectedIndex,
+  SetItems, Refresh).
+- component 54 of 80; total 94/323.
