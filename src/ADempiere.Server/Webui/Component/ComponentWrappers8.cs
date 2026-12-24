@@ -150,9 +150,6 @@ public class Locationbox : EditorBox
     /// <summary>The route url button.</summary>
     public Button? RouteUrlButton { get; set; }
 
-    /// <summary>Enabled.</summary>
-    public bool Enabled { get; private set; } = true;
-
     /// <summary>Java <c>Locationbox()</c>.</summary>
     public Locationbox()
     {
@@ -163,7 +160,4 @@ public class Locationbox : EditorBox
 
     /// <summary>Java <c>setButtonUrlImage(String imageSrc)</c>.</summary>
     public void SetButtonUrlImage(string? imageSrc) => UrlButton = new Button { Label = imageSrc };
-
-    /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool enabled) => Enabled = enabled;
 }

@@ -9845,3 +9845,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   HistoryRecords/Navigation/TabNavigation enabled flags, CreateButton/GetButton registry, AddListener/RemoveListener of the ported
   ToolbarListener. Remarks: the Blazor counterpart is the Razor CWindowToolbar component; this is the data-model port.
 - component 56 of 80; total 96/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 13: component - EditorBox extended)
+
+- EditorBox 187 (ComponentWrappers5.cs): added TextBox/Button/ButtonImage/Enabled/ToolTipText, both ctors, GetText, SetButtonImage,
+  GetTextbox, GetButton, SetEnabled(enabled[,keepButton]), IsEnabled, SetToolTipText. Locationbox's duplicated Enabled/SetEnabled removed
+  (base provides them).
+- component 57 of 80; total 97/323.
