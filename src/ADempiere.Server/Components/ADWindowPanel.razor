@@ -1,5 +1,6 @@
 @namespace Adempiere.Server.Components
 @inject WebSession Session
+@inject IJSRuntime JS
 @using Compiere.Model
 @using Compiere.Util
 
@@ -12,7 +13,7 @@
 {
     <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " — " + window.GetDescription())</h2>
     <CWindowToolbar OnNew="ToolbarNew" OnDelete="ToolbarDelete" OnIgnore="ToolbarIgnore" OnSave="ToolbarSave"
-                    OnRefresh="ToolbarRefresh" OnFind="() => showFind = !showFind" OnAttachment="ToggleAttachments" />
+                    OnRefresh="ToolbarRefresh" OnFind="() => showFind = !showFind" OnAttachment="ToggleAttachments" OnPrint="ToolbarPrint" />
 
     @if (showAttachments)
     {
@@ -370,6 +371,20 @@
     }
 
     //	Attachments (zkwebui WAttachment): the AD_Attachment entries of the tab's current record (MAttachment.Get).
+    //	Print: the browser print of the window content (the @media print rule hides the chrome); JS window.print().
+    private async Task ToolbarPrint()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("print");
+            statusText = "Print dialog opened";
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
     private void ToggleAttachments()
     {
         try

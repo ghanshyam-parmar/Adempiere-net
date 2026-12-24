@@ -8,6 +8,7 @@
     <button @onclick="OnRefresh" title="Refresh"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
     <button @onclick="OnFind" title="Find"><i class="fa-solid fa-magnifying-glass"></i> Find</button>
     <button @onclick="OnAttachment" title="Attachment"><i class="fa-solid fa-paperclip"></i> Attachment</button>
+    <button @onclick="OnPrint" title="Print"><i class="fa-solid fa-print"></i> Print</button>
 </div>
 
 @code {
@@ -18,5 +19,6 @@
     [Parameter] public EventCallback OnRefresh { get; set; }
     [Parameter] public EventCallback OnFind { get; set; }
     [Parameter] public EventCallback OnAttachment { get; set; }
+    [Parameter] public EventCallback OnPrint { get; set; }
 }
 

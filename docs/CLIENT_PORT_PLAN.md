@@ -10334,3 +10334,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Browser-verified (Edge CDP)**: login -> Dashboard -> "Dashboard | Notices: 9 | Requests: 1 | Workflow activities: 9 |
   Active sessions: 6 | Close" — matches the DB counts 9|1|9|6.
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 8444), /webclient/ 200.
+
+### 2026-12-24 (Blazor client: Print button)
+
+- `CWindowToolbar.razor`: new **Print** button (OnPrint callback, print icon), after Attachment.
+- `ADWindowPanel.razor`: `@inject IJSRuntime JS`; `ToolbarPrint()` calls `JS.InvokeVoidAsync("print")` (browser window.print) and sets the
+  status bar "Print dialog opened". `Login.razor` gained a `@media print` CSS rule (`@@media` in Razor) hiding the app chrome
+  (uibar/uimenu/wtoolbar/wtabs/findbar/attachpanel/dashpanel/prefdialog/pager/editor) so only the window content prints.
+- **Browser-verified (Edge CDP)**: Menu window toolbar = New,Delete,Ignore,Save,Refresh,Find,Attachment,Print; window.print stubbed ->
+  clicking Print sets printed=1, status "Print dialog opened", print CSS rule present.
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 31120), /webclient/ 200.

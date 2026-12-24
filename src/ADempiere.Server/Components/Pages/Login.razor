@@ -1,4 +1,4 @@
-@page "/ui"
+﻿@page "/ui"
 @page "/webclient"
 @rendermode InteractiveServer
 @inject Adempiere.Server.Components.WebSession Session
@@ -34,14 +34,15 @@
     table.grid th { background: #e9eef4; text-align: left; font-weight: 600; }
     .gridwrap { overflow: auto; margin-top: 6px; }
     .pager { margin-top: 6px; }
+    @@media print { .uibar, .uimenu, .wtoolbar, .wtabs, .findbar, .attachpanel, .dashpanel, .prefdialog, .pager, .editor { display: none !important; } }
 </style>
 
 @if (Session.LoggedIn)
 {
     <div class="ui-app">
         <div class="uibar">
-            <img src="/Logo.png" alt="ADempiere" style="height:28px; vertical-align:middle" /> <b>Web Client · .NET</b>
-            <span>user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId · warehouse @Session.WarehouseId · @Session.Language</span>
+            <img src="/Logo.png" alt="ADempiere" style="height:28px; vertical-align:middle" /> <b>Web Client Â· .NET</b>
+            <span>user @Session.UserId Â· role @Session.RoleId Â· client @Session.ClientId Â· org @Session.OrgId Â· warehouse @Session.WarehouseId Â· @Session.Language</span>
             <span class="spacer"></span>
             <button @onclick="ToggleDashboard"><i class="fa-solid fa-gauge"></i> Dashboard</button>
             <button @onclick="OpenPrefs"><i class="fa-solid fa-gear"></i> Preferences</button>
@@ -127,7 +128,7 @@ else
             </label>
             <label><span class="lbl">Role</span>
                 <select @bind="roleId" @bind:after="RoleChanged" disabled="@(!loaded)">
-                    <option value="0">—</option>
+                    <option value="0">â€”</option>
                     @foreach (var role in roles)
                     {
                         <option value="@role.Key">@role.Name</option>
@@ -136,7 +137,7 @@ else
             </label>
             <label><span class="lbl">Client</span>
                 <select @bind="clientId" @bind:after="ClientChanged" disabled="@(!loaded)">
-                    <option value="0">—</option>
+                    <option value="0">â€”</option>
                     @foreach (var client in clients)
                     {
                         <option value="@client.Key">@client.Name</option>
@@ -145,7 +146,7 @@ else
             </label>
             <label><span class="lbl">Organization</span>
                 <select @bind="orgId" @bind:after="OrgChanged" disabled="@(!loaded)">
-                    <option value="0">—</option>
+                    <option value="0">â€”</option>
                     @foreach (var org in orgs)
                     {
                         <option value="@org.Key">@org.Name</option>
@@ -154,7 +155,7 @@ else
             </label>
             <label><span class="lbl">Warehouse</span>
                 <select @bind="warehouseId" disabled="@(!loaded)">
-                    <option value="0">—</option>
+                    <option value="0">â€”</option>
                     @foreach (var warehouse in warehouses)
                     {
                         <option value="@warehouse.Key">@warehouse.Name</option>
@@ -487,3 +488,4 @@ else
         windowId = 0;
     }
 }
+
