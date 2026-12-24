@@ -1,0 +1,367 @@
+﻿@namespace Adempiere.Server.Components
+@using System.Globalization
+@using Compiere.Model
+@using Compiere.Util
+
+@*
+    Port of org.adempiere.webui.panel.ADTabpanel: one tab of an ADWindowPanel - the grid of the tab's GridTable, the
+    single-record editor, and the pager. The owning ADWindowPanel supplies the GridWindow and the tab index; the panel
+    queries its own GridTab (GridTab.Query) and keeps its own row/edit state.
+*@
+
+<div class="adtp">
+    @if (message is not null)
+    {
+        <div class="err">@message</div>
+    }
+    @if (columns is not null)
+    {
+        <div class="gridwrap">
+            <table class="grid">
+                <thead>
+                    <tr>
+                        <th></th>
+                        @foreach (var c in columns)
+                        {
+                            <th title="@c.ColumnName">@c.Header</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var r = 0; r < rows.Count; r++)
+                    {
+                        var rowIndex = start + r;
+                        <tr>
+                            <td><button @onclick="() => EditRow(rowIndex)">Edit</button></td>
+                            @foreach (var cell in rows[r])
+                            {
+                                <td>@cell</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (editFields is not null)
+        {
+            <div class="editor">
+                <h3>Edit record Ã¢â‚¬â€ row @(editingRow + 1)</h3>
+                @for (var i = 0; i < editFields.Count; i++)
+                {
+                    var fieldIndex = i;
+                    <div class="erow">
+                        <label>@editFields[fieldIndex].Header</label>
+                        @if (editFields[fieldIndex].Options is not null)
+                        {
+                            <select @bind="editFields[fieldIndex].Text">
+                                <option value="">Ã¢â‚¬â€</option>
+                                @foreach (var option in editFields[fieldIndex].Options!)
+                                {
+                                    <option value="@option.Key">@option.Name</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            <input @bind="editFields[fieldIndex].Text" />
+                        }
+                    </div>
+                }
+                <button @onclick="SaveEdit">Save</button>
+                <button @onclick="CancelEdit">Cancel</button>
+            </div>
+        }
+
+        <div class="pager">
+            <span>@tabName Ã¢â‚¬â€ rows @(rowCount == 0 ? 0 : start + 1)Ã¢â‚¬â€œ@(start + rows.Count) of @rowCount &nbsp;</span>
+            <button @onclick="Prev" disabled="@(start <= 0)">Ã¢â€”â‚¬ Prev</button>
+            <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next Ã¢â€“Â¶</button>
+            <small> &nbsp;@columns.Count columns</small>
+        </div>
+    }
+</div>
+
+@code {
+    /// <summary>The window model of the owning panel (Java <c>gridWindow</c>).</summary>
+    [Parameter] public GridWindow? Window { get; set; }
+
+    /// <summary>The tab index inside the window (Java <c>tabIndex</c>).</summary>
+    [Parameter] public int TabIndex { get; set; }
+
+    /// <summary>Raised for the owner's status bar (Java <c>statusBar</c>).</summary>
+    [Parameter] public EventCallback<string> OnStatus { get; set; }
+
+    /// <summary>Raised when the record set changed (e.g. after a delete).</summary>
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private const int PageSize = 100;
+    private int start;
+    private List<ColumnInfo>? columns;
+    private List<List<string?>> rows = [];
+    private int rowCount;
+    private string tabName = string.Empty;
+    private string? message;
+    private int editingRow = -1;
+    private List<EditField>? editFields;
+
+    private sealed class ColumnInfo
+    {
+        public int Index;
+        public string ColumnName = string.Empty;
+        public string Header = string.Empty;
+        public GridField? Field;
+    }
+
+    private sealed class EditField
+    {
+        public GridField? Field;
+        public string Header = string.Empty;
+        public string? Text;
+        public string? OriginalText;
+        public List<LookupOption>? Options;
+    }
+
+    private sealed class LookupOption
+    {
+        public string Key = string.Empty;
+        public string Name = string.Empty;
+    }
+
+    protected override void OnParametersSet() => Load();
+
+    /// <summary>Reloads the tab grid (Java <c>dataRefreshAll</c> / the panel's refresh).</summary>
+    public void Reload() => Load();
+
+    private void Load()
+    {
+        message = null;
+        try
+        {
+            var window = Window;
+            if (window is null || TabIndex < 0 || TabIndex >= window.GetTabCount())
+            {
+                return;
+            }
+
+            window.InitTab(TabIndex);
+            var tab = window.GetTab(TabIndex);
+            if (tab is null)
+            {
+                message = "Tab not initialised";
+                return;
+            }
+
+            tab.Query(false, 0, 0);
+            var table = tab.GetTableModel();
+            rowCount = table.GetRowCount();
+            tabName = tab.GetName() ?? string.Empty;
+            columns = [];
+            for (var col = 0; col < table.GetFieldCount(); col++)
+            {
+                var field = table.GetField(col);
+                if (field is null || !field.IsDisplayed())
+                {
+                    continue;
+                }
+
+                columns.Add(new ColumnInfo
+                {
+                    Index = col,
+                    ColumnName = field.GetColumnName() ?? string.Empty,
+                    Header = field.GetHeader(),
+                    Field = field,
+                });
+            }
+
+            rows = [];
+            var end = Math.Min(rowCount, start + PageSize);
+            for (var r = start; r < end; r++)
+            {
+                var row = new List<string?>();
+                foreach (var column in columns)
+                {
+                    var value = table.GetValueAt(r, column.Index);
+                    string? text;
+                    if (value is null)
+                    {
+                        text = null;
+                    }
+                    else if (column.Field is not null && DisplayType.IsLookup(column.Field.GetDisplayType()))
+                    {
+                        text = column.Field.GetLookup()?.GetDisplay(value)
+                               ?? Convert.ToString(value, CultureInfo.InvariantCulture);
+                    }
+                    else
+                    {
+                        text = Convert.ToString(value, CultureInfo.InvariantCulture);
+                    }
+
+                    row.Add(text);
+                }
+
+                rows.Add(row);
+            }
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private Task Prev()
+    {
+        start = Math.Max(0, start - PageSize);
+        Load();
+        return Task.CompletedTask;
+    }
+
+    private Task Next()
+    {
+        start += PageSize;
+        Load();
+        return Task.CompletedTask;
+    }
+
+    private void EditRow(int row)
+    {
+        message = null;
+        try
+        {
+            var table = Window?.GetTab(TabIndex)?.GetTableModel();
+            if (table is null)
+            {
+                return;
+            }
+
+            editingRow = row;
+            editFields = [];
+            for (var col = 0; col < table.GetFieldCount(); col++)
+            {
+                var field = table.GetField(col);
+                if (field is null || !field.IsDisplayed() || field.IsReadOnly())
+                {
+                    continue;
+                }
+
+                var value = table.GetValueAt(row, col);
+                var text = value is null ? string.Empty : Convert.ToString(value, CultureInfo.InvariantCulture);
+                List<LookupOption>? options = null;
+                if (DisplayType.IsLookup(field.GetDisplayType()) && field.GetLookup() is { } lookup)
+                {
+                    try
+                    {
+                        options = [];
+                        foreach (var item in lookup.GetData(true, false, false, false))
+                        {
+                            if (item is NamePair pair)
+                            {
+                                options.Add(new LookupOption { Key = pair.GetID() ?? string.Empty, Name = pair.Name });
+                            }
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        options = null;
+                    }
+                }
+
+                editFields.Add(new EditField
+                {
+                    Field = field,
+                    Header = field.GetHeader(),
+                    Text = text,
+                    OriginalText = text,
+                    Options = options,
+                });
+            }
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private void CancelEdit()
+    {
+        editingRow = -1;
+        editFields = null;
+    }
+
+    public async Task SaveEdit()
+    {
+        try
+        {
+            var tab = Window?.GetTab(TabIndex);
+            if (tab is null || editFields is null)
+            {
+                return;
+            }
+
+            //	Only changed fields: GridTable.dataSave returns SAVE_ERROR when nothing changed and manualCmd is true.
+            var changed = editFields.Where(f => f.Text != f.OriginalText).ToList();
+            if (changed.Count == 0)
+            {
+                editingRow = -1;
+                editFields = null;
+                message = null;
+                return;
+            }
+
+            tab.SetCurrentRow(editingRow);
+            foreach (var field in changed)
+            {
+                if (field.Field is not null)
+                {
+                    _ = tab.SetValue(field.Field, ToFieldValue(field.Field, field.Text));
+                }
+            }
+
+            var saved = tab.DataSave(true);
+            if (!saved)
+            {
+                message = CLogger.RetrieveErrorString("Save failed");
+                return;
+            }
+
+            editingRow = -1;
+            editFields = null;
+            message = null;
+            Load();
+            await OnStatus.InvokeAsync("Saved");
+            await OnChanged.InvokeAsync();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private static object? ToFieldValue(GridField field, string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return null;
+        }
+
+        var displayType = field.GetDisplayType();
+        if (displayType == DisplayType.Integer || DisplayType.IsID(displayType))
+        {
+            return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer) ? integer : text;
+        }
+
+        if (DisplayType.IsNumeric(displayType))
+        {
+            return decimal.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out var number) ? number : text;
+        }
+
+        if (DisplayType.IsDate(displayType))
+        {
+            return DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : text;
+        }
+
+        return text;
+    }
+}
+
+

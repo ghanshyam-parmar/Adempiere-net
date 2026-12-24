@@ -1,19 +1,27 @@
-﻿@namespace Adempiere.Server.Components
+@namespace Adempiere.Server.Components
 @inject WebSession Session
+@using Compiere.Model
+@using Compiere.Util
+
+@*
+    Port of org.adempiere.webui.panel.ADWindowPanel: the window page - the tab box (one ADTabpanel per tab), the
+    CWindowToolbar above it, the Find panel (the web-client FindWindow) and the StatusBarPanel below.
+*@
 
 @if (window is not null)
 {
-    <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " â€” " + window.GetDescription())</h2>
-    <CWindowToolbar OnNew="ToolbarNew" OnDelete="ToolbarDelete" OnIgnore="ToolbarIgnore" OnSave="ToolbarSave" OnRefresh="ToolbarRefresh" OnFind="() => showFind = !showFind" />
+    <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " — " + window.GetDescription())</h2>
+    <CWindowToolbar OnNew="ToolbarNew" OnDelete="ToolbarDelete" OnIgnore="ToolbarIgnore" OnSave="ToolbarSave"
+                    OnRefresh="ToolbarRefresh" OnFind="() => showFind = !showFind" />
     @if (showFind)
     {
         <div class="findbar">
             <label>Find in</label>
             <select @bind="findColumn">
-                <option value="">â€”</option>
-                @foreach (var c in columns ?? [])
+                <option value="">—</option>
+                @foreach (var column in findColumns)
                 {
-                    <option value="@c.ColumnName">@c.Header</option>
+                    <option value="@column.ColumnName">@column.Header</option>
                 }
             </select>
             <select @bind="findOperator">
@@ -38,86 +46,24 @@
     {
         <div class="err">@message</div>
     }
-    @if (columns is not null)
-    {
-        <div class="gridwrap">
-            <table class="grid">
-                <thead>
-                    <tr>
-                        <th></th>
-                        @foreach (var c in columns)
-                        {
-                            <th title="@c.ColumnName">@c.Header</th>
-                        }
-                    </tr>
-                </thead>
-                <tbody>
-                    @for (var r = 0; r < rows.Count; r++)
-                    {
-                        var rowIndex = start + r;
-                        <tr>
-                            <td><button @onclick="() => EditRow(rowIndex)">Edit</button></td>
-                            @foreach (var cell in rows[r])
-                            {
-                                <td>@cell</td>
-                            }
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-        <div class="pager">
-            <span>@tabName â€” rows @(start + 1)â€“@(start + rows.Count) of @rowCount &nbsp;</span>
-            <button @onclick="Prev" disabled="@(start <= 0)">â—€ Prev</button>
-            <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next â–¶</button>
-            <small> &nbsp;@columns.Count columns</small>
-        </div>
-        <StatusBarPanel Status="statusText" Message="@message" />
-        @if (editFields is not null)
-        {
-            <div class="editor">
-                <h3>Edit record â€” row @(editingRow + 1)</h3>
-                @for (var i = 0; i < editFields.Count; i++)
-                {
-                    var fieldIndex = i;
-                    <div class="erow">
-                        <label>@editFields[fieldIndex].Header</label>
-                        @if (editFields[fieldIndex].Options is not null)
-                        {
-                            <select @bind="editFields[fieldIndex].Text">
-                                <option value="">â€”</option>
-                                @foreach (var option in editFields[fieldIndex].Options!)
-                                {
-                                    <option value="@option.Key">@option.Name</option>
-                                }
-                            </select>
-                        }
-                        else
-                        {
-                            <input @bind="editFields[fieldIndex].Text" />
-                        }
-                    </div>
-                }
-                <button @onclick="SaveEdit">Save</button>
-                <button @onclick="CancelEdit">Cancel</button>
-            </div>
-        }
-    }
+    <ADTabpanel @key="tabKey" @ref="tabPanel" Window="window" TabIndex="currentTab" OnStatus="SetStatus" OnChanged="OnTabChanged" />
+    <StatusBarPanel Status="statusText" Message="@message" />
 }
 
 @code {
+    /// <summary>The AD_Window_ID to open.</summary>
     [Parameter] public int WindowId { get; set; }
 
+    /// <summary>Whether record changes must be saved before another window is opened (the owner asks).</summary>
+    public bool HasChanges { get; private set; }
+
     private GridWindow? window;
+    private ADTabpanel? tabPanel;
     private int loadedWindow;
     private int currentTab;
-    private int start;
-    private const int PageSize = 100;
+    private int tabKey;
     private List<string> tabNames = [];
-    private List<ColumnInfo>? columns;
-    private List<List<string?>> rows = [];
-    private int rowCount;
-    private string tabName = string.Empty;
+    private List<FindColumn> findColumns = [];
     private string? message;
     private string statusText = string.Empty;
     private bool showFind;
@@ -125,318 +71,11 @@
     private string findValue = string.Empty;
     private string findOperator = MQuery.EQUAL;
     private static readonly ValueNamePair[] FindOperators = MQuery.OPERATORS;
-    private int editingRow = -1;
-    private List<EditField>? editFields;
 
-    private sealed class EditField
+    private sealed class FindColumn
     {
-        public GridField? Field;
-        public string Header = string.Empty;
-        public string? Text;
-        public string? OriginalText;
-        public List<LookupOption>? Options;
-    }
-
-    private sealed class LookupOption
-    {
-        public string Key = string.Empty;
-        public string Name = string.Empty;
-    }
-
-    private void EditRow(int row)
-    {
-        message = null;
-        try
-        {
-            Env.SetCtx(Session.Ctx);
-            var tab = window?.GetTab(currentTab);
-            var table = tab?.GetTableModel();
-            if (tab is null || table is null)
-            {
-                message = "No tab";
-                return;
-            }
-
-            editingRow = row;
-            editFields = [];
-            for (var col = 0; col < table.GetFieldCount(); col++)
-            {
-                var field = table.GetField(col);
-                if (field is null || !field.IsDisplayed() || field.IsReadOnly())
-                {
-                    continue;
-                }
-
-                var value = table.GetValueAt(row, col);
-                var text = value is null ? string.Empty : Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
-                //	Lookup fields get the select list of the field's lookup (Java lookup dialog data; Lookup.GetData(mandatory, onlyValidated, onlyActive, temporary)).
-                List<LookupOption>? options = null;
-                if (DisplayType.IsLookup(field.GetDisplayType()) && field.GetLookup() is { } lookup)
-                {
-                    try
-                    {
-                        options = [];
-                        foreach (var item in lookup.GetData(true, false, false, false))
-                        {
-                            if (item is NamePair pair)
-                            {
-                                options.Add(new LookupOption { Key = pair.GetID() ?? string.Empty, Name = pair.Name });
-                            }
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        options = null;
-                    }
-                }
-
-                editFields.Add(new EditField
-                {
-                    Field = field,
-                    Header = field.GetHeader(),
-                    Text = text,
-                    OriginalText = text,
-                    Options = options,
-                });
-            }
-        }
-        catch (Exception exception)
-        {
-            Compiere.Util.CLogger.GetCLogger(typeof(ADWindowPanel)).Log(Compiere.Util.LogLevel.Severe, "EditRow " + exception, exception);
-            message = exception.Message;
-        }
-    }
-
-    //	The CWindowToolbar actions of zkwebui (toolbar above the tabs): New, Delete, Ignore, Save, Refresh (Find is a later increment).
-    private async Task ToolbarNew()
-    {
-        try
-        {
-            Env.SetCtx(Session.Ctx);
-            var tab = window?.GetTab(currentTab);
-            if (tab is null)
-            {
-                return;
-            }
-
-            _ = tab.DataNew(false);
-            statusText = "New record";
-            EditRow(tab.GetCurrentRow());
-        }
-        catch (Exception exception)
-        {
-            message = exception.Message;
-        }
-
-        await Task.CompletedTask;
-    }
-
-    private async Task ToolbarDelete()
-    {
-        try
-        {
-            Env.SetCtx(Session.Ctx);
-            var tab = window?.GetTab(currentTab);
-            if (tab is null)
-            {
-                return;
-            }
-
-            CLogger.ResetLast();
-            var deleted = tab.DataDelete();
-            message = deleted ? null : CLogger.RetrieveErrorString("Delete failed");
-            statusText = deleted ? "Deleted" : string.Empty;
-            editingRow = -1;
-            editFields = null;
-            await LoadTab();
-        }
-        catch (Exception exception)
-        {
-            message = exception.Message;
-        }
-    }
-
-    private async Task ToolbarIgnore()
-    {
-        try
-        {
-            Env.SetCtx(Session.Ctx);
-            var tab = window?.GetTab(currentTab);
-            if (tab is not null)
-            {
-                tab.DataIgnore();
-            }
-
-            editingRow = -1;
-            editFields = null;
-            message = null;
-            statusText = "Changes ignored";
-            await LoadTab();
-        }
-        catch (Exception exception)
-        {
-            message = exception.Message;
-        }
-    }
-
-    private async Task ToolbarSave()
-    {
-        if (editFields is not null)
-        {
-            await SaveEdit();
-        }
-    }
-
-    private async Task ToolbarRefresh()
-    {
-        await LoadTab();
-        statusText = "Refreshed";
-    }
-
-    //	Find (zkwebui FindWindow analogue, simplified): a column/operator/value restriction on the tab's MQuery, applied by Query.
-    private async Task ApplyFind()
-    {
-        try
-        {
-            Env.SetCtx(Session.Ctx);
-            var tab = window?.GetTab(currentTab);
-            var tableName = tab?.GetTableName();
-            if (tab is null || string.IsNullOrEmpty(tableName))
-            {
-                return;
-            }
-
-            var query = new MQuery(tableName);
-            if (!string.IsNullOrEmpty(findColumn))
-            {
-                query.AddRestriction(findColumn, findOperator, findValue, null, null, true, 0);
-            }
-
-            tab.SetQuery(query);
-            start = 0;
-            await LoadTab();
-            statusText = "Find applied";
-        }
-        catch (Exception exception)
-        {
-            message = exception.Message;
-        }
-    }
-
-    private async Task ClearFind()
-    {
-        try
-        {
-            Env.SetCtx(Session.Ctx);
-            var tab = window?.GetTab(currentTab);
-            var tableName = tab?.GetTableName();
-            if (tab is null || string.IsNullOrEmpty(tableName))
-            {
-                return;
-            }
-
-            tab.SetQuery(new MQuery(tableName));
-            findColumn = string.Empty;
-            findValue = string.Empty;
-            start = 0;
-            await LoadTab();
-            statusText = "Find cleared";
-        }
-        catch (Exception exception)
-        {
-            message = exception.Message;
-        }
-    }
-
-    private void CancelEdit()
-    {
-        editingRow = -1;
-        editFields = null;
-    }
-
-    private async Task SaveEdit()
-    {
-        try
-        {
-            Env.SetCtx(Session.Ctx);
-            var tab = window?.GetTab(currentTab);
-            if (tab is null || editFields is null)
-            {
-                return;
-            }
-
-            //\tOnly changed fields are set (Java's grid save happens when needSave is true; GridTable.dataSave returns SAVE_ERROR when
-            //\tnothing changed and manualCmd is true).
-            var changed = editFields.Where(f => f.Text != f.OriginalText).ToList();
-            if (changed.Count == 0)
-            {
-                editingRow = -1;
-                editFields = null;
-                message = null;
-                return;
-            }
-
-            tab.SetCurrentRow(editingRow);
-            foreach (var field in changed)
-            {
-                if (field.Field is not null)
-                {
-                    _ = tab.SetValue(field.Field, ToFieldValue(field.Field, field.Text));
-                }
-            }
-
-            var saved = tab.DataSave(true);
-            if (!saved)
-            {
-                message = CLogger.RetrieveErrorString("Save failed");
-                Compiere.Util.CLogger.GetCLogger(typeof(ADWindowPanel)).Warning("SaveEdit dataSave=false message=" + message);
-                return;
-            }
-
-            editingRow = -1;
-            editFields = null;
-            message = null;
-            await LoadTab();
-        }
-        catch (Exception exception)
-        {
-            Compiere.Util.CLogger.GetCLogger(typeof(ADWindowPanel)).Log(Compiere.Util.LogLevel.Severe, "SaveEdit " + exception, exception);
-            message = exception.Message;
-        }
-    }
-
-    private static object? ToFieldValue(GridField field, string? text)
-    {
-        if (string.IsNullOrEmpty(text))
-        {
-            return null;
-        }
-
-        var displayType = field.GetDisplayType();
-        if (displayType == DisplayType.Integer || DisplayType.IsID(displayType))
-        {
-            return int.TryParse(text, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var integer) ? integer : text;
-        }
-
-        if (DisplayType.IsNumeric(displayType))
-        {
-            return decimal.TryParse(text, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var number) ? number : text;
-        }
-
-        if (DisplayType.IsDate(displayType))
-        {
-            return DateTime.TryParse(text, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var date) ? date : text;
-        }
-
-        return text;
-    }
-
-    private sealed class ColumnInfo
-    {
-        public int Index;
         public string ColumnName = string.Empty;
         public string Header = string.Empty;
-        public GridField? Field;
     }
 
     protected override async Task OnParametersSetAsync()
@@ -447,13 +86,11 @@
         }
     }
 
-    private async Task LoadWindow()
+    private Task LoadWindow()
     {
         message = null;
-        columns = null;
-        rows = [];
-        start = 0;
         currentTab = 0;
+        tabKey++;
         try
         {
             Env.SetCtx(Session.Ctx);
@@ -463,7 +100,7 @@
             if (window is null)
             {
                 message = "Window not found: " + WindowId;
-                return;
+                return Task.CompletedTask;
             }
 
             tabNames = [];
@@ -472,103 +109,190 @@
                 tabNames.Add(window.GetTab(i)?.GetName() ?? string.Empty);
             }
 
-            await LoadTab();
+            LoadFindColumns();
         }
         catch (Exception exception)
         {
             message = exception.Message;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private void LoadFindColumns()
+    {
+        findColumns = [];
+        var table = window?.GetTab(currentTab)?.GetTableModel();
+        if (table is null)
+        {
+            return;
+        }
+
+        for (var col = 0; col < table.GetFieldCount(); col++)
+        {
+            var field = table.GetField(col);
+            if (field is null || !field.IsDisplayed())
+            {
+                continue;
+            }
+
+            findColumns.Add(new FindColumn
+            {
+                ColumnName = field.GetColumnName() ?? string.Empty,
+                Header = field.GetHeader(),
+            });
         }
     }
 
     private Task SelectTab(int index)
     {
         currentTab = index;
-        start = 0;
-        return LoadTab();
+        tabKey++;
+        LoadFindColumns();
+        return Task.CompletedTask;
     }
 
-    private Task Prev()
+    private Task SetStatus(string status)
     {
-        start = Math.Max(0, start - PageSize);
-        return LoadTab();
+        statusText = status;
+        return Task.CompletedTask;
     }
 
-    private Task Next()
+    private Task OnTabChanged()
     {
-        start += PageSize;
-        return LoadTab();
+        HasChanges = false;
+        return Task.CompletedTask;
     }
 
-    private Task LoadTab()
+    //	The CWindowToolbar actions (Java's AbstractADWindowPanel.onNew/onDelete/onIgnore/onSave/onRefresh).
+    private Task ToolbarNew()
     {
         try
         {
             Env.SetCtx(Session.Ctx);
-            if (window is null)
-            {
-                return Task.CompletedTask;
-            }
-
-            window.InitTab(currentTab);
-            var tab = window.GetTab(currentTab);
+            var tab = window?.GetTab(currentTab);
             if (tab is null)
             {
-                message = "Tab not initialised";
                 return Task.CompletedTask;
             }
 
-            tab.Query(false, 0, 0);
-            var table = tab.GetTableModel();
-            rowCount = table.GetRowCount();
-            tabName = tab.GetName() ?? string.Empty;
-            columns = [];
-            for (var col = 0; col < table.GetFieldCount(); col++)
-            {
-                var field = table.GetField(col);
-                if (field is null || !field.IsDisplayed())
-                {
-                    continue;
-                }
+            _ = tab.DataNew(false);
+            statusText = "New record";
+            tabKey++;
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
 
-                columns.Add(new ColumnInfo
-                {
-                    Index = col,
-                    ColumnName = field.GetColumnName() ?? string.Empty,
-                    Header = field.GetHeader(),
-                    Field = field,
-                });
+        return Task.CompletedTask;
+    }
+
+    private Task ToolbarDelete()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            if (tab is not null)
+            {
+                CLogger.ResetLast();
+                var deleted = tab.DataDelete();
+                message = deleted ? null : CLogger.RetrieveErrorString("Delete failed");
+                statusText = deleted ? "Deleted" : string.Empty;
             }
 
-            rows = [];
-            var end = Math.Min(rowCount, start + PageSize);
-            for (var r = start; r < end; r++)
-            {
-                var row = new List<string?>();
-                foreach (var column in columns)
-                {
-                    var value = table.GetValueAt(r, column.Index);
-                    string? text;
-                    if (value is null)
-                    {
-                        text = null;
-                    }
-                    else if (column.Field is not null && DisplayType.IsLookup(column.Field.GetDisplayType()))
-                    {
-                        text = column.Field.GetLookup()?.GetDisplay(value)
-                               ?? Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
-                    }
-                    else
-                    {
-                        text = Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
-                    }
+            tabKey++;
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
 
-                    row.Add(text);
-                }
+        return Task.CompletedTask;
+    }
 
-                rows.Add(row);
-            }
-
+    private Task ToolbarIgnore()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            window?.GetTab(currentTab)?.DataIgnore();
             message = null;
+            statusText = "Changes ignored";
+            tabKey++;
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private async Task ToolbarSave()
+    {
+        if (tabPanel is not null)
+        {
+            await tabPanel.SaveEdit();
+        }
+    }
+
+    private Task ToolbarRefresh()
+    {
+        statusText = "Refreshed";
+        tabKey++;
+        return Task.CompletedTask;
+    }
+
+    //	Find (the web-client FindWindow): an MQuery restriction applied to the tab, then a reload.
+    private Task ApplyFind()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            var tableName = tab?.GetTableName();
+            if (tab is null || string.IsNullOrEmpty(tableName))
+            {
+                return Task.CompletedTask;
+            }
+
+            var query = new MQuery(tableName);
+            if (!string.IsNullOrEmpty(findColumn))
+            {
+                query.AddRestriction(findColumn, findOperator, findValue, null, null, true, 0);
+            }
+
+            tab.SetQuery(query);
+            statusText = "Find applied";
+            tabKey++;
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private Task ClearFind()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            var tableName = tab?.GetTableName();
+            if (tab is null || string.IsNullOrEmpty(tableName))
+            {
+                return Task.CompletedTask;
+            }
+
+            tab.SetQuery(new MQuery(tableName));
+            findColumn = string.Empty;
+            findValue = string.Empty;
+            statusText = "Find cleared";
+            tabKey++;
         }
         catch (Exception exception)
         {
@@ -578,4 +302,3 @@
         return Task.CompletedTask;
     }
 }
-

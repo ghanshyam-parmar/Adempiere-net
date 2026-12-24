@@ -9573,3 +9573,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Verified in the browser (CDP)**: the window page renders `toolbar=[New,Delete,Ignore,Save,Refresh,Find]` + the status bar, title
   "Menu - Maintain Menu"; clicking Find shows the find panel with the column list (Client, Organization, Name, Description, Active,
   Entity Type, ...). Build 0/0.
+
+### 2026-12-24 (Blazor client: ADTabpanel split out as its own component; Find restriction verified with LIKE)
+
+- **`Components/ADTabpanel.razor`** (port of `org.adempiere.webui.panel.ADTabpanel`) is now its own component: the grid of the
+  tab's GridTable, the single-record editor (lookup selects), the pager and the per-tab error line. Parameters: `Window` (GridWindow),
+  `TabIndex`; callbacks `OnStatus`/`OnChanged`; public `Reload()`/`SaveEdit()`. It queries its own GridTab
+  (`InitTab` + `Query(false,0,0)`) and keeps its own row/edit state.
+- **`ADWindowPanel.razor`** rewritten as the window container: tab box (tab buttons, `@key` per tab so each tab gets a new ADTabpanel),
+  CWindowToolbar, Find panel (MQuery restrictions over the tab's displayed columns), StatusBarPanel; toolbar actions New/Delete/Ignore/
+  Save/Refresh now delegate to the GridTab / ADTabpanel. Find columns are loaded from the current tab's GridTable.
+- **Verified in the browser (CDP)**: after login the Menu window shows the `ADTabpanel` grid (100 rows page) + toolbar (6 buttons) +
+  status bar; clicking Find and applying `Name LIKE 'Import%'` filters to 33 rows ("rows 1–33 of 33", first row Import Account).
+  Fixed the pager text for a 0-row result ("rows 0–0 of 0").
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
