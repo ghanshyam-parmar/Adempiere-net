@@ -1,0 +1,19 @@
+@namespace Adempiere.Server.Components
+
+<div class="wtoolbar">
+    <button @onclick="OnNew">New</button>
+    <button @onclick="OnDelete">Delete</button>
+    <button @onclick="OnIgnore">Ignore</button>
+    <button @onclick="OnSave">Save</button>
+    <button @onclick="OnRefresh">Refresh</button>
+    <button @onclick="OnFind">Find</button>
+</div>
+
+@code {
+    [Parameter] public EventCallback OnNew { get; set; }
+    [Parameter] public EventCallback OnDelete { get; set; }
+    [Parameter] public EventCallback OnIgnore { get; set; }
+    [Parameter] public EventCallback OnSave { get; set; }
+    [Parameter] public EventCallback OnRefresh { get; set; }
+    [Parameter] public EventCallback OnFind { get; set; }
+}

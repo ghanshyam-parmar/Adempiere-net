@@ -1,0 +1,8 @@
+@namespace Adempiere.Server.Components
+
+<div class="statusbar">@Status @(string.IsNullOrEmpty(Message) ? "" : "· " + Message)</div>
+
+@code {
+    [Parameter] public string? Status { get; set; }
+    [Parameter] public string? Message { get; set; }
+}

@@ -58,11 +58,11 @@
             <div class="uicontent">
                 @if (windowId > 0)
                 {
-                    <WindowView WindowId="windowId" />
+                    <ADWindowPanel WindowId="windowId" />
                 }
                 else if (processId > 0)
                 {
-                    <ProcessView ProcessId="processId" />
+                    <ProcessDialog ProcessId="processId" />
                 }
                 else
                 {

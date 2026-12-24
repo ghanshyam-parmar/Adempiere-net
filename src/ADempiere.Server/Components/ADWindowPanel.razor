@@ -1,17 +1,32 @@
-@namespace Adempiere.Server.Components
+﻿@namespace Adempiere.Server.Components
 @inject WebSession Session
 
 @if (window is not null)
 {
-    <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " — " + window.GetDescription())</h2>
-    <div class="wtoolbar">
-        <button @onclick="ToolbarNew">New</button>
-        <button @onclick="ToolbarDelete">Delete</button>
-        <button @onclick="ToolbarIgnore">Ignore</button>
-        <button @onclick="ToolbarSave">Save</button>
-        <button @onclick="ToolbarRefresh">Refresh</button>
-        <button disabled="disabled" title="Find dialog not yet in the Blazor client">Find</button>
-    </div>
+    <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " â€” " + window.GetDescription())</h2>
+    <CWindowToolbar OnNew="ToolbarNew" OnDelete="ToolbarDelete" OnIgnore="ToolbarIgnore" OnSave="ToolbarSave" OnRefresh="ToolbarRefresh" OnFind="() => showFind = !showFind" />
+    @if (showFind)
+    {
+        <div class="findbar">
+            <label>Find in</label>
+            <select @bind="findColumn">
+                <option value="">â€”</option>
+                @foreach (var c in columns ?? [])
+                {
+                    <option value="@c.ColumnName">@c.Header</option>
+                }
+            </select>
+            <select @bind="findOperator">
+                @foreach (var op in FindOperators)
+                {
+                    <option value="@op.Value">@op.Name</option>
+                }
+            </select>
+            <input @bind="findValue" placeholder="value" />
+            <button @onclick="ApplyFind">Find</button>
+            <button @onclick="ClearFind">Clear</button>
+        </div>
+    }
     <div class="wtabs">
         @for (var i = 0; i < tabNames.Count; i++)
         {
@@ -52,16 +67,16 @@
             </table>
         </div>
         <div class="pager">
-            <span>@tabName — rows @(start + 1)–@(start + rows.Count) of @rowCount &nbsp;</span>
-            <button @onclick="Prev" disabled="@(start <= 0)">◀ Prev</button>
-            <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next ▶</button>
+            <span>@tabName â€” rows @(start + 1)â€“@(start + rows.Count) of @rowCount &nbsp;</span>
+            <button @onclick="Prev" disabled="@(start <= 0)">â—€ Prev</button>
+            <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next â–¶</button>
             <small> &nbsp;@columns.Count columns</small>
         </div>
-        <div class="statusbar">@statusText @(string.IsNullOrEmpty(message) ? "" : "· " + message)</div>
+        <StatusBarPanel Status="statusText" Message="@message" />
         @if (editFields is not null)
         {
             <div class="editor">
-                <h3>Edit record — row @(editingRow + 1)</h3>
+                <h3>Edit record â€” row @(editingRow + 1)</h3>
                 @for (var i = 0; i < editFields.Count; i++)
                 {
                     var fieldIndex = i;
@@ -70,7 +85,7 @@
                         @if (editFields[fieldIndex].Options is not null)
                         {
                             <select @bind="editFields[fieldIndex].Text">
-                                <option value="">—</option>
+                                <option value="">â€”</option>
                                 @foreach (var option in editFields[fieldIndex].Options!)
                                 {
                                     <option value="@option.Key">@option.Name</option>
@@ -105,6 +120,11 @@
     private string tabName = string.Empty;
     private string? message;
     private string statusText = string.Empty;
+    private bool showFind;
+    private string findColumn = string.Empty;
+    private string findValue = string.Empty;
+    private string findOperator = MQuery.EQUAL;
+    private static readonly ValueNamePair[] FindOperators = MQuery.OPERATORS;
     private int editingRow = -1;
     private List<EditField>? editFields;
 
@@ -182,7 +202,7 @@
         }
         catch (Exception exception)
         {
-            Compiere.Util.CLogger.GetCLogger(typeof(WindowView)).Log(Compiere.Util.LogLevel.Severe, "EditRow " + exception, exception);
+            Compiere.Util.CLogger.GetCLogger(typeof(ADWindowPanel)).Log(Compiere.Util.LogLevel.Severe, "EditRow " + exception, exception);
             message = exception.Message;
         }
     }
@@ -273,6 +293,61 @@
         statusText = "Refreshed";
     }
 
+    //	Find (zkwebui FindWindow analogue, simplified): a column/operator/value restriction on the tab's MQuery, applied by Query.
+    private async Task ApplyFind()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            var tableName = tab?.GetTableName();
+            if (tab is null || string.IsNullOrEmpty(tableName))
+            {
+                return;
+            }
+
+            var query = new MQuery(tableName);
+            if (!string.IsNullOrEmpty(findColumn))
+            {
+                query.AddRestriction(findColumn, findOperator, findValue, null, null, true, 0);
+            }
+
+            tab.SetQuery(query);
+            start = 0;
+            await LoadTab();
+            statusText = "Find applied";
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task ClearFind()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            var tableName = tab?.GetTableName();
+            if (tab is null || string.IsNullOrEmpty(tableName))
+            {
+                return;
+            }
+
+            tab.SetQuery(new MQuery(tableName));
+            findColumn = string.Empty;
+            findValue = string.Empty;
+            start = 0;
+            await LoadTab();
+            statusText = "Find cleared";
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
     private void CancelEdit()
     {
         editingRow = -1;
@@ -314,7 +389,7 @@
             if (!saved)
             {
                 message = CLogger.RetrieveErrorString("Save failed");
-                Compiere.Util.CLogger.GetCLogger(typeof(WindowView)).Warning("SaveEdit dataSave=false message=" + message);
+                Compiere.Util.CLogger.GetCLogger(typeof(ADWindowPanel)).Warning("SaveEdit dataSave=false message=" + message);
                 return;
             }
 
@@ -325,7 +400,7 @@
         }
         catch (Exception exception)
         {
-            Compiere.Util.CLogger.GetCLogger(typeof(WindowView)).Log(Compiere.Util.LogLevel.Severe, "SaveEdit " + exception, exception);
+            Compiere.Util.CLogger.GetCLogger(typeof(ADWindowPanel)).Log(Compiere.Util.LogLevel.Severe, "SaveEdit " + exception, exception);
             message = exception.Message;
         }
     }
@@ -503,3 +578,4 @@
         return Task.CompletedTask;
     }
 }
+

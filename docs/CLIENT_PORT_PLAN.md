@@ -9555,3 +9555,21 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 
 - Browser verification (Edge headless + CDP) of increments 5-6: after login a WindowView shows the toolbar [New, Delete, Ignore, Save, Refresh, Find] and the status bar; Edit opens the record editor with 11 lookup selects + 7 text inputs. A Process menu entry opens ProcessView (e.g. Create Sales Orders from Expense -> Business Partner, Expense Date, Run).
 
+
+### 2026-12-24 (Blazor client refactor: zkwebui class names - ADWindowPanel, CWindowToolbar, StatusBarPanel, ProcessDialog; Find panel)
+
+- **Renamed/restructured the Blazor view layer to the zkwebui class names** the user asked for:
+  * `Components/ADWindowPanel.razor` - was WindowView (the port of `org.adempiere.webui.panel.ADWindowPanel`: tabs, grid, editor,
+    toolbar, status bar; parameter `WindowId`). `ADTabpanel` is that panel's tab-area/grid section (in the same file) - the tab
+    buttons + GridTab/GridTable grid + record editor.
+  * `Components/CWindowToolbar.razor` - the toolbar row (port of `org.adempiere.webui.component.CWindowToolbar`): New, Delete,
+    Ignore, Save, Refresh, Find buttons as EventCallbacks.
+  * `Components/StatusBarPanel.razor` - the status line (port of `org.adempiere.webui.component.StatusBarPanel`): Status + Message.
+  * `Components/ProcessDialog.razor` - was ProcessView (the process parameter dialog of the web client).
+  * `Components/Pages/Login.razor` - the LoginPanel page (route `/ui` and `/webclient`); it hosts ADWindowPanel / ProcessDialog.
+- **Find**: the toolbar Find button now opens a find panel (column select from the tab's displayed columns, MQuery operator list
+  `MQuery.OPERATORS`, value input) and applies it with `tab.SetQuery(new MQuery(tableName))` + `AddRestriction(column, op, value)` then
+  `Query` - the simplified web-client `FindWindow`. Clear resets the query.
+- **Verified in the browser (CDP)**: the window page renders `toolbar=[New,Delete,Ignore,Save,Refresh,Find]` + the status bar, title
+  "Menu - Maintain Menu"; clicking Find shows the find panel with the column list (Client, Organization, Name, Description, Active,
+  Entity Type, ...). Build 0/0.
