@@ -10222,3 +10222,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   AbstractDesktop 276, TabbedDesktop 353 (openWindow/ProcessDialog/Form/Browse/Workflow/Task), DefaultDesktop 527, NavBarDesktop 519,
   NavBar2Desktop 499.
 - desktop 6 of 6 complete; total 301/323.
+
+### 2026-12-24 (zkwebui port, package 13: session - ServerContext, SessionManager, SessionContextListener, SessionManagerListener, SessionTimeoutFilter, WebUIServlet)
+
+- `Webui/Session/SessionBase.cs`: ServerContext 73 (ThreadLocal context), SessionManager 367 (session registry: Create/Get/Exists/Clear,
+  IsUserLoggedIn, ChangeRole, ActivateDesktop, GetAppDesktop), SessionContextListener 262, SessionManagerListener 96,
+  SessionTimeoutFilter 85, WebUIServlet 161.
+- session 6 of 6 complete; total 307/323.
