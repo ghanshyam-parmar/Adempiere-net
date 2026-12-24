@@ -9635,3 +9635,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Verified: build 0/0, checks 154 passed, **web gate GREEN** (server host, /ui 200, login stage 0 42 languages, stage 2 token, menu 19
   top-level items). Server republished to C:\ADempiereNetServer and restarted hidden; /webclient/ 200. (The full gate's WinForms
   self-test is not rerun for this Server-only package - see the gate-web note.)
+
+### 2026-12-24 (Blazor client: Font Awesome icons in the zkwebui-style toolbar and buttons)
+
+- **Font Awesome 6.5.2 free** vendored locally under `src/ADempiere.Server/wwwroot/lib/fontawesome/` (`css/all.min.css` 103,009 B +
+  `webfonts/fa-solid-900.woff2`, `fa-regular-400.woff2`, `fa-brands-400.woff2` - downloaded from cdnjs, no CDN dependency at runtime);
+  `App.razor` links `lib/fontawesome/css/all.min.css`.
+- `CWindowToolbar` buttons now have icons: New `fa-file-circle-plus`, Delete `fa-trash`, Ignore `fa-rotate-left`, Save
+  `fa-floppy-disk`, Refresh `fa-arrows-rotate`, Find `fa-magnifying-glass` (with title tooltips); Login buttons: Logout
+  `fa-right-from-bracket`, Load roles / Sign in `fa-right-to-bracket`; ADTabpanel: Edit `fa-pen-to-square`, Save `fa-floppy-disk`,
+  Cancel `fa-xmark`, pager Prev/Next chevrons.
+- Verified: web gate GREEN (build 0/0, 154 checks, /ui 200, login stage 0/2, menu 19), /lib/fontawesome/css/all.min.css 200 (103009),
+  fa-solid-900.woff2 200 (156400), the /ui page contains the CSS link and fa-solid icons. Server republished + restarted hidden.

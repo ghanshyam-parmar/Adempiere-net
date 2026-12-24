@@ -32,7 +32,7 @@
                     {
                         var rowIndex = start + r;
                         <tr>
-                            <td><button @onclick="() => EditRow(rowIndex)">Edit</button></td>
+                            <td><button @onclick="() => EditRow(rowIndex)" title="Edit"><i class="fa-solid fa-pen-to-square"></i> Edit</button></td>
                             @foreach (var cell in rows[r])
                             {
                                 <td>@cell</td>
@@ -68,8 +68,8 @@
                         }
                     </div>
                 }
-                <button @onclick="SaveEdit">Save</button>
-                <button @onclick="CancelEdit">Cancel</button>
+                <button @onclick="SaveEdit"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                <button @onclick="CancelEdit"><i class="fa-solid fa-xmark"></i> Cancel</button>
             </div>
         }
 

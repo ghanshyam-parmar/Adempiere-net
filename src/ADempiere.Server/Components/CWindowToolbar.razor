@@ -1,12 +1,12 @@
-@namespace Adempiere.Server.Components
+﻿@namespace Adempiere.Server.Components
 
 <div class="wtoolbar">
-    <button @onclick="OnNew">New</button>
-    <button @onclick="OnDelete">Delete</button>
-    <button @onclick="OnIgnore">Ignore</button>
-    <button @onclick="OnSave">Save</button>
-    <button @onclick="OnRefresh">Refresh</button>
-    <button @onclick="OnFind">Find</button>
+    <button @onclick="OnNew" title="New"><i class="fa-solid fa-file-circle-plus"></i> New</button>
+    <button @onclick="OnDelete" title="Delete"><i class="fa-solid fa-trash"></i> Delete</button>
+    <button @onclick="OnIgnore" title="Ignore"><i class="fa-solid fa-rotate-left"></i> Ignore</button>
+    <button @onclick="OnSave" title="Save"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+    <button @onclick="OnRefresh" title="Refresh"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+    <button @onclick="OnFind" title="Find"><i class="fa-solid fa-magnifying-glass"></i> Find</button>
 </div>
 
 @code {
@@ -17,3 +17,4 @@
     [Parameter] public EventCallback OnRefresh { get; set; }
     [Parameter] public EventCallback OnFind { get; set; }
 }
+

@@ -43,7 +43,7 @@
             <img src="/Logo.png" alt="ADempiere" style="height:28px; vertical-align:middle" /> <b>Web Client · .NET</b>
             <span>user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId · warehouse @Session.WarehouseId · @Session.Language</span>
             <span class="spacer"></span>
-            <button @onclick="Logout">Logout</button>
+            <button @onclick="Logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
         </div>
         <div class="uilayout">
             <div class="uimenu">
@@ -127,11 +127,11 @@ else
 
             @if (!loaded)
             {
-                <button class="primary" @onclick="LoadRoles">Load roles</button>
+                <button class="primary" @onclick="LoadRoles"><i class="fa-solid fa-right-to-bracket"></i> Load roles</button>
             }
             else
             {
-                <button class="primary" @onclick="SignIn">Sign in</button>
+                <button class="primary" @onclick="SignIn"><i class="fa-solid fa-right-to-bracket"></i> Sign in</button>
             }
 
             @if (message is not null)
