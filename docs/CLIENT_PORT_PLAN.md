@@ -10179,3 +10179,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Panel/PanelsBase5.cs`: InfoGeneralPanel 506, RolePanel 555, LoginPanel 574, InfoOrderPanel 575, WAttachment 587,
   InfoPaymentPanel 601.
 - panel 37 of 47; total 268/323.
+
+### 2026-12-24 (zkwebui port, package 9 part 6: panel - WSortTab, InfoInvoicePanel, InfoCashLinePanel, InfoPAttributePanel, InfoBPartnerPanel, InvoiceHistory)
+
+- `Webui/Panel/PanelsBase6.cs`: WSortTab 647 (IADTabPanel), InfoInvoicePanel 652, InfoCashLinePanel 710, InfoPAttributePanel 816,
+  InfoBPartnerPanel 864, InvoiceHistory 940.
+- panel 43 of 47; total 274/323.
