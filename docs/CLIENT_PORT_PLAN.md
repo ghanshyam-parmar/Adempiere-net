@@ -9886,3 +9886,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Component/GridTableListModel.cs`: GridTableListModel 227 (partial) - tableModel + windowNo, Page/PageSize, GetSize from
   GridTable.GetRowCount, GetElementAt(rowIndex), UpdateComponent(row[,toRow]), SetEditing (the ZK listeners/renderer not ported).
 - component 62 of 80; total 102/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 19: component - WTableColumn)
+
+- `Webui/Component/WTableColumn.cs`: WTableColumn 275 (partial) - width/minWidth/maxWidth/isResizable/headerValue/columnClass
+  (Java Class -> Type), both ctors, the get/set pairs + preferredWidth.
+- component 63 of 80; total 103/323.
