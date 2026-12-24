@@ -17,7 +17,7 @@ public class ListItem
     }
 }
 
-/// <summary>Marker for ZK's Listbox (attributes the component package sets).</summary>
+/// <summary>Port of <c>org.adempiere.webui.component.Listbox</c> (394 J, partial): the listbox state - mold, size, items, selection, value.</summary>
 public class Listbox
 {
     /// <summary>Mold (Java setMold).</summary>
@@ -35,8 +35,63 @@ public class Listbox
     /// <summary>Vflex (Java setVflex).</summary>
     public bool Vflex { get; set; }
 
-    /// <summary>Children (Java appendChild).</summary>
-    public System.Collections.IList Items { get; } = new System.Collections.ArrayList();
+    /// <summary>The items (Java getItems).</summary>
+    public List<ListItem> Items { get; } = [];
+
+    /// <summary>Enabled (Java isEnabled/setEnabled).</summary>
+    public bool Enabled { get; private set; } = true;
+
+    /// <summary>The selected index (Java getSelectedIndex).</summary>
+    public int SelectedIndex { get; set; } = -1;
+
+    /// <summary>The value (Java getValue/setValue).</summary>
+    public object? Value { get; set; }
+
+    /// <summary>Item draggable (Java isItemDraggable/setItemDraggable).</summary>
+    public bool ItemDraggable { get; set; }
+
+    /// <summary>Java <c>Listbox()</c>.</summary>
+    public Listbox()
+    {
+    }
+
+    /// <summary>Java <c>Listbox(KeyNamePair[] pairs)</c>.</summary>
+    public Listbox(IEnumerable<KeyValuePair<string, object?>> pairs)
+    {
+        foreach (var pair in pairs)
+        {
+            _ = AppendItem(pair.Key, pair.Value);
+        }
+    }
+
+    /// <summary>Java <c>setEnabled</c>.</summary>
+    public void SetEnabled(bool enabled) => Enabled = enabled;
+
+    /// <summary>Java <c>isEnabled</c>.</summary>
+    public bool IsEnabled() => Enabled;
+
+    /// <summary>Java <c>appendItem(String label, Object value)</c>.</summary>
+    public ListItem AppendItem(string? label, object? value)
+    {
+        var item = new ListItem(label, value);
+        Items.Add(item);
+        return item;
+    }
+
+    /// <summary>Java <c>getItemAtIndex</c>.</summary>
+    public ListItem? GetItemAtIndex(int index) => index >= 0 && index < Items.Count ? Items[index] : null;
+
+    /// <summary>Java <c>getSelectedItem</c>.</summary>
+    public ListItem? GetSelectedItem() => GetItemAtIndex(SelectedIndex);
+
+    /// <summary>Java <c>getItems</c>.</summary>
+    public List<ListItem> GetItems() => Items;
+
+    /// <summary>Java <c>removeAllItems</c>.</summary>
+    public void RemoveAllItems() => Items.Clear();
+
+    /// <summary>Java <c>getListHead</c>.</summary>
+    public ListHead? GetListHead() => null;
 }
 
 /// <summary>Marker for the WListbox wrapper (a Listbox subclass in the component package).</summary>
