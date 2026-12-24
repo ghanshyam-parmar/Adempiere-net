@@ -1,4 +1,4 @@
-﻿@namespace Adempiere.Server.Components
+@namespace Adempiere.Server.Components
 @using System.Globalization
 @using Compiere.Model
 @using Compiere.Util
@@ -133,7 +133,30 @@
     /// <summary>Reloads the tab grid (Java <c>dataRefreshAll</c> / the panel's refresh).</summary>
     public void Reload() => Load();
 
-    private void Load()
+    private void Load() => ReadRows(true);
+
+    /// <summary>Starts a new record and opens the editor on it (Java ADTabpanel's newRecord: GridTab.DataNew keeps the row in the table).</summary>
+    public void BeginNew()
+    {
+        try
+        {
+            var tab = Window?.GetTab(TabIndex);
+            if (tab is null)
+            {
+                return;
+            }
+
+            _ = tab.DataNew(false);
+            ReadRows(false);
+            EditRow(tab.GetCurrentRow());
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private void ReadRows(bool requery)
     {
         message = null;
         try
@@ -152,7 +175,11 @@
                 return;
             }
 
-            tab.Query(false, 0, 0);
+            if (requery)
+            {
+                tab.Query(false, 0, 0);
+            }
+
             var table = tab.GetTableModel();
             rowCount = table.GetRowCount();
             tabName = tab.GetName() ?? string.Empty;

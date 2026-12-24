@@ -9587,3 +9587,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   status bar; clicking Find and applying `Name LIKE 'Import%'` filters to 33 rows ("rows 1–33 of 33", first row Import Account).
   Fixed the pager text for a 0-row result ("rows 0–0 of 0").
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+
+### 2026-12-24 (Blazor client: StatusBarPanel binding fix; toolbar New uses ADTabpanel.BeginNew)
+
+- Fixed: `<StatusBarPanel Status="statusText" .../>` bound the literal text "statusText" (Razor string literal) - now `Status="@statusText"`.
+- New toolbar action: `ADTabpanel.BeginNew()` (GridTab.DataNew(false) -> re-read the table rows without Query (the new row is kept) ->
+  EditRow(current row)); `ADWindowPanel.ToolbarNew` calls it. Verified via CDP: after New the editor shows "Edit record — row 2" with the
+  editable fields and the status bar says "New record".
+- Build 0/0, gate 6/6 GREEN.

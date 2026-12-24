@@ -47,7 +47,7 @@
         <div class="err">@message</div>
     }
     <ADTabpanel @key="tabKey" @ref="tabPanel" Window="window" TabIndex="currentTab" OnStatus="SetStatus" OnChanged="OnTabChanged" />
-    <StatusBarPanel Status="statusText" Message="@message" />
+    <StatusBarPanel Status="@statusText" Message="@message" />
 }
 
 @code {
@@ -170,15 +170,8 @@
         try
         {
             Env.SetCtx(Session.Ctx);
-            var tab = window?.GetTab(currentTab);
-            if (tab is null)
-            {
-                return Task.CompletedTask;
-            }
-
-            _ = tab.DataNew(false);
+            tabPanel?.BeginNew();
             statusText = "New record";
-            tabKey++;
         }
         catch (Exception exception)
         {
