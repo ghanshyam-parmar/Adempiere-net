@@ -9802,3 +9802,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   OVERLAPPED/EMBEDDED/HIGHLIGHTED, MODE_KEY, INSERT_POSITION_KEY, INSERT_END, INSERT_NEXT, Title/Id/Shadow (ctor setShadow(false)),
   Dispose -> Disposed).
 - component 38 of 80; total 78/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 7: component - Col, Radio, Borderlayout, Tabpanel)
+
+- `Webui/Component/ComponentWrappers6.cs`: Col 133 (partial: Text/IsReadOnly/TextAlign prefix + setTextAlign, focus flag/hasFocus),
+  Radio 110 (Enabled/Text/Value/getValue, oldValue + set_oldValue/get_oldValue/hasChanged), Borderlayout 84 (appendNorth/West/South/East/
+  Center returning the layout), Tabpanel 89 (Enabled, TabLevel, onClose + OnCloseHandler action).
+- component 42 of 80; total 82/323.
