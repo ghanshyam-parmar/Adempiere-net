@@ -9880,3 +9880,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Component/NumberBox.cs`: NumberBox 500 (partial) - Integral, Format, Value/Text, Enabled/Readonly, CalculatorEnabled,
   SetValue(Object)/SetValue(String), GetValue (decimal?), oldValue/hasChanged. ZK Decimalbox/Popup/event plumbing not ported yet.
 - component 61 of 80; total 101/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 18: component - GridTableListModel)
+
+- `Webui/Component/GridTableListModel.cs`: GridTableListModel 227 (partial) - tableModel + windowNo, Page/PageSize, GetSize from
+  GridTable.GetRowCount, GetElementAt(rowIndex), UpdateComponent(row[,toRow]), SetEditing (the ZK listeners/renderer not ported).
+- component 62 of 80; total 102/323.
