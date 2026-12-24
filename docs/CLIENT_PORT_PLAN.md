@@ -10055,3 +10055,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Window/WindowBase3.cs`: WChat 185 (WindowNo, CM_Chat_ID), WTask 203 (MTask, Start/ExecuteTask), WRecordInfo 218
   (title, gridField, Start, AddMenu).
 - window 13 of 31; total 161/323.
+
+### 2026-12-24 (zkwebui port, package 7 part 4: window - WTextEditorDialog, LoginWindow, WAutoCompleterCity, WImageDialog)
+
+- `Webui/Window/WindowBase4.cs`: WTextEditorDialog 231 (Text/Editable/MaxSize/ShowHtmlTab/Cancelled), LoginWindow 243 (FWindow
+  subclass: LoginOk, ResetPassword, NewPassword, LoginCompleted, LoginCancelled, TypedPassword), WAutoCompleterCity 245 (AutoComplete
+  subclass: WindowNo, city ids, RefreshData, FillList), WImageDialog 253 (MImage, Cancel, ImageId).
+- window 17 of 31; total 165/323.
