@@ -10087,3 +10087,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WAccountDialog 1186 (value, changed, dataStatusChanged/valueChange), ZkReportViewer 1319 (ReportEngine, close/events),
   FindWindow 2234 (partial: TABNO, FIELDLENGTH, AD_REFERENCE_ID_YESNO, the 7 INDEX_* constants, TargetWindowNo, AddSelectionColumn).
 - **window: all 31 Java classes now have a C# counterpart. Total 180/323.**
+
+### 2026-12-24 (zkwebui port, package 8 part 1: apps - IZKProcessDialog, BusyDialog, DesktopRunnable, WViewPI, graph/WPerformanceDetail, form/WMergeUI, form/WCreateFromFactory)
+
+- `Webui/Apps/AppsBase.cs` (namespace Apps): IZKProcessDialog 33, BusyDialog 47, DesktopRunnable 56 (WeakReference desktop, Run),
+  WViewPI 18; `AppsBase2.cs`: Apps.Graph.WPerformanceDetail 39, Apps.Form.WMergeUI 41 (+ WMerge stub), Apps.Form.WCreateFromFactory 91
+  (registry dict RegisterClass/GetClass).
+- apps 7 of 52 (the earlier stats counted apps incl. apps/form 30, apps/graph 7, apps/wf 6); total 187/323.
