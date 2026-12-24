@@ -132,10 +132,14 @@ public static class Program
             }
         });
         _ = builder.Services.AddGrpc();
+        //	Blazor Server web client (the .NET counterpart of the Java zkwebui view layer).
+        _ = builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+        _ = builder.Services.AddScoped<Adempiere.Server.Components.WebSession>();
         _ = builder.Services.AddSingleton(serverBean);
         _ = builder.Services.AddSingleton<Func<int>>(() => serverCount);
 
         var app = builder.Build();
+        _ = app.UseAntiforgery();
         _ = app.MapGrpcService<AdempiereServerService>();
         _ = app.MapGrpcService<SqlRelayService>();
 
@@ -149,6 +153,10 @@ public static class Program
 
         //	JSON web service (Java org.adempiere.webservice ADService contract, increment 1: login + window/tab data).
         WebApi.Map(app);
+
+        //	Blazor Server web client: the interactive server components are mapped on the same Kestrel host; the login panel is at /ui
+        //	(the page is the port of zkwebui's LoginPanel - the view logic calls the ported Core in-process).
+        _ = app.MapRazorComponents<Adempiere.Server.Components.App>().AddInteractiveServerRenderMode();
 
         //	Web client: a static single-page app over the JSON web service, served from wwwroot/webclient at /webclient/.
         var webRoot = Path.Combine(AppContext.BaseDirectory, "wwwroot");

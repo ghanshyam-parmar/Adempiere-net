@@ -9487,3 +9487,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   populated by the page JS (the stage-0 API), loginMsg empty (no JS error); /webclient/ 302 -> index.html 200 (12465 bytes).
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-24 (Blazor Server web client increment 1: host + LoginPanel port)
+
+- **User directive**: use **Blazor Server** (chosen framework: server-side component tree + events + per-session state = ZK's model, the Java
+  web client is zkwebui on ZK). Added in the same ADempiere.Server host (Kestrel): `AddRazorComponents().AddInteractiveServerComponents()`,
+  `UseAntiforgery()`, `MapRazorComponents<App>().AddInteractiveServerRenderMode()`, scoped `WebSession`.
+- New `Components/App.razor`, `Routes.razor`, `_Imports.razor`, `WebSession.cs`, `Pages/Login.razor` (route **/ui**):
+  port of zkwebui `LoginPanel`: language (Language.getLanguageCount), user, password, Role/Client/Organization/Warehouse combos -
+  each combo change re-queries the next level with the ported `Login.GetClients/GetOrgs/GetWarehouses` (as zkwebui's combo listeners);
+  "Load roles" -> `GetRoles(user, pass)`; "Sign in" -> `ValidateLogin` + `LoadPreferences`, the logged-in context goes to the
+  scoped `WebSession` (UserId/RoleId/ClientId/OrgId/WarehouseId/Language) - the same values the WinForms login leaves in Env.GetCtx().
+  After login: session line + link to the SPA (/webclient/) + Logout. The Razor page is itself named `Login` so the core type is
+  `global::Compiere.Util.Login`; `@using Task = System.Threading.Tasks.Task` (Compiere.Util.Task name clash).
+- **Verified**: `GET /ui` -> 200 (serverbound prerender), `_framework/blazor.web.js` -> 200; Edge headless --dump-dom of /ui shows the
+  form: "ADempiere .NET Web Client", "Load roles", user input, blazor.web.js script, 42 language options (OnInitialized ran).
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN** (the existing SPA at /webclient/ is unchanged).

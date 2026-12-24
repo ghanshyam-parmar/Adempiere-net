@@ -1,0 +1,295 @@
+@page "/ui"
+@rendermode InteractiveServer
+@inject Adempiere.Server.Components.WebSession Session
+
+<style>
+    .ui-login { max-width: 430px; margin: 60px auto; background: #fff; border: 1px solid #c6ced6; border-radius: 6px; padding: 24px 28px;
+                font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; background: #f5f6f8; }
+    .ui-login .card { background: #fff; border: 1px solid #c6ced6; border-radius: 6px; padding: 24px 28px; }
+    .ui-login h1 { font-size: 20px; margin: 0 0 16px; }
+    .ui-login label { display: block; margin: 8px 0; }
+    .ui-login span.lbl { display: inline-block; width: 100px; }
+    .ui-login input, .ui-login select { font: inherit; padding: 4px 6px; border: 1px solid #9aa7b1; border-radius: 3px; width: 270px; }
+    .ui-login button { cursor: pointer; font: inherit; padding: 4px 10px; border: 1px solid #9aa7b1; background: #fff; border-radius: 3px; }
+    .ui-login button.primary { background: #2d6da3; color: #fff; border-color: #245a88; }
+    .ui-login .err { margin-top: 10px; color: #b03a2e; white-space: pre-wrap; }
+    .ui-login .info { margin-top: 10px; color: #2d6da3; }
+</style>
+
+<div class="ui-login">
+    @if (Session.LoggedIn)
+    {
+        <div class="card">
+            <h1>ADempiere .NET Web Client</h1>
+            <p>Signed in: user @Session.UserId · role @Session.RoleId · client @Session.ClientId · org @Session.OrgId ·
+                warehouse @Session.WarehouseId · @Session.Language</p>
+            <p><a href="/webclient/">Open the window client (SPA)</a></p>
+            <button @onclick="Logout">Logout</button>
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <h1>ADempiere .NET Web Client</h1>
+            <label><span class="lbl">User</span><input @bind="user" autocomplete="username" /></label>
+            <label><span class="lbl">Password</span><input @bind="pass" type="password" autocomplete="current-password" /></label>
+            <label><span class="lbl">Language</span>
+                <select @bind="lang">
+                    @foreach (var language in languages)
+                    {
+                        <option value="@language">@language</option>
+                    }
+                </select>
+            </label>
+            <label><span class="lbl">Role</span>
+                <select @bind="roleId" @bind:after="RoleChanged" disabled="@(!loaded)">
+                    <option value="0">—</option>
+                    @foreach (var role in roles)
+                    {
+                        <option value="@role.Key">@role.Name</option>
+                    }
+                </select>
+            </label>
+            <label><span class="lbl">Client</span>
+                <select @bind="clientId" @bind:after="ClientChanged" disabled="@(!loaded)">
+                    <option value="0">—</option>
+                    @foreach (var client in clients)
+                    {
+                        <option value="@client.Key">@client.Name</option>
+                    }
+                </select>
+            </label>
+            <label><span class="lbl">Organization</span>
+                <select @bind="orgId" @bind:after="OrgChanged" disabled="@(!loaded)">
+                    <option value="0">—</option>
+                    @foreach (var org in orgs)
+                    {
+                        <option value="@org.Key">@org.Name</option>
+                    }
+                </select>
+            </label>
+            <label><span class="lbl">Warehouse</span>
+                <select @bind="warehouseId" disabled="@(!loaded)">
+                    <option value="0">—</option>
+                    @foreach (var warehouse in warehouses)
+                    {
+                        <option value="@warehouse.Key">@warehouse.Name</option>
+                    }
+                </select>
+            </label>
+
+            @if (!loaded)
+            {
+                <button class="primary" @onclick="LoadRoles">Load roles</button>
+            }
+            else
+            {
+                <button class="primary" @onclick="SignIn">Sign in</button>
+            }
+
+            @if (message is not null)
+            {
+                <div class="err">@message</div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private string user = "GardenAdmin";
+    private string pass = string.Empty;
+    private string lang = "en_US";
+    private readonly List<string> languages = [];
+    private KeyNamePair[] roles = [];
+    private KeyNamePair[] clients = [];
+    private KeyNamePair[] orgs = [];
+    private KeyNamePair[] warehouses = [];
+    private int roleId;
+    private int clientId;
+    private int orgId;
+    private int warehouseId;
+    private readonly Dictionary<string, object?> ctx = new(StringComparer.Ordinal);
+    private global::Compiere.Util.Login? login;
+    private string? message;
+    private bool loaded;
+
+    protected override void OnInitialized()
+    {
+        for (var i = 0; i < Language.GetLanguageCount(); i++)
+        {
+            languages.Add(Language.GetLanguage(i).GetAD_Language());
+        }
+    }
+
+    private async Task LoadRoles()
+    {
+        message = null;
+        try
+        {
+            Env.SetCtx(ctx);
+            login = new global::Compiere.Util.Login(ctx);
+            var result = login.GetRoles(user, pass);
+            if (result is null || result.Length == 0)
+            {
+                message = "@UserPwdError@";
+                return;
+            }
+
+            roles = result;
+            roleId = roles[0].Key;
+            loaded = true;
+            await LoadClients();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task RoleChanged()
+    {
+        if (login is null)
+        {
+            return;
+        }
+
+        message = null;
+        try
+        {
+            await LoadClients();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task LoadClients()
+    {
+        Env.SetCtx(ctx);
+        Env.SetContext(ctx, "#AD_Role_ID", roleId);
+        clients = login!.GetClients(new KeyNamePair(roleId, string.Empty)) ?? [];
+        clientId = clients is { Length: > 0 } ? clients[0].Key : 0;
+        await LoadOrgs();
+    }
+
+    private async Task ClientChanged()
+    {
+        if (login is null)
+        {
+            return;
+        }
+
+        message = null;
+        try
+        {
+            await LoadOrgs();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task LoadOrgs()
+    {
+        Env.SetCtx(ctx);
+        Env.SetContext(ctx, "#AD_Client_ID", clientId);
+        orgs = login!.GetOrgs(new KeyNamePair(clientId, string.Empty)) ?? [];
+        orgId = orgs is { Length: > 0 } ? orgs[0].Key : 0;
+        await LoadWarehouses();
+    }
+
+    private async Task OrgChanged()
+    {
+        if (login is null)
+        {
+            return;
+        }
+
+        message = null;
+        try
+        {
+            await LoadWarehouses();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task LoadWarehouses()
+    {
+        Env.SetCtx(ctx);
+        warehouses = login!.GetWarehouses(new KeyNamePair(orgId, string.Empty)) ?? [];
+        warehouseId = warehouses is { Length: > 0 } ? warehouses[0].Key : 0;
+        await Task.CompletedTask;
+    }
+
+    private async Task SignIn()
+    {
+        message = null;
+        try
+        {
+            if (login is null)
+            {
+                message = "Load the roles first";
+                return;
+            }
+
+            Env.SetCtx(ctx);
+            var role = new KeyNamePair(roleId, string.Empty);
+            var error = login.ValidateLogin(role);
+            if (!string.IsNullOrEmpty(error))
+            {
+                message = error;
+                return;
+            }
+
+            _ = login.GetClients(role);
+            Env.SetContext(ctx, "#AD_Client_ID", clientId);
+            _ = login.GetOrgs(new KeyNamePair(clientId, string.Empty));
+            var org = new KeyNamePair(orgId, string.Empty);
+            _ = login.GetWarehouses(org);
+            KeyNamePair? warehouse = null;
+            if (warehouses is { Length: > 0 })
+            {
+                warehouse = warehouseId > 0
+                    ? Array.Find(warehouses, pair => pair.Key == warehouseId)
+                    : warehouses[0];
+            }
+
+            Env.SetContext(ctx, Env.LANGUAGE, lang);
+            var preferencesMessage = login.LoadPreferences(org, warehouse, DateTime.Now, string.Empty);
+            Session.Ctx = ctx;
+            Session.UserId = Env.GetAD_User_ID(ctx);
+            Session.RoleId = roleId;
+            Session.ClientId = clientId;
+            Session.OrgId = orgId;
+            Session.WarehouseId = warehouse?.Key ?? 0;
+            Session.Language = lang;
+            if (!string.IsNullOrEmpty(preferencesMessage))
+            {
+                message = preferencesMessage;
+            }
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+
+        await Task.CompletedTask;
+    }
+
+    private void Logout()
+    {
+        Session.Logout();
+        loaded = false;
+        roles = [];
+        clients = [];
+        orgs = [];
+        warehouses = [];
+        login = null;
+        message = null;
+    }
+}
