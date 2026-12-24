@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <PackageReference Include="Npgsql" Version="8.0.6" />
@@ -13,6 +13,7 @@
     <RootNamespace>Adempiere</RootNamespace>
     <AssemblyName>ADempiere.Core</AssemblyName>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
   </PropertyGroup>
 
   <!-- Product images: Java reads them from the class path (org/compiere/images/*.png); the port embeds the same files so
@@ -22,8 +23,6 @@
   </ItemGroup>
 
   <!-- Temporary: workers stage new classes here; removed at integration. -->
-  <ItemGroup>
-  </ItemGroup>
   <!-- Temporary: workers stage new classes here; removed at integration. -->
   <ItemGroup>
   </ItemGroup>
@@ -32,5 +31,6 @@
   </ItemGroup>
   <!-- Temporary: workers stage new classes here; removed at integration. -->
   <ItemGroup>
+    <Content Include="logo.ico" />
   </ItemGroup>
 </Project>

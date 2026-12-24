@@ -51,7 +51,7 @@
                 {
                     @foreach (var item in menuItems)
                     {
-                        <MenuNode Item="item" OnWindow="OpenWindow" />
+                        <MenuNode Item="item" OnWindow="OpenWindow" OnProcess="OpenProcess" />
                     }
                 }
             </div>
@@ -60,9 +60,13 @@
                 {
                     <WindowView WindowId="windowId" />
                 }
+                else if (processId > 0)
+                {
+                    <ProcessView ProcessId="processId" />
+                }
                 else
                 {
-                    <p>Select a window in the menu.</p>
+                    <p>Select a window or process in the menu.</p>
                 }
             </div>
         </div>
@@ -157,6 +161,7 @@ else
     private bool loaded;
     private List<WebMenuItem>? menuItems;
     private int windowId;
+    private int processId;
 
     protected override void OnInitialized()
     {
@@ -328,7 +333,9 @@ else
         await Task.CompletedTask;
     }
 
-    private void OpenWindow(int id) => windowId = id;
+    private void OpenWindow(int id) { windowId = id; processId = 0; }
+
+    private void OpenProcess(int id) { processId = id; windowId = 0; }
 
     private void Logout()
     {

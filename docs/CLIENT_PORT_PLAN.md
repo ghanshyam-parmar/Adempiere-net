@@ -9534,3 +9534,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   C_Order 102 has the new Description (Updated 13:24:42) - the change was restored afterwards via SQL
   (`regexp_replace(..., ' [webclient test]', '')`), 0 rows left.
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+
+### 2026-12-24 (Blazor client increment 4: ProcessView; zkwebui page structure checked)
+
+- zkwebui build-page reference: `AbstractADWindowPanel` (2551 J) builds the window as `CWindowToolbar` (710 J; buttons Ignore, New, Copy, Delete, Save, Refresh, Find, Attachment, Chat, History, Parent/Detail, First/Previous/Next/Last, Report, Print, Lock, ZoomAcross, Workflows, Requests, Process, ProductInfo, QuickEntry) + `ADTab` (tabbox of `ADTabPanel`, 1995 J) + `StatusBarPanel`; `ADWindowPanel` (289 J) is the concrete panel; login is `LoginPanel` (574 J) / `WLogin`.`n- Our Blazor WindowView = tab buttons + ADTabPanel-equivalent grid + editor; toolbar/StatusBarPanel are the next parts to mirror.`n- New `ProcessView.razor`: MProcess.Get -> parameters (MProcessPara default values) -> Run via ProcessInfo(managedTransaction:false) + ServerProcessCtl.Process on a WebUI Trx -> summary/log shown; menu Process entries (MenuNode OnProcess) open it.
+- Build 0/0, gate 6/6 GREEN.
+

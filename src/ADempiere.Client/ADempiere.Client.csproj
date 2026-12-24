@@ -9,7 +9,12 @@
     <RootNamespace>Compiere</RootNamespace>
     <AssemblyName>ADempiere.Client</AssemblyName>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="logo.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\ADempiere.Core\ADempiere.Core.csproj" />

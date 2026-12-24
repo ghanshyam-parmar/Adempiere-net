@@ -10,7 +10,12 @@
     <InvariantGlobalization>false</InvariantGlobalization>
     <!-- The ported Core layer uses System.Drawing types for reports/icons. -->
     <UseWindowsForms>false</UseWindowsForms>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="logo.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Grpc.AspNetCore" Version="2.65.0" />

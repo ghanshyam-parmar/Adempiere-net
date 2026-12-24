@@ -1,0 +1,170 @@
+@namespace Adempiere.Server.Components
+@inject WebSession Session
+@using System.Globalization
+@using Compiere.Model.Process
+@using Compiere.Process
+
+@if (process is not null)
+{
+    <h2>@process.Name</h2>
+    @if (!string.IsNullOrEmpty(process.Description))
+    {
+        <p>@process.Description</p>
+    }
+    @for (var i = 0; i < parameters.Count; i++)
+    {
+        var idx = i;
+        <div class="erow">
+            <label>@parameters[idx].Name</label>
+            <input @bind="parameters[idx].Value" />
+        </div>
+    }
+    <button @onclick="Run">Run</button>
+    @if (message is not null)
+    {
+        <div class="err">@message</div>
+    }
+    @if (!string.IsNullOrEmpty(log))
+    {
+        <pre class="plog">@log</pre>
+    }
+}
+else if (message is not null)
+{
+    <div class="err">@message</div>
+}
+
+@code {
+    [Parameter] public int ProcessId { get; set; }
+
+    private MProcess? process;
+    private int loadedProcess;
+    private List<ParamRow> parameters = [];
+    private string? message;
+    private string? log;
+
+    private sealed class ParamRow
+    {
+        public MProcessPara? Para;
+        public string Name = string.Empty;
+        public string Value = string.Empty;
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (ProcessId > 0 && ProcessId != loadedProcess)
+        {
+            Load();
+        }
+    }
+
+    private void Load()
+    {
+        message = null;
+        log = null;
+        parameters = [];
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            process = MProcess.Get(Session.Ctx!, ProcessId);
+            loadedProcess = ProcessId;
+            if (process is null)
+            {
+                message = "Process not found: " + ProcessId;
+                return;
+            }
+
+            foreach (var para in process.GetParametersAsList())
+            {
+                parameters.Add(new ParamRow
+                {
+                    Para = para,
+                    Name = para.Name ?? para.ColumnName ?? string.Empty,
+                    Value = para.DefaultValue ?? string.Empty,
+                });
+            }
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task Run()
+    {
+        message = null;
+        log = null;
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            if (process is null)
+            {
+                return;
+            }
+
+            //	Java: ProcessInfo + ServerProcessCtl.Process (the scheduler / web service use the same pattern; the API owns the trx).
+            var processInfo = new ProcessInfo(process.Name, ProcessId, 0, 0, managedTransaction: false);
+            processInfo.SetAD_User_ID(Env.GetAD_User_ID(Session.Ctx));
+            processInfo.SetAD_Client_ID(Env.GetAD_Client_ID(Session.Ctx));
+            foreach (var parameter in parameters)
+            {
+                if (parameter.Para is null || string.IsNullOrEmpty(parameter.Value))
+                {
+                    continue;
+                }
+
+                processInfo.AddParameter(parameter.Para.ColumnName ?? string.Empty, ToParameterValue(parameter.Para, parameter.Value), null);
+            }
+
+            var trx = Trx.Get(Trx.CreateTrxName("WebUI"), true)
+                      ?? throw new InvalidOperationException("Could not create the process transaction");
+            try
+            {
+                _ = ServerProcessCtl.Process(null, processInfo, trx);
+                trx.Commit();
+            }
+            catch (Exception exception)
+            {
+                trx.Rollback();
+                message = exception.Message;
+                return;
+            }
+            finally
+            {
+                trx.Close();
+            }
+
+            message = processInfo.IsError()
+                ? "Error: " + (processInfo.GetSummary() ?? string.Empty)
+                : "OK: " + (processInfo.GetSummary() ?? string.Empty);
+            log = processInfo.GetLogInfo();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+
+        await Task.CompletedTask;
+    }
+
+    private static object? ToParameterValue(MProcessPara para, string text)
+    {
+        var referenceId = para.AD_Reference_ID;
+        if (referenceId is 11 or 13)
+        {
+            return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer) ? integer : text;
+        }
+
+        if (referenceId is 12 or 22 or 29)
+        {
+            return decimal.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out var number) ? number : text;
+        }
+
+        if (referenceId is 15 or 16)
+        {
+            return DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : text;
+        }
+
+        return text;
+    }
+}
