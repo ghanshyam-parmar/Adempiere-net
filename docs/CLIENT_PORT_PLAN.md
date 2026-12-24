@@ -10160,3 +10160,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Panel/PanelsBase2.cs`: HeaderPanel 106, WProcessAction 110, IADTabPanel 144 (interface), WOnlyCurrentDays 153,
   WSchedule 205, PassResetPanel 209, ADTreePanel 245, UserPanel 255.
 - panel 20 of 47; total 251/323.
+
+### 2026-12-24 (zkwebui port, package 9 part 3: panel - MenuPanel, TreeSearchPanel, ADWindowPanel, NewPassPanel)
+
+- `Webui/Panel/PanelsBase3.cs`: MenuPanel 281 (MENU_ITEM_DRAGGABLE_TYPE, listener list), TreeSearchPanel 289, ADWindowPanel 289
+  (extends the AbstractADWindowPanel stub: ctx, gridWindow, InitPanel, OnSelect), NewPassPanel 361.
+- panel 24 of 47; total 255/323.
