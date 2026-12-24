@@ -10100,3 +10100,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Apps/AppsBase3.cs`: Apps.Graph: WPAPanel 93, WDocumentStatusPanel 120, WDocumentStatusIndicator 124; Apps.Wf: WFNode 108,
   WWFIcon 112; Apps: WProcessCtl 133, ProcessDialog 164 (IZKProcessDialog: Init/IsValid/IsUILocked/IsEmbedded/RunProcess).
 - apps 14 of 52; total 194/323.
+
+### 2026-12-24 (zkwebui port, package 8 part 3: apps - ProcessModalDialog, WReport, wf WFEditor/WFNodeContainer/WFPanel)
+
+- `Webui/Apps/AppsBase4.cs`: ProcessModalDialog 267 (WindowNo, ProcessInfo, AutoStart, IsValidDialog/IsOK/SetVisible/RunProcess),
+  WReport 273 (AD_Table_ID, Query, WindowNo, GetAD_Table_ID), Wf.WFEditor 152, Wf.WFNodeContainer 215 (nodes/lines, SetWorkflow,
+  Add/RemoveAll/GetNodes), Wf.WFPanel 264 (Load(AD_Workflow_ID), GetWorkflow).
+- apps 19 of 52; total 199/323.
