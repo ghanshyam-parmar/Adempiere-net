@@ -16,21 +16,36 @@
     @if (showFind)
     {
         <div class="findbar">
-            <label>Find in</label>
-            <select @bind="findColumn">
-                <option value="">—</option>
-                @foreach (var column in findColumns)
-                {
-                    <option value="@column.ColumnName">@column.Header</option>
-                }
-            </select>
-            <select @bind="findOperator">
-                @foreach (var op in FindOperators)
-                {
-                    <option value="@op.Value">@op.Name</option>
-                }
-            </select>
-            <input @bind="findValue" placeholder="value" />
+            @for (var i = 0; i < findRows.Count; i++)
+            {
+                var rowIndex = i;
+                <div class="findrow">
+                    <select @bind="findRows[rowIndex].Column">
+                        <option value="">—</option>
+                        @foreach (var column in findColumns)
+                        {
+                            <option value="@column.ColumnName">@column.Header</option>
+                        }
+                    </select>
+                    <select @bind="findRows[rowIndex].Operator">
+                        @foreach (var op in FindOperators)
+                        {
+                            <option value="@op.Value">@op.Name</option>
+                        }
+                    </select>
+                    <input @bind="findRows[rowIndex].Value" placeholder="value" />
+                    <input @bind="findRows[rowIndex].Value2" placeholder="to" />
+                    <select @bind="findRows[rowIndex].AndOr">
+                        <option value="AND">AND</option>
+                        <option value="OR">OR</option>
+                    </select>
+                    @if (findRows.Count > 1)
+                    {
+                        <button @onclick="() => RemoveFindRow(rowIndex)">×</button>
+                    }
+                </div>
+            }
+            <button @onclick="AddFindRow">Add line</button>
             <button @onclick="ApplyFind">Find</button>
             <button @onclick="ClearFind">Clear</button>
         </div>
@@ -67,10 +82,19 @@
     private string? message;
     private string statusText = string.Empty;
     private bool showFind;
-    private string findColumn = string.Empty;
-    private string findValue = string.Empty;
-    private string findOperator = MQuery.EQUAL;
+
+    //	Find rows (the web-client FindWindow): column, operator, value, value2 (BETWEEN), AND/OR joining.
+    private List<FindRow> findRows = [new FindRow()];
     private static readonly ValueNamePair[] FindOperators = MQuery.OPERATORS;
+
+    private sealed class FindRow
+    {
+        public string Column = string.Empty;
+        public string Operator = MQuery.EQUAL;
+        public string Value = string.Empty;
+        public string Value2 = string.Empty;
+        public string AndOr = "AND";
+    }
 
     private sealed class FindColumn
     {
@@ -238,7 +262,17 @@
         return Task.CompletedTask;
     }
 
-    //	Find (the web-client FindWindow): an MQuery restriction applied to the tab, then a reload.
+    //	Find (the web-client FindWindow): a list of MQuery restrictions (column/operator/value/value2/AND-OR) applied to the tab, then a reload.
+    private void AddFindRow() => findRows.Add(new FindRow());
+
+    private void RemoveFindRow(int index)
+    {
+        if (index >= 0 && index < findRows.Count && findRows.Count > 1)
+        {
+            findRows.RemoveAt(index);
+        }
+    }
+
     private Task ApplyFind()
     {
         try
@@ -252,13 +286,29 @@
             }
 
             var query = new MQuery(tableName);
-            if (!string.IsNullOrEmpty(findColumn))
+            var count = 0;
+            foreach (var row in findRows)
             {
-                query.AddRestriction(findColumn, findOperator, findValue, null, null, true, 0);
+                if (string.IsNullOrEmpty(row.Column))
+                {
+                    continue;
+                }
+
+                var andCondition = row.AndOr != "OR";
+                if (row.Operator == MQuery.BETWEEN)
+                {
+                    query.AddRangeRestriction(row.Column, row.Value, row.Value2, null, null, null, andCondition, 0);
+                }
+                else
+                {
+                    query.AddRestriction(row.Column, row.Operator, row.Value, null, null, andCondition, 0);
+                }
+
+                count++;
             }
 
             tab.SetQuery(query);
-            statusText = "Find applied";
+            statusText = "Find applied (" + count + " restriction(s))";
             tabKey++;
         }
         catch (Exception exception)
@@ -282,8 +332,7 @@
             }
 
             tab.SetQuery(new MQuery(tableName));
-            findColumn = string.Empty;
-            findValue = string.Empty;
+            findRows = [new FindRow()];
             statusText = "Find cleared";
             tabKey++;
         }

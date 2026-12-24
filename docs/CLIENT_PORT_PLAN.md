@@ -10255,3 +10255,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   substitutions for ZK types) - the ZK rendering/event bodies are not reproduced line-for-line. The working browser client is the Razor
   layer (Login.razor / ADWindowPanel.razor / ADTabpanel.razor / CWindowToolbar.razor / StatusBarPanel.razor / ProcessDialog.razor) over
   the ported Core (GridWindow/GridTab/GridTable), verified end-to-end in Edge via CDP earlier.
+
+### 2026-12-24 (Blazor web client: multi-row Find panel - the Java FindWindow restriction list)
+
+- After the 323-file structural port, the next step is behaviour: the Blazor `ADWindowPanel.razor` Find panel now supports **multiple
+  restriction rows** like the Java `FindWindow`: each row = column (`findColumns` from the tab's displayed GridFields) + operator
+  (`MQuery.OPERATORS`) + value + value2 (for BETWEEN) + AND/OR selector; `Add line` appends a `FindRow`, a x button removes it (when more
+  than 1), `Find` builds `MQuery(tableName)` applying each non-empty row: `AddRestriction(col, op, value, null, null, andCondition, 0)`,
+  or `AddRangeRestriction(col, value, value2, ...)` for `MQuery.BETWEEN`, then `tab.SetQuery(query)` + reload; `Clear` resets the query
+  and the rows. Status line: "Find applied (N restriction(s))".
+- **Browser-verified (Edge headless CDP)**: login -> Menu window -> Find -> `findrow` present; `Add line` -> 2 rows (2 remove buttons);
+  row1 Name / LIKE / Import% applied -> 33 rows ("rows 1-33 of 33"), status "Find applied (1 restriction(s))"; x removes back to 1 row;
+  Clear -> 100 of 996 rows restored.
+- build 0/0, 154 checks, web gate GREEN; republished C:\ADempiereNetServer and restarted hidden (pid 476), /webclient/ 200.
