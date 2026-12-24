@@ -10009,3 +10009,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Editor/EditorBase4.cs`: the six small editors with their component type (EditorBox/Urlbox/Image(object)/FilenameBox x2/Button)
   and value/display/mandatory surface.
 - editor 18 of 28; total 138/323.
+
+### 2026-12-24 (zkwebui port, package 6 part 5: editor - WButtonEditor, WebEditorFactory, WEditorPopupMenu)
+
+- `Webui/Editor/EditorBase5.cs`: WButtonEditor 278 (Process_ID, Mandatory, Button component, Values, ActionListeners),
+  WebEditorFactory 236 (partial: GetEditor returns the generic WStringEditor for every field until all editors are ported),
+  WEditorPopupMenu 303 (partial: the EVENT/ACTION constants + ACTIONS array + CTX_PopupMenuitemDisable).
+- editor 21 of 28; total 141/323.
