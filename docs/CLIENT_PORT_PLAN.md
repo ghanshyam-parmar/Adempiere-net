@@ -10198,3 +10198,8 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **panel: all 47 Java classes now have a C# counterpart. Total 278/323.** (build fixes: member-hiding conflicts from the stub upgrade
   resolved: InfoPanel.OnEvent removed, ADWindowPanel.Ctx removed, InitPanel override, CreateADTab override, parameterless
   AbstractADWindowPanel ctor, m_title initialised)
+
+### 2026-12-24 (zkwebui port, package 10: part - UIPart, AbstractUIPart, ITabOnSelectHandler, MultiTabPart, WindowContainer)
+
+- `Webui/Part/PartsBase.cs`: UIPart 28, AbstractUIPart 46, ITabOnSelectHandler 30, MultiTabPart 94, WindowContainer 304.
+- part 5 of 5 complete; total 283/323.
