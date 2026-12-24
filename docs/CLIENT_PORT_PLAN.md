@@ -10016,3 +10016,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WebEditorFactory 236 (partial: GetEditor returns the generic WStringEditor for every field until all editors are ported),
   WEditorPopupMenu 303 (partial: the EVENT/ACTION constants + ACTIONS array + CTX_PopupMenuitemDisable).
 - editor 21 of 28; total 141/323.
+
+### 2026-12-24 (zkwebui port, package 6 part 6: editor - WChartEditor, WLocationEditor)
+
+- `Webui/Editor/EditorBase6.cs`: WChartEditor 257 (WindowNo, Panel component, CreateChart, ChartMouseClicked, Mandatory),
+  WLocationEditor 262 (Locationbox component, GetC_Location_ID, value/display).
+- editor 23 of 28; total 143/323.
