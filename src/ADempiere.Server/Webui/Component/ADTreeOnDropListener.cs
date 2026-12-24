@@ -1,4 +1,5 @@
-using Compiere.Model;
+﻿using Compiere.Model;
+using Compiere.Model.Core;
 using Compiere.Util;
 
 namespace Adempiere.Server.Webui.Component;
@@ -38,3 +39,4 @@ public class ADTreeOnDropListener
         Log.Fine("onEvent " + e);
     }
 }
+
