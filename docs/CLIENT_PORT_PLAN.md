@@ -9683,3 +9683,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `child instanceof SimpleTreeNode` guard.
 - util now 9 of 14. Remaining: BrowserToken 140, DocumentSearch 51, GridTabDataBinder 216, OSTask 209, UserPreference 250.
 - Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
+
+### 2026-12-24 (zkwebui port, package 3 part 4: util - BrowserToken, DocumentSearch)
+
+- **`BrowserToken`** (140 J) -> `src/ADempiere.Server/Webui/Util/BrowserToken.cs`: REMEMBER_ME, Save/Remove/Load (build the same
+  `adempiere.saveUserToken/removeUserToken/findUserToken(...)` JavaScript statements and RETURN them instead of the ZK
+  `Clients.response(AuScript)` - the caller evaluates with JS interop), ValidateToken (compare the hash), GetHomeToken (Base64 of
+  Adempiere.GetAdempiereHome), GetPasswordHash (SHA-512 of the password when MSystem.IsZKRememberPasswordAllowed(), Base64, URL-encoded).
+  Documented reductions: ported MSession has no web-session seed and MUser has no getPassword() (`Get_ValueAsString("Password")` is used);
+  the session id is the ported `session.AD_Session_ID` property.
+- **`DocumentSearch`** (51 J) -> `DocumentSearch.cs`: extends the ported AbstractDocumentSearch, OpenWindow sets `query.SetRecordCount(1)`
+  and returns true; Java's `SessionManager.getAppDesktop().showWindow` is recorded (WindowId/Query/WindowRequested) and raised through the
+  `WindowOpenRequested` event for the UI (session package not yet ported).
+- util now 11 of 14. Remaining util: GridTabDataBinder 216, OSTask 209, UserPreference 250.
+- Verified: build 0/0, 154 checks, web gate GREEN; republished to C:\ADempiereNetServer, restarted hidden, /webclient/ 200.
