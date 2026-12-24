@@ -9405,3 +9405,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   implement DocAction". The endpoint therefore reaches the document logic (the draft order cannot be completed in the closed period).
 - Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
 
+
+### 2026-12-24 (worker connection leak fixed: the Scheduler reused its closed transaction for the log row)
+
+- **Symptom**: after ~6 hours the installed server (started 00:21) began logging `53300: sorry, too many clients already`
+  (PostgreSQL max_connections=100) from every worker/sql; `pg_stat_activity` showed `idle in transaction` connections whose last
+  statement was `INSERT INTO AD_SchedulerLog ...` - one per 4-minute scheduler cycle.
+- **Cause**: `Scheduler.DoWork` closed the process transaction in its `finally` and then called `AddSchedulerLog(trxName)` with the
+  now-closed transaction name. Java's `Scheduler.doWork` does not do that: after the close it uses
+  `if (schedulerConfiguration.get_TrxName() == null) Trx.run(this::addSchedulerLog); else addSchedulerLog(schedulerConfiguration.get_TrxName());`.
+  In the ported DB layer a closed trx name reopened a transaction that was never committed/closed → one leaked connection per cycle
+  (~100 cycles in 6 h → exhausted the PostgreSQL connection limit; the server was restarted to release them).
+- **Fix**: mirror Java - `Trx.Run(name => AddSchedulerLog(name))` when the scheduler has no transaction, else the scheduler's own trx.
+  Verified: after restart the 11:33 and 11:37 cycles ran and `pg_stat_activity` showed no `idle in transaction` connection anymore
+  (before the fix every cycle left one).
+- Build 0/0, 154 checks, `--selftest` OK, gate **6/6 GREEN**.
+

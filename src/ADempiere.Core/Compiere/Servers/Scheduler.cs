@@ -137,7 +137,19 @@ public class Scheduler : AdempiereServer
 
         var deletedLogs = m_schedulerConfiguration.DeleteLog();
         m_summary += " Logs deleted=" + deletedLogs;
-        AddSchedulerLog(trxName);
+        //	Java: if (schedulerConfiguration.get_TrxName() == null) Trx.run(this::addSchedulerLog);
+        //	      else addSchedulerLog(schedulerConfiguration.get_TrxName());
+        //	The closed process transaction name must NOT be reused: the ported DB layer reopened a Trx from the closed name and its
+        //	INSERT AD_SchedulerLog stayed "idle in transaction" - one leaked connection per scheduler cycle, so PostgreSQL reached
+        //	max_connections (100) after ~6 hours ("sorry, too many clients already") and every worker then failed.
+        if (m_schedulerConfiguration.Get_TrxName() is null)
+        {
+            Trx.Run(name => AddSchedulerLog(name));
+        }
+        else
+        {
+            AddSchedulerLog(m_schedulerConfiguration.Get_TrxName());
+        }
 
         //	Java returns whether the server should continue.
         return true;
