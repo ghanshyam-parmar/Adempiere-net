@@ -9923,3 +9923,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Component/SMJReportViewer.cs`: SMJReportViewer 285 (partial) - Window subclass with AD_PInstance_ID/NameTrx/IdReport/C_Period_ID,
   OnClose -> Dispose; ZK iframe/event UI not ported yet.
 - component 68 of 80; total 108/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 25: component - ADTreeOnDropListener)
+
+- `Webui/Component/ADTreeOnDropListener.cs`: ADTreeOnDropListener 269 (partial) - ctor (tree, SimpleTreeModel, MTree, windowNo),
+  OnEvent (logs; the ZK DropEvent data/move logic not ported).
+- component 69 of 80; total 109/323.
