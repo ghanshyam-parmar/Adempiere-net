@@ -10277,3 +10277,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Browser-verified (Edge CDP)**: Menu window -> Edit -> editor selects=11 lookupfilters=11; first lookup 2 options; filter "a" -> 1 / 2,
   select options reduced 3 -> 2 (incl. empty).
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 25136), /webclient/ 200.
+
+### 2026-12-24 (Blazor client: Info dialog for lookup fields - searchable option list)
+
+- `ADTabpanel.razor`: each lookup field in the record editor got an **Info** button; it opens an inline `infodialog` (title "Info: <field>",
+  a search box `infoSearch`, a Key/Name table of the lookup options, a "Select" button per row, a filtered/total count and Close).
+  `OpenInfo(fieldIndex)` / `CloseInfo()` / `SelectInfoOption(option)` (sets EditField.Text = option.Key and closes) / `InfoOptions()`
+  (case-insensitive filter over Name or Key). This is the web-client Info window over the ported Lookup data (same Lookup.GetData as the
+  select).
+- Verification: build 0/0, 154 checks, **web gate GREEN**, published to C:\ADempiereNetServer (pid 23572), /webclient/ 200.
+- **BLOCKER found while browser-verifying**: the Blazor **Sign in** now hangs after the MTree line (log: Login: User=GardenAdmin -> Login:
+  Org: 0= -> MRole -> MTree: AD_Tree_ID=10 ... then nothing; the page stays on the login form with no .err message; pg_stat_activity
+  shows no active query / lock). It reproduces on a fresh diagnostic server (port 47199), and ALSO with ADTabpanel.razor reverted to
+  e3f7799 -> not caused by this Info dialog change. Earlier (lookup-filter round) the same CDP sign-in flow worked; cause not yet found.
+  The multi-row Find and lookup-filter increments had been browser-verified green before this. Next round: debug the sign-in hang
+  (add logging around WebMenu.Load after the MTree step) and then CDP-verify the Info dialog.

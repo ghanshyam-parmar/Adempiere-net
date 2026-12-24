@@ -63,6 +63,7 @@
                                 }
                             </select>
                             <small>@FilteredOptions(editFields[fieldIndex]).Count / @editFields[fieldIndex].Options!.Count</small>
+                            <button @onclick="() => OpenInfo(fieldIndex)">Info</button>
                         }
                         else
                         {
@@ -73,6 +74,28 @@
                 <button @onclick="SaveEdit"><i class="fa-solid fa-floppy-disk"></i> Save</button>
                 <button @onclick="CancelEdit"><i class="fa-solid fa-xmark"></i> Cancel</button>
             </div>
+            @if (infoFieldIndex >= 0 && infoFieldIndex < editFields.Count)
+            {
+                <div class="infodialog">
+                    <h4>Info: @editFields[infoFieldIndex].Header</h4>
+                    <input @bind="infoSearch" placeholder="search..." />
+                    <table class="grid">
+                        <thead><tr><th>Key</th><th>Name</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var option in InfoOptions())
+                            {
+                                <tr>
+                                    <td>@option.Key</td>
+                                    <td>@option.Name</td>
+                                    <td><button @onclick="() => SelectInfoOption(option)">Select</button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <small>@InfoOptions().Count of @editFields[infoFieldIndex].Options!.Count entries</small>
+                    <button @onclick="CloseInfo">Close</button>
+                </div>
+            }
         }
 
         <div class="pager">
@@ -106,6 +129,8 @@
     private string? message;
     private int editingRow = -1;
     private List<EditField>? editFields;
+    private int infoFieldIndex = -1;
+    private string infoSearch = string.Empty;
 
     private sealed class ColumnInfo
     {
@@ -146,6 +171,50 @@
         }
 
         return field.Options
+            .Where(o => o.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
+                        || o.Key.Contains(filter, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
+    //	Info dialog: a searchable list of the lookup options (the web-client Info window): open, filter by key/name, select a row.
+    private void OpenInfo(int fieldIndex)
+    {
+        infoFieldIndex = fieldIndex;
+        infoSearch = string.Empty;
+    }
+
+    private void CloseInfo()
+    {
+        infoFieldIndex = -1;
+        infoSearch = string.Empty;
+    }
+
+    private void SelectInfoOption(LookupOption option)
+    {
+        if (editFields is not null && infoFieldIndex >= 0 && infoFieldIndex < editFields.Count)
+        {
+            editFields[infoFieldIndex].Text = option.Key;
+        }
+
+        infoFieldIndex = -1;
+        infoSearch = string.Empty;
+    }
+
+    private List<LookupOption> InfoOptions()
+    {
+        if (editFields is null || infoFieldIndex < 0 || infoFieldIndex >= editFields.Count)
+        {
+            return [];
+        }
+
+        var options = editFields[infoFieldIndex].Options ?? [];
+        var filter = infoSearch?.Trim();
+        if (string.IsNullOrEmpty(filter))
+        {
+            return options;
+        }
+
+        return options
             .Where(o => o.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
                         || o.Key.Contains(filter, StringComparison.OrdinalIgnoreCase))
             .ToList();
