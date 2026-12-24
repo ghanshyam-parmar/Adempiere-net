@@ -10141,3 +10141,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Apps/AppsBase10.cs`: Form.WCreateFromShipmentUI 598, Form.WAttributeGrid 620, Form.WPaySelect 636, Form.WAllocation 671,
   Form.WArchiveViewer 682.
 - apps 45 of 52; total 225/323.
+
+### 2026-12-24 (zkwebui port, package 8 final: apps complete - AEnv, ProcessPanel, WFactReconcile, WPayment, WTrialBalance, WWFActivity)
+
+- `Webui/Apps/AppsBase11.cs`: Apps.AEnv 793 (static show/zoom/exit/logout helpers), Apps.ProcessPanel 744, Form.WFactReconcile 861,
+  Form.WPayment 1106, Form.WTrialBalance 740, Wf.WWFActivity 719.
+- **apps: all 52 Java classes now have a C# counterpart. Total 231/323.**
