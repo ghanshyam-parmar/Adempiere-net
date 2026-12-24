@@ -54,13 +54,15 @@
                         <label>@editFields[fieldIndex].Header</label>
                         @if (editFields[fieldIndex].Options is not null)
                         {
+                            <input class="lookupfilter" @bind="editFields[fieldIndex].Filter" placeholder="filter..." />
                             <select @bind="editFields[fieldIndex].Text">
                                 <option value="">Ã¢â‚¬â€</option>
-                                @foreach (var option in editFields[fieldIndex].Options!)
+                                @foreach (var option in FilteredOptions(editFields[fieldIndex]))
                                 {
                                     <option value="@option.Key">@option.Name</option>
                                 }
                             </select>
+                            <small>@FilteredOptions(editFields[fieldIndex]).Count / @editFields[fieldIndex].Options!.Count</small>
                         }
                         else
                         {
@@ -120,12 +122,33 @@
         public string? Text;
         public string? OriginalText;
         public List<LookupOption>? Options;
+        public string Filter = string.Empty;
     }
 
     private sealed class LookupOption
     {
         public string Key = string.Empty;
         public string Name = string.Empty;
+    }
+
+    //	Lookup info filter: the option list of a lookup field narrowed by a case-insensitive text filter (name or key).
+    private static List<LookupOption> FilteredOptions(EditField field)
+    {
+        if (field.Options is null)
+        {
+            return [];
+        }
+
+        var filter = field.Filter?.Trim();
+        if (string.IsNullOrEmpty(filter))
+        {
+            return field.Options;
+        }
+
+        return field.Options
+            .Where(o => o.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
+                        || o.Key.Contains(filter, StringComparison.OrdinalIgnoreCase))
+            .ToList();
     }
 
     protected override void OnParametersSet() => Load();

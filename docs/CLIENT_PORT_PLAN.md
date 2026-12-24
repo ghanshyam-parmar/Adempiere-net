@@ -10268,3 +10268,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   row1 Name / LIKE / Import% applied -> 33 rows ("rows 1-33 of 33"), status "Find applied (1 restriction(s))"; x removes back to 1 row;
   Clear -> 100 of 996 rows restored.
 - build 0/0, 154 checks, web gate GREEN; republished C:\ADempiereNetServer and restarted hidden (pid 476), /webclient/ 200.
+
+### 2026-12-24 (Blazor client: lookup-option filter in the record editor - the info-window style search)
+
+- `ADTabpanel.razor`: lookup fields (Editor > Lookup options) now have a text filter input (`lookupfilter`, bound to the new
+  EditField.Filter) + a small "filtered / total" count; `FilteredOptions(EditField)` narrows the option list by case-insensitive
+  Name or Key match; the select stays bound to Text as before. Plain text fields unaffected.
+- **Browser-verified (Edge CDP)**: Menu window -> Edit -> editor selects=11 lookupfilters=11; first lookup 2 options; filter "a" -> 1 / 2,
+  select options reduced 3 -> 2 (incl. empty).
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 25136), /webclient/ 200.
