@@ -9794,3 +9794,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Decorator), Checkbox 124 (Enabled, SetText strips '&', Selected), Combobox 138 (Enabled, AppendItem(label), RemoveAllItems,
   GetItemCount, Items).
 - component 29 of 80; total 69/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 6: component - EditorBox, FWindow, FToolbar, Urlbox, FilenameBox, Bandbox, Combinationbox, PAttributebox, Window)
+
+- `Webui/Component/ComponentWrappers5.cs`: EditorBox base (Text, SetText), FWindow 38, FToolbar 39 (GetName -> Id), Urlbox 39,
+  FilenameBox 40, Bandbox 42 (enabled), Combinationbox 41, PAttributebox 44 (Text via the String ctors), Window 65 (MODE_MODAL/POPUP/
+  OVERLAPPED/EMBEDDED/HIGHLIGHTED, MODE_KEY, INSERT_POSITION_KEY, INSERT_END, INSERT_NEXT, Title/Id/Shadow (ctor setShadow(false)),
+  Dispose -> Disposed).
+- component 38 of 80; total 78/323.
