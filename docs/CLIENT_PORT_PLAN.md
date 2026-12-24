@@ -9984,3 +9984,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Command base + TokenCommand 50 / ZoomCommand 72 / DrillCommand 58 (id/flags + Process stub), IADTab 127 interface (14 methods),
   CompositeADTab 163 (extends AbstractADTab, TabList, DoAddTab/DoTabSelectionChanged/UpdateTabState, SetTabplacement, GetComponent).
 - **component: all 80 Java classes now have a C# counterpart** (the earlier missing-6 check is resolved). Total 120/323.
+
+### 2026-12-24 (zkwebui port, package 6 part 1: editor - IZoomableEditor, WEditor base, WStringEditor, WPasswordEditor, WUnknownEditor)
+
+- `Webui/Editor/EditorBase.cs`: IZoomableEditor 24; WEditor 752 (first part: GridField, IsReadWrite); WStringEditor 305 (first part:
+  TypePassword, Readonly, setTypePassword, getComponent substitute); WPasswordEditor 37; WUnknownEditor 40.
+- editor 5 of 28; total 125/323.
