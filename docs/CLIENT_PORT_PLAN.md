@@ -9768,3 +9768,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - \Webui/Component/ComponentWrappers2.cs\: Panel 43 (HORIZONTAL/VERTICAL), Tabs 37, Tabpanels 37, ComboItem 43 (Label/Value, both ctors), Tab 49 (Label, Tab(str)/Tab(), OnClose -> CloseAction), Tabbox 53 (Panels list + GetTabpanel(index), IndexOutOfRangeException on bad index).
 - component 13 of 80; total 53/323.
 
+
+### 2026-12-24 (zkwebui port, package 5 part 3: component - ZkCssHelper)
+
+- ZkCssHelper (177 J) -> \Webui/Component/ZkCssHelper.cs\: STYLE_* constants, CreateHexColorString (System.Drawing.Color -> RRGGBB), AppendStyle/AppendStyleColor/SetStyleColor/AppendStyleBackgroundColor/SetStyleBackgroundColor over an IStyleComponent (getStyle/setStyle) substitute for ZK HtmlBasedComponent.
+- component 14 of 80; total 54/323.
+
