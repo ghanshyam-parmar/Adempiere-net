@@ -9762,3 +9762,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - First component files -> \src/ADempiere.Server/Webui/Component/ComponentWrappers.cs\: IADTabList (16 J: GetSelectedIndex/SetSelectedIndex/Refresh), BackgroundColours (27 J: MANDATORY/ERROR/CORRECT), and the empty ZK wrapper subclasses ListHead 26, Columns 27, VerticalBox 32, Row 32, ListCell 34 (Value + two ctors), ListHeader 35 - marker classes, documented that ZK's concrete components have no .NET counterpart and the Blazor counterparts are Razor components.
 - component 7 of 80; total 47/323.
 
+
+### 2026-12-24 (zkwebui port, package 5 part 2: component - Panel, Tabs, Tabpanels, ComboItem, Tab, Tabbox)
+
+- \Webui/Component/ComponentWrappers2.cs\: Panel 43 (HORIZONTAL/VERTICAL), Tabs 37, Tabpanels 37, ComboItem 43 (Label/Value, both ctors), Tab 49 (Label, Tab(str)/Tab(), OnClose -> CloseAction), Tabbox 53 (Panels list + GetTabpanel(index), IndexOutOfRangeException on bad index).
+- component 13 of 80; total 53/323.
+
