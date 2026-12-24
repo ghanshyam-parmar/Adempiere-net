@@ -4,6 +4,14 @@
 @if (window is not null)
 {
     <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " — " + window.GetDescription())</h2>
+    <div class="wtoolbar">
+        <button @onclick="ToolbarNew">New</button>
+        <button @onclick="ToolbarDelete">Delete</button>
+        <button @onclick="ToolbarIgnore">Ignore</button>
+        <button @onclick="ToolbarSave">Save</button>
+        <button @onclick="ToolbarRefresh">Refresh</button>
+        <button disabled="disabled" title="Find dialog not yet in the Blazor client">Find</button>
+    </div>
     <div class="wtabs">
         @for (var i = 0; i < tabNames.Count; i++)
         {
@@ -49,6 +57,7 @@
             <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next ▶</button>
             <small> &nbsp;@columns.Count columns</small>
         </div>
+        <div class="statusbar">@statusText @(string.IsNullOrEmpty(message) ? "" : "· " + message)</div>
         @if (editFields is not null)
         {
             <div class="editor">
@@ -82,6 +91,7 @@
     private int rowCount;
     private string tabName = string.Empty;
     private string? message;
+    private string statusText = string.Empty;
     private int editingRow = -1;
     private List<EditField>? editFields;
 
@@ -133,6 +143,92 @@
             Compiere.Util.CLogger.GetCLogger(typeof(WindowView)).Log(Compiere.Util.LogLevel.Severe, "EditRow " + exception, exception);
             message = exception.Message;
         }
+    }
+
+    //	The CWindowToolbar actions of zkwebui (toolbar above the tabs): New, Delete, Ignore, Save, Refresh (Find is a later increment).
+    private async Task ToolbarNew()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            if (tab is null)
+            {
+                return;
+            }
+
+            _ = tab.DataNew(false);
+            statusText = "New record";
+            EditRow(tab.GetCurrentRow());
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+
+        await Task.CompletedTask;
+    }
+
+    private async Task ToolbarDelete()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            if (tab is null)
+            {
+                return;
+            }
+
+            CLogger.ResetLast();
+            var deleted = tab.DataDelete();
+            message = deleted ? null : CLogger.RetrieveErrorString("Delete failed");
+            statusText = deleted ? "Deleted" : string.Empty;
+            editingRow = -1;
+            editFields = null;
+            await LoadTab();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task ToolbarIgnore()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var tab = window?.GetTab(currentTab);
+            if (tab is not null)
+            {
+                tab.DataIgnore();
+            }
+
+            editingRow = -1;
+            editFields = null;
+            message = null;
+            statusText = "Changes ignored";
+            await LoadTab();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task ToolbarSave()
+    {
+        if (editFields is not null)
+        {
+            await SaveEdit();
+        }
+    }
+
+    private async Task ToolbarRefresh()
+    {
+        await LoadTab();
+        statusText = "Refreshed";
     }
 
     private void CancelEdit()

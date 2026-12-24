@@ -9540,3 +9540,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - zkwebui build-page reference: `AbstractADWindowPanel` (2551 J) builds the window as `CWindowToolbar` (710 J; buttons Ignore, New, Copy, Delete, Save, Refresh, Find, Attachment, Chat, History, Parent/Detail, First/Previous/Next/Last, Report, Print, Lock, ZoomAcross, Workflows, Requests, Process, ProductInfo, QuickEntry) + `ADTab` (tabbox of `ADTabPanel`, 1995 J) + `StatusBarPanel`; `ADWindowPanel` (289 J) is the concrete panel; login is `LoginPanel` (574 J) / `WLogin`.`n- Our Blazor WindowView = tab buttons + ADTabPanel-equivalent grid + editor; toolbar/StatusBarPanel are the next parts to mirror.`n- New `ProcessView.razor`: MProcess.Get -> parameters (MProcessPara default values) -> Run via ProcessInfo(managedTransaction:false) + ServerProcessCtl.Process on a WebUI Trx -> summary/log shown; menu Process entries (MenuNode OnProcess) open it.
 - Build 0/0, gate 6/6 GREEN.
 
+
+### 2026-12-24 (Blazor client increment 5: window toolbar + status bar (zkwebui CWindowToolbar/StatusBarPanel analogue))
+
+- WindowView now has the CWindowToolbar subset above the tabs: New (GridTab.DataNew(false), opens the editor on the new row), Delete (DataDelete), Ignore (DataIgnore), Save (SaveEdit of the editor), Refresh (reload tab); Find button disabled (next increment); statusbar line under the grid shows the action status / message.
+- Build 0/0, gate 6/6 GREEN.
+
