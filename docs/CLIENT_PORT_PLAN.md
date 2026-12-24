@@ -10292,3 +10292,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   e3f7799 -> not caused by this Info dialog change. Earlier (lookup-filter round) the same CDP sign-in flow worked; cause not yet found.
   The multi-row Find and lookup-filter increments had been browser-verified green before this. Next round: debug the sign-in hang
   (add logging around WebMenu.Load after the MTree step) and then CDP-verify the Info dialog.
+
+### 2026-12-24 (Blazor client: Info dialog browser-verified; sign-in hang root cause = stale AD_Session rows)
+
+- **Root cause of the Sign in hang**: `AD_Session` had accumulated **1762 rows all IsActive='Y'** (1759 older than 1 hour) from the long test
+  session (gate-web + CDP logins). After `UPDATE AD_Session SET IsActive='N' WHERE IsActive='Y' AND Created < now() - interval '1 hour'`
+  (1760 rows) the CDP login flow works again in ~1s: Load roles -> Sign in -> menu a.mitem=549 -> Menu window.
+  (DB had no locks; pg_stat_activity clean. So the login/menu path slowed down with the active session count.)
+- **Info dialog verified (Edge CDP)**: login -> Menu window ("Menu — Maintain Menu") -> Edit -> editor selects=11, lookupfilters=11,
+  Info buttons=11 -> Info on Client -> infodialog rows=2, "2 of 2 entries", h4 "Info: Client" -> search "Garden" -> 1 of 2 entries
+  -> Select -> dialog closed, editor select value=11.
+- commit 5bcd29b (Info dialog) was the previous round; this round adds no code change (docs + data cleanup).
