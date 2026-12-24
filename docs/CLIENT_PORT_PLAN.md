@@ -10042,3 +10042,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ZkJRViewerProvider 21, SimplePDFViewer 59, WAlertDialog 84, WContext 108, ADWindow 101 (fields/ctors), ZkJRViewer stub
   (jasperPrint/title/attributes).
 - window 6 of 31; total 154/323.
+
+### 2026-12-24 (zkwebui port, package 7 part 2: window - WStringEditorDialog, ZkReportViewerProvider, WDeleteSelection, WPreference)
+
+- `Webui/Window/WindowBase2.cs`: WStringEditorDialog 120 (text/editable/maxSize/cancelled), ZkReportViewerProvider 125 (three
+  OpenViewer overloads; the title+stream one opens SimplePDFViewer), WDeleteSelection 139 (tab, ShowDialog, OnEvent),
+  WPreference 140 (popup).
+- window 10 of 31; total 158/323.
