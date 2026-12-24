@@ -9956,3 +9956,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   virtual), USER_FAVORITE_DRAGGABLE_TYPE, static Listener, SelectedFolderID, RenameNode, AddNode(newParent,newNode,index),
   AddOnDropEventListener, RemoveNode/AddNode overrides.
 - component 73 of 80; total 113/323.
+
+### 2026-12-24 (zkwebui port, package 5 part 30: component - ADTreeFavoriteOnDropListener)
+
+- `Webui/Component/ADTreeFavoriteOnDropListener.cs`: ADTreeFavoriteOnDropListener 709 (partial) - the five MENU_ITEM_* constants,
+  Create(tree, treeModel, mTreeFavorite), OnEvent stub, InsertNodeMenu/DeleteNodeMenu stubs, nested AddFolderListener (toNode).
+  ZK EventListener/DropEvent + MTreeFavorite persistence not ported.
+- component 74 of 80; total 114/323.
