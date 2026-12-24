@@ -10185,3 +10185,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Panel/PanelsBase6.cs`: WSortTab 647 (IADTabPanel), InfoInvoicePanel 652, InfoCashLinePanel 710, InfoPAttributePanel 816,
   InfoBPartnerPanel 864, InvoiceHistory 940.
 - panel 43 of 47; total 274/323.
+
+### 2026-12-24 (zkwebui port, package 9 final: panel complete - InfoPanel, InfoProductPanel, ADTabPanel, AbstractADWindowPanel)
+
+- `Webui/Panel/PanelsBase7.cs`: InfoProductPanel 2126 (partial), ADTabPanel 1995 (partial: windowNo/grid/listPanel fields, Init,
+  GetWindowNo, GetTitle, GetTabLevel, IsCurrent, GetGridTab/SetGridTab, CreateUI, Query, Refresh, Activate, DynamicDisplay).
+- PanelsBase.cs: InfoPanel 2122 upgraded from stub to abstract partial port (m_WindowNo, Create, ShowBPartner/Asset/Product/Order/Invoice/
+  InOut/Payment/CashLine/Assignment, Init, OnSelect).
+- PanelsBase3.cs: AbstractADWindowPanel 2551 upgraded from stub to abstract partial port (statusBar, adTab, toolbar, title, gridWindow,
+  ctors, GetStatusBar, GetTitle, IsEmbedded, CreateADTab, InitPanel, InitTab, OnDetailRecord/OnParentRecord/OnFirst/OnLast/OnNext/
+  OnPrevious/OnRefresh/OnSave/OnNew/OnDelete); ADWindowPanel now overrides InitPanel and CreateADTab and inherits Ctx.
+- **panel: all 47 Java classes now have a C# counterpart. Total 278/323.** (build fixes: member-hiding conflicts from the stub upgrade
+  resolved: InfoPanel.OnEvent removed, ADWindowPanel.Ctx removed, InitPanel override, CreateADTab override, parameterless
+  AbstractADWindowPanel ctor, m_title initialised)
