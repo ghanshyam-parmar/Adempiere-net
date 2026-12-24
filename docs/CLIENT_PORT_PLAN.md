@@ -9619,3 +9619,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `/api/v1/login` stage 0 (42 languages) -> stage 2 token -> `/api/v1/menu` (19 top-level items) -> "server: grpc listening" in the log.
   Verified: **WEB GATE GREEN**. Use it for web/server increments; run the full `gate.cmd` (incl. the WinForms self-test) only when the
   WinForms client, Core or Setup changes.
+
+### 2026-12-24 (zkwebui port, package 2: theme - ITheme, ThemeManager)
+
+- **Port of `org.adempiere.webui.theme`** -> `src/ADempiere.Server/Webui/Theme/ITheme.cs` (all 80 J constants: ZK_THEME, THEME_PATH_PREFIX,
+  login box/label/field CSS classes, login north/south/west/east panels + .zul paths, logo/icon paths, menu image paths, stylesheet URLs)
+  and `ThemeManager.cs` (219 J: GetLargeLogo/GetSmallLogo/GetTheme/GetStyleSheet/GetStyleSheetByBrowser/GetBrowserTitle/
+  GetLoginRight/Left/Top/BottomPanel/GetBrowserIcon/GetThemeResource, the ZKLogo CCache, GetLogo(clientId,type,logoFile,default) with
+  the System-client fallback).
+- **Substitutions/reductions** (in the file remarks): Java writes the logo through ZK's `Executions...getWebApp().getRealPath("")` ->
+  here `AppContext.BaseDirectory/wwwroot/<logoFile>` (the static file root). In this database `AD_ClientInfo.LogoWeb_ID` holds the image
+  bytes (display type 32) - used directly instead of `MImage.get(imageId).getBinaryData()`; the `LogoWebHeader_ID` column the Java
+  small-logo branch reads does not exist in AD_ClientInfo, so that branch yields the default. `AdempiereWebUI.APP_NAME` is a local
+  const `"ADempiere"` (the Java value; AdempiereWebUI itself is a later package).
+- Verified: build 0/0, checks 154 passed, **web gate GREEN** (server host, /ui 200, login stage 0 42 languages, stage 2 token, menu 19
+  top-level items). Server republished to C:\ADempiereNetServer and restarted hidden; /webclient/ 200. (The full gate's WinForms
+  self-test is not rerun for this Server-only package - see the gate-web note.)
