@@ -10203,3 +10203,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 
 - `Webui/Part/PartsBase.cs`: UIPart 28, AbstractUIPart 46, ITabOnSelectHandler 30, MultiTabPart 94, WindowContainer 304.
 - part 5 of 5 complete; total 283/323.
+
+### 2026-12-24 (zkwebui port, package 11 part 1: dashboard - IDashboardPanel, DashboardPanel, DPCalendar, DPPerformance, DPDocumentStatus, DashboardRunnable)
+
+- `Webui/Dashboard/DashboardBase.cs`: IDashboardPanel 34, DashboardPanel 41 (abstract), DPCalendar 39, DPPerformance 37,
+  DPDocumentStatus 51, DashboardRunnable 172 (start/stop/interrupt/isRunning/isStopped).
+- dashboard 6 of 12; total 289/323. (Round 80 -> goal 80-round cap reached again.)
