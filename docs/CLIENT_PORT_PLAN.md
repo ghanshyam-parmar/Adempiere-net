@@ -10135,3 +10135,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 
 - `Webui/Apps/AppsBase9.cs`: Form.WMatch 547, Form.WBOMDrop 556, Form.WPayPrint 583, Graph.WGraph 584.
 - apps 40 of 52; total 220/323.
+
+### 2026-12-24 (zkwebui port, package 8 part 9: apps/form - WCreateFromShipmentUI, WAttributeGrid, WPaySelect, WAllocation, WArchiveViewer)
+
+- `Webui/Apps/AppsBase10.cs`: Form.WCreateFromShipmentUI 598, Form.WAttributeGrid 620, Form.WPaySelect 636, Form.WAllocation 671,
+  Form.WArchiveViewer 682.
+- apps 45 of 52; total 225/323.
