@@ -10229,3 +10229,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   IsUserLoggedIn, ChangeRole, ActivateDesktop, GetAppDesktop), SessionContextListener 262, SessionManagerListener 96,
   SessionTimeoutFilter 85, WebUIServlet 161.
 - session 6 of 6 complete; total 307/323.
+
+### 2026-12-24 (zkwebui port, package 14: process - CacheReset, InvoicePrint, WProcessInfo)
+
+- `Webui/Process/ProcessBase.cs`: CacheReset 49 (SvrProcess), InvoicePrint 375 (SvrProcess), WProcessInfo 134 (ProcessInfo subclass;
+  setClassName inherited from the ported ProcessInfo).
+- process 3 of 3 complete; total 310/323.
