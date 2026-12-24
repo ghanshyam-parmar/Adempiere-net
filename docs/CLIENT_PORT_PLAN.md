@@ -10028,3 +10028,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Editor/EditorBase7.cs`: WTableDirEditor 470 (partial: LISTENER_EVENTS, Combobox component, value/display, DynamicDisplay),
   WLocatorEditor 526 (partial: ctors, EditorBox component substitute, GetM_Locator_ID, value/display, GetEvents).
 - editor 25 of 28; total 145/323.
+
+### 2026-12-24 (zkwebui port, package 6 final: editor complete - WPAttributeEditor, WSearchEditor, WSearchEditorAutoComplete)
+
+- `Webui/Editor/EditorBase8.cs`: WPAttributeEditor 457 (PAttributebox component, value/oldValue/hasChanged, attribute where),
+  WSearchEditor 1206 (Searchbox component, action listeners, value/display, popup menu), WSearchEditorAutoComplete 361 (extends
+  AutoCompleter, FUNC_unaccent_string, editor ref, UpdateListData/GetSelectSQL stubs).
+- **editor: all 28 Java classes now have a C# counterpart. Total 148/323.**
