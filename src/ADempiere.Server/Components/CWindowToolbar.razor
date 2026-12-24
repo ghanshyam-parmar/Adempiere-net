@@ -1,4 +1,4 @@
-﻿@namespace Adempiere.Server.Components
+@namespace Adempiere.Server.Components
 
 <div class="wtoolbar">
     <button @onclick="OnNew" title="New"><i class="fa-solid fa-file-circle-plus"></i> New</button>
@@ -7,6 +7,7 @@
     <button @onclick="OnSave" title="Save"><i class="fa-solid fa-floppy-disk"></i> Save</button>
     <button @onclick="OnRefresh" title="Refresh"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
     <button @onclick="OnFind" title="Find"><i class="fa-solid fa-magnifying-glass"></i> Find</button>
+    <button @onclick="OnAttachment" title="Attachment"><i class="fa-solid fa-paperclip"></i> Attachment</button>
 </div>
 
 @code {
@@ -16,5 +17,6 @@
     [Parameter] public EventCallback OnSave { get; set; }
     [Parameter] public EventCallback OnRefresh { get; set; }
     [Parameter] public EventCallback OnFind { get; set; }
+    [Parameter] public EventCallback OnAttachment { get; set; }
 }
 

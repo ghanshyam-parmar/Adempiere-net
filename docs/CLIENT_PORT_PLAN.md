@@ -10315,3 +10315,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   DB: 6 AD_Preference rows for user 101 (AutoCommit Y, AutoNew Y, Language en_IN, MenuCollapsed Y, WindowTabCollapsible N,
   WindowTabPlacement Left; AD_Client_ID/AD_Org_ID 0). Rows restored/deleted afterwards (baseline had none).
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 16244), /webclient/ 200.
+
+### 2026-12-24 (Blazor client: Attachments panel)
+
+- `CWindowToolbar.razor`: new **Attachment** button (OnAttachment callback). `ADWindowPanel.razor`: `ToggleAttachments()` uses the ported
+  `MAttachment.Get(ctx, tab.GetAD_Table_ID(), tab.GetRecord_ID())` -> an `attachpanel` "Attachments — <table> #<record>" listing the
+  attachment entry names + byte sizes (`GetEntryCount`/`GetEntryName`/`GetEntryData`) or "No attachments"; Close toggles it; the panel
+  state resets when a window is loaded.
+- **Browser-verified (Edge CDP)**: login -> Menu window -> Attachment -> "Attachments — AD_Menu #475 | No attachments";
+  Sales Order window -> Find DocumentNo = 80002 -> 1 row -> Attachment -> "Attachments — C_Order #102 | 0 attachment(s)".
+  (DB: AD_Attachment 100 Title Distribution.gif for C_Order 102; the DB has no AD_Attachment_Entry rows -> GetEntryCount()=0.)
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 23020), /webclient/ 200.

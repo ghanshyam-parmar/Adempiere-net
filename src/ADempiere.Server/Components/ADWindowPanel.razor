@@ -12,7 +12,25 @@
 {
     <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " — " + window.GetDescription())</h2>
     <CWindowToolbar OnNew="ToolbarNew" OnDelete="ToolbarDelete" OnIgnore="ToolbarIgnore" OnSave="ToolbarSave"
-                    OnRefresh="ToolbarRefresh" OnFind="() => showFind = !showFind" />
+                    OnRefresh="ToolbarRefresh" OnFind="() => showFind = !showFind" OnAttachment="ToggleAttachments" />
+
+    @if (showAttachments)
+    {
+        <div class="attachpanel">
+            <h4>Attachments — @attachmentRecord</h4>
+            @if (attachmentMessage is not null)
+            {
+                <div>@attachmentMessage</div>
+            }
+            <ul>
+                @foreach (var entry in attachmentEntries)
+                {
+                    <li>@entry</li>
+                }
+            </ul>
+            <button @onclick="ToggleAttachments">Close</button>
+        </div>
+    }
     @if (showFind)
     {
         <div class="findbar">
@@ -80,6 +98,10 @@
     private List<string> tabNames = [];
     private List<FindColumn> findColumns = [];
     private string? message;
+    private bool showAttachments;
+    private string? attachmentRecord;
+    private string? attachmentMessage;
+    private List<string> attachmentEntries = [];
     private string statusText = string.Empty;
     private bool showFind;
 
@@ -112,6 +134,9 @@
 
     private Task LoadWindow()
     {
+        showAttachments = false;
+        attachmentMessage = null;
+        attachmentEntries = [];
         message = null;
         currentTab = 0;
         tabKey++;
@@ -343,4 +368,50 @@
 
         return Task.CompletedTask;
     }
+
+    //	Attachments (zkwebui WAttachment): the AD_Attachment entries of the tab's current record (MAttachment.Get).
+    private void ToggleAttachments()
+    {
+        try
+        {
+            showAttachments = !showAttachments;
+            if (!showAttachments)
+            {
+                return;
+            }
+
+            Env.SetCtx(Session.Ctx);
+            attachmentEntries = [];
+            attachmentMessage = null;
+            attachmentRecord = null;
+            var tab = window?.GetTab(currentTab);
+            if (tab is null)
+            {
+                return;
+            }
+
+            var tableId = tab.GetAD_Table_ID();
+            var recordId = tab.GetRecord_ID();
+            attachmentRecord = (tab.GetTableName() ?? string.Empty) + " #" + recordId;
+            var attachment = Compiere.Model.Support.MAttachment.Get(Session.Ctx!, tableId, recordId);
+            if (attachment is null)
+            {
+                attachmentMessage = "No attachments";
+                return;
+            }
+
+            var count = attachment.GetEntryCount();
+            attachmentMessage = count + " attachment(s)";
+            for (var i = 0; i < count; i++)
+            {
+                var data = attachment.GetEntryData(i);
+                attachmentEntries.Add((attachment.GetEntryName(i) ?? ("entry " + (i + 1))) + " (" + (data?.Length ?? 0) + " bytes)");
+            }
+        }
+        catch (Exception exception)
+        {
+            attachmentMessage = exception.Message;
+        }
+    }
+
 }
