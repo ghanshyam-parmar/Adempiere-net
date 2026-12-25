@@ -10441,3 +10441,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - WindowBase3.cs `Editor.WEditorPopupMenu` -> `org.adempiere.webui.editor.WEditorPopupMenu`.
 - Methods still PascalCase (next).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - package 6: window - split bundles into Java-named files)
+
+- `Webui/Window/WindowBase.cs..WindowBase8.cs` (8 bundles, 31 classes) split into 31 Java-named files: ADWindow.cs, ADWindow? (ZkJRViewer.cs,
+  ZkJRViewerProvider.cs, SimplePDFViewer.cs, WAlertDialog.cs, WContext.cs, WStringEditorDialog.cs, ZkReportViewerProvider.cs,
+  WDeleteSelection.cs, WPreference.cs, WChat.cs, WTask.cs, WRecordInfo.cs, WTextEditorDialog.cs, LoginWindow.cs, WAutoCompleterCity.cs,
+  WImageDialog.cs, FDialog.cs, WMediaDialog.cs, WPAttributeInstance.cs, WRecordAccessDialog.cs, WAssignmentDialog.cs, AboutWindow.cs,
+  WEMailDialog.cs, WLocatorDialog.cs, InfoSchedule.cs, WLocationDialog.cs, WPAttributeDialog.cs, WAccountDialog.cs, ZkReportViewer.cs,
+  FindWindow.cs); namespace -> `org.adempiere.webui.window`.
+- `DesktopBase.cs` `new Window.ADWindow(...)` -> `new org.adempiere.webui.window.ADWindow(...)`.
+- `tools/_split_pkg.py` added: reusable bundle-splitter (file-scoped namespaces) used for editor/window and next packages.
+- build 0/0, 154 checks, web gate GREEN. Methods still PascalCase.

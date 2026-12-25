@@ -1,4 +1,4 @@
-using Adempiere.Server.Webui.Part;
+﻿using Adempiere.Server.Webui.Part;
 using org.adempiere.webui.util;
 
 namespace Adempiere.Server.Webui.Desktop;
@@ -112,7 +112,7 @@ public abstract class TabbedDesktop : AbstractDesktop
     public object? OpenWindow(int windowId) => OpenWindow(windowId, null);
 
     /// <summary>Java <c>openWindow(int, MQuery)</c>.</summary>
-    public object? OpenWindow(int windowId, Compiere.Model.MQuery? query) => new Window.ADWindow(new Dictionary<string, object?>(), windowId);
+    public object? OpenWindow(int windowId, Compiere.Model.MQuery? query) => new org.adempiere.webui.window.ADWindow(new Dictionary<string, object?>(), windowId);
 
     /// <summary>Java <c>openProcessDialog(int, boolean)</c>.</summary>
     public object? OpenProcessDialog(int processId, bool soTrx) => null;
@@ -233,4 +233,5 @@ public class NavBar2Desktop : TabbedDesktop
     {
     }
 }
+
 
