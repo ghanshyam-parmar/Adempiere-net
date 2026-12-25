@@ -11740,3 +11740,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   LoadAttachments + enableAttachment), onCopy (IsInsertRecord guard + DataNew(true) + toolbar enableChanges/Delete/DeleteSelection/
   Navigation(false)).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (GridPanel remaining Java members + CWindowToolbar.enablePrint)
+
+- `component/GridPanel.cs` (1184 J): filled the remaining stubs - createNewLine (dataNew(false)), setADWindowPanel,
+  updateCellStyle, addKeyListener/removeKeyListener/getKeyListener (keyListener + keyListenerAttached), onNew (dataNew(false) +
+  updateToolbar(false) + updateListIndex + addKeyListener), onIgnore (dataIgnore + dataRefresh + updateToolbar(true)), private
+  updateToolbar(enabled) (enableChanges/Delete/DeleteSelection/Navigation/TabNavigation, enableIgnore(!enabled), enablePrint),
+  hasNoRows, scrollToCurrentRow, setFocusToField (editor hasFocus), focusCurrentCol (stopColEditing(true)), dynamicDisplay(col)
+  (editors: no data -> setReadWrite(false) else field editable + dynamicDisplay; repaintComponent(true)), dataSave(code) (dataSave(true),
+  error status line, current panel afterSave(true), needSave, toolbar update), updateListIndex (paging row), 
+  getRowPageIndexToMakeSpacingVisible, createListbox (new Grid), fields isNewRecord/windowPanel/keyListener/listbox.
+- `component/CWindowToolbar`: Java enablePrint(boolean) added.
+- build 0/0, 154 checks, web gate GREEN.

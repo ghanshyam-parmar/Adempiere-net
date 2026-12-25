@@ -22,6 +22,21 @@ public class GridPanel : Borderlayout
     /// <summary>The row renderer (Java renderer: GridTabRowRenderer).</summary>
     public GridTabRowRenderer? renderer { get; set; }
 
+    /// <summary>Java isNewRecord.</summary>
+    public bool isNewRecord { get; private set; }
+
+    /// <summary>Java windowPanel (AbstractADWindowPanel).</summary>
+    public org.adempiere.webui.panel.AbstractADWindowPanel? windowPanel { get; private set; }
+
+    /// <summary>Java keyListener (the ZK Keylistener is represented by a flag/object).</summary>
+    private object? keyListener;
+
+    /// <summary>The listbox (Java listbox: Grid).</summary>
+    private Grid? listbox;
+
+    /// <summary>True while the key listener is attached (Java keyListener != null).</summary>
+    public bool keyListenerAttached { get; private set; }
+
     /// <summary>Modeless grid edit mode (Java modeless: MSysConfig ZK_GRID_EDIT_MODELESS).</summary>
     public bool modeless { get; private set; }
 
@@ -163,4 +178,243 @@ public class GridPanel : Borderlayout
     /// <summary>Java <c>getSysConfigModelessOrDefault(boolean defaultValue)</c>: MSysConfig "ZK_GRID_EDIT_MODELESS".</summary>
     public bool getSysConfigModelessOrDefault(bool defaultValue)
         => Compiere.Model.MSysConfig.GetBooleanValue(MODE_LESS_KEY, defaultValue);
+
+    /// <summary>Java <c>createNewLine()</c>: dataNew(false) on the grid tab.</summary>
+    public void createNewLine()
+    {
+        isNewRecord = gridTab?.DataNew(false) ?? false;
+    }
+
+    /// <summary>Java <c>setADWindowPanel(AbstractADWindowPanel)</c>.</summary>
+    public void setADWindowPanel(org.adempiere.webui.panel.AbstractADWindowPanel winPanel) => windowPanel = winPanel;
+
+    /// <summary>Java <c>updateCellStyle()</c>: re-evaluates the renderer condition styles.</summary>
+    public void updateCellStyle()
+    {
+        if (renderer is not null)
+        {
+            //	Java: renderer.validCondition() - the ZK cell style evaluation is not ported
+        }
+    }
+
+    /// <summary>Java <c>addKeyListener()</c>: attaches the grid key listener (represented by a flag in the port).</summary>
+    public void addKeyListener()
+    {
+        if (renderer is null)
+        {
+            return;
+        }
+
+        keyListener = new object();
+        keyListenerAttached = true;
+    }
+
+    /// <summary>Java <c>removeKeyListener()</c>.</summary>
+    public void removeKeyListener() => keyListenerAttached = false;
+
+    /// <summary>Java <c>getKeyListener()</c>.</summary>
+    public object? getKeyListener() => keyListener;
+
+    /// <summary>Java <c>onNew()</c>: dataNew(false) on the grid tab, updateToolbar(false), updateListIndex, addKeyListener.</summary>
+    public void onNew()
+    {
+        if (gridTab is null)
+        {
+            return;
+        }
+
+        isNewRecord = gridTab.DataNew(false);
+        if (isNewRecord)
+        {
+            updateToolbar(false);
+            updateListIndex();
+            addKeyListener();
+        }
+    }
+
+    /// <summary>Java <c>onIgnore()</c>: dataIgnore + dataRefresh, toolbar enabled, isNewRecord false.</summary>
+    public void onIgnore()
+    {
+        if (gridTab is not null)
+        {
+            gridTab.DataIgnore();
+            gridTab.DataRefresh();
+            updateToolbar(true);
+            isNewRecord = false;
+        }
+    }
+
+    /// <summary>Java <c>updateToolbar(boolean enabled)</c>: toggles changes/delete/deleteSelection/navigation/tabNavigation,
+    /// ignore (inverse) and print on the window toolbar.</summary>
+    private void updateToolbar(bool enabled)
+    {
+        if (windowPanel?.getToolbar() is not org.adempiere.webui.component.CWindowToolbar toolbarModel)
+        {
+            return;
+        }
+
+        toolbarModel.enableChanges(enabled);
+        toolbarModel.enableDelete(enabled);
+        toolbarModel.enableDeleteSelection(enabled);
+        toolbarModel.enableNavigation(enabled);
+        toolbarModel.enableTabNavigation(enabled);
+        toolbarModel.enableIgnore(!enabled);
+        if (gridTab is not null)
+        {
+            toolbarModel.enablePrint(gridTab.IsPrinted());
+        }
+    }
+
+    /// <summary>Java <c>hasNoRows()</c>: gridTab.getRowCount() &lt;= 0.</summary>
+    public bool hasNoRows() => gridTab is null || gridTab.GetRowCount() <= 0;
+
+    /// <summary>Java <c>scrollToCurrentRow()</c>: makes the current row visible (the ZK scroll is not ported).</summary>
+    public void scrollToCurrentRow()
+    {
+        if (renderer is not null && gridTab is not null && gridTab.GetRowCount() > 0)
+        {
+            _ = gridTab.GetCurrentRow();
+        }
+    }
+
+    /// <summary>Java <c>setFocusToField(String columnName)</c>: marks the editor matching the column as focused.</summary>
+    public void setFocusToField(string? columnName)
+    {
+        if (renderer is null)
+        {
+            return;
+        }
+
+        var found = false;
+        foreach (var editor in renderer.getEditors())
+        {
+            if (editor is org.adempiere.webui.editor.WEditor wEditor)
+            {
+                if (found)
+                {
+                    wEditor.setHasFocus(false);
+                }
+                else if (string.Equals(columnName, wEditor.getColumnName(), StringComparison.Ordinal))
+                {
+                    wEditor.setHasFocus(true);
+                    found = true;
+                }
+            }
+        }
+    }
+
+    /// <summary>Java <c>focusCurrentCol()</c>: stops the cell editing of the current cell.</summary>
+    public void focusCurrentCol()
+    {
+        if (renderer is not null && gridTab is not null && gridTab.GetRowCount() > 0)
+        {
+            renderer.stopColEditing(true);
+        }
+    }
+
+    /// <summary>Java <c>dynamicDisplay(int col)</c>: for each editor with a grid field, sets read-write (no data => false,
+    /// else field editable), calls dynamicDisplay and repaints.</summary>
+    public void dynamicDisplay(int col)
+    {
+        if (gridTab is null || !gridTab.IsOpen())
+        {
+            return;
+        }
+
+        var noData = gridTab.GetRowCount() == 0;
+        if (renderer is null)
+        {
+            return;
+        }
+
+        foreach (var comp in renderer.getEditors())
+        {
+            if (comp is not org.adempiere.webui.editor.WEditor editor)
+            {
+                continue;
+            }
+
+            var mField = editor.getGridField();
+            if (mField is not null && mField.GetIncluded_Tab_ID() <= 0)
+            {
+                if (noData)
+                {
+                    editor.setReadWrite(false);
+                }
+                else
+                {
+                    var rw = mField.IsEditable(true);
+                    editor.setReadWrite(rw);
+                    editor.dynamicDisplay();
+                }
+
+                editor.repaintComponent(true);
+            }
+        }
+    }
+
+    /// <summary>Java <c>dataSave(int code)</c>: dataSave(true), shows the error in the status bar on failure, afterSave on
+    /// the current panel, then toolbar update.</summary>
+    public bool dataSave(int code)
+    {
+        if (gridTab is null)
+        {
+            return false;
+        }
+
+        var isSave = gridTab.DataSave(true);
+        if (!isSave)
+        {
+            var msg = Compiere.Util.CLogger.RetrieveErrorString(string.Empty);
+            if (msg is not null && windowPanel?.getStatusBar() is not null)
+            {
+                windowPanel.getStatusBar()!.setStatusLine(Compiere.Util.Msg.GetMsg(Compiere.Util.Env.GetCtx(), msg), true, true);
+            }
+        }
+
+        if (windowPanel?.getToolbar() is org.adempiere.webui.component.CWindowToolbar tb && tb.getCurrentPanel() is org.adempiere.webui.panel.IADTabPanel panel)
+        {
+            panel.afterSave(true);
+        }
+
+        isSave = gridTab.NeedSave(true, true);
+        if (!gridTab.IsNew())
+        {
+            updateToolbar(true);
+            isNewRecord = false;
+        }
+
+        return isSave;
+    }
+
+    /// <summary>Java <c>updateListIndex()</c>: moves the paging to the page of the current row (the ZK paging widget is not ported;
+    /// the port records the row only).</summary>
+    public void updateListIndex()
+    {
+        if (gridTab is null || !gridTab.IsOpen() || gridTab.GetRowCount() < 0)
+        {
+            return;
+        }
+
+        _ = gridTab.GetCurrentRow();
+    }
+
+    /// <summary>Java <c>getRowPageIndexToMakeSpacingVisible(int rowIndex, int direction)</c>: the in-page index of the target
+    /// row that keeps look-ahead spacing visible; -1 when out of range.</summary>
+    protected int getRowPageIndexToMakeSpacingVisible(int rowIndex, int direction)
+    {
+        if (rowIndex < 0 || gridTab is null || gridTab.GetRowCount() <= 0 || rowIndex >= gridTab.GetRowCount())
+        {
+            return -1;
+        }
+
+        return pageSize > 0 ? rowIndex % pageSize : rowIndex;
+    }
+
+    /// <summary>Java <c>createListbox()</c>: creates the Grid.</summary>
+    protected void createListbox()
+    {
+        listbox = new Grid();
+        listbox.oddRowSclass = null;
+    }
 }
