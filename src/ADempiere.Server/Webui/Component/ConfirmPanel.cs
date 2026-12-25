@@ -6,6 +6,12 @@ namespace org.adempiere.webui.component;
 /// </summary>
 public class ConfirmPanel
 {
+    /// <summary>The component id (Java getId(); the port uses the action command as id).</summary>
+    public string? Id { get; set; }
+
+    /// <summary>Java <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
     /// <summary>Ok.</summary>
     public const string A_OK = "Ok";
 

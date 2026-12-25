@@ -11118,3 +11118,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WebEditorFactory.getEditor(field, false), `formatEditor` (fillHorizontal on both editors), `getEditor/getEditorTo`,
   `setComponentVisibility(index, visible, isRange)` implementing the Java show/hide logic incl. separators.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: org.eevolution.form.WScanBarUI from Java)
+
+- `WScanBarUI`: form field (ADForm), locatorId/locatorToId, `valueChange` (M_Locator_ID -> setLocator, the Java FDialog error path cannot be
+  expressed without ZK focus), `onEvent` (ConfirmPanel A_OK -> close), `createConfirmPanel()`, `close()` = form.dispose(),
+  `getForm()`, `getProcessInfo()` = form.getProcessInfo(), private setLocator/setLocatorTo.
+- Contract additions: `ConfirmPanel.getId()` (+ Id), `ADForm.getProcessInfo()/setProcessInfo()/dispose()` (new virtual, hides Window.dispose),
+  `using Component` in WScanBarUI.
+- build 0/0, 154 checks, web gate GREEN.

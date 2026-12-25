@@ -30,4 +30,18 @@ public abstract class ADForm : Component.Window
     protected virtual void initForm()
     {
     }
+
+    /// <summary>The process info (Java getProcessInfo).</summary>
+    protected object? m_processInfo;
+
+    /// <summary>Java <c>getProcessInfo()</c>.</summary>
+    public object? getProcessInfo() => m_processInfo;
+
+    /// <summary>Java <c>setProcessInfo(ProcessInfo)</c>.</summary>
+    public void setProcessInfo(object? processInfo) => m_processInfo = processInfo;
+
+    /// <summary>Java <c>dispose()</c>: close the form.</summary>
+    public new virtual void dispose()
+    {
+    }
 }
