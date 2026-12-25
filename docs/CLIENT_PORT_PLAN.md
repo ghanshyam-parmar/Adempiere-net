@@ -11658,3 +11658,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   no page errors.
 - docs/CLIENT_PORT_AUDIT.md refreshed: status after round 118, method-parity gap now ~944 Java public/protected methods absent across
   178 of 323 files (was ~982), added the Info*Panel fills and this verification pass.
+
+### 2026-12-25 (closing summary at goal round 119/120)
+
+- Structure/naming: 323 org.adempiere.webui Java classes -> 323 C# files + 8 external ports = 331 (0 missing, 0 extra; the only
+  "extra" paths are the 8 external sources themselves); all files' first public type == file name, namespaces == Java package
+  (event -> @event), camelCase Java methods, 9 C#-mandated PascalCase overrides.
+- Behaviour: ~96 classes filled from Java (editors, widgets, window panels, FindWindow, GridPanel, ProcessDialog/ProcessPanel,
+  WSortTab, InfoPanel + InfoProduct/InfoBPartner/InfoOrder/InfoInvoice/InfoInOut/InfoPayment/InfoCashLine/InfoAsset getSQLWhere+zoom,
+  WBankStatementMatch self-contained, desktop/session/DP* panels, AboutWindow); visible Razor wiring for header, accordion navigation,
+  home dashboard, window tabs/layout, toolbar state, editor widgets, preferences, About, Find panel + record count, paging size.
+- Verification: build 0/0; 154 checks; web gate GREEN; published C:\ADempiereNetServer pid 24868 (health 200); Edge CDP full pass
+  (menu 662, home 5 panels, about, prefs, window 100 rows, editor 18 rows, dirty toolbar, Find 33 of 33, no page errors); DB lookup
+  search e1093dd verified (Info Client -> Garden -> 1 row from AD_Client).
+- Remaining (objective NOT fully complete): ~944 Java public/protected methods still absent across 178 of 323 files (mostly ZK
+  widget/render/event surfaces, InfoPanel internals, ADTabPanel, CWindowToolbar key maps, WAttachment, WBankStatementMatch controller),
+  generic PascalCase component properties; behaviour bodies are ported where the port API allows (ZK rendering substituted by Razor).
