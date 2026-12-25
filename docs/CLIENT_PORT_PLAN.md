@@ -10740,3 +10740,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Remaining component properties (generic/type-colliding): Name, Value, Text, Title, Data, Items, Model, Label, Button, Buttons,
   Center/West/East/North/South/Left/Right, Width, Height, Style, Page, Format, Flags, Id, Grid, Rows, Tree, TreeModel?, ...
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (Blazor client: DB-backed lookup search FIXED and browser-verified)
+
+- Root cause of e1093dd "No table lookup info for this field": MLookupInfo.TableName was set (AD_Client) but DisplayColumn was empty, and the
+  identifiers were quoted with original case though PostgreSQL folded the Adempiere DDL names to lowercase.
+- ADTabpanel.SearchDb now: (1) falls back when LookupTable or LookupDisplayColumn is empty - table from LookupTable or <column minus _ID>,
+  display column = first existing of Name / DocumentNo / Value (information_schema.columns check); (2) lowercases the quoted identifiers
+  in the LIKE SQL; (3) failure message includes col/tbl diagnostics.
+- **Browser-verified (Edge CDP)**: login -> Menu window -> Edit -> Info (Client) -> search "Garden" -> Search DB -> "1 row(s) from
+  AD_Client", row 11 GardenWorld. build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 31440).

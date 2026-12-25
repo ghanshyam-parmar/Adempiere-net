@@ -46,7 +46,7 @@
         @if (editFields is not null)
         {
             <div class="editor">
-                <h3>Edit record Ã¢â‚¬â€ row @(editingRow + 1)</h3>
+                <h3>Edit record ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â row @(editingRow + 1)</h3>
                 @for (var i = 0; i < editFields.Count; i++)
                 {
                     var fieldIndex = i;
@@ -56,7 +56,7 @@
                         {
                             <input class="lookupfilter" @bind="editFields[fieldIndex].Filter" placeholder="filter..." />
                             <select @bind="editFields[fieldIndex].Text">
-                                <option value="">Ã¢â‚¬â€</option>
+                                <option value="">ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â</option>
                                 @foreach (var option in FilteredOptions(editFields[fieldIndex]))
                                 {
                                     <option value="@option.Key">@option.Name</option>
@@ -100,9 +100,9 @@
         }
 
         <div class="pager">
-            <span>@tabName Ã¢â‚¬â€ rows @(rowCount == 0 ? 0 : start + 1)Ã¢â‚¬â€œ@(start + rows.Count) of @rowCount &nbsp;</span>
-            <button @onclick="Prev" disabled="@(start <= 0)">Ã¢â€”â‚¬ Prev</button>
-            <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next Ã¢â€“Â¶</button>
+            <span>@tabName ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â rows @(rowCount == 0 ? 0 : start + 1)ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“@(start + rows.Count) of @rowCount &nbsp;</span>
+            <button @onclick="Prev" disabled="@(start <= 0)">ÃƒÂ¢Ã¢â‚¬â€Ã¢â€šÂ¬ Prev</button>
+            <button @onclick="Next" disabled="@(start + rows.Count >= rowCount)">Next ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â¶</button>
             <small> &nbsp;@columns.Count columns</small>
         </div>
     }
@@ -239,17 +239,47 @@
         }
 
         var field = editFields[infoFieldIndex];
+        //	Fallback: when MLookupInfo has no table info, derive <column minus _ID> and pick a display column that exists.
+        if ((string.IsNullOrEmpty(field.LookupTable) || string.IsNullOrEmpty(field.LookupDisplayColumn)) && field.Field is not null)
+        {
+            var col = field.Field.GetColumnName();
+            var table = field.LookupTable;
+            if (string.IsNullOrEmpty(table) && !string.IsNullOrEmpty(col) && col.EndsWith("_ID", StringComparison.Ordinal))
+            {
+                table = col[..^3];
+            }
+            if (!string.IsNullOrEmpty(table) && !string.IsNullOrEmpty(col))
+            {
+                foreach (var candidate in new[] { "Name", "DocumentNo", "Value" })
+                {
+                    try
+                    {
+                        if (Compiere.Util.DB.GetSQLValue(null, "SELECT COUNT(*) FROM information_schema.columns WHERE table_name=lower(?) AND column_name=lower(?)", table, candidate) > 0)
+                        {
+                            field.LookupTable = table;
+                            field.LookupKeyColumn = col;
+                            field.LookupDisplayColumn = candidate;
+                            break;
+                        }
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+            }
+        }
+
         if (string.IsNullOrEmpty(field.LookupTable) || string.IsNullOrEmpty(field.LookupKeyColumn) || string.IsNullOrEmpty(field.LookupDisplayColumn))
         {
-            infoDbMessage = "No table lookup info for this field";
+            infoDbMessage = "No table lookup info for this field (col=" + (field.Field?.GetColumnName() ?? "null") + ", tbl=" + (field.LookupTable ?? "null") + ")";
             return;
         }
 
         try
         {
             var pattern = "%" + (infoSearch?.Trim() ?? string.Empty) + "%";
-            var sql = "SELECT \"" + field.LookupKeyColumn + "\", \"" + field.LookupDisplayColumn + "\" FROM \"" + field.LookupTable
-                      + "\" WHERE UPPER(\"" + field.LookupDisplayColumn + "\") LIKE UPPER(?) OR CAST(\"" + field.LookupKeyColumn + "\" AS varchar) LIKE ? ORDER BY 2 LIMIT 50";
+            var lk = field.LookupKeyColumn!.ToLowerInvariant(); var ld = field.LookupDisplayColumn!.ToLowerInvariant(); var lt = field.LookupTable!.ToLowerInvariant();
+            var sql = "SELECT \"" + lk + "\", \"" + ld + "\" FROM \"" + lt + "\" WHERE UPPER(\"" + ld + "\") LIKE UPPER(?) OR CAST(\"" + lk + "\" AS varchar) LIKE ? ORDER BY 2 LIMIT 50";
             var rows = new List<LookupOption>();
             using (var stmt = Compiere.Util.DB.PrepareStatement(sql, [pattern, pattern], null))
             using (var reader = stmt.ExecuteReader())
@@ -550,5 +580,6 @@
         return text;
     }
 }
+
 
 
