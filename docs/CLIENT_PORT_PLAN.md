@@ -10750,3 +10750,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   in the LIKE SQL; (3) failure message includes col/tbl diagnostics.
 - **Browser-verified (Edge CDP)**: login -> Menu window -> Edit -> Info (Client) -> search "Garden" -> Search DB -> "1 row(s) from
   AD_Client", row 11 GardenWorld. build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 31440).
+
+### 2026-12-25 (strict Java alignment - component generic property rename attempts reverted)
+
+- Tried the remaining generic component properties in two batches; both reverted:
+  * Value/Text/Name/Title/Data/Items/Model/... -> collided with the `Compiere.Model` namespace (`using Compiere.Model` became
+    `using Compiere.model`), etc.
+  * narrower subset Selected/Enabled/Items/Width/Height/Style/Page/Format/Id/Label/Button/Buttons/... -> several are ALSO class names
+    (Button, Grid, Label, Rows, Tree) -> CS8981 / namespace errors (Component.Button type use in Editor/Panel), `items` duplicate member in
+    Combobox.
+- Conclusion: these generic component property names (Value, Text, Name, Title, Data, Items, Model, Width, Height, Style, Page, Format,
+  Id, Label, Button, Buttons, Center/West/East/North/South/Left/Right, Children, Controls, Flags, Rows, Grid, Tree, Selected, Enabled)
+  cannot be swept globally; they need a symbol-aware (Roslyn) refactor or per-class edits. Left as is; build 0/0, web gate GREEN.
