@@ -10375,3 +10375,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Browser-verified (Edge CDP)**: login -> Storage Detail (menu Report entry) -> Run -> errs "OK: Report" + link
   "/reports/report-236-094205.pdf :: Report PDF (18606 bytes)"; GET the link -> 200, 18606 bytes.
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 29352), /webclient/ 200.
+
+### 2026-12-25 (Blazor client: DB-backed lookup search in the Info dialog - attempt, not working yet)
+
+- `ADTabpanel.razor`: EditField gained LookupTable/LookupKeyColumn/LookupDisplayColumn (from `MLookup.GetLookupInfo()`); Info dialog gained a
+  "Search DB" button -> `SearchDb()` runs `SELECT key, display FROM <table> WHERE UPPER(display) LIKE UPPER(?) OR CAST(key AS varchar) LIKE ?
+  ORDER BY 2 LIMIT 50` (DB.PrepareStatement) and shows the rows; message "N row(s) from <table>".
+- **CDP test**: Menu window -> Edit -> Info (Client) -> search "Garden" -> Search DB -> message "No table lookup info for this field";
+  the dialog still lists the 1 filtered lookup option (GardenWorld). => For the Client field the lookup is not an MLookup instance (or its
+  MLookupInfo.TableName is empty) so the table info was not captured. Cause under investigation (next: log the lookup type / TableName).
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 11908), /webclient/ 200.

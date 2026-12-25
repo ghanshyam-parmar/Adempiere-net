@@ -78,11 +78,11 @@
             {
                 <div class="infodialog">
                     <h4>Info: @editFields[infoFieldIndex].Header</h4>
-                    <input @bind="infoSearch" placeholder="search..." />
+                    <input @bind="infoSearch" placeholder="search..." /> <button @onclick="SearchDb">Search DB</button>
                     <table class="grid">
                         <thead><tr><th>Key</th><th>Name</th><th></th></tr></thead>
                         <tbody>
-                            @foreach (var option in InfoOptions())
+                            @foreach (var option in (infoDbSearched ? (infoDbRows ?? []) : InfoOptions()))
                             {
                                 <tr>
                                     <td>@option.Key</td>
@@ -93,6 +93,7 @@
                         </tbody>
                     </table>
                     <small>@InfoOptions().Count of @editFields[infoFieldIndex].Options!.Count entries</small>
+                    @if (infoDbMessage is not null) { <div class="err">@infoDbMessage</div> }
                     <button @onclick="CloseInfo">Close</button>
                 </div>
             }
@@ -131,6 +132,9 @@
     private List<EditField>? editFields;
     private int infoFieldIndex = -1;
     private string infoSearch = string.Empty;
+    private List<LookupOption>? infoDbRows;
+    private bool infoDbSearched;
+    private string? infoDbMessage;
 
     private sealed class ColumnInfo
     {
@@ -148,6 +152,9 @@
         public string? OriginalText;
         public List<LookupOption>? Options;
         public string Filter = string.Empty;
+        public string? LookupTable;
+        public string? LookupKeyColumn;
+        public string? LookupDisplayColumn;
     }
 
     private sealed class LookupOption
@@ -181,6 +188,9 @@
     {
         infoFieldIndex = fieldIndex;
         infoSearch = string.Empty;
+        infoDbRows = null;
+        infoDbSearched = false;
+        infoDbMessage = null;
     }
 
     private void CloseInfo()
@@ -218,6 +228,50 @@
             .Where(o => o.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
                         || o.Key.Contains(filter, StringComparison.OrdinalIgnoreCase))
             .ToList();
+    }
+
+    //	DB-backed lookup search: MLookupInfo (TableName/KeyColumn/DisplayColumn) -> SQL over the lookup table, LIKE on display column or key.
+    private void SearchDb()
+    {
+        if (editFields is null || infoFieldIndex < 0 || infoFieldIndex >= editFields.Count)
+        {
+            return;
+        }
+
+        var field = editFields[infoFieldIndex];
+        if (string.IsNullOrEmpty(field.LookupTable) || string.IsNullOrEmpty(field.LookupKeyColumn) || string.IsNullOrEmpty(field.LookupDisplayColumn))
+        {
+            infoDbMessage = "No table lookup info for this field";
+            return;
+        }
+
+        try
+        {
+            var pattern = "%" + (infoSearch?.Trim() ?? string.Empty) + "%";
+            var sql = "SELECT \"" + field.LookupKeyColumn + "\", \"" + field.LookupDisplayColumn + "\" FROM \"" + field.LookupTable
+                      + "\" WHERE UPPER(\"" + field.LookupDisplayColumn + "\") LIKE UPPER(?) OR CAST(\"" + field.LookupKeyColumn + "\" AS varchar) LIKE ? ORDER BY 2 LIMIT 50";
+            var rows = new List<LookupOption>();
+            using (var stmt = Compiere.Util.DB.PrepareStatement(sql, [pattern, pattern], null))
+            using (var reader = stmt.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    rows.Add(new LookupOption
+                    {
+                        Key = reader.GetValue(0)?.ToString() ?? string.Empty,
+                        Name = reader.GetValue(1)?.ToString() ?? string.Empty,
+                    });
+                }
+            }
+
+            infoDbRows = rows;
+            infoDbSearched = true;
+            infoDbMessage = rows.Count + " row(s) from " + field.LookupTable;
+        }
+        catch (Exception exception)
+        {
+            infoDbMessage = exception.Message;
+        }
     }
 
     protected override void OnParametersSet() => Load();
@@ -385,6 +439,17 @@
                     }
                 }
 
+                string? lookupTable = null;
+                string? lookupKeyColumn = null;
+                string? lookupDisplayColumn = null;
+                if (options is not null && field.GetLookup() is Compiere.Model.Lookup.MLookup mlookup)
+                {
+                    var lookupInfo = mlookup.GetLookupInfo();
+                    lookupTable = lookupInfo.TableName;
+                    lookupKeyColumn = lookupInfo.KeyColumn;
+                    lookupDisplayColumn = lookupInfo.DisplayColumn;
+                }
+
                 editFields.Add(new EditField
                 {
                     Field = field,
@@ -392,6 +457,9 @@
                     Text = text,
                     OriginalText = text,
                     Options = options,
+                    LookupTable = lookupTable,
+                    LookupKeyColumn = lookupKeyColumn,
+                    LookupDisplayColumn = lookupDisplayColumn,
                 });
             }
         }
