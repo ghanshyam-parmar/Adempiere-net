@@ -10857,3 +10857,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   InfoAssignment (RESOURCE), InfoAsset (ASSET); labels via Msg.GetMsg + "&" cleaned, images ITheme.IMAGE_FOLDER_DARK + "<Name>.png".
   (ZK Vbox substituted by returning List<ToolBarButton>.)
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: DPDocumentStatus from Java)
+
+- `DPDocumentStatus`: ctor gets singleton `WDocumentStatusPanel.get()` (apps.graph); `refresh(ServerPushTemplate)` = statusPanel.refresh() +
+  template.execute(this); `updateUI()` = statusPanel.updateUI(); DashboardPanel.updateUI made virtual to allow the override.
+- build 0/0, 154 checks, web gate GREEN.

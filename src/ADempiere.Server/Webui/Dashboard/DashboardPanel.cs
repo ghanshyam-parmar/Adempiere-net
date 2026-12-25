@@ -12,7 +12,7 @@ public abstract class DashboardPanel : Component.Window, IDashboardPanel
     }
 
     /// <inheritdoc />
-    public void updateUI()
+    public virtual void updateUI()
     {
     }
 }
