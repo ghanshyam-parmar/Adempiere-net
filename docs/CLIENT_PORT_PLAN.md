@@ -11850,3 +11850,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `editor/WEditorPopupMenu.cs`: mapDisabledItems + menuListeners; addMenuListener, isDisabledDynamical, setDisableItemDynamic,
   buildDisableItemContext + setDisableItemInContext (Env.SetContext Y/N), onEvent.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (CWindowToolbar missing Java members + ToolBarButton visibility)
+
+- `component/CWindowToolbar.cs` (Java 709 J): eventArg/windowNo fields; addSeparator (no-op), getEvent, @lock(bool locked)
+  (Lock button pressed + image /images/dark/Lock[X][16|24].png), onEvent, sendButtonClickEvent (enabled + visible button ->
+  dispatch), dispatchButton (button name -> ToolbarListener callbacks: onNew/onSave/onDelete/onIgnore/onRefresh/onPrint/onReport/
+  onToggle/onHelp/onFind/onAttachment/onHistoryRecords/onArchive/onZoomAcross/onActiveWorkflows/onProcess/onRequests/onProductInfo/
+  onQuickEntry/onFirst/onLast/onNext/onPrevious/onParentRecord/onDetailRecord), setVisible(button, visible), setVisibleAll(visible),
+  setWindowNo.
+- `component/ToolBarButton.cs`: ZK setVisible/isVisible + Visible state.
+- build 0/0, 154 checks, web gate GREEN.

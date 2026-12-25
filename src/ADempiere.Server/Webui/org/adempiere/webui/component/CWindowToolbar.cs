@@ -88,6 +88,12 @@ public class CWindowToolbar
     private readonly List<ToolbarListener> listeners = [];
     private readonly Dictionary<string, ToolBarButton> buttons = new(StringComparer.Ordinal);
 
+    /// <summary>The last click event source (Java event).</summary>
+    private object? eventArg;
+
+    /// <summary>The window number (Java windowNo).</summary>
+    private int windowNo;
+
     /// <summary>Whether the toolbar is embedded (Java ctor arg).</summary>
     public bool Embedded { get; }
 
@@ -251,5 +257,101 @@ public class CWindowToolbar
 
     /// <summary>Java <c>enableHelp(boolean)</c>.</summary>
     public void enableHelp(bool enabled) => setEnabledState("Help", enabled);
+
+    /// <summary>Java <c>addSeparator()</c>: adds a vertical space separator (not modelled in the port).</summary>
+    protected void addSeparator()
+    {
+    }
+
+    /// <summary>Java <c>getEvent()</c>.</summary>
+    public object? getEvent() => eventArg;
+
+    /// <summary>Java <c>lock(boolean locked)</c>: toggles the lock button pressed state and image.</summary>
+    public void @lock(bool locked)
+    {
+        if (getButton("Lock") is ToolBarButton button)
+        {
+            button.setPressed(locked);
+            button.Image = "/images/dark/" + (locked ? "LockX" : "Lock") + (Embedded ? "16.png" : "24.png");
+        }
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: dispatches button clicks (the ZK Event type is not ported).</summary>
+    public void onEvent(object? evt)
+    {
+    }
+
+    /// <summary>Java <c>sendButtonClickEvent(KeyEvent keyEvent, ToolBarButton btn)</c>: sends a click to an enabled, visible
+    /// button - the port dispatches to the ToolbarListener methods by button name.</summary>
+    public void sendButtonClickEvent(object? keyEvent, ToolBarButton? btn)
+    {
+        if (btn is null)
+        {
+            return;
+        }
+
+        if (!btn.isDisabled() && btn.isVisible())
+        {
+            eventArg = btn;
+            dispatchButton(btn.getName());
+        }
+    }
+
+    /// <summary>Dispatches a toolbar button click to the ToolbarListener callbacks (Java doOnClick).</summary>
+    private void dispatchButton(string? name)
+    {
+        foreach (var listener in listeners.ToArray())
+        {
+            switch (name)
+            {
+                case "New": listener.onNew(); break;
+                case "First": listener.onFirst(); break;
+                case "Last": listener.onLast(); break;
+                case "Next": listener.onNext(); break;
+                case "Previous": listener.onPrevious(); break;
+                case "ParentRecord": listener.onParentRecord(); break;
+                case "DetailRecord": listener.onDetailRecord(); break;
+                case "Ignore": listener.onIgnore(); break;
+                case "Refresh": listener.onRefresh(); break;
+                case "Print": listener.onPrint(); break;
+                case "Report": listener.onReport(); break;
+                case "Toggle": listener.onToggle(); break;
+                case "Help": listener.onHelp(); break;
+                case "Delete": listener.onDelete(); break;
+                case "Save": listener.onSave(); break;
+                case "Find": listener.onFind(); break;
+                case "Attachment": listener.onAttachment(); break;
+                case "HistoryRecords": listener.onHistoryRecords(); break;
+                case "Archive": listener.onArchive(); break;
+                case "ZoomAcross": listener.onZoomAcross(); break;
+                case "ActiveWorkflows": listener.onActiveWorkflows(); break;
+                case "Process": listener.onProcess(); break;
+                case "Requests": listener.onRequests(); break;
+                case "ProductInfo": listener.onProductInfo(); break;
+                case "QuickEntry": listener.onQuickEntry(); break;
+            }
+        }
+    }
+
+    /// <summary>Java <c>setVisible(String buttonName, boolean visible)</c>.</summary>
+    public void setVisible(string? buttonName, bool visible)
+    {
+        if (buttonName is not null && buttons.TryGetValue(buttonName, out var btn))
+        {
+            btn.setVisible(visible);
+        }
+    }
+
+    /// <summary>Java <c>setVisibleAll(boolean visible)</c>.</summary>
+    public void setVisibleAll(bool visible)
+    {
+        foreach (var btn in buttons.Values)
+        {
+            btn.setVisible(visible);
+        }
+    }
+
+    /// <summary>Java <c>setWindowNo(int windowNo)</c>.</summary>
+    public void setWindowNo(int windowNo) => this.windowNo = windowNo;
 }
 

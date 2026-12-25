@@ -92,6 +92,15 @@ public class ToolBarButton : ISclassComponent
     public List<object?> Listeners { get; } = [];
 
     public void addEventListener(string evt, object? listener) => Listeners.Add(listener);
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
+    /// <summary>The visible state.</summary>
+    public bool Visible { get; private set; } = true;
 }
 
 
