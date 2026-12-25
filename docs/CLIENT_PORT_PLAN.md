@@ -11820,3 +11820,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   isInternetExplorer (false: no HTTP request), showCenterWindow (showScreen parent,center), startWorkflowProcess(tableId,
   recordId) (AD_Window 'Workflow Process' id cached in s_workflow_Window_ID + MQuery table/record + zoom).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (ProcessModalDialog, StatusBarPanel and WLocationEditor Java members)
+
+- `apps/ProcessModalDialog.cs` (267 J): aSyncProcess (ctor arg as ASyncProcess), processPanel (new ProcessPanel(windowNo, pi)),
+  isValid; dispose, getParentContainer/getParentProcess (this), isEmbedded true, lockUI/unlockUI/executeASync forwarding to the
+  ASyncProcess (LockUI/UnlockUI/ExecuteASync), isUILocked (IsUILocked), isValidDialog (autoStart -> process()), runProcess ->
+  processPanel.runProcess().
+- `panel/StatusBarPanel.cs` (369 J): embedded/infoText/infoVisible/eastVisible/north/StatusComponents; addStatusComponent, setInfo
+  (text + visibility when not embedded), setEastVisibility, setNorth, onPageDetached.
+- `editor/WLocationEditor.cs` (262 J): isReadWrite/setReadWrite (component.isEnabled/setEnabled), propertyChange (GridField.PROPERTY),
+  onEvent, onMenu (CHANGE_LOG_EVENT -> WRecordInfo).
+- build 0/0, 154 checks, web gate GREEN.

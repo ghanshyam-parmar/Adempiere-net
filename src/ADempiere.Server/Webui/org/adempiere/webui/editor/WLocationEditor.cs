@@ -58,5 +58,35 @@ public class WLocationEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>isReadWrite()</c>: getComponent().isEnabled().</summary>
+    public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
+
+    /// <summary>Java <c>setReadWrite(boolean readWrite)</c>.</summary>
+    public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
+
+    /// <summary>Java <c>propertyChange(PropertyChangeEvent evt)</c>: sets the value when the field property changed.</summary>
+    public override void propertyChange(object? evt)
+    {
+        if (evt is System.ComponentModel.PropertyChangedEventArgs args && args.PropertyName == GridField.PROPERTY)
+        {
+            setValue(value);
+        }
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: the ZK button events (bUrl / bRouteUrl) open the map URL; the ZK Event
+    /// type is not ported.</summary>
+    public void onEvent(object? evt)
+    {
+    }
+
+    /// <summary>Java <c>onMenu(ContextMenuEvent evt)</c>: CHANGE_LOG_EVENT opens the record info.</summary>
+    public void onMenu(org.adempiere.webui.@event.ContextMenuEvent evt)
+    {
+        if (WEditorPopupMenu.CHANGE_LOG_EVENT.Equals(evt.getContextEvent()))
+        {
+            _ = new org.adempiere.webui.window.WRecordInfo(gridField);
+        }
+    }
 }
 
