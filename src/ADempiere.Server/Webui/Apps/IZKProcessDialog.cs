@@ -7,5 +7,5 @@ namespace org.adempiere.webui.apps;
 public interface IZKProcessDialog
 {
     /// <summary>Java <c>runProcess()</c>.</summary>
-    void RunProcess();
+    void runProcess();
 }

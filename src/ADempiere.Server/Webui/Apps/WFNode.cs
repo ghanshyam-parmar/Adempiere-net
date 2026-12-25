@@ -19,11 +19,11 @@ namespace org.adempiere.webui.apps.wf;
         public WFNode(object? node) => Node = node;
 
         /// <summary>Java <c>getAD_WF_Node_ID()</c>.</summary>
-        public int GetAD_WF_Node_ID() => AD_WF_Node_ID;
+        public int getAD_WF_Node_ID() => AD_WF_Node_ID;
 
         /// <summary>Java <c>getNode()</c>.</summary>
-        public object? GetNode() => Node;
+        public object? getNode() => Node;
 
         /// <summary>Java <c>setBounds(int, int, int, int)</c>.</summary>
-        public void SetBounds(int x, int y, int width, int height) => Bounds = (x, y, width, height);
+        public void setBounds(int x, int y, int width, int height) => Bounds = (x, y, width, height);
     }

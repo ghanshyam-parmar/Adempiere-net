@@ -9,22 +9,22 @@ namespace org.adempiere.webui.apps.form;
         }
 
         /// <summary>Java <c>dynInit()</c>.</summary>
-        public void DynInit()
+        public void dynInit()
         {
         }
 
         /// <summary>Java <c>postQueryEvent()</c>.</summary>
-        public void PostQueryEvent()
+        public void postQueryEvent()
         {
         }
 
         /// <summary>Java <c>onExecuteQuery()</c>.</summary>
-        public void OnExecuteQuery()
+        public void onExecuteQuery()
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

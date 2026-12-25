@@ -7,8 +7,8 @@ namespace org.adempiere.webui.apps.form;
         public object? ProcessInfo { get; private set; }
 
         /// <summary>Java <c>setProcessInfo(ProcessInfo)</c>.</summary>
-        public void SetProcessInfo(object? pi) => ProcessInfo = pi;
+        public void setProcessInfo(object? pi) => ProcessInfo = pi;
 
         /// <summary>Java <c>dynInit()</c>.</summary>
-        public bool DynInit() => true;
+        public bool dynInit() => true;
     }

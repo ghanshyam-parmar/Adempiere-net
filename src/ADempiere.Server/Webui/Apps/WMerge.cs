@@ -7,12 +7,12 @@ namespace org.adempiere.webui.apps.form;
     public class WMerge
     {
         /// <summary>Java <c>runProcess()</c>.</summary>
-        public void RunProcess()
+        public void runProcess()
         {
         }
 
         /// <summary>Java <c>onAfterProcess()</c>.</summary>
-        public void OnAfterProcess()
+        public void onAfterProcess()
         {
         }
     }

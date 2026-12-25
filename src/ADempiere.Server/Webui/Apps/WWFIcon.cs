@@ -13,8 +13,8 @@ namespace org.adempiere.webui.apps.wf;
         public WWFIcon(string? action) => Action = action;
 
         /// <summary>Java <c>getIconWidth()</c>.</summary>
-        public int GetIconWidth() => 16;
+        public int getIconWidth() => 16;
 
         /// <summary>Java <c>getIconHeight()</c>.</summary>
-        public int GetIconHeight() => 16;
+        public int getIconHeight() => 16;
     }

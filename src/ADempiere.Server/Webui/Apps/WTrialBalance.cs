@@ -6,20 +6,20 @@ namespace org.adempiere.webui.apps.form;
     public class WTrialBalance
     {
         /// <summary>Java <c>dynInit()</c>.</summary>
-        public void DynInit()
+        public void dynInit()
         {
         }
 
         /// <summary>Java <c>getForm()</c>.</summary>
-        public object? GetForm() => this;
+        public object? getForm() => this;
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
 
         /// <summary>Java <c>valueChange(ValueChangeEvent)</c>.</summary>
-        public void ValueChange(object? e)
+        public void valueChange(object? e)
         {
         }
     }

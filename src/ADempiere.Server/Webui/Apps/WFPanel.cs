@@ -18,13 +18,13 @@ namespace org.adempiere.webui.apps.wf;
         }
 
         /// <summary>Java <c>load(int AD_Workflow_ID)</c>.</summary>
-        public void Load(int adWorkflowId) => AD_Workflow_ID = adWorkflowId;
+        public void load(int adWorkflowId) => AD_Workflow_ID = adWorkflowId;
 
         /// <summary>Java <c>getWorkflow()</c>.</summary>
-        public object? GetWorkflow() => Workflow;
+        public object? getWorkflow() => Workflow;
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

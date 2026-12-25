@@ -7,18 +7,18 @@ namespace org.adempiere.webui.apps.form;
         public int C_PaySelection_ID { get; private set; }
 
         /// <summary>Java <c>setPaySelection(int)</c>.</summary>
-        public void SetPaySelection(int cPaySelectionId) => C_PaySelection_ID = cPaySelectionId;
+        public void setPaySelection(int cPaySelectionId) => C_PaySelection_ID = cPaySelectionId;
 
         /// <summary>Java <c>getForm()</c>.</summary>
-        public object? GetForm() => this;
+        public object? getForm() => this;
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
 
         /// <summary>Java <c>valueChange(ValueChangeEvent)</c>.</summary>
-        public void ValueChange(object? e)
+        public void valueChange(object? e)
         {
         }
     }

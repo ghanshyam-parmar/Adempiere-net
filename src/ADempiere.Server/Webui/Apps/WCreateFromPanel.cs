@@ -13,20 +13,20 @@ namespace org.adempiere.webui.apps.form;
         public WCreateFromPanel(object? createFrom) => CreateFrom = createFrom;
 
         /// <summary>Java <c>run(String trxName)</c>.</summary>
-        public void Run(string? trxName)
+        public void run(string? trxName)
         {
         }
 
         /// <summary>Java <c>save(String trxName)</c>.</summary>
-        public bool Save(string? trxName) => true;
+        public bool save(string? trxName) => true;
 
         /// <summary>Java <c>info()</c>.</summary>
-        public void Info()
+        public void info()
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

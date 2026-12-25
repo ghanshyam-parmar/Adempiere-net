@@ -7,23 +7,23 @@ namespace org.adempiere.webui.apps.form;
     public class WInvoiceGenFromShipment
     {
         /// <summary>Java <c>dynInit()</c>.</summary>
-        public void DynInit()
+        public void dynInit()
         {
         }
 
         /// <summary>Java <c>executeQuery()</c>.</summary>
-        public void ExecuteQuery()
+        public void executeQuery()
         {
         }
 
         /// <summary>Java <c>validate()</c>.</summary>
-        public void Validate()
+        public void validate()
         {
         }
 
         /// <summary>Java <c>generate()</c>.</summary>
-        public string? Generate() => null;
+        public string? generate() => null;
 
         /// <summary>Java <c>getForm()</c>.</summary>
-        public object? GetForm() => this;
+        public object? getForm() => this;
     }

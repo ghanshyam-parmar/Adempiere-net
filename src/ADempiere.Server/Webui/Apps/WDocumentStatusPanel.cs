@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.apps.graph;
@@ -7,10 +7,10 @@ namespace org.adempiere.webui.apps.graph;
     public class WDocumentStatusPanel
     {
         /// <summary>Java static <c>get()</c>.</summary>
-        public static WDocumentStatusPanel Get() => new();
+        public static WDocumentStatusPanel get() => new();
 
         /// <summary>Java <c>refresh()</c>.</summary>
-        public void Refresh()
+        public void refresh()
         {
         }
 
@@ -20,7 +20,7 @@ namespace org.adempiere.webui.apps.graph;
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

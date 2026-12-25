@@ -7,30 +7,30 @@ namespace org.adempiere.webui.apps.form;
         public bool Busy { get; private set; }
 
         /// <summary>Java <c>setBusy(boolean)</c>.</summary>
-        public void SetBusy(bool busy) => Busy = busy;
+        public void setBusy(bool busy) => Busy = busy;
 
         /// <summary>Java <c>clearView()</c>.</summary>
-        public void ClearView()
+        public void clearView()
         {
         }
 
         /// <summary>Java <c>clearPreview()</c>.</summary>
-        public void ClearPreview()
+        public void clearPreview()
         {
         }
 
         /// <summary>Java <c>fillView()</c>.</summary>
-        public void FillView()
+        public void fillView()
         {
         }
 
         /// <summary>Java <c>fillInfoView()</c>.</summary>
-        public void FillInfoView()
+        public void fillInfoView()
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

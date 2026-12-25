@@ -24,31 +24,31 @@ namespace org.adempiere.webui.apps;
         }
 
         /// <summary>Java <c>isValidDialog()</c>.</summary>
-        public bool IsValidDialog() => true;
+        public bool isValidDialog() => true;
 
         /// <summary>Java <c>isOK()</c>.</summary>
-        public bool IsOK() => true;
+        public bool isOK() => true;
 
         /// <summary>Java <c>setVisible(boolean)</c>.</summary>
-        public bool SetVisible(bool visible) => visible;
+        public bool setVisible(bool visible) => visible;
 
         /// <summary>Java <c>showCenterScreen()</c>.</summary>
-        public void ShowCenterScreen()
+        public void showCenterScreen()
         {
         }
 
         /// <summary>Java <c>validateScreen()</c>.</summary>
-        public void ValidateScreen()
+        public void validateScreen()
         {
         }
 
         /// <summary>Java <c>printScreen()</c>.</summary>
-        public void PrintScreen()
+        public void printScreen()
         {
         }
 
         /// <inheritdoc />
-        public void RunProcess()
+        public void runProcess()
         {
         }
     }

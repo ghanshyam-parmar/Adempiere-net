@@ -7,7 +7,7 @@ namespace org.adempiere.webui.apps;
 public class WViewPI
 {
     /// <summary>Java <c>initForm()</c>.</summary>
-    public void InitForm()
+    public void initForm()
     {
     }
 }

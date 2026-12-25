@@ -4,17 +4,17 @@ namespace org.adempiere.webui.apps.form;
     public class WBOMDrop
     {
         /// <summary>Java <c>enableConfirmOK(boolean)</c>.</summary>
-        public void EnableConfirmOK(bool enable)
+        public void enableConfirmOK(bool enable)
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
 
         /// <summary>Java <c>valueChange(ValueChangeEvent)</c>.</summary>
-        public void ValueChange(object? evt)
+        public void valueChange(object? evt)
         {
         }
     }

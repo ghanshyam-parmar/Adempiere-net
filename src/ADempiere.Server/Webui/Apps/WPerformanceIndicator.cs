@@ -13,15 +13,15 @@ namespace org.adempiere.webui.apps.graph;
         public WPerformanceIndicator(MGoal? goal) => Goal = goal;
 
         /// <summary>Java <c>getGoal()</c>.</summary>
-        public MGoal? GetGoal() => Goal;
+        public MGoal? getGoal() => Goal;
 
         /// <summary>Java <c>updateDisplay()</c>.</summary>
-        public void UpdateDisplay()
+        public void updateDisplay()
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

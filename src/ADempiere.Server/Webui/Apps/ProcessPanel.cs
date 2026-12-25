@@ -19,15 +19,15 @@ namespace org.adempiere.webui.apps;
         }
 
         /// <summary>Java <c>initComponents()</c>.</summary>
-        public void InitComponents()
+        public void initComponents()
         {
         }
 
         /// <summary>Java <c>getPanel()</c>.</summary>
-        public object? GetPanel() => this;
+        public object? getPanel() => this;
 
         /// <summary>Java <c>setComponentVisibility(int, Boolean, Boolean)</c>.</summary>
-        public void SetComponentVisibility(int index, bool visible, bool isRange)
+        public void setComponentVisibility(int index, bool visible, bool isRange)
         {
         }
     }

@@ -4,21 +4,21 @@ namespace org.adempiere.webui.apps.form;
     public class WCharge
     {
         /// <summary>Java <c>index()</c>.</summary>
-        public int Index() => 0;
+        public int index() => 0;
 
         /// <summary>Java <c>title()</c>.</summary>
-        public string? Title() => null;
+        public string? title() => null;
 
         /// <summary>Java static <c>count()</c>.</summary>
-        public static int Count() => 0;
+        public static int count() => 0;
 
         /// <summary>Java <c>createConfirmPanel()</c>.</summary>
-        public void CreateConfirmPanel()
+        public void createConfirmPanel()
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

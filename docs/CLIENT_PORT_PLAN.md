@@ -10584,3 +10584,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   setGridTab, setStatusDB, setStatusLine, setTypedPassword, showAsset, showAssignment, showBPartner, showCashLine, showHistory, showInOut,
   showInvoice, showOrder, showPayment, showProduct, statInit, validateLogin, validatePassReset, validateRoles, wasCancelled, zoom.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - method rename: apps / apps.form / apps.graph / apps.wf)
+
+- `Webui/Apps/*` (52 Java-named classes: WReport, ProcessDialog, ProcessPanel, WCreateFrom*, WInvoiceGen, WPayment, WMatch, WGenForm,
+  WCharge, WAttributeGrid, WTreeMaintenance, WQuickEntrySheet, WFNode, WFEditor, WFPanel, WPerformanceIndicator, WGraph, WViewPI,
+  WDocumentStatusIndicator/Panel, AEnv, BusyDialog, ...) methods -> Java camelCase (86 names): add? (kept .Add for List), calculateSelection,
+  clearPreview, clearView, count, createConfirmPanel, dataStatusChanged, display, dispose, dynInit, enableConfirmOK, executeQuery, exit,
+  fillInfoView, fillView, generate, get, getAD_Table_ID, getAD_WF_Node_ID, getActivitiesCount, getBankAccount, getClass, getDesktop,
+  getDocumentStatus, getForm, getGoal, getIconHeight, getIconWidth, getMnemonic, getNode, getNodes, getPanel, getPaymentRule, getWindowNo,
+  getWorkflow, index, info, init, initComponents, initForm, isChartSelection, isEmbedded, isInitOK, isOK, isUILocked, isValid,
+  isValidDialog, load, loadActivities, lockUI, logout, needSave, onAfterProcess, onEvent, onExecuteQuery, onOK, positionCenterScreen,
+  postQueryEvent, printScreen, process, query, refresh, registerClass, removeAll, render, run, runProcess, runProcessOnline, save,
+  setBounds, setBusy, setChartSelection, setComponentVisibility, setGoal, setPaySelection, setProcessInfo, setVisible, setWorkflow,
+  showCenterScreen, showScreen, title, updateDisplay, validate, validateScreen, valueChange, zoom.
+  Fix: WFNodeContainer List.Add restored (the generic 'Add' name had been swept).
+- build 0/0, 154 checks, web gate GREEN.

@@ -21,16 +21,16 @@ namespace org.adempiere.webui.apps.graph;
         public WGraph(Compiere.Model.MGoal goal) => Goal = goal;
 
         /// <summary>Java <c>setGoal(MGoal)</c>.</summary>
-        public void SetGoal(Compiere.Model.MGoal goal) => Goal = goal;
+        public void setGoal(Compiere.Model.MGoal goal) => Goal = goal;
 
         /// <summary>Java <c>isChartSelection</c>.</summary>
-        public bool IsChartSelection() => ChartSelection;
+        public bool isChartSelection() => ChartSelection;
 
         /// <summary>Java <c>setChartSelection</c>.</summary>
-        public void SetChartSelection(bool chartSelection) => ChartSelection = chartSelection;
+        public void setChartSelection(bool chartSelection) => ChartSelection = chartSelection;
 
         /// <summary>Java <c>render()</c>.</summary>
-        public void Render()
+        public void render()
         {
         }
     }

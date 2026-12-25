@@ -17,17 +17,17 @@ namespace org.adempiere.webui.apps.form;
         }
 
         /// <summary>Java <c>initForm()</c>.</summary>
-        public void InitForm()
+        public void initForm()
         {
         }
 
         /// <summary>Java <c>dataStatusChanged(DataStatusEvent)</c>.</summary>
-        public void DataStatusChanged(object? e)
+        public void dataStatusChanged(object? e)
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

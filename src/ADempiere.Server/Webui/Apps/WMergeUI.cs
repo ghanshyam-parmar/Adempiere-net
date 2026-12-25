@@ -12,8 +12,8 @@ namespace org.adempiere.webui.apps.form;
         public WMergeUI(WMerge merge) => this.merge = merge;
 
         /// <summary>Java <c>runProcess()</c>.</summary>
-        public void RunProcess() => merge?.RunProcess();
+        public void runProcess() => merge?.runProcess();
 
         /// <summary>Java <c>onAfterProcess()</c>.</summary>
-        public void OnAfterProcess() => merge?.OnAfterProcess();
+        public void onAfterProcess() => merge?.onAfterProcess();
     }

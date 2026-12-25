@@ -7,10 +7,10 @@ namespace org.adempiere.webui.apps.graph;
     public class WPAPanel
     {
         /// <summary>Java static <c>get()</c> - the singleton panel.</summary>
-        public static WPAPanel Get() => new();
+        public static WPAPanel get() => new();
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

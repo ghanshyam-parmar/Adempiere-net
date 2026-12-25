@@ -4,17 +4,17 @@ namespace org.adempiere.webui.apps.form;
     public class WPaySelect
     {
         /// <summary>Java <c>calculateSelection()</c>.</summary>
-        public void CalculateSelection()
+        public void calculateSelection()
         {
         }
 
         /// <summary>Java <c>lockUI(ProcessInfo)</c>.</summary>
-        public void LockUI(object? pi)
+        public void lockUI(object? pi)
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

@@ -7,15 +7,15 @@ namespace org.adempiere.webui.apps.form;
         public object? ProcessInfo { get; private set; }
 
         /// <summary>Java <c>setProcessInfo(ProcessInfo)</c>.</summary>
-        public void SetProcessInfo(object? pi) => ProcessInfo = pi;
+        public void setProcessInfo(object? pi) => ProcessInfo = pi;
 
         /// <summary>Java <c>dynInit()</c>.</summary>
-        public void DynInit()
+        public void dynInit()
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

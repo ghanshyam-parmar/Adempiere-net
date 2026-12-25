@@ -20,34 +20,34 @@ namespace org.adempiere.webui.apps;
         }
 
         /// <summary>Java <c>init()</c>.</summary>
-        public bool Init() => true;
+        public bool init() => true;
 
         /// <summary>Java <c>isValid()</c>.</summary>
-        public bool IsValid() => true;
+        public bool isValid() => true;
 
         /// <summary>Java <c>isUILocked()</c>.</summary>
-        public bool IsUILocked() => false;
+        public bool isUILocked() => false;
 
         /// <summary>Java <c>isEmbedded()</c>.</summary>
-        public bool IsEmbedded() => false;
+        public bool isEmbedded() => false;
 
         /// <summary>Java <c>showCenterScreen()</c>.</summary>
-        public void ShowCenterScreen()
+        public void showCenterScreen()
         {
         }
 
         /// <summary>Java <c>validateScreen()</c>.</summary>
-        public void ValidateScreen()
+        public void validateScreen()
         {
         }
 
         /// <summary>Java <c>printScreen()</c>.</summary>
-        public void PrintScreen()
+        public void printScreen()
         {
         }
 
         /// <inheritdoc />
-        public void RunProcess()
+        public void runProcess()
         {
         }
     }

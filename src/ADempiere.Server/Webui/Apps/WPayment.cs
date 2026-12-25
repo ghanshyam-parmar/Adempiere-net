@@ -19,24 +19,24 @@ namespace org.adempiere.webui.apps.form;
         }
 
         /// <summary>Java <c>isInitOK()</c>.</summary>
-        public bool IsInitOK() => InitOK;
+        public bool isInitOK() => InitOK;
 
         /// <summary>Java <c>getPaymentRule()</c>.</summary>
-        public string? GetPaymentRule() => null;
+        public string? getPaymentRule() => null;
 
         /// <summary>Java <c>getBankAccount(String paymentRule)</c>.</summary>
-        public int GetBankAccount(string? paymentRule) => 0;
+        public int getBankAccount(string? paymentRule) => 0;
 
         /// <summary>Java <c>needSave()</c>.</summary>
-        public bool NeedSave() => false;
+        public bool needSave() => false;
 
         /// <summary>Java <c>runProcessOnline()</c>.</summary>
-        public void RunProcessOnline()
+        public void runProcessOnline()
         {
         }
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

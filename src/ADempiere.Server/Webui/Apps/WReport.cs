@@ -30,10 +30,10 @@ namespace org.adempiere.webui.apps;
         }
 
         /// <summary>Java static <c>getAD_Table_ID(String tableName)</c>.</summary>
-        public static int GetAD_Table_ID(string? tableName) => 0;
+        public static int getAD_Table_ID(string? tableName) => 0;
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

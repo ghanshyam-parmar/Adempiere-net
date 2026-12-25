@@ -7,10 +7,10 @@ namespace org.adempiere.webui.apps.form;
     public class WCreateFromRMAUI
     {
         /// <summary>Java <c>dynInit()</c>.</summary>
-        public bool DynInit() => true;
+        public bool dynInit() => true;
 
         /// <summary>Java <c>setProcessInfo</c>.</summary>
-        public void SetProcessInfo(object? pi)
+        public void setProcessInfo(object? pi)
         {
         }
     }

@@ -17,7 +17,7 @@ public class DesktopRunnable
     }
 
     /// <summary>Java <c>run()</c> - the ported Runnable.</summary>
-    public void Run()
+    public void run()
     {
         if (runnable is Action action)
         {
@@ -30,5 +30,5 @@ public class DesktopRunnable
     }
 
     /// <summary>The desktop if still alive (Java desktopWeakRef.get()).</summary>
-    public object? GetDesktop() => desktopWeakRef?.Target;
+    public object? getDesktop() => desktopWeakRef?.Target;
 }

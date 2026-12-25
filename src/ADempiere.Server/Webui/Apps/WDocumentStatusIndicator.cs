@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.apps.graph;
@@ -13,10 +13,10 @@ namespace org.adempiere.webui.apps.graph;
         public WDocumentStatusIndicator(object? documentStatus) => DocumentStatus = documentStatus;
 
         /// <summary>Java <c>getDocumentStatus()</c>.</summary>
-        public object? GetDocumentStatus() => DocumentStatus;
+        public object? getDocumentStatus() => DocumentStatus;
 
         /// <summary>Java <c>refresh()</c>.</summary>
-        public void Refresh()
+        public void refresh()
         {
         }
 

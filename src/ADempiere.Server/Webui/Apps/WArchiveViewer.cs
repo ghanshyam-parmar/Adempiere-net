@@ -4,15 +4,15 @@ namespace org.adempiere.webui.apps.form;
     public class WArchiveViewer
     {
         /// <summary>Java <c>query(boolean, int, int)</c>.</summary>
-        public void Query(bool isReport, int adTableId, int recordId)
+        public void query(bool isReport, int adTableId, int recordId)
         {
         }
 
         /// <summary>Java <c>getForm()</c>.</summary>
-        public object? GetForm() => this;
+        public object? getForm() => this;
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }
