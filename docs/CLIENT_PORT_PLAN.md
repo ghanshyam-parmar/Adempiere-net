@@ -11348,3 +11348,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - CDP verification (pid 30624): login menu 662; Home dashboard 3 columns / 5 panels - "Favorites (User) | Recent Items | Document tasks |
   Calendar | Performance" (exactly the Java SQL result); Menu window 100 rows.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java structure, part 2 - the Razor web-UI components now mirror the Java classes too)
+
+- `src/ADempiere.Server/Components/org/adempiere/webui/**` mirrors the zkwebui tree for the Razor components as well, with the Java class
+  names (the Blazor namespace stays Adempiere.Server.Components so it cannot collide with the ported org.adempiere.webui classes):
+  * WLogin.razor (was Pages/Login.razor)               <- org/adempiere/webui/WLogin.java
+  * panel/ADWindowPanel.razor, panel/ADTabpanel.razor, panel/StatusBarPanel.razor, panel/MenuPanel.razor
+                                                       <- org/adempiere/webui/panel/*.java (MenuPanel replaces the old MenuNode tag)
+  * component/CWindowToolbar.razor                      <- org/adempiere/webui/component/CWindowToolbar.java
+  * apps/ProcessDialog.razor                           <- org/adempiere/webui/apps/ProcessDialog.java
+  * desktop/NavBarDesktop.razor (was DashboardHome)    <- org/adempiere/webui/desktop/NavBarDesktop.java (createHomeTab)
+  * App.razor / Routes.razor / _Imports.razor stay: Blazor host infrastructure with no Java counterpart.
+- Tag references updated (MenuNode -> MenuPanel, DashboardHome -> NavBarDesktop); _Imports no longer references the removed Pages namespace.
+- CDP verification (pid 22492): login menu 662; Home dashboard 5 panels / 3 columns with the Java SQL result; Menu window 100 rows and
+  8 toolbar buttons; no page errors.
+- build 0/0, 154 checks, web gate GREEN.

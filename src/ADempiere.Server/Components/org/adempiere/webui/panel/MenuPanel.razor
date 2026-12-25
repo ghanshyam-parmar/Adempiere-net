@@ -1,4 +1,4 @@
-﻿@namespace Adempiere.Server.Components
+@namespace Adempiere.Server.Components
 
 @if (Item.Items.Count > 0)
 {
@@ -7,7 +7,7 @@
         <div class="menu-children">
             @foreach (var child in Item.Items)
             {
-                <MenuNode Item="child" OnWindow="OnWindow" OnProcess="OnProcess" />
+                <MenuPanel Item="child" OnWindow="OnWindow" OnProcess="OnProcess" />
             }
         </div>
     </details>

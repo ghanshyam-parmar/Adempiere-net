@@ -1,3 +1,4 @@
+@namespace Adempiere.Server.Components
 @page "/ui"
 @page "/webclient"
 @rendermode InteractiveServer
@@ -105,7 +106,7 @@
                 {
                     @foreach (var item in menuItems)
                     {
-                        <MenuNode Item="item" OnWindow="OpenWindow" OnProcess="OpenProcess" />
+                        <MenuPanel Item="item" OnWindow="OpenWindow" OnProcess="OpenProcess" />
                     }
                 }
             </div>
@@ -121,7 +122,7 @@
                 else
                 {
                     @* Java NavBarDesktop.createHomeTab(): the Home tab is the dashboard built from PA_DASHBOARDCONTENT *@
-                    <DashboardHome OnOpenWindow="OnDashboardWindow" OnViewSelected="OnDashboardView" />
+                    <NavBarDesktop OnOpenWindow="OnDashboardWindow" OnViewSelected="OnDashboardView" />
                 }
             </div>
         </div>
