@@ -10465,3 +10465,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   InfoPAttributePanel, InfoBPartnerPanel, InvoiceHistory, InfoProductPanel, ADTabPanel.
   namespace -> `org.adempiere.webui.panel`. (Razor components ADTabpanel.razor/ADWindowPanel.razor stay in Adempiere.Server.Components.)
 - build 0/0, 154 checks, web gate GREEN. Methods still PascalCase.
+
+### 2026-12-25 (strict Java alignment - packages 8..13: dashboard, desktop, part, process, session, root)
+
+- `Webui/Dashboard` DashboardBase*, `Webui/Desktop` DesktopBase, `Webui/Part` PartsBase, `Webui/Process` ProcessBase, `Webui/Session`
+  SessionBase, `Webui/WebuiRoot*.cs` all split via tools/_split_pkg.py into Java-named files:
+  Dashboard (12): IDashboardPanel, DashboardPanel, DPCalendar, DPPerformance, DPDocumentStatus, DashboardRunnable, DPActivities,
+  DPFavourites, DPRecentItems, DPUserFavorites, DPViews, DynamicDashBoard -> org.adempiere.webui.dashboard.
+  Desktop (6): IDesktop, AbstractDesktop, TabbedDesktop, DefaultDesktop, NavBarDesktop, NavBar2Desktop -> org.adempiere.webui.desktop.
+  Part (5): UIPart, AbstractUIPart, ITabOnSelectHandler, MultiTabPart, WindowContainer -> org.adempiere.webui.part.
+  Process (3): CacheReset, InvoicePrint, WProcessInfo -> org.adempiere.webui.process.
+  Session (6): ServerContext, SessionManager, SessionContextListener, SessionManagerListener, SessionTimeoutFilter, WebUIServlet -> org.adempiere.webui.session.
+  root (23): ClientInfo, IWebClient, IDesktopAttributes, IIdGenerator, IComponentAttributes, AdempiereIdGenerator, SahiIdGenerator,
+  SahiIdGenerator_v1, IContextProvider, ServerContextCallback, ZkContextProvider, ILayoutComponent, ISclassComponent, LayoutUtils,
+  RightAlignedDiv, WArchive, WLogin, WRequest, WSearch, WZoomAcross, TimelineEventFeed, AdempiereWebUI, ValuePreference -> org.adempiere.webui.
+- usings fixed: `using org.adempiere.webui.part;` in Desktop*/WebuiRoot3.
+- build 0/0, 154 checks, web gate GREEN. Methods still PascalCase.
