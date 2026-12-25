@@ -10344,3 +10344,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Browser-verified (Edge CDP)**: Menu window toolbar = New,Delete,Ignore,Save,Refresh,Find,Attachment,Print; window.print stubbed ->
   clicking Print sets printed=1, status "Print dialog opened", print CSS rule present.
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 31120), /webclient/ 200.
+
+### 2026-12-25 (Blazor client: automatic stale AD_Session cleanup)
+
+- `Login.razor` `LoadRoles` now calls `CleanupStaleSessions()` first: at most once per 10 min it runs
+  `UPDATE AD_Session SET IsActive='N' WHERE IsActive='Y' AND Created < now() - interval '1 hour'` via DB.ExecuteUpdate, logging the count to
+  stderr ([SessionCleanup]). This prevents the ~1700-stale-active-session hang (fixed manually on Dec 24) from returning. Java-like
+  SessionManager housekeeping (the ported SessionTimeoutFilter/SessionManagerListener classes are only structural).
+- **Browser-verified (Edge CDP)**: an active AD_Session (1001779) aged to Created = now()-2h -> Load roles via CDP (login ok after 1s) ->
+  the row is IsActive='N' (active count 7 -> 0 after the cleanup).
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 16212), /webclient/ 200.

@@ -1,4 +1,4 @@
-﻿@page "/ui"
+@page "/ui"
 @page "/webclient"
 @rendermode InteractiveServer
 @inject Adempiere.Server.Components.WebSession Session
@@ -225,8 +225,34 @@ else
         }
     }
 
+    private static DateTime lastSessionCleanupUtc = DateTime.MinValue;
+
+    //	Java SessionManager-like housekeeping: deactivate active AD_Session rows older than one hour (they made the Blazor sign-in hang when ~1700 accumulated).
+    private static void CleanupStaleSessions()
+    {
+        if (DateTime.UtcNow - lastSessionCleanupUtc < TimeSpan.FromMinutes(10))
+        {
+            return;
+        }
+
+        lastSessionCleanupUtc = DateTime.UtcNow;
+        try
+        {
+            var deactivated = DB.ExecuteUpdate("UPDATE AD_Session SET IsActive='N' WHERE IsActive='Y' AND Created < now() - interval '1 hour'");
+            if (deactivated > 0)
+            {
+                Console.Error.WriteLine("[SessionCleanup] stale AD_Session rows deactivated: " + deactivated);
+            }
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine("[SessionCleanup] " + exception.Message);
+        }
+    }
+
     private async Task LoadRoles()
     {
+        CleanupStaleSessions();
         message = null;
         try
         {
