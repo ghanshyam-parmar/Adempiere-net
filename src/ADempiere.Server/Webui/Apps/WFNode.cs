@@ -1,0 +1,29 @@
+using Component = org.adempiere.webui.component;
+using Compiere.Model;
+
+namespace org.adempiere.webui.apps.wf;
+
+    /// <summary>Port of <c>org.adempiere.webui.apps.wf.WFNode</c> (108 J, partial): the workflow diagram node.</summary>
+    public class WFNode
+    {
+        /// <summary>The M WF node.</summary>
+        public object? Node { get; }
+
+        /// <summary>AD_WF_Node_ID (Java getAD_WF_Node_ID).</summary>
+        public int AD_WF_Node_ID { get; private set; }
+
+        /// <summary>The bounds (Java getBounds/setBounds).</summary>
+        public (int X, int Y, int Width, int Height) Bounds { get; private set; }
+
+        /// <summary>Java ctor.</summary>
+        public WFNode(object? node) => Node = node;
+
+        /// <summary>Java <c>getAD_WF_Node_ID()</c>.</summary>
+        public int GetAD_WF_Node_ID() => AD_WF_Node_ID;
+
+        /// <summary>Java <c>getNode()</c>.</summary>
+        public object? GetNode() => Node;
+
+        /// <summary>Java <c>setBounds(int, int, int, int)</c>.</summary>
+        public void SetBounds(int x, int y, int width, int height) => Bounds = (x, y, width, height);
+    }

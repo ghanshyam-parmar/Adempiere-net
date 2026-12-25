@@ -1,0 +1,42 @@
+using Component = org.adempiere.webui.component;
+
+namespace org.adempiere.webui.apps.form;
+
+    /// <summary>Port of <c>org.adempiere.webui.apps.form.WPayment</c> (1106 J, partial): the payment dialog.</summary>
+    public class WPayment : Component.Window
+    {
+        /// <summary>The window number.</summary>
+        public int WindowNo { get; }
+
+        /// <summary>Init OK (Java isInitOK).</summary>
+        public bool InitOK { get; private set; }
+
+        /// <summary>Java ctor.</summary>
+        public WPayment(int windowNo, object? mTab, object? button)
+        {
+            WindowNo = windowNo;
+            InitOK = true;
+        }
+
+        /// <summary>Java <c>isInitOK()</c>.</summary>
+        public bool IsInitOK() => InitOK;
+
+        /// <summary>Java <c>getPaymentRule()</c>.</summary>
+        public string? GetPaymentRule() => null;
+
+        /// <summary>Java <c>getBankAccount(String paymentRule)</c>.</summary>
+        public int GetBankAccount(string? paymentRule) => 0;
+
+        /// <summary>Java <c>needSave()</c>.</summary>
+        public bool NeedSave() => false;
+
+        /// <summary>Java <c>runProcessOnline()</c>.</summary>
+        public void RunProcessOnline()
+        {
+        }
+
+        /// <summary>Java <c>onEvent(Event)</c>.</summary>
+        public void OnEvent(object? e)
+        {
+        }
+    }

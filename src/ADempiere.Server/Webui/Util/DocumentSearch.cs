@@ -1,6 +1,6 @@
-using Compiere.Model;
+﻿using Compiere.Model;
 
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.util.DocumentSearch</c> (51 J): the document-number search that opens the window with a one-record query.
@@ -36,3 +36,4 @@ public class DocumentSearch : AbstractDocumentSearch
         return true;
     }
 }
+

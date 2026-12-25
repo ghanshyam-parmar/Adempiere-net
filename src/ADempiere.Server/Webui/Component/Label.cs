@@ -1,4 +1,4 @@
-﻿using Adempiere.Server.Webui;
+﻿using org.adempiere.webui;
 namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.Label</c> (122 J): value (strips '&amp;'), mandatory flag, mandatory-field-label class.</summary>
@@ -42,5 +42,6 @@ public class Label : ISclassComponent
         }
     }
 }
+
 
 

@@ -10481,3 +10481,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   RightAlignedDiv, WArchive, WLogin, WRequest, WSearch, WZoomAcross, TimelineEventFeed, AdempiereWebUI, ValuePreference -> org.adempiere.webui.
 - usings fixed: `using org.adempiere.webui.part;` in Desktop*/WebuiRoot3.
 - build 0/0, 154 checks, web gate GREEN. Methods still PascalCase.
+
+### 2026-12-25 (strict Java alignment - packages 14..18: apps*, acct, grid, exception, install, report - block-namespace split)
+
+- New `tools/_split_block.py`: splits the block-namespace bundles (multiple `namespace X { ... }` per file) into Java-named files.
+- `Webui/Apps/AppsBase*.cs` (11 files) -> **52 Java-named files** in org.adempiere.webui.apps / .apps.form / .apps.graph / .apps.wf:
+  IZKProcessDialog, BusyDialog, DesktopRunnable, WViewPI, WCreateFromShipmentUI, WAttributeGrid, WPaySelect, WAllocation, WArchiveViewer,
+  AEnv, ProcessPanel, WFactReconcile, WPayment, WTrialBalance, WWFActivity, WPerformanceDetail, WMergeUI, WCreateFromFactory, WMerge,
+  WPAPanel, WDocumentStatusPanel, WDocumentStatusIndicator, WFNode, WWFIcon, WProcessCtl, ProcessDialog, ProcessModalDialog, WReport,
+  WFEditor, WFNodeContainer, WFPanel, WPerformanceIndicator, WCreateFromWindow, WInvoiceGen, WCreateFromRMAUI, WInvoiceGenFromShipment,
+  WInOutGen, WCreateFromPanel, WTrxMaterial, WStocktake, WCreateFromStatementUI, WDeleteEntity, WTreeMaintenance, WQuickEntrySheet,
+  WCreateFromInvoiceUI, WGenForm, WFileImport, WCharge, WMatch, WBOMDrop, WPayPrint, WGraph.
+- `Webui/Acct/AcctBase.cs` -> 6 files: WAcctViewer, WAcctViewerData (acct), WBPartner (grid), ApplicationException (exception),
+  WTranslationDialog (install), HTMLExtension (report).
+- Fixed leftover: Label/ToolBarButton `using org.adempiere.webui;`, DocumentSearch.cs namespace -> org.adempiere.webui.util.
+- ALL 323 org.adempiere.webui classes now live in Java package namespaces and Java-named files (no numbered/bundle files left).
+- build 0/0, 154 checks, web gate GREEN. Methods still PascalCase for everything except event/theme/util.

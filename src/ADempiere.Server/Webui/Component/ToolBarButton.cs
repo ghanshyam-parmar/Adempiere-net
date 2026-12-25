@@ -1,4 +1,4 @@
-﻿using Adempiere.Server.Webui;
+﻿using org.adempiere.webui;
 namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.ToolBarButton</c> (84 J): the toolbar button with the disableFilter/depressed sclass logic.</summary>
@@ -58,5 +58,6 @@ public class ToolBarButton : ISclassComponent
         }
     }
 }
+
 
 
