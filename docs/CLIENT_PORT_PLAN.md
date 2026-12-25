@@ -11605,3 +11605,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   POReference / BPartner / DateOrdered from-to (TRUNC DD >=, <=, BETWEEN) / GrandTotal from-to / IsSOTrx / IsDelivered),
   `zoom()` (MQuery C_Order + AEnv.zoom with getAD_Window_ID("C_Order", fIsSOTrx)), `hasZoom()` true, `hasOutstandingChanges()`.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (InfoInvoicePanel getSQLWhere/zoom from Java)
+
+- `panel/InfoInvoicePanel.cs` (628 J): added the Java filter fields (fieldID, fDocumentNo/fDescription Textboxes, fBPartner_ID,
+  fOrder_ID, fDateFrom/fDateTo, fAmtFrom/fAmtTo, fIsSOTrx, fIsPaid) and ported `getSQLWhere()` (C_Invoice_ID / DocumentNo / Description /
+  C_BPartner_ID / C_Order_ID / DateInvoiced from-to TRUNC / GrandTotal from-to / IsPaid / IsSOTrx), `zoom()` (MQuery C_Invoice +
+  AEnv.zoom with getAD_Window_ID("C_Invoice", fIsSOTrx)), `hasZoom()` true.
+- build 0/0, 154 checks, web gate GREEN.
