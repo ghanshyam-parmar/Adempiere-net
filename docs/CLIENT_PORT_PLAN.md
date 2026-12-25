@@ -10830,3 +10830,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `createViewPanel()` not filled: it needs ToolBarButton.setLabel/setImage/addEventListener and ZK Vbox/ToolBar widgets the port does not
   have (Timer etc.).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: DPPerformance, DPCalendar)
+
+- `DPPerformance`: ctor appends the singleton `WPAPanel.get()` (Java); added `paPanel` property (using org.adempiere.webui.apps.graph).
+- `DPCalendar`: filled Java Iframe constants - `CALENDAR_URL` (Google Calendar embed URL), `url`, `width` "300px", `height` "310px".
+- build 0/0, 154 checks, web gate GREEN.
