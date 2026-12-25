@@ -10762,3 +10762,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Conclusion: these generic component property names (Value, Text, Name, Title, Data, Items, Model, Width, Height, Style, Page, Format,
   Id, Label, Button, Buttons, Center/West/East/North/South/Left/Right, Children, Controls, Flags, Rows, Grid, Tree, Selected, Enabled)
   cannot be swept globally; they need a symbol-aware (Roslyn) refactor or per-class edits. Left as is; build 0/0, web gate GREEN.
+
+### 2026-12-25 (end-to-end CDP verification of the Blazor client after the strict-Java renames)
+
+- After all the namespace/file/method/property renames: server pid 31440, full Edge CDP pass:
+  1. login (Load roles -> Sign in) -> menu a.mitem=662
+  2. Preferences -> prefdialog rows=6 (AutoCommit first)
+  3. Dashboard -> "Dashboard | Notices: 9 | Requests: 1 | Workflow activities: 9 | Active sessions: 5 | Close"
+  4. Menu window -> 100 rows, pager "rows 1-100 of 996"
+  5. Find Name LIKE Import% -> 33 of 33, status "Find applied (1 restriction(s))"
+  6. Edit -> Info (Client) -> search Garden -> Search DB -> rows=1, "1 row(s) from AD_Client"
+- build 0/0, 154 checks, web gate GREEN. No code changes this round.
