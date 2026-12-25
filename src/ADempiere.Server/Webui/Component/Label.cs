@@ -1,17 +1,30 @@
 using org.adempiere.webui;
+
 namespace org.adempiere.webui.component;
 
-/// <summary>Port of <c>org.adempiere.webui.component.Label</c> (122 J): value (strips '&amp;'), mandatory flag, mandatory-field-label class.</summary>
+/// <summary>Port of <c>org.adempiere.webui.component.Label</c> (122 J): value (strips '&amp;'), mandatory flag and
+/// mandatory decorator, visibility, right-align and zoomable flag.</summary>
 public class Label : ISclassComponent
 {
-    /// <summary>The value (Java getValue).</summary>
-    public string? Value { get; set; }
+    private string? value;
+    private bool m_zoomable;
+    private bool visible = true;
+
+    /// <summary>The value (Java getValue/setValue: '&amp;' stripped).</summary>
+    public string? Value
+    {
+        get => value;
+        set => setValue(value);
+    }
 
     /// <summary>mandatory (Java isMandatory).</summary>
     public bool mandatory { get; private set; }
 
     /// <summary>The mandatory decorator (component/descriptor).</summary>
-    public object? Decorator { get; private set; }
+    public object? Decorator => decorator;
+
+    /// <summary>The mandatory decorator label (Java Component decorator).</summary>
+    private Label? decorator;
 
     private string? sclass;
 
@@ -27,21 +40,103 @@ public class Label : ISclassComponent
     }
 
     /// <summary>Java <c>Label(String value)</c>: '&amp;' removed.</summary>
-    public Label(string? value) => Value = value?.Replace("&", string.Empty);
+    public Label(string? value) => setValue(value);
 
-    /// <summary>Java <c>isMandatory</c>.</summary>
-    public bool IsMandatory() => mandatory;
+    /// <summary>Java <c>getValue()</c>.</summary>
+    public string? getValue() => value;
 
-    /// <summary>Java <c>setMandatory</c>: sets the mandatory-field-label class.</summary>
+    /// <summary>Java <c>setValue(String)</c>: strips '&amp;' and hides the decorator for an empty value.</summary>
+    public void setValue(string? newValue)
+    {
+        value = newValue?.Replace("&", string.Empty);
+        if ((newValue is null || newValue.Trim().Length == 0) && decorator is not null)
+        {
+            decorator.setVisible(false);
+        }
+    }
+
+    /// <summary>Java <c>isMandatory()</c>.</summary>
+    public bool isMandatory() => mandatory;
+
+    /// <summary>Java <c>setMandatory</c>: sets the mandatory-field-label class and the decorator.</summary>
     public void setMandatory(bool mandatory)
     {
         this.mandatory = mandatory;
+        setupMandatoryDecorator();
         if (mandatory)
         {
-            sclass = "mandatory-field-label";
+            setSclass("mandatory-field-label");
         }
     }
+
+    /// <summary>Java <c>getDecorator()</c>.</summary>
+    public object? getDecorator() => decorator;
+
+    /// <summary>Java <c>setVisible(boolean)</c>: the decorator follows the label.</summary>
+    public bool setVisible(bool visible)
+    {
+        if (decorator is not null)
+        {
+            if (visible)
+            {
+                decorator.setVisible(getValue() is not null && getValue()!.Trim().Length > 0 && mandatory);
+            }
+            else
+            {
+                decorator.setVisible(false);
+            }
+        }
+
+        this.visible = visible;
+        return visible;
+    }
+
+    /// <summary>Java <c>isVisible()</c> (the base ZK Component state).</summary>
+    public bool isVisible() => visible;
+
+    /// <summary>Java <c>setupMandatoryDecorator()</c>.</summary>
+    private void setupMandatoryDecorator()
+    {
+        if (decorator is null)
+        {
+            createMandatoryDecorator();
+        }
+
+        var current = getValue();
+        if (mandatory && current is not null && current.Trim().Length > 0)
+        {
+            decorator!.setVisible(true);
+        }
+        else
+        {
+            decorator!.setVisible(false);
+        }
+    }
+
+    /// <summary>Java <c>createMandatoryDecorator()</c>: the "*" label with the decorator class.</summary>
+    private void createMandatoryDecorator()
+    {
+        decorator = new Label("*");
+        decorator.setSclass("mandatory-decorator-text");
+    }
+
+    /// <summary>Java <c>setText(String)</c>: alias for setValue (strips '&amp;').</summary>
+    public void setText(string? translate)
+    {
+        if (translate is not null)
+        {
+            translate = translate.Replace("&", string.Empty);
+        }
+
+        setValue(translate);
+    }
+
+    /// <summary>Java <c>rightAlign()</c>.</summary>
+    public object? rightAlign() => LayoutUtils.makeRightAlign(this);
+
+    /// <summary>Java <c>isZoomable()</c>.</summary>
+    public bool isZoomable() => m_zoomable;
+
+    /// <summary>Java <c>setZoomable(boolean)</c>.</summary>
+    public void setZoomable(bool zoomable) => m_zoomable = zoomable;
 }
-
-
-

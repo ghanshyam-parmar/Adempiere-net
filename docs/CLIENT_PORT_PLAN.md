@@ -11204,3 +11204,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   clear, detach, clearDesktop, then remove execution carry over/desktop/application).
 - `IDesktop` gained Java `logout()`; AbstractDesktop virtual; DefaultDesktop/NavBarDesktop/NavBar2Desktop logout became override.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: component.Label from Java)
+
+- `Label` rewritten to the Java 122-line behaviour: setValue strips '&' and hides the decorator for empty values; getValue; isMandatory()
+  (was IsMandatory); setMandatory -> setupMandatoryDecorator + "mandatory-field-label" class; createMandatoryDecorator ("*" label with
+  "mandatory-decorator-text"); getDecorator; setVisible (decorator follows the label: visible only when mandatory + non-empty) + isVisible;
+  setText (strips '&', alias of setValue); rightAlign via LayoutUtils.makeRightAlign; isZoomable/setZoomable; private m_zoomable.
+- build 0/0, 154 checks, web gate GREEN.
