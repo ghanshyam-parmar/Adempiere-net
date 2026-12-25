@@ -32,7 +32,10 @@ public class WLocationEditor : WEditor
     /// <summary>Java <c>getC_Location_ID()</c>.</summary>
     public int getC_Location_ID() => 0;
 
+    /// <summary>Java LISTENER_EVENTS.</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onClick"];
+
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => [];
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 

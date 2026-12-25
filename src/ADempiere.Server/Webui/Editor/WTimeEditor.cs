@@ -32,5 +32,11 @@ public class WTimeEditor : WEditor
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public object? getComponent() => component;
+
+    /// <summary>Java LISTENER_EVENTS.</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];
+
+    /// <summary>Java <c>getEvents()</c>.</summary>
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 

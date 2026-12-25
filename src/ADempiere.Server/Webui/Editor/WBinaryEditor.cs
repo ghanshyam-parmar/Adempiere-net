@@ -34,5 +34,11 @@ public class WBinaryEditor : WEditor
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Button? getComponent() => component;
+
+    /// <summary>Java LISTENER_EVENTS.</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onClick"];
+
+    /// <summary>Java <c>getEvents()</c>.</summary>
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 

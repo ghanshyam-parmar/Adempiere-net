@@ -48,7 +48,10 @@ public class WChartEditor : WEditor
     /// <summary>Java <c>setValue(Object)</c>.</summary>
     public void setValue(object? newValue) => value = newValue;
 
+    /// <summary>Java LISTENER_EVENTS.</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onClick"];
+
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => [];
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 

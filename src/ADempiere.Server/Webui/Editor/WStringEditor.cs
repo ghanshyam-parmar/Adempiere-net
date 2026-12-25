@@ -24,5 +24,11 @@ public class WStringEditor : WEditor
 
     /// <summary>Sets the readonly state (Java getComponent().setReadonly).</summary>
     public void setComponentReadonly(bool readOnly) => Readonly = readOnly;
+
+    /// <summary>Java LISTENER_EVENTS.</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];
+
+    /// <summary>Java <c>getEvents()</c>.</summary>
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 

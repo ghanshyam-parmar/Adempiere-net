@@ -33,5 +33,11 @@ public class WImageEditor : WEditor
 
     /// <summary>Java <c>setMandatory</c>.</summary>
     public void setMandatory(bool mandatory) => this.mandatory = mandatory;
+
+    /// <summary>Java LISTENER_EVENTS.</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onClick"];
+
+    /// <summary>Java <c>getEvents()</c>.</summary>
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 

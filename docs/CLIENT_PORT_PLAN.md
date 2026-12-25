@@ -10782,3 +10782,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   * `WPAttributeEditor`: `LISTENER_EVENTS = ["onClick", "onChange", "onOK"]` (Java ON_CLICK/ON_CHANGE/ON_OK), added `attributeWhere`
     field (initialised; Java this.attributeWhere), `getAttributeWhere()` returns it, `getEvents()` returns LISTENER_EVENTS.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: editor LISTENER_EVENTS / getEvents)
+
+- Filled `LISTENER_EVENTS` + `getEvents()` for 15 editor classes from the Java `LISTENER_EVENTS` declarations:
+  WAccountEditor [onClick,onChange,onOK], WAssignmentEditor [onClick], WButtonEditor [onClick], WChartEditor [onClick],
+  WLocationEditor [onClick], WSearchEditor [onClick,onChange,onOK], WBinaryEditor [onClick], WDateEditor [onChange,onOK],
+  WDatetimeEditor [onChange,onOK], WFileDirectoryEditor [onClick,onChange,onOK], WFilenameEditor [onClick,onChange,onOK],
+  WImageEditor [onClick], WStringEditor [onChange,onOK], WTimeEditor [onChange,onOK], WUrlEditor [onClick,onChange,onOK].
+  (WLocatorEditor, WPAttributeEditor, WNumberEditor, WRadioEditor, WTableDirEditor, WYesNoEditor already had them.)
+- build 0/0, 154 checks, web gate GREEN.

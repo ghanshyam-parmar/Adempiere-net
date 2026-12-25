@@ -29,7 +29,10 @@ public class WAccountEditor : WEditor
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Combinationbox? getComponent() => component;
 
+    /// <summary>Java LISTENER_EVENTS.</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
+
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => [];
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 

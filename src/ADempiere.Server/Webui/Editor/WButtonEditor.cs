@@ -56,7 +56,10 @@ public class WButtonEditor : WEditor
     /// <summary>Java <c>addActionListener</c>.</summary>
     public void addActionListener(org.adempiere.webui.@event.ActionListener actionListener) => ActionListeners.Add(actionListener);
 
+    /// <summary>Java LISTENER_EVENTS.</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onClick"];
+
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => [];
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 
