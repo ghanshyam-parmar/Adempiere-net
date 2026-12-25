@@ -11453,3 +11453,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - CDP verification (pid 11428): Find Name LIKE Import% -> rows 1..33 of 33, status "Find applied (1 restriction(s)) - 33 record(s)";
   AD_Client_ID = abc -> validation error "AD_Client_ID = abc - The input string 'abc' was not in a correct format."
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (Java GridPanel page-size behaviour: ZK_PAGING_SIZE drives the window grid paging)
+
+- `component/GridPanel`: added the Java helpers `getSysConfigPageSizeOrDefault(int defaultValue)` (MSysConfig "ZK_PAGING_SIZE") and
+  `getSysConfigModelessOrDefault(bool defaultValue)` (MSysConfig "ZK_GRID_EDIT_MODELESS", MODE_LESS_KEY).
+- `ADTabpanel.razor`: the hardcoded PageSize=100 was replaced by the Java GridPanel list-panel behaviour - the page size is read from
+  MSysConfig `ZK_PAGING_SIZE` (default 100) on every Load(); `getPageSize()` exposes it; Prev/Next/ReadRows page by it.
+- CDP verification (pid 26348, ZK_PAGING_SIZE temporarily 25): Menu window rows=25, pager "rows 1-25 of 996"; after restoring
+  ZK_PAGING_SIZE=100 and restarting (pid 32616): rows=100, pager "rows 1-100 of 996". The AD_SysConfig value is back to 100.
+- build 0/0, 154 checks, web gate GREEN.

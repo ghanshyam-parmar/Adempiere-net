@@ -14,7 +14,7 @@ public class gridPanel : Borderlayout
     /// <summary>ZK_PAGING_SIZE.</summary>
     public const string PAGE_SIZE_KEY = "ZK_PAGING_SIZE";
 
-    /// <summary>ZK_GRID_EDIT_MODELESS.</summary>
+    /// <summary>ZK_GRID_EDIT_MODELESS (Java GridPanel.MODE_LESS_KEY).</summary>
     public const string MODE_LESS_KEY = "ZK_GRID_EDIT_MODELESS";
 
     private GridTab? gridTab;
@@ -97,4 +97,12 @@ public class gridPanel : Borderlayout
 
     /// <summary>Java <c>onEnterKey()</c>.</summary>
     public bool onEnterKey() => false;
+
+    /// <summary>Java <c>getSysConfigPageSizeOrDefault(int defaultValue)</c>: MSysConfig "ZK_PAGING_SIZE".</summary>
+    public int getSysConfigPageSizeOrDefault(int defaultValue)
+        => Compiere.Model.MSysConfig.GetIntValue(PAGE_SIZE_KEY, defaultValue);
+
+    /// <summary>Java <c>getSysConfigModelessOrDefault(boolean defaultValue)</c>: MSysConfig "ZK_GRID_EDIT_MODELESS".</summary>
+    public bool getSysConfigModelessOrDefault(bool defaultValue)
+        => Compiere.Model.MSysConfig.GetBooleanValue(MODE_LESS_KEY, defaultValue);
 }

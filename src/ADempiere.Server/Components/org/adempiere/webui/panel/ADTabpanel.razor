@@ -142,7 +142,20 @@
     /// <summary>Raised when the editor's dirty state changes (drives the Java toolbar enable flags).</summary>
     [Parameter] public EventCallback<bool> OnDirtyChanged { get; set; }
 
-    private const int PageSize = 100;
+    /// <summary>Java GridPanel.PAGE_SIZE_KEY ("ZK_PAGING_SIZE").</summary>
+    public const string PAGE_SIZE_KEY = "ZK_PAGING_SIZE";
+
+    /// <summary>The grid page size: Java GridPanel uses MSysConfig "ZK_PAGING_SIZE" with default 100 (getSysConfigPageSizeOrDefault(100)).</summary>
+    private int pageSize = 100;
+
+    /// <summary>Java getPageSize: the configured row page size.</summary>
+    public int getPageSize() => pageSize;
+
+    /// <summary>Resolves the page size like the Java GridPanel list panel (ZK_PAGING_SIZE, default 100).</summary>
+    private static int GetSysConfigPageSizeOrDefault(int defaultValue)
+        => Compiere.Model.MSysConfig.GetIntValue(PAGE_SIZE_KEY, defaultValue) > 0
+            ? Compiere.Model.MSysConfig.GetIntValue(PAGE_SIZE_KEY, defaultValue)
+            : defaultValue;
     private int start;
     private List<ColumnInfo>? columns;
     private List<List<string?>> rows = [];
@@ -361,7 +374,11 @@
         return OnFieldChanged();
     }
 
-    private void Load() => ReadRows(true);
+    private void Load()
+    {
+        pageSize = GetSysConfigPageSizeOrDefault(100);
+        ReadRows(true);
+    }
 
     /// <summary>Starts a new record and opens the editor on it (Java ADTabpanel's newRecord: GridTab.DataNew keeps the row in the table).</summary>
     public void BeginNew()
@@ -430,7 +447,7 @@
             }
 
             rows = [];
-            var end = Math.Min(rowCount, start + PageSize);
+            var end = Math.Min(rowCount, start + pageSize);
             for (var r = start; r < end; r++)
             {
                 var row = new List<string?>();
@@ -500,14 +517,14 @@
 
     private Task Prev()
     {
-        start = Math.Max(0, start - PageSize);
+        start = Math.Max(0, start - pageSize);
         Load();
         return Task.CompletedTask;
     }
 
     private Task Next()
     {
-        start += PageSize;
+        start += pageSize;
         Load();
         return Task.CompletedTask;
     }
