@@ -10664,3 +10664,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Republished + restarted the installed server with all renames: pid 21464, /health 200, /webclient/ 200 (API login stage0 responded).
 - Remaining: property/field names; behaviour bodies (structural/partial ports); DB-backed lookup search (e1093dd);
   CDP browser re-verification after the renames.
+
+### 2026-12-25 (strict Java alignment - field/property rename: acct, session, part, dashboard)
+
+- 17 public PascalCase properties -> Java field style (camelCase, acronyms preserved): contextPath, classPrefix, componentId, applicationDesktop,
+  desktop, tree, mTreeFav, running, stopped, shuttingDown, selectedTab, windowNo, lookup, record_ID, AD_Client_ID, AD_Table_ID,
+  C_BPartner_ID. (Ctor self-assignments fixed with this.X = X; after the rename.)
+- Remaining: 381-17 properties in root (23), editor (29), window (57), panel (42), apps, component, ... (per-package passes).
+- build 0/0, 154 checks, web gate GREEN.

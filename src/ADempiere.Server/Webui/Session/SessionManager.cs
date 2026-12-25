@@ -14,10 +14,10 @@ public static class SessionManager
     {
     }
 
-    /// <summary>Java <c>activateDesktop(Desktop)</c>.</summary>
+    /// <summary>Java <c>activateDesktop(desktop)</c>.</summary>
     public static bool activateDesktop(object? desktop) => true;
 
-    /// <summary>Java <c>releaseDesktop(Desktop)</c>.</summary>
+    /// <summary>Java <c>releaseDesktop(desktop)</c>.</summary>
     public static void releaseDesktop(object? desktop)
     {
     }

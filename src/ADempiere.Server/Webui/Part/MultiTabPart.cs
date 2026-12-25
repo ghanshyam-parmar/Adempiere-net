@@ -1,4 +1,4 @@
-﻿namespace org.adempiere.webui.part;
+namespace org.adempiere.webui.part;
 
 /// <summary>Port of <c>org.adempiere.webui.part.MultiTabPart</c> (94 J, partial): the multi-tab part.</summary>
 public class MultiTabPart : AbstractUIPart
@@ -20,10 +20,10 @@ public class MultiTabPart : AbstractUIPart
     public void addTab(object? comp, string? title, bool closeable, bool enable) => tabs.Add((comp, title, closeable, enable));
 
     /// <summary>Java <c>setSelectedTab(Tab)</c>.</summary>
-    public void setSelectedTab(object? tab) => SelectedTab = tab;
+    public void setSelectedTab(object? tab) => selectedTab = tab;
 
     /// <summary>The selected tab.</summary>
-    public object? SelectedTab { get; private set; }
+    public object? selectedTab { get; private set; }
 
     /// <summary>Java <c>removeTab()</c>.</summary>
     public void removeTab()

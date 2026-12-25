@@ -7,24 +7,24 @@ namespace org.adempiere.webui.report;
     public class HTMLExtension
     {
         /// <summary>The context path.</summary>
-        public string? ContextPath { get; }
+        public string? contextPath { get; }
 
         /// <summary>The class prefix.</summary>
-        public string? ClassPrefix { get; }
+        public string? classPrefix { get; }
 
         /// <summary>The component id.</summary>
-        public string? ComponentId { get; }
+        public string? componentId { get; }
 
         /// <summary>Java ctor.</summary>
         public HTMLExtension(string? contextPath, string? classPrefix, string? componentId)
         {
-            ContextPath = contextPath;
-            ClassPrefix = classPrefix;
-            ComponentId = componentId;
+            this.contextPath = contextPath;
+            this.classPrefix = classPrefix;
+            this.componentId = componentId;
         }
 
         /// <summary>Java <c>getClassPrefix()</c>.</summary>
-        public string? getClassPrefix() => ClassPrefix;
+        public string? getClassPrefix() => classPrefix;
 
         /// <summary>Java <c>getScriptURL()</c>.</summary>
         public string? getScriptURL() => null;
@@ -33,5 +33,5 @@ namespace org.adempiere.webui.report;
         public string? getStyleURL() => null;
 
         /// <summary>Java <c>getComponentId()</c>.</summary>
-        public string? getComponentId() => ComponentId;
+        public string? getComponentId() => componentId;
     }

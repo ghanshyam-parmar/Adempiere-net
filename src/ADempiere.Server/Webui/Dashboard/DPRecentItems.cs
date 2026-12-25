@@ -8,8 +8,8 @@ public class DPRecentItems : DashboardPanel
     /// <summary>deleteRecentItems.</summary>
     public const string DELETE_RECENTITEMS_DROPPABLE = "deleteRecentItems";
 
-    /// <summary>The tree (ZK Tree).</summary>
-    public object? Tree { get; set; }
+    /// <summary>The tree (ZK tree).</summary>
+    public object? tree { get; set; }
 
     /// <summary>Java ctor.</summary>
     public DPRecentItems()

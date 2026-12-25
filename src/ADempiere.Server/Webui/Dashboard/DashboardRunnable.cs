@@ -7,44 +7,44 @@ namespace org.adempiere.webui.dashboard;
 public class DashboardRunnable
 {
     /// <summary>The desktop.</summary>
-    public object? Desktop { get; }
+    public object? desktop { get; }
 
     /// <summary>The application desktop.</summary>
-    public object? ApplicationDesktop { get; }
+    public object? applicationDesktop { get; }
 
-    /// <summary>Running (Java isRunning).</summary>
-    public bool Running { get; private set; }
+    /// <summary>running (Java isRunning).</summary>
+    public bool running { get; private set; }
 
-    /// <summary>Stopped (Java isStopped).</summary>
-    public bool Stopped { get; private set; }
+    /// <summary>stopped (Java isStopped).</summary>
+    public bool stopped { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public DashboardRunnable(object? desktop, object? applicationDesktop)
     {
-        Desktop = desktop;
-        ApplicationDesktop = applicationDesktop;
+        this.desktop = desktop;
+        this.applicationDesktop = applicationDesktop;
     }
 
     /// <summary>Java <c>start()</c>.</summary>
     public void start()
     {
-        Running = true;
-        Stopped = false;
+        running = true;
+        stopped = false;
     }
 
     /// <summary>Java <c>stop()</c>.</summary>
     public void stop()
     {
-        Running = false;
-        Stopped = true;
+        running = false;
+        stopped = true;
     }
 
     /// <summary>Java <c>interrupt()</c>.</summary>
-    public void interrupt() => Running = false;
+    public void interrupt() => running = false;
 
     /// <summary>Java <c>isRunning()</c>.</summary>
-    public bool isRunning() => Running;
+    public bool isRunning() => running;
 
     /// <summary>Java <c>isStopped()</c>.</summary>
-    public bool isStopped() => Stopped;
+    public bool isStopped() => stopped;
 }

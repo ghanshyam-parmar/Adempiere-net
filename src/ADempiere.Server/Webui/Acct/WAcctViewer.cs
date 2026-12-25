@@ -13,10 +13,10 @@ public class WAcctViewer : Component.Window
     public int AD_Table_ID { get; }
 
     /// <summary>The record id.</summary>
-    public int Record_ID { get; }
+    public int record_ID { get; }
 
-    /// <summary>Lookup mode (Java isLookup).</summary>
-    public bool Lookup { get; }
+    /// <summary>lookup mode (Java isLookup).</summary>
+    public bool lookup { get; }
 
     /// <summary>Java <c>WAcctViewer()</c>.</summary>
     public WAcctViewer()
@@ -28,12 +28,12 @@ public class WAcctViewer : Component.Window
     {
         AD_Client_ID = clientId;
         AD_Table_ID = tableId;
-        Record_ID = recordId;
-        Lookup = isLookup;
+        record_ID = recordId;
+        lookup = isLookup;
     }
 
     /// <summary>Java <c>isLookup()</c>.</summary>
-    public bool isLookup() => Lookup;
+    public bool isLookup() => lookup;
 
     /// <summary>Java <c>stateChanged()</c>.</summary>
     public void stateChanged()

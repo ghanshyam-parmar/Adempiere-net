@@ -19,11 +19,11 @@ public class WebUIServlet
     }
 
     /// <summary>Java <c>isShuttingDown()</c>.</summary>
-    public bool isShuttingDown() => ShuttingDown;
+    public bool isShuttingDown() => shuttingDown;
 
     /// <summary>The shutting-down flag (Java setShuttingDown).</summary>
-    public bool ShuttingDown { get; private set; }
+    public bool shuttingDown { get; private set; }
 
     /// <summary>Java <c>setShuttingDown(boolean)</c>.</summary>
-    public void setShuttingDown(bool flag) => ShuttingDown = flag;
+    public void setShuttingDown(bool flag) => shuttingDown = flag;
 }

@@ -1,4 +1,4 @@
-﻿namespace org.adempiere.webui.part;
+namespace org.adempiere.webui.part;
 
 /// <summary>Port of <c>org.adempiere.webui.part.WindowContainer</c> (304 J, partial): the window tab container.</summary>
 public class WindowContainer : AbstractUIPart

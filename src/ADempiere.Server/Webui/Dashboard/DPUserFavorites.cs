@@ -5,11 +5,11 @@ namespace org.adempiere.webui.dashboard;
 /// <summary>Port of <c>org.adempiere.webui.dashboard.DPUserFavorites</c> (399 J, partial): the user-favourites dashboard panel.</summary>
 public class DPUserFavorites : DashboardPanel
 {
-    /// <summary>The tree (ZK Tree).</summary>
-    public object? Tree { get; set; }
+    /// <summary>The tree (ZK tree).</summary>
+    public object? tree { get; set; }
 
     /// <summary>MTreeFavorite.</summary>
-    public object? MTreeFav { get; set; }
+    public object? mTreeFav { get; set; }
 
     /// <summary>Java ctor.</summary>
     public DPUserFavorites()

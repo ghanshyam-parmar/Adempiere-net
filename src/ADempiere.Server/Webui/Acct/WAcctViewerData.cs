@@ -6,8 +6,8 @@ namespace org.adempiere.webui.acct;
 /// <summary>Port of <c>org.adempiere.webui.acct.WAcctViewerData</c> (649 J, partial): the accounting-viewer query data.</summary>
 public class WAcctViewerData
 {
-    /// <summary>WindowNo.</summary>
-    public int WindowNo;
+    /// <summary>windowNo.</summary>
+    public int windowNo;
 
     /// <summary>AD_Client_ID.</summary>
     public int AD_Client_ID;

@@ -1,4 +1,4 @@
-﻿namespace org.adempiere.webui.part;
+namespace org.adempiere.webui.part;
 
 /// <summary>Port of <c>org.adempiere.webui.part.AbstractUIPart</c> (46 J): the abstract UI part base.</summary>
 public abstract class AbstractUIPart : UIPart

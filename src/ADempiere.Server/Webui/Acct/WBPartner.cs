@@ -7,13 +7,13 @@ namespace org.adempiere.webui.grid;
 public class WBPartner : Component.Window
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>The selected business partner id (Java getC_BPartner_ID).</summary>
     public int C_BPartner_ID { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WBPartner(int windowNo) => WindowNo = windowNo;
+    public WBPartner(int windowNo) => this.windowNo = windowNo;
 
     /// <summary>Java <c>loadBPartner(int)</c>.</summary>
     public bool loadBPartner(int cBPartnerId)
