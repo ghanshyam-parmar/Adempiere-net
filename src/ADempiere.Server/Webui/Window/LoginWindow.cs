@@ -16,41 +16,41 @@ public class LoginWindow : Component.FWindow
     }
 
     /// <summary>Java <c>loginOk(String, String)</c>.</summary>
-    public void LoginOk(string? userName, string? password)
+    public void loginOk(string? userName, string? password)
     {
         TypedPassword = password;
     }
 
     /// <summary>Java <c>loginOk(MUser)</c>.</summary>
-    public void LoginOk(MUser user)
+    public void loginOk(MUser user)
     {
     }
 
     /// <summary>Java <c>resetPassword()</c>.</summary>
-    public void ResetPassword()
+    public void resetPassword()
     {
     }
 
     /// <summary>Java <c>newPassword()</c>.</summary>
-    public void NewPassword()
+    public void newPassword()
     {
     }
 
     /// <summary>Java <c>loginCompleted()</c>.</summary>
-    public void LoginCompleted()
+    public void loginCompleted()
     {
     }
 
     /// <summary>Java <c>loginCancelled()</c>.</summary>
-    public void LoginCancelled()
+    public void loginCancelled()
     {
     }
 
     /// <summary>Java <c>getTypedPassword()</c>.</summary>
-    public string? GetTypedPassword() => TypedPassword;
+    public string? getTypedPassword() => TypedPassword;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

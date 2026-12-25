@@ -19,13 +19,13 @@ public class WAssignmentDialog : Component.Window
     }
 
     /// <summary>Java <c>getMResourceAssignment()</c>.</summary>
-    public MResourceAssignment? GetMResourceAssignment() => MResourceAssignment;
+    public MResourceAssignment? getMResourceAssignment() => MResourceAssignment;
 
     /// <summary>Java <c>isCancelled()</c>.</summary>
-    public bool IsCancelled() => Cancelled;
+    public bool isCancelled() => Cancelled;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

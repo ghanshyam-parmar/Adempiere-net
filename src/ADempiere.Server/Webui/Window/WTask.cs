@@ -17,18 +17,18 @@ public class WTask : Component.Window
     }
 
     /// <summary>Java static <c>start(String title, MTask task)</c>.</summary>
-    public static void Start(string? title, MTask task)
+    public static void start(string? title, MTask task)
     {
         _ = new WTask(title, task);
     }
 
     /// <summary>Java <c>executeTask()</c>.</summary>
-    public void ExecuteTask()
+    public void executeTask()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

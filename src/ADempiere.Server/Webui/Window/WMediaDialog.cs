@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 namespace org.adempiere.webui.window;
 
 /// <summary>Port of <c>org.adempiere.webui.window.WMediaDialog</c> (375 J, partial): the media dialog.</summary>
@@ -21,21 +21,22 @@ public class WMediaDialog : Component.Window
     }
 
     /// <summary>Java <c>dispose()</c>.</summary>
-    public new void Dispose()
+    public void dispose()
     {
     }
 
     /// <summary>Java <c>isCancel()</c>.</summary>
-    public bool IsCancel() => Cancel;
+    public bool isCancel() => Cancel;
 
     /// <summary>Java <c>isChange()</c>.</summary>
-    public bool IsChange() => Change;
+    public bool isChange() => Change;
 
     /// <summary>Java <c>getData()</c>.</summary>
-    public object? GetData() => Data;
+    public object? getData() => Data;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }
+

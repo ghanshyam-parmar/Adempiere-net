@@ -20,13 +20,13 @@ public class WLocatorDialog : Component.Window
     }
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public int? GetValue() => Value;
+    public int? getValue() => Value;
 
     /// <summary>Java <c>isChanged()</c>.</summary>
-    public bool IsChanged() => Changed;
+    public bool isChanged() => Changed;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

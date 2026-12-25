@@ -11,12 +11,12 @@ public class WDeleteSelection
     public WDeleteSelection(Compiere.Model.GridTab tab) => Tab = tab;
 
     /// <summary>Java <c>showDialog()</c>.</summary>
-    public void ShowDialog()
+    public void showDialog()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

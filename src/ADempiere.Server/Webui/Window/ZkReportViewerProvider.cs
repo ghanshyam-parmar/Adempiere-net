@@ -5,17 +5,17 @@ namespace org.adempiere.webui.window;
 public class ZkReportViewerProvider
 {
     /// <summary>Java <c>openViewer(ReportEngine)</c>.</summary>
-    public void OpenViewer(object? report)
+    public void openViewer(object? report)
     {
     }
 
     /// <summary>Java <c>openViewer(ReportEngine, Object desktop)</c>.</summary>
-    public void OpenViewer(object? report, object? desktop)
+    public void openViewer(object? report, object? desktop)
     {
     }
 
     /// <summary>Java <c>openViewer(String title, FileInputStream input)</c>.</summary>
-    public void OpenViewer(string? title, Stream? input)
+    public void openViewer(string? title, Stream? input)
     {
         _ = new SimplePDFViewer(title, input);
     }

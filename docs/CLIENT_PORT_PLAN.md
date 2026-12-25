@@ -10558,3 +10558,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getProcess_ID, getSelectSQL, getValue, getValues, get_oldValue, hasChanged, isMandatory, isReadWrite, setComponentReadonly,
   setMandatory, setTypePassword, setValue, set_oldValue, updateListData (27 names). Call sites (Window/etc.) compiled unchanged.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - method rename: window package)
+
+- `Webui/Window/*` (31 Java-named window classes) methods -> Java camelCase (56 names): actionPerformed, addMenu, addSelectionColumn,
+  ask, dataStatusChanged, dateCallback, dispose, error, executeTask, fillList, getAD_Client_ID, getAD_Image_ID, getAttribute, getC_City_ID,
+  getC_Country_ID, getC_Region_ID, getCc, getData, getFrom, getMResourceAssignment, getM_AttributeSetInstanceName, getM_AttributeSetInstance_ID,
+  getM_Locator_ID, getMessage, getSubject, getText, getTo, getTypedPassword, getValue, info, isCancel, isCancelled, isChange, isChanged,
+  isCreateNew, loginCancelled, loginCompleted, loginOk, mAssignmentCallback, newPassword, onClose, onEvent, openViewer, refreshData,
+  resetPassword, set, setAttribute, setCc, setFrom, setMessage, setSubject, setTo, showDialog, start, valueChange, warn.
+- WMediaDialog.dispose: `new` modifier removed (no longer hides a base member after rename).
+- build 0/0, 154 checks, web gate GREEN.

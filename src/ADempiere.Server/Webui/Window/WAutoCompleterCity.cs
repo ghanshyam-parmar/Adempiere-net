@@ -14,29 +14,29 @@ public class WAutoCompleterCity : Component.AutoComplete
     public WAutoCompleterCity(int windowNo) => WindowNo = windowNo;
 
     /// <summary>Java <c>getC_City_ID()</c>.</summary>
-    public int GetC_City_ID() => 0;
+    public int getC_City_ID() => 0;
 
     /// <summary>Java <c>getAD_Client_ID()</c>.</summary>
-    public int GetAD_Client_ID() => 0;
+    public int getAD_Client_ID() => 0;
 
     /// <summary>Java <c>getC_Country_ID()</c>.</summary>
-    public int GetC_Country_ID() => 0;
+    public int getC_Country_ID() => 0;
 
     /// <summary>Java <c>getC_Region_ID()</c>.</summary>
-    public int GetC_Region_ID() => 0;
+    public int getC_Region_ID() => 0;
 
     /// <summary>Java <c>refreshData(String)</c>.</summary>
-    public void RefreshData(string? value)
+    public void refreshData(string? value)
     {
     }
 
     /// <summary>Java <c>fillList()</c>.</summary>
-    public void FillList()
+    public void fillList()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

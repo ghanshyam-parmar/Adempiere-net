@@ -47,12 +47,12 @@ public class FindWindow : Component.Window
     }
 
     /// <summary>Java <c>onClose()</c>.</summary>
-    public void OnClose()
+    public void onClose()
     {
     }
 
     /// <summary>Java <c>addSelectionColumn(GridField)</c>.</summary>
-    public void AddSelectionColumn(GridField? mField)
+    public void addSelectionColumn(GridField? mField)
     {
     }
 }

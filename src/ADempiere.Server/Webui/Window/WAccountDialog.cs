@@ -19,20 +19,20 @@ public class WAccountDialog : Component.Window
     }
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public int? GetValue() => Value;
+    public int? getValue() => Value;
 
     /// <summary>Java <c>dataStatusChanged(DataStatusEvent)</c>.</summary>
-    public void DataStatusChanged(object? e)
+    public void dataStatusChanged(object? e)
     {
     }
 
     /// <summary>Java <c>valueChange(ValueChangeEvent)</c>.</summary>
-    public void ValueChange(object? evt)
+    public void valueChange(object? evt)
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

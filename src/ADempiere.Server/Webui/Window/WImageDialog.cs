@@ -24,13 +24,13 @@ public class WImageDialog : Component.Window
     }
 
     /// <summary>Java <c>isCancel()</c>.</summary>
-    public bool IsCancel() => Cancel;
+    public bool isCancel() => Cancel;
 
     /// <summary>Java <c>getAD_Image_ID()</c>.</summary>
-    public int GetAD_Image_ID() => ImageId;
+    public int getAD_Image_ID() => ImageId;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

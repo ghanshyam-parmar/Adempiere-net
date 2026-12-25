@@ -33,7 +33,7 @@ public class WEMailDialog : Component.Window
     }
 
     /// <summary>Java <c>set(MUser, String, String, String)</c>.</summary>
-    public void Set(MUser? from, string? to, string? subject, string? message)
+    public void set(MUser? from, string? to, string? subject, string? message)
     {
         From = from;
         To = to;
@@ -42,37 +42,37 @@ public class WEMailDialog : Component.Window
     }
 
     /// <summary>Java <c>setTo</c>.</summary>
-    public void SetTo(string? newTo) => To = newTo;
+    public void setTo(string? newTo) => To = newTo;
 
     /// <summary>Java <c>setCc</c>.</summary>
-    public void SetCc(string? newCc) => Cc = newCc;
+    public void setCc(string? newCc) => Cc = newCc;
 
     /// <summary>Java <c>getTo</c>.</summary>
-    public string? GetTo() => To;
+    public string? getTo() => To;
 
     /// <summary>Java <c>getCc</c>.</summary>
-    public string? GetCc() => Cc;
+    public string? getCc() => Cc;
 
     /// <summary>Java <c>setFrom</c>.</summary>
-    public void SetFrom(MUser? newFrom) => From = newFrom;
+    public void setFrom(MUser? newFrom) => From = newFrom;
 
     /// <summary>Java <c>getFrom</c>.</summary>
-    public MUser? GetFrom() => From;
+    public MUser? getFrom() => From;
 
     /// <summary>Java <c>setSubject</c>.</summary>
-    public void SetSubject(string? newSubject) => Subject = newSubject;
+    public void setSubject(string? newSubject) => Subject = newSubject;
 
     /// <summary>Java <c>getSubject</c>.</summary>
-    public string? GetSubject() => Subject;
+    public string? getSubject() => Subject;
 
     /// <summary>Java <c>setMessage</c>.</summary>
-    public void SetMessage(string? newMessage) => Message = newMessage;
+    public void setMessage(string? newMessage) => Message = newMessage;
 
     /// <summary>Java <c>getMessage</c>.</summary>
-    public string? GetMessage() => Message;
+    public string? getMessage() => Message;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

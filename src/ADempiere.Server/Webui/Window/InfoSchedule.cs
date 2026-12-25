@@ -26,21 +26,21 @@ public class InfoSchedule : Component.Window
     }
 
     /// <summary>Java <c>getMResourceAssignment()</c>.</summary>
-    public MResourceAssignment? GetMResourceAssignment() => MResourceAssignment;
+    public MResourceAssignment? getMResourceAssignment() => MResourceAssignment;
 
     /// <summary>Java <c>isCreateNew()</c>.</summary>
-    public bool IsCreateNew() => CreateNew;
+    public bool isCreateNew() => CreateNew;
 
     /// <summary>Java <c>mAssignmentCallback(MResourceAssignment)</c>.</summary>
-    public void MAssignmentCallback(MResourceAssignment? assignment) => MResourceAssignment = assignment;
+    public void mAssignmentCallback(MResourceAssignment? assignment) => MResourceAssignment = assignment;
 
     /// <summary>Java <c>dateCallback(Date)</c>.</summary>
-    public void DateCallback(object? date)
+    public void dateCallback(object? date)
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

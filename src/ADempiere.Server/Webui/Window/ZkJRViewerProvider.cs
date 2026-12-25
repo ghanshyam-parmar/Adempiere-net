@@ -7,11 +7,11 @@ namespace org.adempiere.webui.window;
 public class ZkJRViewerProvider
 {
     /// <summary>Java <c>openViewer(JasperPrint, String)</c>: embeds a ZkJRViewer next to the desktop.</summary>
-    public void OpenViewer(object? jasperPrint, string? title)
+    public void openViewer(object? jasperPrint, string? title)
     {
         var viewer = new ZkJRViewer(jasperPrint, title);
-        viewer.SetAttribute(Component.Window.MODE_KEY, Component.Window.MODE_EMBEDDED);
-        viewer.SetAttribute(Component.Window.INSERT_POSITION_KEY, Component.Window.INSERT_NEXT);
+        viewer.setAttribute(Component.Window.MODE_KEY, Component.Window.MODE_EMBEDDED);
+        viewer.setAttribute(Component.Window.INSERT_POSITION_KEY, Component.Window.INSERT_NEXT);
         _ = viewer;
     }
 }

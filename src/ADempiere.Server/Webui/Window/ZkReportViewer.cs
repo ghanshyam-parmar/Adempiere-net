@@ -17,17 +17,17 @@ public class ZkReportViewer : Component.Window
     }
 
     /// <summary>Java <c>onClose()</c>.</summary>
-    public void OnClose()
+    public void onClose()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 
     /// <summary>Java <c>actionPerformed(Event)</c>.</summary>
-    public void ActionPerformed(object? e)
+    public void actionPerformed(object? e)
     {
     }
 }

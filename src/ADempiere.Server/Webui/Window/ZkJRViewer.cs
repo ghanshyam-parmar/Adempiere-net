@@ -22,18 +22,18 @@ public class ZkJRViewer
     public string? Title { get; }
 
     /// <summary>Java <c>setAttribute(String, Object)</c>.</summary>
-    public void SetAttribute(string name, object? value) => attributes[name] = value;
+    public void setAttribute(string name, object? value) => attributes[name] = value;
 
     /// <summary>Java <c>getAttribute(String)</c>.</summary>
-    public object? GetAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
 
     /// <summary>Java <c>actionPerformed(Event)</c>.</summary>
-    public void ActionPerformed(object? e)
+    public void actionPerformed(object? e)
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

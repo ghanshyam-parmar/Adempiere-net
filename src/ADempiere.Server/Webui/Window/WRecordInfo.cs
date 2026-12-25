@@ -30,18 +30,18 @@ public class WRecordInfo
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 
     /// <summary>Java static <c>start(GridField)</c>.</summary>
-    public static void Start(GridField gridField)
+    public static void start(GridField gridField)
     {
         _ = new WRecordInfo(null, null, gridField);
     }
 
     /// <summary>Java static <c>addMenu(WEditorPopupMenu)</c>.</summary>
-    public static void AddMenu(org.adempiere.webui.editor.WEditorPopupMenu? popupMenu)
+    public static void addMenu(org.adempiere.webui.editor.WEditorPopupMenu? popupMenu)
     {
     }
 }

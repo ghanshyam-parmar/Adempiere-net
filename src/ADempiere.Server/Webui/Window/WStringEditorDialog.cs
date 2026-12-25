@@ -26,13 +26,13 @@ public class WStringEditorDialog : Component.Window
     }
 
     /// <summary>Java <c>isCancelled()</c>.</summary>
-    public bool IsCancelled() => Cancelled;
+    public bool isCancelled() => Cancelled;
 
     /// <summary>Java <c>getText()</c>.</summary>
-    public string? GetText() => Text;
+    public string? getText() => Text;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }
