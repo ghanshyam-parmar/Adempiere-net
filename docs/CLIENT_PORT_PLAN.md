@@ -10773,3 +10773,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   5. Find Name LIKE Import% -> 33 of 33, status "Find applied (1 restriction(s))"
   6. Edit -> Info (Client) -> search Garden -> Search DB -> rows=1, "1 row(s) from AD_Client"
 - build 0/0, 154 checks, web gate GREEN. No code changes this round.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WLocatorEditor, WPAttributeEditor)
+
+- Filled behaviour following the Java sources:
+  * `WLocatorEditor`: `LISTENER_EVENTS = ["onClick"]` (Java Events.ON_CLICK), `getM_Locator_ID()` now returns the value when it is an
+    int else 0, `getValue()` returns null while getM_Locator_ID() == 0 (Java), `getEvents()` returns LISTENER_EVENTS.
+  * `WPAttributeEditor`: `LISTENER_EVENTS = ["onClick", "onChange", "onOK"]` (Java ON_CLICK/ON_CHANGE/ON_OK), added `attributeWhere`
+    field (initialised; Java this.attributeWhere), `getAttributeWhere()` returns it, `getEvents()` returns LISTENER_EVENTS.
+- build 0/0, 154 checks, web gate GREEN.

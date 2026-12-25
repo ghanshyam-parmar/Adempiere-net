@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -6,8 +6,12 @@ namespace org.adempiere.webui.editor;
 /// <summary>Port of <c>org.adempiere.webui.editor.WPAttributeEditor</c> (457 J, partial): the product-attribute lookup editor.</summary>
 public class WPAttributeEditor : WEditor
 {
+    /// <summary>Java LISTENER_EVENTS (Events.ON_CLICK, ON_CHANGE, ON_OK).</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
+
     private object? value;
     private object? oldValue;
+    private string? attributeWhere = null;
 
     /// <summary>The PAttributebox component (Java getComponent).</summary>
     public Component.PAttributebox component { get; } = new();
@@ -33,10 +37,10 @@ public class WPAttributeEditor : WEditor
     public string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getAttributeWhere()</c>.</summary>
-    public string? getAttributeWhere() => null;
+    public string? getAttributeWhere() => attributeWhere;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => [];
+    public string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>actionZoom()</c>.</summary>
     public void actionZoom()
@@ -52,4 +56,5 @@ public class WPAttributeEditor : WEditor
     /// <summary>Java <c>hasChanged()</c>.</summary>
     public bool hasChanged() => !Equals(oldValue, value);
 }
+
 
