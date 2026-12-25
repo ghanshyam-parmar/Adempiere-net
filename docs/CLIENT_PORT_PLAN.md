@@ -11221,3 +11221,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `NavBarDesktop` / `NavBar2Desktop`: Java autoHideMenu() (no-op without the ZK layout) + overrides openWindow/openForm/openBrowse/
   openProcessDialog/openTask/openWorkflow = autoHideMenu(); super.openX(); `TabbedDesktop` open* made virtual so the overrides compile.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - component.Col rewritten from Java + Textbox style/focus/value)
+
+- `Col` rewritten to the Java 133-line behaviour: fields editor/component/anchorInput/text/isReadOnly/textAlign ("text-align:");
+  setFocus (focus flag + Java border style + anchorInput.setFocus), setTextAlign (append + style), hasFocus, addEventListener,
+  setComponent/setEditor, createAnchorInput ("top: -10px; opacity:0; ..." Textbox), setReadOnly/isReadOnly, getAnchorInput,
+  getComponent, getEditor, getText/setText.
+- `Textbox` gained the ZK members Col uses: Style + setStyle, setFocus(boolean) (infocus), setValue(String).
+- build 0/0, 154 checks, web gate GREEN.

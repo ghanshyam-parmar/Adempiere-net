@@ -42,4 +42,16 @@ public class Textbox
 
     /// <summary>Java <c>hasChanged</c>.</summary>
     public bool hasChanged() => !Equals(m_oldValue, Value);
+
+    /// <summary>The style (Java setStyle).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>setFocus(boolean)</c>: focus flag.</summary>
+    public void setFocus(bool focus) => infocus = focus;
+
+    /// <summary>Java ZK <c>setValue(String)</c>.</summary>
+    public void setValue(string? value) => Value = value;
 }
