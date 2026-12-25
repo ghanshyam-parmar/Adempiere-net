@@ -12,7 +12,7 @@
 @if (window is not null)
 {
     <h2>@window.GetName()@(string.IsNullOrEmpty(window.GetDescription()) ? "" : " — " + window.GetDescription())</h2>
-    <CWindowToolbar OnNew="ToolbarNew" OnDelete="ToolbarDelete" OnIgnore="ToolbarIgnore" OnSave="ToolbarSave"
+    <CWindowToolbar Model="toolbarModel" OnNew="ToolbarNew" OnDelete="ToolbarDelete" OnIgnore="ToolbarIgnore" OnSave="ToolbarSave"
                     OnRefresh="ToolbarRefresh" OnFind="() => showFind = !showFind" OnAttachment="ToggleAttachments" OnPrint="ToolbarPrint" />
 
     @if (showAttachments)
@@ -80,7 +80,7 @@
     {
         <div class="err">@message</div>
     }
-    <ADTabpanel @key="tabKey" @ref="tabPanel" Window="window" TabIndex="currentTab" OnStatus="SetStatus" OnChanged="OnTabChanged" />
+    <ADTabpanel @key="tabKey" @ref="tabPanel" Window="window" TabIndex="currentTab" OnStatus="SetStatus" OnChanged="OnTabChanged" OnDirtyChanged="OnDirtyChanged" />
     <StatusBarPanel Status="@statusText" Message="@message" />
 }
 
@@ -105,6 +105,9 @@
     private List<string> attachmentEntries = [];
     private string statusText = string.Empty;
     private bool showFind;
+
+    /// <summary>The ported Java toolbar model (CWindowToolbar: the enable flags of AbstractADWindowPanel's toolbar update).</summary>
+    private readonly org.adempiere.webui.component.CWindowToolbar toolbarModel = new();
 
     //	Find rows (the web-client FindWindow): column, operator, value, value2 (BETWEEN), AND/OR joining.
     private List<FindRow> findRows = [new FindRow()];
@@ -160,6 +163,7 @@
             }
 
             LoadFindColumns();
+            UpdateToolbar();
         }
         catch (Exception exception)
         {
@@ -199,18 +203,56 @@
         currentTab = index;
         tabKey++;
         LoadFindColumns();
+        UpdateToolbar();
         return Task.CompletedTask;
+    }
+
+    /// <summary>Java AbstractADWindowPanel toolbar update: New when the tab can insert, Delete/Ignore/Save depending on
+    /// read-only state and pending changes, Refresh only when nothing is pending.</summary>
+    private void UpdateToolbar()
+    {
+        try
+        {
+            var tab = window?.GetTab(currentTab);
+            var readOnly = tab?.IsReadOnly() ?? true;
+            var insertRecord = tab?.IsInsertRecord() ?? false;
+            var changed = tabPanel?.HasChanges ?? false;
+            toolbarModel.enableNew(insertRecord);
+            toolbarModel.enableCopy(!changed && insertRecord);
+            toolbarModel.enableRefresh(!changed);
+            toolbarModel.enableDelete(!changed && !readOnly);
+            toolbarModel.enableDeleteSelection(!changed && !readOnly);
+            toolbarModel.enableIgnore(changed && !readOnly);
+            toolbarModel.enableSave(changed && !readOnly);
+            toolbarModel.enableFind(true);
+            toolbarModel.enableAttachment(true);
+            toolbarModel.enablePrint(true);
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
     }
 
     private Task SetStatus(string status)
     {
         statusText = status;
+        UpdateToolbar();
         return Task.CompletedTask;
     }
 
     private Task OnTabChanged()
     {
         HasChanges = false;
+        UpdateToolbar();
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Java AbstractADWindowPanel's data-status toolbar update when the editor becomes dirty/clean.</summary>
+    private Task OnDirtyChanged(bool dirty)
+    {
+        HasChanges = dirty;
+        UpdateToolbar();
         return Task.CompletedTask;
     }
 

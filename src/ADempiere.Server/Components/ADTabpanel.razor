@@ -55,7 +55,7 @@
                         @if (editFields[fieldIndex].Options is not null)
                         {
                             <input class="lookupfilter" @bind="editFields[fieldIndex].Filter" placeholder="filter..." />
-                            <select @bind="editFields[fieldIndex].Text">
+                            <select @bind="editFields[fieldIndex].Text" @bind:after="OnFieldChanged">
                                 <option value="">ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â</option>
                                 @foreach (var option in FilteredOptions(editFields[fieldIndex]))
                                 {
@@ -68,24 +68,24 @@
                         else if (editFields[fieldIndex].Kind == "bool")
                         {
                             @* Java WYesNoEditor: checkbox + the translated Y/N display *@
-                            <input type="checkbox" @bind="editFields[fieldIndex].Checked" />
+                            <input type="checkbox" @bind="editFields[fieldIndex].Checked" @bind:after="OnFieldChanged" />
                             <small>@(editFields[fieldIndex].Checked ? Msg.Translate(Env.GetCtx(), "Y") : Msg.Translate(Env.GetCtx(), "N"))</small>
                         }
                         else if (editFields[fieldIndex].Kind == "date")
                         {
                             @* Java WDateEditor: a date box (manual string binding: the port keeps text values) *@
                             <input type="date" value="@DateInputValue(editFields[fieldIndex].Text)"
-                                   @onchange="e => editFields[fieldIndex].Text = e.Value?.ToString()" />
+                                   @onchange="e => SetFieldText(fieldIndex, e.Value?.ToString())" />
                         }
                         else if (editFields[fieldIndex].Kind == "number")
                         {
                             @* Java WNumberEditor: a number box *@
                             <input type="number" step="any" value="@editFields[fieldIndex].Text"
-                                   @onchange="e => editFields[fieldIndex].Text = e.Value?.ToString()" />
+                                   @onchange="e => SetFieldText(fieldIndex, e.Value?.ToString())" />
                         }
                         else
                         {
-                            <input @bind="editFields[fieldIndex].Text" />
+                            <input @bind="editFields[fieldIndex].Text" @bind:after="OnFieldChanged" />
                         }
                     </div>
                 }
@@ -138,6 +138,9 @@
 
     /// <summary>Raised when the record set changed (e.g. after a delete).</summary>
     [Parameter] public EventCallback OnChanged { get; set; }
+
+    /// <summary>Raised when the editor's dirty state changes (drives the Java toolbar enable flags).</summary>
+    [Parameter] public EventCallback<bool> OnDirtyChanged { get; set; }
 
     private const int PageSize = 100;
     private int start;
@@ -337,6 +340,26 @@
 
     /// <summary>Reloads the tab grid (Java <c>dataRefreshAll</c> / the panel's refresh).</summary>
     public void Reload() => Load();
+
+    /// <summary>Whether the open record editor has unsaved changes (Java DataStatusEvent.isChanged()).</summary>
+    public bool HasChanges => editFields is not null && editFields.Any(f => f.Text != f.OriginalText);
+
+    /// <summary>Reports the Java DataStatusEvent change state to the owning window (so the toolbar updates).</summary>
+    private async Task OnFieldChanged()
+    {
+        await OnDirtyChanged.InvokeAsync(HasChanges);
+    }
+
+    /// <summary>Sets a date/number field text (manual binding) and reports the change state.</summary>
+    private Task SetFieldText(int fieldIndex, string? text)
+    {
+        if (editFields is not null && fieldIndex >= 0 && fieldIndex < editFields.Count)
+        {
+            editFields[fieldIndex].Text = text;
+        }
+
+        return OnFieldChanged();
+    }
 
     private void Load() => ReadRows(true);
 
@@ -571,10 +594,11 @@
         }
     }
 
-    private void CancelEdit()
+    private async Task CancelEdit()
     {
         editingRow = -1;
         editFields = null;
+        await OnDirtyChanged.InvokeAsync(false);
     }
 
     public async Task SaveEdit()
@@ -617,6 +641,7 @@
             editFields = null;
             message = null;
             Load();
+            await OnDirtyChanged.InvokeAsync(false);
             await OnStatus.InvokeAsync("Saved");
             await OnChanged.InvokeAsync();
         }

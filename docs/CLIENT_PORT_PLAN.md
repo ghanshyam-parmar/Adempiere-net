@@ -11304,3 +11304,25 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - CDP verification (pid 31764, republished): login menu 662; Preferences dialog = 4 checkboxes + 1 select + 1 text, Save ->
   "Preferences saved (AutoCommit off, AutoNew on)"; Menu window 100 rows; editor 18 rows / 5 checkboxes / 11 selects.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (web UI wiring 2 - Java ZK page-building analysed, window toolbar enable states wired)
+
+- Analysed how the ZK web client builds pages (Java): AdempiereWebUI.onCreate (page title ThemeManager.getBrowserTitle, WLogin.createPart
+  or loginCompleted) -> loginCompleted (language/locale validation, MSession, Keylistener, Env.setAutoCommit/setAutoNew from
+  UserPreference, createDesktop) -> createDesktop (IDesktop from MSysConfig else DefaultDesktop, createPart(page)) ->
+  AbstractUIPart.createPart -> doCreatePart: NavBarDesktop.doCreatePart = Borderlayout{North HeaderPanel, West 300px collapsible
+  "Navigation" Accordion [Application Menu SidePanel, Favourites DPFavourites, Activities dashboard, Views], Center windowArea +
+  windowContainer + Home Tabpanel(Portallayout from PA_DASHBOARDCONTENT SQL)}; ADWindowPanel.doCreatePart = Borderlayout{North Vbox(toolbar),
+  South statusBar ("adwindow-status"), West/East adTab.getTabSelectionComponent() per UserPreference.P_WINDOW_TAB_PLACEMENT
+  (+P_WINDOW_TAB_COLLAPSIBLE), Center adTab.createPart(contentArea)}; ADTabpanel builds the grid/editor/pager.
+- Ported-into-UI this round: `CWindowToolbar` enable* methods (enableFirstNavigation/enableLastNavigation/enabledNew/enableRefresh/
+  enableSave/enableDelete/enableDeleteSelection/enableChanges/enableIgnore/enableNew/enableAttachment/enableChat/enablePrint/
+  enableReport/enableCopy/enableFind/enableGridToggle/enableWorkflows/enableRequests/enableProductInfo/enableZoomAcross/enableProcess/
+  enableArchive/enableQuickEntry/enableHelp + isSaveEnable/isButtonEnabled/enabledState). The Razor `CWindowToolbar` now takes the ported
+  model (`Model` param) and disables buttons via isButtonEnabled; `ADWindowPanel` keeps a ported CWindowToolbar and runs the Java
+  AbstractADWindowPanel toolbar update (New when insertable, Delete/DeleteSelection when not changed and not read-only, Ignore/Save when
+  changed and not read-only, Refresh when clean); `ADTabpanel` reports its dirty state (OnDirtyChanged) after each bound editor change
+  (@bind:after), so the buttons react live.
+- CDP verification (pid 10336): clean tab toolbar = New on, Delete on, Ignore off, Save off, Refresh on; after editing a field =
+  Delete off, Ignore on, Save on, Refresh off - the Java toolbar logic working in the browser.
+- build 0/0, 154 checks, web gate GREEN.

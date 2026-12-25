@@ -151,5 +151,105 @@ public class CWindowToolbar
 
     /// <summary>Java <c>enableTabNavigation</c>.</summary>
     public void enableTabNavigation(bool enabled) => tabNavigationEnabled = enabled;
+
+    /// <summary>The Java button enabled state (setDisabled(!enabled) on the Java ToolBarButton).</summary>
+    private readonly Dictionary<string, bool> enabledState = new(StringComparer.Ordinal);
+
+    /// <summary>Java <c>isSaveEnable()</c>: !btnSave.isDisabled().</summary>
+    public bool isSaveEnable() => isButtonEnabled("Save");
+
+    /// <summary>Whether a toolbar action button is enabled (defaults to true).</summary>
+    public bool isButtonEnabled(string name)
+        => !enabledState.TryGetValue(name, out var disabled) || !disabled;
+
+    /// <summary>Applies the Java <c>setDisabled(!enabled)</c> of one toolbar button.</summary>
+    private void setEnabledState(string name, bool enabled) => enabledState[name] = !enabled;
+
+    /// <summary>Java <c>enableFirstNavigation(boolean)</c>: first + previous.</summary>
+    public void enableFirstNavigation(bool enabled)
+    {
+        setEnabledState("First", enabled);
+        setEnabledState("Previous", enabled);
+    }
+
+    /// <summary>Java <c>enableLastNavigation(boolean)</c>: last + next.</summary>
+    public void enableLastNavigation(bool enabled)
+    {
+        setEnabledState("Last", enabled);
+        setEnabledState("Next", enabled);
+    }
+
+    /// <summary>Java <c>enabledNew(boolean)</c>.</summary>
+    public void enabledNew(bool enabled) => setEnabledState("New", enabled);
+
+    /// <summary>Java <c>enableRefresh(boolean)</c>.</summary>
+    public void enableRefresh(bool enabled) => setEnabledState("Refresh", enabled);
+
+    /// <summary>Java <c>enableSave(boolean)</c>.</summary>
+    public void enableSave(bool enabled) => setEnabledState("Save", enabled);
+
+    /// <summary>Java <c>enableDelete(boolean)</c>.</summary>
+    public void enableDelete(bool enabled) => setEnabledState("Delete", enabled);
+
+    /// <summary>Java <c>enableDeleteSelection(boolean)</c>.</summary>
+    public void enableDeleteSelection(bool enabled) => setEnabledState("DeleteSelection", enabled);
+
+    /// <summary>Java <c>enableChanges(boolean)</c>: new + copy.</summary>
+    public void enableChanges(bool enabled)
+    {
+        setEnabledState("New", enabled);
+        setEnabledState("Copy", enabled);
+    }
+
+    /// <summary>Java <c>enableIgnore(boolean)</c>.</summary>
+    public void enableIgnore(bool enabled) => setEnabledState("Ignore", enabled);
+
+    /// <summary>Java <c>enableNew(boolean)</c>.</summary>
+    public void enableNew(bool enabled) => setEnabledState("New", enabled);
+
+    /// <summary>Java <c>enableAttachment(boolean)</c>.</summary>
+    public void enableAttachment(bool enabled) => setEnabledState("Attachment", enabled);
+
+    /// <summary>Java <c>enableChat(boolean)</c>.</summary>
+    public void enableChat(bool enabled) => setEnabledState("Chat", enabled);
+
+    /// <summary>Java <c>enablePrint(boolean)</c>.</summary>
+    public void enablePrint(bool enabled) => setEnabledState("Print", enabled);
+
+    /// <summary>Java <c>enableReport(boolean)</c>.</summary>
+    public void enableReport(bool enabled) => setEnabledState("Report", enabled);
+
+    /// <summary>Java <c>enableCopy(boolean)</c>.</summary>
+    public void enableCopy(bool enabled) => setEnabledState("Copy", enabled);
+
+    /// <summary>Java <c>enableFind(boolean)</c>.</summary>
+    public void enableFind(bool enabled) => setEnabledState("Find", enabled);
+
+    /// <summary>Java <c>enableGridToggle(boolean)</c>.</summary>
+    public void enableGridToggle(bool enabled) => setEnabledState("GridToggle", enabled);
+
+    /// <summary>Java <c>enableWorkflows(boolean)</c>.</summary>
+    public void enableWorkflows(bool enabled) => setEnabledState("ActiveWorkflows", enabled);
+
+    /// <summary>Java <c>enableRequests(boolean)</c>.</summary>
+    public void enableRequests(bool enabled) => setEnabledState("Requests", enabled);
+
+    /// <summary>Java <c>enableProductInfo(boolean)</c>.</summary>
+    public void enableProductInfo(bool enabled) => setEnabledState("ProductInfo", enabled);
+
+    /// <summary>Java <c>enableZoomAcross(boolean)</c>.</summary>
+    public void enableZoomAcross(bool enabled) => setEnabledState("ZoomAcross", enabled);
+
+    /// <summary>Java <c>enableProcess(boolean)</c>.</summary>
+    public void enableProcess(bool enabled) => setEnabledState("Process", enabled);
+
+    /// <summary>Java <c>enableArchive(boolean)</c>.</summary>
+    public void enableArchive(bool enabled) => setEnabledState("Archive", enabled);
+
+    /// <summary>Java <c>enableQuickEntry(boolean)</c>.</summary>
+    public void enableQuickEntry(bool enabled) => setEnabledState("QuickEntry", enabled);
+
+    /// <summary>Java <c>enableHelp(boolean)</c>.</summary>
+    public void enableHelp(bool enabled) => setEnabledState("Help", enabled);
 }
 

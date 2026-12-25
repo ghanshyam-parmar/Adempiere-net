@@ -1,17 +1,23 @@
 @namespace Adempiere.Server.Components
 
+@* The button disabled states come from the ported org.adempiere.webui.component.CWindowToolbar (Java setDisabled(!enabled)) *@
 <div class="wtoolbar">
-    <button @onclick="OnNew" title="New"><i class="fa-solid fa-file-circle-plus"></i> New</button>
-    <button @onclick="OnDelete" title="Delete"><i class="fa-solid fa-trash"></i> Delete</button>
-    <button @onclick="OnIgnore" title="Ignore"><i class="fa-solid fa-rotate-left"></i> Ignore</button>
-    <button @onclick="OnSave" title="Save"><i class="fa-solid fa-floppy-disk"></i> Save</button>
-    <button @onclick="OnRefresh" title="Refresh"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
-    <button @onclick="OnFind" title="Find"><i class="fa-solid fa-magnifying-glass"></i> Find</button>
-    <button @onclick="OnAttachment" title="Attachment"><i class="fa-solid fa-paperclip"></i> Attachment</button>
-    <button @onclick="OnPrint" title="Print"><i class="fa-solid fa-print"></i> Print</button>
+    <button @onclick="OnNew" title="New" disabled="@(!Enabled("New"))"><i class="fa-solid fa-file-circle-plus"></i> New</button>
+    <button @onclick="OnDelete" title="Delete" disabled="@(!Enabled("Delete"))"><i class="fa-solid fa-trash"></i> Delete</button>
+    <button @onclick="OnIgnore" title="Ignore" disabled="@(!Enabled("Ignore"))"><i class="fa-solid fa-rotate-left"></i> Ignore</button>
+    <button @onclick="OnSave" title="Save" disabled="@(!Enabled("Save"))"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+    <button @onclick="OnRefresh" title="Refresh" disabled="@(!Enabled("Refresh"))"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+    <button @onclick="OnFind" title="Find" disabled="@(!Enabled("Find"))"><i class="fa-solid fa-magnifying-glass"></i> Find</button>
+    <button @onclick="OnAttachment" title="Attachment" disabled="@(!Enabled("Attachment"))"><i class="fa-solid fa-paperclip"></i> Attachment</button>
+    <button @onclick="OnPrint" title="Print" disabled="@(!Enabled("Print"))"><i class="fa-solid fa-print"></i> Print</button>
 </div>
 
 @code {
+    /// <summary>The ported Java toolbar model (CWindowToolbar) that carries the enable flags.</summary>
+    [Parameter] public org.adempiere.webui.component.CWindowToolbar? Model { get; set; }
+
+    private bool Enabled(string name) => Model?.isButtonEnabled(name) ?? true;
+
     [Parameter] public EventCallback OnNew { get; set; }
     [Parameter] public EventCallback OnDelete { get; set; }
     [Parameter] public EventCallback OnIgnore { get; set; }
