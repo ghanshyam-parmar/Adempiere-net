@@ -15,7 +15,7 @@ public class DefaultDesktop : TabbedDesktop
     protected override object? DoCreatePart(object? parent) => this;
 
     /// <inheritdoc />
-    public override object? GetComponent() => this;
+    public override object? getComponent() => this;
 
     /// <inheritdoc />
     public override void OnMenuSelected(int menuId)
@@ -37,4 +37,5 @@ public class DefaultDesktop : TabbedDesktop
     {
     }
 }
+
 

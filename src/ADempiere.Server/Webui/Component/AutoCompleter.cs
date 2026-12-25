@@ -1,4 +1,4 @@
-namespace org.adempiere.webui.component;
+﻿namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.AutoCompleter</c> (156 J, partial): the autocomplete constants/state.</summary>
 public abstract class AutoCompleter
@@ -46,5 +46,6 @@ public abstract class AutoCompleter
     public void SetSearchText(string? txt) => SearchText = txt;
 
     /// <summary>Java <c>getComponent</c>.</summary>
-    public object? GetComponent() => null;
+    public object? getComponent() => null;
 }
+

@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -20,7 +20,7 @@ public class WSearchEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Searchbox GetComponent() => Component;
+    public Component.Searchbox getComponent() => Component;
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
     public WEditorPopupMenu? GetPopupMenu() => null;
@@ -45,3 +45,4 @@ public class WSearchEditor : WEditor
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] GetEvents() => [];
 }
+

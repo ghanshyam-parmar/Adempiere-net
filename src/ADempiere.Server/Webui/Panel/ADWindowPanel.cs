@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.panel;
@@ -32,7 +32,7 @@ public class ADWindowPanel : AbstractADWindowPanel
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public object? GetComponent() => this;
+    public object? getComponent() => this;
 
     /// <inheritdoc />
     protected override object? CreateADTab() => null;
@@ -42,3 +42,4 @@ public class ADWindowPanel : AbstractADWindowPanel
     {
     }
 }
+

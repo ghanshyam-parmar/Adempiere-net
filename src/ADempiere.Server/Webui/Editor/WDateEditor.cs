@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -33,5 +33,6 @@ public class WDateEditor : WEditor
     public void SetValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Datebox? GetComponent() => Component;
+    public Component.Datebox? getComponent() => Component;
 }
+

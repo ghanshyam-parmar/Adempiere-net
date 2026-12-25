@@ -14,19 +14,19 @@ public class MultiTabPart : AbstractUIPart
     protected override object? DoCreatePart(object? parent) => this;
 
     /// <summary>Java <c>addTab(Component, String, boolean)</c>.</summary>
-    public void AddTab(object? comp, string? title, bool closeable) => tabs.Add((comp, title, closeable, true));
+    public void addTab(object? comp, string? title, bool closeable) => tabs.Add((comp, title, closeable, true));
 
     /// <summary>Java <c>addTab(Component, String, boolean, boolean)</c>.</summary>
-    public void AddTab(object? comp, string? title, bool closeable, bool enable) => tabs.Add((comp, title, closeable, enable));
+    public void addTab(object? comp, string? title, bool closeable, bool enable) => tabs.Add((comp, title, closeable, enable));
 
     /// <summary>Java <c>setSelectedTab(Tab)</c>.</summary>
-    public void SetSelectedTab(object? tab) => SelectedTab = tab;
+    public void setSelectedTab(object? tab) => SelectedTab = tab;
 
     /// <summary>The selected tab.</summary>
     public object? SelectedTab { get; private set; }
 
     /// <summary>Java <c>removeTab()</c>.</summary>
-    public void RemoveTab()
+    public void removeTab()
     {
         if (tabs.Count > 0)
         {
@@ -35,5 +35,5 @@ public class MultiTabPart : AbstractUIPart
     }
 
     /// <summary>Java <c>getComponent()</c> (a Tabbox in Java).</summary>
-    public override object? GetComponent() => this;
+    public override object? getComponent() => this;
 }

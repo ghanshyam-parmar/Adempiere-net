@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -48,7 +48,7 @@ public class WButtonEditor : WEditor
     public void SetValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Button? GetComponent() => Component;
+    public Component.Button? getComponent() => Component;
 
     /// <summary>Java <c>getValues()</c>.</summary>
     public Dictionary<string, string> GetValues() => Values;
@@ -59,3 +59,4 @@ public class WButtonEditor : WEditor
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] GetEvents() => [];
 }
+

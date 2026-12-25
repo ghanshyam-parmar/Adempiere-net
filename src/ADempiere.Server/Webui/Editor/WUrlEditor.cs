@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -27,5 +27,6 @@ public class WUrlEditor : WEditor
     public void SetValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Urlbox? GetComponent() => Component;
+    public Component.Urlbox? getComponent() => Component;
 }
+

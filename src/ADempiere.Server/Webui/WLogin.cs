@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using org.adempiere.webui.part;
 using Compiere.Model.Core;
 
@@ -19,7 +19,7 @@ public class WLogin : AbstractUIPart
     protected override object? DoCreatePart(object? parent) => this;
 
     /// <inheritdoc />
-    public override object? GetComponent() => this;
+    public override object? getComponent() => this;
 
     /// <summary>Java <c>changeRole(Locale, Properties)</c>.</summary>
     public void ChangeRole(object? locale, IDictionary<string, object?>? properties)
@@ -42,3 +42,4 @@ public class WLogin : AbstractUIPart
     {
     }
 }
+

@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -21,7 +21,7 @@ public class WPAttributeEditor : WEditor
     public WEditorPopupMenu? GetPopupMenu() => null;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.PAttributebox GetComponent() => Component;
+    public Component.PAttributebox getComponent() => Component;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
     public void SetValue(object? newValue) => value = newValue;
@@ -52,3 +52,4 @@ public class WPAttributeEditor : WEditor
     /// <summary>Java <c>hasChanged()</c>.</summary>
     public bool HasChanged() => !Equals(oldValue, value);
 }
+

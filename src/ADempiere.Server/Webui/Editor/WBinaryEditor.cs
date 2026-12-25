@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -33,5 +33,6 @@ public class WBinaryEditor : WEditor
     public void SetMandatory(bool mandatory) => Mandatory = mandatory;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Button? GetComponent() => Component;
+    public Component.Button? getComponent() => Component;
 }
+

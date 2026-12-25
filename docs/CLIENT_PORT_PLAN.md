@@ -10497,3 +10497,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Fixed leftover: Label/ToolBarButton `using org.adempiere.webui;`, DocumentSearch.cs namespace -> org.adempiere.webui.util.
 - ALL 323 org.adempiere.webui classes now live in Java package namespaces and Java-named files (no numbered/bundle files left).
 - build 0/0, 154 checks, web gate GREEN. Methods still PascalCase for everything except event/theme/util.
+
+### 2026-12-25 (strict Java alignment - method rename: part package)
+
+- `Webui/Part/*` methods renamed to Java camelCase: createPart, createFrom, getComponent, addTab, setSelectedTab, removeTab, addWindow,
+  insertBefore, onEvent (UIPart/AbstractUIPart/ITabOnSelectHandler/MultiTabPart/WindowContainer).
+- overriding/calling `GetComponent(` -> `getComponent(` across Webui (WLogin, DefaultDesktop, NavBarDesktop, NavBar2Desktop, ...).
+- build 0/0, 154 checks, web gate GREEN. (Methods of component/editor/window/panel/apps/... remain PascalCase - the big rename pass is next.)

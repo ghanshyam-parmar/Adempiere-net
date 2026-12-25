@@ -1,4 +1,4 @@
-using Compiere.Model;
+﻿using Compiere.Model;
 
 namespace org.adempiere.webui.component;
 
@@ -25,5 +25,6 @@ public class CompositeADTab : AbstractADTab
     public void SetTabplacement(int tabPlacement) => TabList.SetTabplacement(tabPlacement);
 
     /// <summary>Java <c>getComponent</c>.</summary>
-    public object? GetComponent() => this;
+    public object? getComponent() => this;
 }
+

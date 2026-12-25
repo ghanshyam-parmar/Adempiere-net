@@ -15,7 +15,7 @@ public class NavBarDesktop : TabbedDesktop
     protected override object? DoCreatePart(object? parent) => this;
 
     /// <inheritdoc />
-    public override object? GetComponent() => this;
+    public override object? getComponent() => this;
 
     /// <summary>Java <c>onServerPush(ServerPushTemplate)</c>.</summary>
     public void OnServerPush(ServerPushTemplate template)
@@ -32,4 +32,5 @@ public class NavBarDesktop : TabbedDesktop
     {
     }
 }
+
 

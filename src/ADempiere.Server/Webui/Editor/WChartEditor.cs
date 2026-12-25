@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -26,7 +26,7 @@ public class WChartEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Panel GetComponent() => Component;
+    public Component.Panel getComponent() => Component;
 
     /// <summary>Java <c>chartMouseClicked(String key, String category)</c>.</summary>
     public void ChartMouseClicked(string key, string category)
@@ -51,3 +51,4 @@ public class WChartEditor : WEditor
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] GetEvents() => [];
 }
+

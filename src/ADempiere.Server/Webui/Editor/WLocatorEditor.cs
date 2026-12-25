@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -28,7 +28,7 @@ public class WLocatorEditor : WEditor
     public void SetValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c> - the EditorBox substitute.</summary>
-    public Component.EditorBox? GetComponent() => null;
+    public Component.EditorBox? getComponent() => null;
 
     /// <summary>Java <c>getM_Locator_ID()</c>.</summary>
     public int GetM_Locator_ID() => 0;
@@ -36,3 +36,4 @@ public class WLocatorEditor : WEditor
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] GetEvents() => [];
 }
+

@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -27,8 +27,9 @@ public class WAccountEditor : WEditor
     public void SetValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Combinationbox? GetComponent() => Component;
+    public Component.Combinationbox? getComponent() => Component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] GetEvents() => [];
 }
+

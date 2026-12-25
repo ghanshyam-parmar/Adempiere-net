@@ -4,8 +4,8 @@ namespace org.adempiere.webui.part;
 public interface UIPart
 {
     /// <summary>Java <c>createPart(Object parent)</c>.</summary>
-    object? CreatePart(object? parent);
+    object? createPart(object? parent);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    object? GetComponent();
+    object? getComponent();
 }
