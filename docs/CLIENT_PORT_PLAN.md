@@ -11639,3 +11639,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Amount from-to with ABS per cbAbsolute and =? when from==to), `zoom()` (MQuery C_CashLine with SetZoomTableName/SetZoomColumnName/
   SetZoomValue + AEnv.zoom(getAD_Window_ID("C_Cash", true), query)), `hasZoom()` true.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (InfoAssetPanel getSQLWhere/zoom from Java)
+
+- `panel/InfoAssetPanel.cs` (349 J): added the Java filter fields (fieldID, fieldValue/fieldName Textboxes, fBPartner_ID,
+  fProduct_ID) and ported `getSQLWhere()` (A_Asset_ID / Value / Name LIKE, C_BPartner_ID, M_Product_ID appended as Java does),
+  `zoom(int record_id)` (MQuery A_Asset + AEnv.zoom with getAD_Window_ID("A_Asset", true)), `hasZoom()` true.
+- build 0/0, 154 checks, web gate GREEN.
