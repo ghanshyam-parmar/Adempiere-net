@@ -9,6 +9,16 @@ public class ListItem
     /// <summary>The value.</summary>
     public object? Value { get; }
 
+    /// <summary>Java/ ZK <c>Listitem()</c> (used by newListitem).</summary>
+    public ListItem()
+    {
+    }
+
+    /// <summary>Java ZK <c>applyProperties()</c> (no-op in the port).</summary>
+    public void applyProperties()
+    {
+    }
+
     /// <summary>Creates the item.</summary>
     public ListItem(string? label, object? value)
     {

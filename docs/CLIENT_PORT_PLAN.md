@@ -11212,3 +11212,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   "mandatory-decorator-text"); getDecorator; setVisible (decorator follows the label: visible only when mandatory + non-empty) + isVisible;
   setText (strips '&', alias of setValue); rightAlign via LayoutUtils.makeRightAlign; isZoomable/setZoomable; private m_zoomable.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - WListItemRenderer small methods, NavBarDesktop/NavBar2Desktop wrappers)
+
+- `WListItemRenderer`: clearColumns, clearSelection, addTableValueChangeListener/removeTableValueChangeListener, isColumnVisible,
+  getControls (= DETACH_ON_RENDER=2), newListitem (new ListItem + applyProperties), newListcell; ListItem got the parameterless ctor +
+  applyProperties used by newListitem.
+- `NavBarDesktop` / `NavBar2Desktop`: Java autoHideMenu() (no-op without the ZK layout) + overrides openWindow/openForm/openBrowse/
+  openProcessDialog/openTask/openWorkflow = autoHideMenu(); super.openX(); `TabbedDesktop` open* made virtual so the overrides compile.
+- build 0/0, 154 checks, web gate GREEN.

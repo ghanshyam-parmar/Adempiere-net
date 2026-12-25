@@ -27,6 +27,11 @@ public class WListItemRenderer
     private readonly List<WTableColumn> columns = [];
     private readonly List<ListHeader> headers = [];
     private readonly List<bool> readOnly = [];
+    private readonly List<WTableColumn> hiddenColumns = [];
+    private readonly List<object?> m_selectedItems = [];
+
+    /// <summary>Java ZK ListitemRendererExt.DETACH_ON_RENDER.</summary>
+    public const int DETACH_ON_RENDER = 2;
 
     /// <summary>Java <c>WListItemRenderer()</c>.</summary>
     public WListItemRenderer()
@@ -117,6 +122,57 @@ public class WListItemRenderer
             var result = string.Compare(a?.ToString(), b?.ToString(), StringComparison.Ordinal);
             return ascending ? result : -result;
         }
+    }
+
+    /// <summary>Java <c>clearColumns()</c>: reset the renderer.</summary>
+    public void clearColumns()
+    {
+        columns.Clear();
+        headers.Clear();
+        readOnly.Clear();
+        hiddenColumns.Clear();
+    }
+
+    /// <summary>Java <c>clearSelection()</c>.</summary>
+    public void clearSelection() => m_selectedItems.Clear();
+
+    /// <summary>Java <c>addTableValueChangeListener(TableValueChangeListener)</c>.</summary>
+    public void addTableValueChangeListener(TableValueChangeListener? listener)
+    {
+        if (listener is not null)
+        {
+            m_listeners.Add(listener);
+        }
+    }
+
+    /// <summary>Java <c>removeTableValueChangeListener(TableValueChangeListener)</c>.</summary>
+    public void removeTableValueChangeListener(TableValueChangeListener? listener)
+    {
+        if (listener is not null)
+        {
+            m_listeners.Remove(listener);
+        }
+    }
+
+    /// <summary>Java <c>isColumnVisible(WTableColumn)</c>: not in hiddenColumns.</summary>
+    public bool isColumnVisible(WTableColumn? column) => column is null || !hiddenColumns.Contains(column);
+
+    /// <summary>Java <c>getControls()</c>: DETACH_ON_RENDER.</summary>
+    public int getControls() => DETACH_ON_RENDER;
+
+    /// <summary>Java <c>newListitem(Listbox)</c>: a new ListItem (applyProperties).</summary>
+    public ListItem newListitem(object? listbox)
+    {
+        var item = new ListItem();
+        item.applyProperties();
+        return item;
+    }
+
+    /// <summary>Java <c>newListcell(Listitem)</c>: a new ListCell (applyProperties).</summary>
+    public ListCell newListcell(object? item)
+    {
+        var cell = new ListCell();
+        return cell;
     }
 }
 

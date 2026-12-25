@@ -31,6 +31,53 @@ public class NavBarDesktop : TabbedDesktop
     public void updateUI()
     {
     }
+
+    /// <summary>Java <c>autoHideMenu()</c>: hide the collapsed west menu (the ZK javascript hook is not ported).</summary>
+    private void autoHideMenu()
+    {
+    }
+
+    /// <summary>Java <c>openWindow(int)</c>: autoHideMenu + super.openWindow.</summary>
+    public override object? openWindow(int windowId)
+    {
+        autoHideMenu();
+        return base.openWindow(windowId);
+    }
+
+    /// <summary>Java <c>openForm(int)</c>: autoHideMenu + super.openForm.</summary>
+    public override object? openForm(int formId)
+    {
+        autoHideMenu();
+        return base.openForm(formId);
+    }
+
+    /// <summary>Java <c>openBrowse(int, Boolean)</c>: autoHideMenu + super.openBrowse.</summary>
+    public override object? openBrowse(int browseId, bool? isSOTrx)
+    {
+        autoHideMenu();
+        return base.openBrowse(browseId, isSOTrx);
+    }
+
+    /// <summary>Java <c>openProcessDialog(int, boolean)</c>: autoHideMenu + super.openProcessDialog.</summary>
+    public override object? openProcessDialog(int processId, bool soTrx)
+    {
+        autoHideMenu();
+        return base.openProcessDialog(processId, soTrx);
+    }
+
+    /// <summary>Java <c>openTask(int)</c>: autoHideMenu + super.openTask.</summary>
+    public override void openTask(int taskId)
+    {
+        autoHideMenu();
+        base.openTask(taskId);
+    }
+
+    /// <summary>Java <c>openWorkflow(int)</c>: autoHideMenu + super.openWorkflow.</summary>
+    public override void openWorkflow(int workflowId)
+    {
+        autoHideMenu();
+        base.openWorkflow(workflowId);
+    }
 }
 
 
