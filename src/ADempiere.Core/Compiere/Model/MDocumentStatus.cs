@@ -48,4 +48,44 @@ public class MDocumentStatus : X_PA_DocumentStatus
 
         return n;
     }
+
+    /// <summary>Java <c>getWhereClause(IDocumentStatus)</c>: AD_Client_ID + optional project/org + the extra where clause.</summary>
+    public static string getWhereClause(IDocumentStatus documentStatus)
+    {
+        var where = new System.Text.StringBuilder(" AD_Client_ID= " + documentStatus.GetAD_Client_ID());
+        if (documentStatus.GetC_Project_ID() > 0)
+        {
+            where.Append(" AND C_Project_ID=").Append(documentStatus.GetC_Project_ID());
+        }
+
+        if (documentStatus.GetAD_Org_ID() > 0)
+        {
+            where.Append(" AND AD_Org_ID=").Append(documentStatus.GetAD_Org_ID());
+        }
+
+        var extra = documentStatus.GetWhereClause();
+        if (!string.IsNullOrWhiteSpace(extra))
+        {
+            where.Append(" AND ( ").Append(extra).Append(" ) ");
+        }
+
+        return where.ToString();
+    }
+
+    /// <summary>Java <c>evaluate(IDocumentStatus)</c>: COUNT(*) of the status table with the status where clause + role access SQL.</summary>
+    public static int evaluate(IDocumentStatus documentStatus)
+    {
+        var sql = new System.Text.StringBuilder("SELECT Count(*) FROM ");
+        var tableName = MTable.GetTableName(Compiere.Util.Env.GetCtx(), documentStatus.GetAD_Table_ID());
+        sql.Append(tableName);
+        var where = getWhereClause(documentStatus);
+        if (!string.IsNullOrWhiteSpace(where))
+        {
+            sql.Append(" WHERE ").Append(where);
+        }
+
+        var parsedSql = Compiere.Model.Core.MRole.GetDefault().AddAccessSQL(sql.ToString(), tableName ?? string.Empty,
+            Compiere.Model.Core.MRole.SQL_FULLYQUALIFIED, Compiere.Model.Core.MRole.SQL_RO);
+        return Compiere.Util.DB.GetSQLValue(null, parsedSql);
+    }
 }

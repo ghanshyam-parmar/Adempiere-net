@@ -11277,3 +11277,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Env.GetLanguage(ctx).GetLocale(); getLanguage(ctx); getDialogHeader(ctx, windowNo) / getWindowHeader(ctx, windowNo) build
   "WindowName  DocumentNo  Value  Name  " then trim, falling back to ThemeManager.getBrowserTitle(); getDesktop().
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - WDocumentStatusIndicator/Panel + MDocumentStatus.evaluate from Java)
+
+- `MDocumentStatus` (Core): ported `getWhereClause(IDocumentStatus)` (AD_Client_ID + optional C_Project_ID/AD_Org_ID + the extra where)
+  and `evaluate(IDocumentStatus)` (SELECT Count(*) FROM the AD_Table_ID table, role access SQL via MRole.GetDefault().AddAccessSQL,
+  DB.GetSQLValue).
+- `WDocumentStatusIndicator`: statusCount/statusLabel, init(), `refresh()` = MDocumentStatus.evaluate, `updateUI()` =
+  statusLabel.setText(statusCount).
+- `WDocumentStatusPanel`: indicatorList, private ctor from indicators, `refresh()`/`updateUI()` iterate the indicators (Java).
+- build 0/0, 154 checks, web gate GREEN.
