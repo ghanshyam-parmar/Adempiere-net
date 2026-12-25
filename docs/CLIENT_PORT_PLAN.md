@@ -10813,3 +10813,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Reviewed Java DPViews.createViewPanel/onEvent (MRole.isAllow_Info_* + AEnv.canAccessInfo + InfoPanel.show*) -> the port's MRole has no
   isAllow_Info_* members and AEnv has no canAccessInfo; needs those helpers first (next).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: AEnv.canAccessInfo from Java)
+
+- `Webui/Apps/AEnv.cs`: ported Java `canAccessInfo(String infoWindowName)`:
+  `SELECT COUNT(AD_Role_ID) AS ROWCOUNT FROM AD_Role WHERE AD_Role_ID=<role> AND ALLOW_INFO_<name>='Y'` via DB.GetSQLValue;
+  returns true when > 0; exception logged and false. (This is the helper `DPViews`/`FormFrame` used for MRole.isAllow_Info_*.)
+- build 0/0, 154 checks, web gate GREEN.

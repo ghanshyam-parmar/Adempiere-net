@@ -1,4 +1,5 @@
 using Component = org.adempiere.webui.component;
+using Compiere.Util;
 
 namespace org.adempiere.webui.apps;
 
@@ -40,4 +41,20 @@ namespace org.adempiere.webui.apps;
         public static void logout()
         {
         }
-    }
+    
+        /// <summary>Java <c>canAccessInfo(String infoWindowName)</c>: the role's AD_Role.ALLOW_INFO_&lt;name&gt; flag.</summary>
+        public static bool canAccessInfo(string infoWindowName)
+        {
+            var sql = "SELECT COUNT(AD_Role_ID) AS ROWCOUNT FROM AD_Role WHERE AD_Role_ID=" + Env.GetAD_Role_ID(Env.GetCtx())
+                + " AND ALLOW_INFO_" + infoWindowName + "='Y'";
+            try
+            {
+                return DB.GetSQLValue(null, sql) > 0;
+            }
+            catch (Exception exception)
+            {
+                Console.Error.WriteLine("[AEnv] canAccessInfo: " + exception.Message);
+                return false;
+            }
+        }
+}
