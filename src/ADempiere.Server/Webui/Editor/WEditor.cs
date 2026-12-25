@@ -17,6 +17,28 @@ public abstract class WEditor
     /// <summary>Java <c>getGridField()</c>.</summary>
     public GridField? getGridField() => gridField;
 
+    /// <summary>Visible state (Java isVisible/setVisible; the ZK label follows the component).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
+    /// <summary>Java <c>setVisible(boolean)</c>.</summary>
+    public virtual void setVisible(bool visible) => Visible = visible;
+
     /// <summary>Java <c>isReadWrite()</c>.</summary>
     public virtual bool isReadWrite() => true;
+
+    /// <summary>Java <c>fillHorizontal()</c>: stretch the component to fill the grid cell (ZK only).</summary>
+    public virtual void fillHorizontal()
+    {
+    }
+
+    /// <summary>Java <c>getPopupMenu()</c>: the editor context menu (null in the base).</summary>
+    public virtual WEditorPopupMenu? getPopupMenu() => null;
+
+    /// <summary>Java <c>dynamicDisplay()</c>: reload the component's display (no-op in the base).</summary>
+    public virtual void dynamicDisplay()
+    {
+    }
 }

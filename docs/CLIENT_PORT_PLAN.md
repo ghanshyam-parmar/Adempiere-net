@@ -11108,3 +11108,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   the ZK search panel is not ported); `onClose()` = Env.ClearWinContext(ctx, windowNo) (Java BR [394]); `setStatusLine`/`setStatusDB`
   store the statusBar text.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - WEditor visibility API + WBrowserSearch behaviour from Java)
+
+- `WEditor` gained the Java members the search panel needs: Visible + `isVisible()`/`setVisible(boolean)` (virtual), `fillHorizontal()`,
+  `getPopupMenu()` (virtual), `dynamicDisplay()` (virtual); WPAttributeEditor/WSearchEditor.getPopupMenu and
+  WTableDirEditor.dynamicDisplay became `override`.
+- `WBrowserSearch`: `initComponents()` (create mainPanel once, clear separators), `getPanel()`, `createEditor(GridField)` =
+  WebEditorFactory.getEditor(field, false), `formatEditor` (fillHorizontal on both editors), `getEditor/getEditorTo`,
+  `setComponentVisibility(index, visible, isRange)` implementing the Java show/hide logic incl. separators.
+- build 0/0, 154 checks, web gate GREEN.

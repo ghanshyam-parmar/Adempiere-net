@@ -29,7 +29,7 @@ public class WPAttributeEditor : WEditor
     }
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
-    public WEditorPopupMenu? getPopupMenu() => null;
+    public override WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.PAttributebox getComponent() => component;

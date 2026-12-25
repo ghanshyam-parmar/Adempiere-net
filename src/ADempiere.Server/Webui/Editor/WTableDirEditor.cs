@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -87,7 +87,7 @@ public class WTableDirEditor : WEditor
     public string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>dynamicDisplay()</c>: rebuild the combobox items from the lookup's data.</summary>
-    public void dynamicDisplay()
+    public override void dynamicDisplay()
     {
         getComponent().removeAllItems();
         var lookup = this.lookup;

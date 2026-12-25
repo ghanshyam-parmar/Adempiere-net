@@ -23,7 +23,7 @@ public class WSearchEditor : WEditor
     public Component.Searchbox getComponent() => component;
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
-    public WEditorPopupMenu? getPopupMenu() => null;
+    public override WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>setValue(Object)</c>: store the value and show the lookup display text (leading '_' stripped).</summary>
     public void setValue(object? newValue)
