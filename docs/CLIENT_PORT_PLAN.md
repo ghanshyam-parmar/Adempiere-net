@@ -10870,3 +10870,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `getApplicationDesktop(String sessionId)`; `getAppDesktop()` now reads the servlet session id from the context
   (`Env.GetContext(Env.GetCtx(), SessionContextListener.SERVLET_SESSION_ID)`) and returns the registered desktop (was `=> null`).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: DPFavourites barDBupdate/onEvent from Java)
+
+- `DPFavourites`: ctor resolves the role menu tree id (Java createFavouritesPanel SQL: COALESCE(r.AD_Tree_Menu_ID, ci.AD_Tree_Menu_ID) else 10);
+  `barDBupdate(bool add, int nodeId)` = Java INSERT INTO AD_TreeBar (AD_Tree_ID, AD_User_ID, Node_ID, AD_Client_ID, AD_Org_ID, IsActive,
+  Created, CreatedBy, Updated, UpdatedBy) ... / DELETE AD_TreeBar ... via DB.ExecuteUpdate; `onEvent` = onClick ToolBarButton ->
+  int.Parse(btn.getName()) -> SessionManager.getAppDesktop() IDesktop.onMenuSelected(menuId). addItem still ZK-only (Treeitem).
+- build 0/0, 154 checks, web gate GREEN.
