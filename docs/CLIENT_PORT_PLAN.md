@@ -10958,3 +10958,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getColumn(index).setHeaderValue(Util.CleanAmp(header)); `getColumn(index)`; `addColumn(header)` = new WTableColumn + CleanAmp + add;
   `getNoColumns()` = m_tableColumns.Count; `clearColumns()` = m_tableColumns.Clear(); `clearSelection()` = m_selectedItems.Clear().
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: org.zkoss.zkmax.zul.render.Combobox2Default.render from Java)
+
+- `Combobox2Default`: ported the whole Java `render(Component, Writer)` (91 J) - the combobox mold markup: span with z.type="zul.cb.Cmbox"
+  z.combo="true", table/tr, td width 100% vs auto per width, input id "<uuid>!real" with zclass-inp + inner attrs forced to
+  style='width: 100%', button span "<uuid>!btn" with zclass-btn (display:none when button not visible), img zclass-img,
+  div "<uuid>!pp" zclass-pp and cave table with writeChildren. Added the `ICombobox` model interface (uuid/zclass/width/isButtonVisible/
+  inner+outer attrs/writeChildren) and `InternetExplorer` flag for the Java AEnv.isInternetExplorer() table style.
+- build 0/0, 154 checks, web gate GREEN.
