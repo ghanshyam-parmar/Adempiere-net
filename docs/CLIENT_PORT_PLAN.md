@@ -11377,3 +11377,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - CDP verification (pid 29012): window 100 rows, nav=1 left=1 right=0 content=1 status=1, nav tabs "Menu", old wtabs=0;
   after setting Preferences -> WindowTabPlacement = Right: left=0 right=1 (the Java preference really moves the tab navigation).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (web UI mirrors Java NavBarDesktop: the Navigation Accordion + P_MENU_COLLAPSED + DPFavourites/DPViews/DPActivities)
+
+- The desktop navigation is now the Java `Accordion` with the four NavBarDesktop sections and the Java selection model (the clicked
+  header becomes the selected section shown in the center; other sections collapse):
+  * **Application Menu** - the SidePanel menu tree (the 662 a.mitem entries)
+  * **Favourites** - Java DPFavourites: the role's menu tree (MTree role AD_Tree_Menu_ID else 10, allNodes) nodes with `IsOnBar()` listed
+  * **Activities** - the Java dashboard panels: DPActivities Notices/Requests/Workflow + active sessions + Dashboard
+  * **Views** - Java DPViews.createViewPanel() (role-guarded AEnv.canAccessInfo info buttons: Product, Business Partner, Account,
+    Schedule, Order, Invoice, Shipment, Payment, Cash Journal, Resource, Asset)
+- NavBarDesktop leftRegion ON_OPEN behaviour: the Navigation panel is collapsible; the collapse toggle persists
+  `UserPreference.P_MENU_COLLAPSED` + savePreference() (implemented in ToggleMenuCollapsed), loaded on sign-in in LoadDesktopPreferences().
+- CDP verification (pid 15636): accordion headers "Application Menu | Favourites | Activities | Views"; Application Menu 662 items;
+  Views -> 11 buttons; Activities -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 0"; Favourites -> the on-bar nodes
+  (Menu, System Configurator, Cache Reset, Business Partner, Sales Order, Product ...); collapse -> menu width 43px and back.
+- build 0/0, 154 checks, web gate GREEN.

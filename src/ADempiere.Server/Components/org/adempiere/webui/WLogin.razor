@@ -46,6 +46,17 @@
     .adwindow-nav-content button.active { background: #2d6da3; color: #fff; border-color: #245a88; }
     .adwindow-content { flex: 1 1 auto; min-width: 0; }
     .adwindow-status { margin-top: 4px; }
+
+    /* Java NavBarDesktop: the Navigation Accordion (headers + selected section body) */
+    .uimenu.collapsed { width: 34px; padding: 4px; }
+    .navtitle { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .navtoggle { padding: 2px 6px; }
+    .accordion-section { margin-bottom: 3px; }
+    .accordion-header { width: 100%; text-align: left; font-weight: 600; }
+    .accordion-header.active { background: #2d6da3; color: #fff; border-color: #245a88; }
+    .accordion-body { padding: 3px 0 4px 6px; border-left: 2px solid #b1cbd5; }
+    .accordion-item { padding: 1px 4px; }
+    .accordion-note { color: #667; padding: 1px 4px; }
     @@media print { .uibar, .uimenu, .wtoolbar, .wtabs, .findbar, .attachpanel, .dashpanel, .prefdialog, .pager, .editor { display: none !important; } }
 </style>
 
@@ -111,13 +122,78 @@
                 }
             </div>
         }
+        @* Java NavBarDesktop.doCreatePart: West 300px collapsible "Navigation" Accordion with
+           Application Menu (SidePanel), Favourites (DPFavourites), Activities (dashboard), Views (DPViews) *@
         <div class="uilayout">
-            <div class="uimenu">
-                @if (menuItems is not null)
+            <div class="uimenu @(menuCollapsed ? "collapsed" : "")">
+                @if (menuCollapsed)
                 {
-                    @foreach (var item in menuItems)
+                    <button class="navtoggle" @onclick="ToggleMenuCollapsed" title="Navigation">Navigation</button>
+                }
+                else
+                {
+                    <div class="navtitle"><b>Navigation</b> <button class="navtoggle" @onclick="ToggleMenuCollapsed" title="Collapse">&laquo;</button></div>
+                    @for (var section = 0; section < AccordionLabels.Length; section++)
                     {
-                        <MenuPanel Item="item" OnWindow="OpenWindow" OnProcess="OpenProcess" />
+                        var sectionIndex = section;
+                        <div class="accordion-section">
+                            <button class="accordion-header @(sectionIndex == accordionIndex ? "active" : "")"
+                                    @onclick="() => SelectAccordion(sectionIndex)">
+                                @AccordionLabels[sectionIndex]
+                            </button>
+                            @if (sectionIndex == accordionIndex)
+                            {
+                                <div class="accordion-body">
+                                    @switch (sectionIndex)
+                                    {
+                                        case 0:
+                                            @* Java SidePanel menu tree *@
+                                            @if (menuItems is not null)
+                                            {
+                                                @foreach (var item in menuItems)
+                                                {
+                                                    <MenuPanel Item="item" OnWindow="OpenWindow" OnProcess="OpenProcess" />
+                                                }
+                                            }
+                                            break;
+                                        case 1:
+                                            @* Java DPFavourites (AD_Tree_Favorite): the user's favourite menu entries *@
+                                            <div class="accordion-note">Favourites</div>
+                                            @foreach (var favourite in FavouriteItems)
+                                            {
+                                                <div class="accordion-item">@favourite</div>
+                                            }
+                                            @if (FavouriteItems.Count == 0)
+                                            {
+                                                <div class="accordion-note">No favourites</div>
+                                            }
+                                            break;
+                                        case 2:
+                                            @* Java Activities dashboard panels (DPActivities, DPDocumentStatus, ...) *@
+                                            <div class="accordion-item">Notices: @dashNotices</div>
+                                            <div class="accordion-item">Requests: @dashRequests</div>
+                                            <div class="accordion-item">Workflow activities: @dashWorkflows</div>
+                                            <div class="accordion-item">Active sessions: @dashSessions</div>
+                                            <button @onclick="ToggleDashboard">Dashboard</button>
+                                            break;
+                                        case 3:
+                                            @* Java DPViews: the role-guarded info view buttons (AEnv.canAccessInfo) *@
+                                            @if (viewButtons is not null)
+                                            {
+                                                @foreach (var button in viewButtons)
+                                                {
+                                                    <button @onclick="() => OnDashboardView(button.Name ?? string.Empty)">@button.Label</button>
+                                                }
+                                            }
+                                            @if (viewButtons is null || viewButtons.Count == 0)
+                                            {
+                                                <div class="accordion-note">No info views for this role</div>
+                                            }
+                                            break;
+                                    }
+                                </div>
+                            }
+                        </div>
                     }
                 }
             </div>
@@ -231,6 +307,21 @@ else
     private int processId;
     private bool showPrefs;
     private bool showDashboard;
+
+    /// <summary>Java Accordion selected section: 0 Application Menu, 1 Favourites, 2 Activities, 3 Views.</summary>
+    private int accordionIndex;
+
+    /// <summary>Java NavBarDesktop Accordion section labels.</summary>
+    private static readonly string[] AccordionLabels = ["Application Menu", "Favourites", "Activities", "Views"];
+
+    /// <summary>Java NavBarDesktop leftRegion.setOpen(!menuCollapsed) from UserPreference.P_MENU_COLLAPSED.</summary>
+    private bool menuCollapsed;
+
+    /// <summary>Java DPViews view buttons for the Views section.</summary>
+    private List<org.adempiere.webui.component.ToolBarButton>? viewButtons;
+
+    /// <summary>Java DPFavourites entries (AD_Tree_Favorite).</summary>
+    private List<string> FavouriteItems = [];
     private string? dashboardMessage;
     private int dashNotices;
     private int dashRequests;
@@ -438,6 +529,7 @@ else
             Session.WarehouseId = warehouse?.Key ?? 0;
             Session.Language = lang;
             try { menuItems = WebMenu.Load(ctx); } catch (Exception) { menuItems = []; }
+            LoadDesktopPreferences();
             windowId = 0;
             if (!string.IsNullOrEmpty(preferencesMessage))
             {
@@ -450,6 +542,73 @@ else
         }
 
         await Task.CompletedTask;
+    }
+
+    /// <summary>Java Accordion: the clicked header becomes the selected section (shown in the center).</summary>
+    private void SelectAccordion(int index) => accordionIndex = index;
+
+    /// <summary>Java NavBarDesktop leftRegion ON_OPEN listener: persist UserPreference.P_MENU_COLLAPSED and save the preference.</summary>
+    private void ToggleMenuCollapsed()
+    {
+        menuCollapsed = !menuCollapsed;
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var preferences = new org.adempiere.webui.util.UserPreference();
+            preferences.loadPreference(Session.UserId);
+            preferences.setProperty(org.adempiere.webui.util.UserPreference.P_MENU_COLLAPSED, menuCollapsed);
+            preferences.savePreference();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    /// <summary>Loads the desktop preferences + ported dashboard data (Java NavBarDesktop.doCreatePart: P_MENU_COLLAPSED, DPViews, DPFavourites).</summary>
+    private void LoadDesktopPreferences()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var preferences = new org.adempiere.webui.util.UserPreference();
+            preferences.loadPreference(Session.UserId);
+            menuCollapsed = preferences.isPropertyBool(org.adempiere.webui.util.UserPreference.P_MENU_COLLAPSED);
+            viewButtons = new org.adempiere.webui.dashboard.DPViews().createViewPanel();
+            dashNotices = org.adempiere.webui.dashboard.DPActivities.getNoticeCount();
+            dashRequests = org.adempiere.webui.dashboard.DPActivities.getRequestCount();
+            dashWorkflows = org.adempiere.webui.dashboard.DPActivities.getWorkflowCount();
+            //	Java DPFavourites.createFavouritesPanel: role's menu tree -> nodes with isOnBar()
+            FavouriteItems = [];
+            var adRoleId = Env.GetAD_Role_ID(Env.GetCtx());
+            var treeId = DB.GetSQLValue(null,
+                "SELECT COALESCE(r.AD_Tree_Menu_ID, ci.AD_Tree_Menu_ID) FROM AD_ClientInfo ci INNER JOIN AD_Role r ON (ci.AD_Client_ID=r.AD_Client_ID) WHERE AD_Role_ID=?",
+                adRoleId);
+            if (treeId <= 0)
+            {
+                treeId = 10; //	Menu
+            }
+
+            var menuTree = new Compiere.Model.Core.MTree(Env.GetCtx(), treeId, false, true, null);
+            var menuRoot = menuTree.GetRoot();
+            if (menuRoot is not null)
+            {
+                foreach (var top in menuRoot.GetChildren())
+                {
+                    foreach (var node in top.PreorderEnumeration())
+                    {
+                        if (node.IsOnBar())
+                        {
+                            FavouriteItems.Add(node.ToString().Trim());
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
     }
 
     private void OpenWindow(int id) { windowId = id; processId = 0; }
