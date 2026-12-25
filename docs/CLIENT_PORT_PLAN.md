@@ -11871,3 +11871,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getSelectedTab, closeActiveWindow (removes the selected tab), setTabTitle(tabNo, title, tooltip), getComponent() (new; the
   container acts as the tabbox).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WFactReconcile Java members from Java)
+
+- `apps/form/WFactReconcile.cs` (810 J): m_isLocked/loading(property)/miniTable(WListbox)/statusBar(StatusBarPanel); lockUI/unlockUI/
+  isUILocked, executeASync, getForm (this), tableChanged (calculateSelection unless loading), setStatusLine(text, error), setStatusDB,
+  dispose (miniTable.clear + closeActiveWindow), getSelectedRowKeys (selected rows' IDColumn record ids), zoom (selected row key ->
+  AEnv.zoom(270, id)).
+- build 0/0, 154 checks, web gate GREEN.
