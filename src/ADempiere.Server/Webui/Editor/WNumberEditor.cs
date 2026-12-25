@@ -1,0 +1,52 @@
+using Component = org.adempiere.webui.component;
+using Compiere.Model;
+
+namespace org.adempiere.webui.editor;
+
+/// <summary>Port of <c>org.adempiere.webui.editor.WNumberEditor</c> (234 J, partial): number field editor.</summary>
+public class WNumberEditor : WEditor
+{
+    /// <summary>Java LISTENER_EVENTS (ON_CHANGE, ON_OK).</summary>
+    public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];
+
+    /// <summary>MAX_DISPLAY_LENGTH.</summary>
+    public const int MAX_DISPLAY_LENGTH = 35;
+
+    /// <summary>MIN_DISPLAY_LENGTH.</summary>
+    public const int MIN_DISPLAY_LENGTH = 11;
+
+    private object? value;
+
+    /// <summary>The number box component (Java getComponent).</summary>
+    public Component.NumberBox? Component { get; private set; }
+
+    /// <summary>Java <c>WNumberEditor()</c>.</summary>
+    public WNumberEditor() : base(null)
+    {
+        Component = new Component.NumberBox(false);
+    }
+
+    /// <summary>Java <c>WNumberEditor(GridField)</c>.</summary>
+    public WNumberEditor(GridField? gridField) : base(gridField)
+    {
+        Component = new Component.NumberBox(false);
+    }
+
+    /// <summary>Java <c>WNumberEditor(GridField, boolean integral)</c>.</summary>
+    public WNumberEditor(GridField? gridField, bool integral) : base(gridField)
+    {
+        Component = new Component.NumberBox(integral);
+    }
+
+    /// <summary>Java <c>getDisplay()</c>.</summary>
+    public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
+
+    /// <summary>Java <c>getValue()</c>.</summary>
+    public object? GetValue() => value;
+
+    /// <summary>Java <c>setValue(Object)</c>.</summary>
+    public void SetValue(object? newValue) => value = newValue;
+
+    /// <summary>Java <c>getComponent()</c>.</summary>
+    public Component.NumberBox? GetComponent() => Component;
+}

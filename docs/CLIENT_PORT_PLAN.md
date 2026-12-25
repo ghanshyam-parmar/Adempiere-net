@@ -10429,3 +10429,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Also fixed a pre-existing mis-rename `ISclassComponent` -> left as is (it is the WebuiRoot2 interface, distinct from IStyleComponent).
 - NOT yet done for component: method/field names are still PascalCase (next round).
 - build 0/0, 154 checks, web gate GREEN. (No republish: library naming only.)
+
+### 2026-12-25 (strict Java alignment - package 5: editor - split bundles into Java-named files)
+
+- `Webui/Editor/EditorBase.cs..EditorBase8.cs` (8 bundles, 28 classes) split into 28 Java-named files (WEditor.cs, WStringEditor.cs,
+  WYesNoEditor.cs, WNumberEditor.cs, WDateEditor.cs, WTimeEditor.cs, WDatetimeEditor.cs, WAccountEditor.cs, WRadioEditor.cs,
+  WAssignmentEditor.cs, WUrlEditor.cs, WImageEditor.cs, WFilenameEditor.cs, WFileDirectoryEditor.cs, WBinaryEditor.cs, WButtonEditor.cs,
+  WebEditorFactory.cs, WEditorPopupMenu.cs, WChartEditor.cs, WLocationEditor.cs, WTableDirEditor.cs, WLocatorEditor.cs,
+  WPAttributeEditor.cs, WSearchEditor.cs, WSearchEditorAutoComplete.cs, WPasswordEditor.cs, WUnknownEditor.cs, IZoomableEditor.cs);
+  namespace -> `org.adempiere.webui.editor`.
+- WindowBase3.cs `Editor.WEditorPopupMenu` -> `org.adempiere.webui.editor.WEditorPopupMenu`.
+- Methods still PascalCase (next).
+- build 0/0, 154 checks, web gate GREEN.

@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace Adempiere.Server.Webui.Window;
@@ -93,7 +93,8 @@ public class WRecordInfo
     }
 
     /// <summary>Java static <c>addMenu(WEditorPopupMenu)</c>.</summary>
-    public static void AddMenu(Editor.WEditorPopupMenu? popupMenu)
+    public static void AddMenu(org.adempiere.webui.editor.WEditorPopupMenu? popupMenu)
     {
     }
 }
+
