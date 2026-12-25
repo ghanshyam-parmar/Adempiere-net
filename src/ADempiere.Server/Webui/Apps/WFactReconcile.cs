@@ -15,7 +15,7 @@ namespace org.adempiere.webui.apps.form;
         {
         }
 
-        /// <summary>Java <c>lockUI(ProcessInfo)</c>.</summary>
+        /// <summary>Java <c>lockUI(processInfo)</c>.</summary>
         public void lockUI(object? pi)
         {
         }

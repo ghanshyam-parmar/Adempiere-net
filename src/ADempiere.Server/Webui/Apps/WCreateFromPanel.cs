@@ -7,10 +7,10 @@ namespace org.adempiere.webui.apps.form;
         public const string SELECT_ALL = "SelectAll";
 
         /// <summary>The create-from controller (Java ICreateFrom).</summary>
-        public object? CreateFrom { get; }
+        public object? createFrom { get; }
 
         /// <summary>Java ctor.</summary>
-        public WCreateFromPanel(object? createFrom) => CreateFrom = createFrom;
+        public WCreateFromPanel(object? createFrom) => this.createFrom = createFrom;
 
         /// <summary>Java <c>run(String trxName)</c>.</summary>
         public void run(string? trxName)

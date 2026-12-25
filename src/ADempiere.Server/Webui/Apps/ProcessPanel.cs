@@ -6,16 +6,16 @@ namespace org.adempiere.webui.apps;
     public class ProcessPanel
     {
         /// <summary>The window number.</summary>
-        public int WindowNo { get; }
+        public int windowNo { get; }
 
         /// <summary>The process info.</summary>
-        public object? ProcessInfo { get; }
+        public object? processInfo { get; }
 
         /// <summary>Java ctor.</summary>
         public ProcessPanel(int windowNo, object? pi)
         {
-            WindowNo = windowNo;
-            ProcessInfo = pi;
+            this.windowNo = windowNo;
+            processInfo = pi;
         }
 
         /// <summary>Java <c>initComponents()</c>.</summary>

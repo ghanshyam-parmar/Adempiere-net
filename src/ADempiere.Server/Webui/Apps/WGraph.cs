@@ -10,7 +10,7 @@ namespace org.adempiere.webui.apps.graph;
         public int Zoom { get; private set; }
 
         /// <summary>Chart selection (Java isChartSelection/setChartSelection).</summary>
-        public bool ChartSelection { get; private set; }
+        public bool chartSelection { get; private set; }
 
         /// <summary>Java <c>WGraph()</c>.</summary>
         public WGraph()
@@ -24,10 +24,10 @@ namespace org.adempiere.webui.apps.graph;
         public void setGoal(Compiere.Model.MGoal goal) => Goal = goal;
 
         /// <summary>Java <c>isChartSelection</c>.</summary>
-        public bool isChartSelection() => ChartSelection;
+        public bool isChartSelection() => chartSelection;
 
         /// <summary>Java <c>setChartSelection</c>.</summary>
-        public void setChartSelection(bool chartSelection) => ChartSelection = chartSelection;
+        public void setChartSelection(bool chartSelection) => this.chartSelection = chartSelection;
 
         /// <summary>Java <c>render()</c>.</summary>
         public void render()

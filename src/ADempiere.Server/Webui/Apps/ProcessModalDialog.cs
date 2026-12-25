@@ -7,20 +7,20 @@ namespace org.adempiere.webui.apps;
     public class ProcessModalDialog : Component.Window, IZKProcessDialog
     {
         /// <summary>The window number.</summary>
-        public int WindowNo { get; }
+        public int windowNo { get; }
 
-        /// <summary>The process info (Java ProcessInfo).</summary>
-        public object? ProcessInfo { get; }
+        /// <summary>The process info (Java processInfo).</summary>
+        public object? processInfo { get; }
 
         /// <summary>Auto start.</summary>
-        public bool AutoStart { get; }
+        public bool autoStart { get; }
 
         /// <summary>Java ctor.</summary>
         public ProcessModalDialog(object? asyncProcess, int windowNo, object? pi, bool autoStart)
         {
-            WindowNo = windowNo;
-            ProcessInfo = pi;
-            AutoStart = autoStart;
+            this.windowNo = windowNo;
+            processInfo = pi;
+            this.autoStart = autoStart;
         }
 
         /// <summary>Java <c>isValidDialog()</c>.</summary>

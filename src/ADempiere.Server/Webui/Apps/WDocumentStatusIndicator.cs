@@ -7,13 +7,13 @@ namespace org.adempiere.webui.apps.graph;
     public class WDocumentStatusIndicator
     {
         /// <summary>The document status (Java getDocumentStatus).</summary>
-        public object? DocumentStatus { get; }
+        public object? documentStatus { get; }
 
         /// <summary>Java ctor.</summary>
-        public WDocumentStatusIndicator(object? documentStatus) => DocumentStatus = documentStatus;
+        public WDocumentStatusIndicator(object? documentStatus) => this.documentStatus = documentStatus;
 
         /// <summary>Java <c>getDocumentStatus()</c>.</summary>
-        public object? getDocumentStatus() => DocumentStatus;
+        public object? getDocumentStatus() => documentStatus;
 
         /// <summary>Java <c>refresh()</c>.</summary>
         public void refresh()

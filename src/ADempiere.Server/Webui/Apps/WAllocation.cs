@@ -4,10 +4,10 @@ namespace org.adempiere.webui.apps.form;
     public class WAllocation
     {
         /// <summary>The process info.</summary>
-        public object? ProcessInfo { get; private set; }
+        public object? processInfo { get; private set; }
 
-        /// <summary>Java <c>setProcessInfo(ProcessInfo)</c>.</summary>
-        public void setProcessInfo(object? pi) => ProcessInfo = pi;
+        /// <summary>Java <c>setProcessInfo(processInfo)</c>.</summary>
+        public void setProcessInfo(object? pi) => processInfo = pi;
 
         /// <summary>Java <c>dynInit()</c>.</summary>
         public void dynInit()

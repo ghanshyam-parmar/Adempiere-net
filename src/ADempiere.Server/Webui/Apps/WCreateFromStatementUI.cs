@@ -6,13 +6,13 @@ namespace org.adempiere.webui.apps.form;
     public class WCreateFromStatementUI
     {
         /// <summary>The process info.</summary>
-        public object? ProcessInfo { get; private set; }
+        public object? processInfo { get; private set; }
 
         /// <summary>The window number.</summary>
-        public int WindowNo { get; private set; }
+        public int windowNo { get; private set; }
 
-        /// <summary>Java <c>setProcessInfo(ProcessInfo)</c>.</summary>
-        public void setProcessInfo(object? pi) => ProcessInfo = pi;
+        /// <summary>Java <c>setProcessInfo(processInfo)</c>.</summary>
+        public void setProcessInfo(object? pi) => processInfo = pi;
 
         /// <summary>Java <c>dynInit()</c>.</summary>
         public bool dynInit() => true;
@@ -21,7 +21,7 @@ namespace org.adempiere.webui.apps.form;
         public bool info() => true;
 
         /// <summary>Java <c>getWindowNo()</c>.</summary>
-        public int getWindowNo() => WindowNo;
+        public int getWindowNo() => windowNo;
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
         public void onEvent(object? e)

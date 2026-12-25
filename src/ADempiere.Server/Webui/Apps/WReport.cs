@@ -13,7 +13,7 @@ namespace org.adempiere.webui.apps;
         public MQuery? Query { get; }
 
         /// <summary>The window number.</summary>
-        public int WindowNo { get; }
+        public int windowNo { get; }
 
         /// <summary>Java ctor.</summary>
         public WReport(int adTableId, MQuery? query)
@@ -26,7 +26,7 @@ namespace org.adempiere.webui.apps;
         public WReport(int adTableId, MQuery? query, object? parent, int windowNo, string? whereExtended)
             : this(adTableId, query)
         {
-            WindowNo = windowNo;
+            this.windowNo = windowNo;
         }
 
         /// <summary>Java static <c>getAD_Table_ID(String tableName)</c>.</summary>

@@ -6,20 +6,20 @@ namespace org.adempiere.webui.apps.form;
     public class WPayment : Component.Window
     {
         /// <summary>The window number.</summary>
-        public int WindowNo { get; }
+        public int windowNo { get; }
 
         /// <summary>Init OK (Java isInitOK).</summary>
-        public bool InitOK { get; private set; }
+        public bool initOK { get; private set; }
 
         /// <summary>Java ctor.</summary>
         public WPayment(int windowNo, object? mTab, object? button)
         {
-            WindowNo = windowNo;
-            InitOK = true;
+            this.windowNo = windowNo;
+            initOK = true;
         }
 
         /// <summary>Java <c>isInitOK()</c>.</summary>
-        public bool isInitOK() => InitOK;
+        public bool isInitOK() => initOK;
 
         /// <summary>Java <c>getPaymentRule()</c>.</summary>
         public string? getPaymentRule() => null;

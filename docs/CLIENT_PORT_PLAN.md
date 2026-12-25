@@ -10717,3 +10717,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   M_Product_Category_ID, Button, Cancelled, Editable, Error, GridTab, GridWindow, MenuPanel, Parent, Title, Tree.
 - Fixes: Info*Panel ctor expression-bodies -> this.windowNo = windowNo.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - field/property rename: apps package)
+
+- `Webui/Apps/*` distinctive properties -> Java field style: autoStart, chartSelection, createFrom, documentStatus, dryRun, initOK,
+  isSOTrx, isTableBased, processId, processInfo, treeCols, windowNo.
+  Kept (type/generic collisions / Java caps): Action, AD_Table_ID, AD_WF_Node_ID, AD_Workflow_ID, Busy, C_PaySelection_ID, Goal, Node,
+  Query, Tree, Trx, Workflow, Zoom.
+- build 0/0, 154 checks, web gate GREEN.

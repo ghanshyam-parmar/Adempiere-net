@@ -7,16 +7,16 @@ namespace org.adempiere.webui.apps;
     public class ProcessDialog : Component.Window, IZKProcessDialog
     {
         /// <summary>The process id.</summary>
-        public int ProcessId { get; }
+        public int processId { get; }
 
         /// <summary>SoTrx flag.</summary>
-        public bool IsSOTrx { get; }
+        public bool isSOTrx { get; }
 
         /// <summary>Java ctor.</summary>
         public ProcessDialog(int processId, bool isSoTrx)
         {
-            ProcessId = processId;
-            IsSOTrx = isSoTrx;
+            this.processId = processId;
+            isSOTrx = isSoTrx;
         }
 
         /// <summary>Java <c>init()</c>.</summary>

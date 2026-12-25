@@ -9,11 +9,11 @@ namespace org.adempiere.webui.apps.form;
         public object? Tree { get; set; }
 
         /// <summary>The tree columns.</summary>
-        public object? TreeCols { get; set; }
+        public object? treeCols { get; set; }
 
         /// <summary>The dry-run checkbox.</summary>
-        public Component.Checkbox? DryRun { get; set; }
+        public Component.Checkbox? dryRun { get; set; }
 
         /// <summary>The is-table-based checkbox.</summary>
-        public Component.Checkbox? IsTableBased { get; set; }
+        public Component.Checkbox? isTableBased { get; set; }
     }

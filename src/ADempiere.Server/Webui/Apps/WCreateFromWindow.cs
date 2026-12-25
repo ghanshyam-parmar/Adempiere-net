@@ -10,12 +10,12 @@ namespace org.adempiere.webui.apps.form;
         public const string SELECT_ALL = "SelectAll";
 
         /// <summary>The window number.</summary>
-        public int WindowNo { get; }
+        public int windowNo { get; }
 
         /// <summary>Java ctor.</summary>
         public WCreateFromWindow(object? createFrom, int windowNo)
         {
-            WindowNo = windowNo;
+            this.windowNo = windowNo;
         }
 
         /// <summary>Java <c>run(String trxName)</c>.</summary>
