@@ -11794,3 +11794,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   setColumnVisibility(index, visible) and setColumnVisibility(WTableColumn, visible) (hiddenColumns list), and
   ColumnComparator.getColumnIndex(). (compare/render/renderListHead/onEvent need the ZK list-item/event model; not ported.)
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WSearchEditor Java members from Java)
+
+- `editor/WSearchEditor.cs` (1206 J): added m_oldValue/m_isSOTrx/m_isSOTrxEnvOverride/infoPanel/m_tableName/m_keyColumnName/
+  m_columnName and methods isReadWrite (component.isEnabled), setReadWrite (component.setEnabled), set_oldValue/get_oldValue/
+  hasChanged, isShowingDialog (infoPanel != null), setIsSOTrx(override, trx) (Env IsSOTrx context fallback),
+  private actionRefresh (AEnv.actionRefresh), valueChange (zoom -> actionZoom), propertyChange ("FieldValue" -> actionRefresh),
+  onMenu (REQUERY_EVENT -> actionRefresh, ZOOM_EVENT -> actionZoom, PREFERENCE_EVENT -> ValuePreference.start).
+- `editor/WEditor.propertyChange` made virtual.
+- build 0/0, 154 checks, web gate GREEN.

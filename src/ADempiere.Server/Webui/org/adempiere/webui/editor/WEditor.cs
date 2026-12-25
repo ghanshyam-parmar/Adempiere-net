@@ -160,7 +160,7 @@ public abstract class WEditor
 
     /// <summary>Java <c>propertyChange(PropertyChangeEvent)</c>: sets the value when the property is GridField.PROPERTY,
     /// then repaints.</summary>
-    public void propertyChange(object? evt)
+    public virtual void propertyChange(object? evt)
     {
         if (evt is System.ComponentModel.PropertyChangedEventArgs args
             && args.PropertyName == "Value")
