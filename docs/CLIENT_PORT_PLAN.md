@@ -10366,3 +10366,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   "OK: Report") -> the IsReport block seems not to be entered (or produces neither) - cause not yet found. Also tested "Unreconciled
   accounting facts" (53220): Run -> "Error: Fill mandatory fields: Account".
 - build 0/0, web gate GREEN; republished + restarted hidden (pid 13596), /webclient/ 200.
+
+### 2026-12-25 (Blazor client: real report path WORKS - ProcessDialog report PDF link)
+
+- Fix: the report link/reportMessage markup had been inserted INSIDE the `@if (!string.IsNullOrEmpty(log))` block -> the PDF WAS generated
+  (wwwroot/reports/report-236-*.pdf, 18606 bytes) but the link never rendered because the report log is empty. Moved both blocks after
+  the closing brace of the log block.
+- **Browser-verified (Edge CDP)**: login -> Storage Detail (menu Report entry) -> Run -> errs "OK: Report" + link
+  "/reports/report-236-094205.pdf :: Report PDF (18606 bytes)"; GET the link -> 200, 18606 bytes.
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 29352), /webclient/ 200.

@@ -27,6 +27,7 @@
     @if (!string.IsNullOrEmpty(log))
     {
         <pre class="plog">@log</pre>
+    }
     @if (reportUrl is not null)
     {
         <p><a href="@reportUrl" target="_blank">Report PDF (@reportSize bytes)</a></p>
@@ -34,7 +35,6 @@
     @if (reportMessage is not null)
     {
         <div class="err">@reportMessage</div>
-    }
     }
 }
 else if (message is not null)
