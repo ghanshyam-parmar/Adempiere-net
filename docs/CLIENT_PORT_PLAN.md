@@ -11879,3 +11879,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   dispose (miniTable.clear + closeActiveWindow), getSelectedRowKeys (selected rows' IDColumn record ids), zoom (selected row key ->
   AEnv.zoom(270, id)).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (ProcessPanel remaining Java members)
+
+- `apps/ProcessPanel.cs` (744 J): qtyRow/parent properties, fSavedName Combobox, m_separators; createEditor (WebEditorFactory.getEditor),
+  dispose (clear separators + parent ProcessModalDialog.dispose), executeASync (empty), formatEditor (fillHorizontal both editors),
+  getComboItem(saveName) (match fSavedName item label), getQtyRow, onEvent, openResult(MQuery), saveParameters/validateParameters
+  (null when valid).
+- build 0/0, 154 checks, web gate GREEN.
