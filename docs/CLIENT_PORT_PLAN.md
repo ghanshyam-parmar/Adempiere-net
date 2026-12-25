@@ -11701,3 +11701,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   isMandatory/setMandatory).
 - `component/Label`: ZK getStyle()/setStyle(String) added (used by the WEditor mandatory/zoomable label styles).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (StringBox + Textbox ZK members from Java)
+
+- `component/StringBox.cs` (292 J): filled the delegating Java members - ctor (creates the inner Textbox), getTextBox, addFocusListener,
+  addEventListener, focus, isDisabled, clearErrorMessage()/(bool), getText/setText, getMaxlength/setMaxlength, getCols/setCols,
+  getTabindex/setTabindex, isMultiline/setMultiline, getType/setType, select, setConstraint/getConstraint, getRawValue/getRawText/
+  setRawValue, isValid, setSelectedText, setSelectionRange, getAreaText, getRows/setRows, setObscureType, setWidth/setHeight.
+- `component/Textbox.cs`: added the ZK Textbox state/members the wrapper needs (isReadonly/setReadonly, isDisabled/setDisabled,
+  getName/setName, getErrorMessage/clearErrorMessage, getValue, maxlength/cols/tabindex/multiline/type, select, constraint,
+  rawValue/rawText, isValid, selection range, rows, width/height, focus, addEventListener/addFocusListener).
+- build 0/0, 154 checks, web gate GREEN.

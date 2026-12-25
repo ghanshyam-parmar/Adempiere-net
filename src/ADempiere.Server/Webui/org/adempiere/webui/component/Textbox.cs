@@ -60,4 +60,199 @@ public class Textbox
 
     /// <summary>Java ZK <c>setText(String)</c>.</summary>
     public void setText(string? text) => Value = text;
+
+    /// <summary>readonly state (ZK <c>isReadonly/setReadonly</c>).</summary>
+    public bool readOnly { get; set; }
+
+    /// <summary>Java <c>isReadonly()</c>.</summary>
+    public bool isReadonly() => readOnly;
+
+    /// <summary>Java <c>setReadonly(boolean)</c>.</summary>
+    public void setReadonly(bool readOnly) => this.readOnly = readOnly;
+
+    /// <summary>Java <c>isDisabled()</c>.</summary>
+    public bool isDisabled() => !Enabled;
+
+    /// <summary>Java <c>setDisabled(boolean)</c>.</summary>
+    public void setDisabled(bool disabled) => Enabled = !disabled;
+
+    /// <summary>Java <c>getName()</c>.</summary>
+    public string? Name { get; set; }
+
+    /// <summary>Java <c>getName()</c>.</summary>
+    public string? getName() => Name;
+
+    /// <summary>Java <c>setName(String)</c>.</summary>
+    public void setName(string? name) => Name = name;
+
+    /// <summary>Java <c>getErrorMessage()</c>.</summary>
+    public string? getErrorMessage() => errorMessage;
+
+    /// <summary>Java <c>clearErrorMessage()</c>.</summary>
+    public void clearErrorMessage() => errorMessage = null;
+
+    /// <summary>Java <c>clearErrorMessage(boolean revalidateRequired)</c>.</summary>
+    public void clearErrorMessage(bool revalidateRequired) => errorMessage = null;
+
+    /// <summary>The error message (ZK).</summary>
+    public string? errorMessage { get; set; }
+
+    /// <summary>Java ZK <c>getValue()</c>.</summary>
+    public string? getValue() => Value;
+
+    /// <summary>Java ZK <c>getMaxlength()</c>.</summary>
+    public int getMaxlength() => maxlength;
+
+    /// <summary>Java ZK <c>setMaxlength(int)</c>.</summary>
+    public void setMaxlength(int maxlength) => this.maxlength = maxlength;
+
+    private int maxlength;
+
+    /// <summary>Java ZK <c>getCols()</c>.</summary>
+    public int getCols() => cols;
+
+    /// <summary>Java ZK <c>setCols(int)</c>.</summary>
+    public void setCols(int cols) => this.cols = cols;
+
+    private int cols;
+
+    /// <summary>Java ZK <c>getTabindex()</c>.</summary>
+    public int getTabindex() => tabindex;
+
+    /// <summary>Java ZK <c>setTabindex(int)</c>.</summary>
+    public void setTabindex(int tabindex) => this.tabindex = tabindex;
+
+    private int tabindex;
+
+    /// <summary>Java ZK <c>isMultiline()</c>.</summary>
+    public bool isMultiline() => multiline;
+
+    /// <summary>Java ZK <c>setMultiline(boolean)</c>.</summary>
+    public void setMultiline(bool multiline) => this.multiline = multiline;
+
+    private bool multiline;
+
+    /// <summary>Java ZK <c>getType()</c>.</summary>
+    public string? getType() => type;
+
+    /// <summary>Java ZK <c>setType(String)</c>.</summary>
+    public void setType(string? type) => this.type = type;
+
+    private string? type;
+
+    /// <summary>Java ZK <c>select()</c>: selects the text (selection range covers the whole text).</summary>
+    public void select()
+    {
+        selectionStart = 0;
+        selectionEnd = (Value ?? string.Empty).Length;
+    }
+
+    /// <summary>Java ZK <c>getConstraint()</c>.</summary>
+    public string? getConstraint() => constraint;
+
+    /// <summary>Java ZK <c>setConstraint(String)</c>.</summary>
+    public void setConstraint(string? constraint) => this.constraint = constraint;
+
+    private string? constraint;
+
+    /// <summary>Java ZK <c>getRawValue()</c>.</summary>
+    public object? getRawValue() => rawValue ?? Value;
+
+    /// <summary>Java ZK <c>getRawText()</c>.</summary>
+    public string? getRawText() => Value;
+
+    /// <summary>Java ZK <c>setRawValue(Object)</c>.</summary>
+    public void setRawValue(object? value)
+    {
+        rawValue = value;
+        Value = value?.ToString();
+    }
+
+    private object? rawValue;
+
+    /// <summary>Java ZK <c>isValid()</c>.</summary>
+    public bool isValid() => valid;
+
+    private bool valid = true;
+
+    /// <summary>Java ZK <c>setSelectedText(int start, int end, String newtxt, boolean isHighLight)</c>.</summary>
+    public void setSelectedText(int start, int end, string? newtxt, bool isHighLight)
+    {
+        selectionStart = start;
+        selectionEnd = end;
+        if (newtxt is not null)
+        {
+            var text = Value ?? string.Empty;
+            if (start >= 0 && end >= start && end <= text.Length)
+            {
+                Value = text.Substring(0, start) + newtxt + text.Substring(end);
+            }
+        }
+    }
+
+    /// <summary>Java ZK <c>setSelectionRange(int start, int end)</c>.</summary>
+    public void setSelectionRange(int start, int end)
+    {
+        selectionStart = start;
+        selectionEnd = end;
+    }
+
+    /// <summary>Selection start.</summary>
+    public int selectionStart { get; private set; }
+
+    /// <summary>Selection end.</summary>
+    public int selectionEnd { get; private set; }
+
+    /// <summary>Java ZK <c>getAreaText()</c>.</summary>
+    public string? getAreaText() => Value;
+
+    /// <summary>Java ZK <c>getRows()</c>.</summary>
+    public int getRows() => rows;
+
+    /// <summary>Java ZK <c>setRows(int)</c>.</summary>
+    public void setRows(int rows) => this.rows = rows;
+
+    private int rows;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>Width.</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
+    /// <summary>Java ZK <c>getHeight()</c>.</summary>
+    public string? getHeight() => Height;
+
+    /// <summary>Height.</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>Java ZK <c>focus()</c>.</summary>
+    public void focus() => infocus = true;
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c> - the event listeners (name -> listener).</summary>
+    public bool addEventListener(string? evtnm, object? listener)
+    {
+        if (evtnm is null || listener is null)
+        {
+            return false;
+        }
+
+        eventListeners[evtnm] = listener;
+        return true;
+    }
+
+    private readonly Dictionary<string, object?> eventListeners = [];
+
+    /// <summary>Java <c>addFocusListener(EventListener)</c>: registers onFocus/onBlur.</summary>
+    public void addFocusListener(object? listener)
+    {
+        addEventListener("onFocus", listener);
+        addEventListener("onBlur", listener);
+    }
 }
