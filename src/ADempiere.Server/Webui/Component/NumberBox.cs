@@ -30,8 +30,38 @@ public class NumberBox
     /// <summary>Java <c>NumberBox(boolean integral)</c>.</summary>
     public NumberBox(bool integral) => this.integral = integral;
 
-    /// <summary>Java <c>setFormat(NumberFormat)</c>.</summary>
-    public void SetFormat(string? format) => Format = format;
+    /// <summary>Java <c>setFormat(NumberFormat)</c> (the port keeps the format pattern).</summary>
+    public void setFormat(string? format) => Format = format;
+
+    /// <summary>The popup (Java Popup popup; ZK popup substituted by an object marker).</summary>
+    public object? popup { get; private set; }
+
+    /// <summary>The decimal box (Java Decimalbox decimalBox).</summary>
+    public object? decimalBox { get; private set; }
+
+    /// <summary>The focus flag (Java infocus).</summary>
+    public bool infocus { get; private set; }
+
+    /// <summary>Java <c>getPopupMenu()</c>.</summary>
+    public object? getPopupMenu() => popup;
+
+    /// <summary>Java <c>focus()</c>.</summary>
+    public void focus() => infocus = true;
+
+    /// <summary>Java <c>getDecimalbox()</c>.</summary>
+    public object? getDecimalbox() => decimalBox;
+
+    /// <summary>Java <c>getDecimalBox()</c>.</summary>
+    public object? getDecimalBox() => decimalBox;
+
+    /// <summary>Java <c>addEventListener(String, EventListener)</c> (ZK listeners not ported).</summary>
+    public List<object?> EventListeners { get; } = [];
+
+    public bool addEventListener(string? evtnm, object? listener)
+    {
+        EventListeners.Add(listener);
+        return true;
+    }
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
     public void setValue(object? value)

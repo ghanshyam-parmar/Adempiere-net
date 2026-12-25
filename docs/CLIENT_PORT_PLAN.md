@@ -11230,3 +11230,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getComponent, getEditor, getText/setText.
 - `Textbox` gained the ZK members Col uses: Style + setStyle, setFocus(boolean) (infocus), setValue(String).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - SimpleListModel + NumberBox remaining Java methods)
+
+- `SimpleListModel` (171 J): maxLength + RenderedCells + DETACH_ON_RENDER; render (array/collection/scalar), renderCell (truncate +
+  tooltip), renderCollection/renderArray, getControls, newListcell (null), newListitem (new ListItem + applyProperties),
+  setMaxLength, addElement/add(index,obj)/removeAllElements/removeElement/setElementAt/indexOf/getElements firing the Java list-data
+  events (tracked in Events).
+- `NumberBox`: getPopupMenu, setFormat (renamed from SetFormat), focus (infocus), getDecimalbox/getDecimalBox, addEventListener;
+  popup/decimalBox exposed as properties.
+- build 0/0, 154 checks, web gate GREEN.
