@@ -57,6 +57,41 @@ public class ToolBarButton : ISclassComponent
             }
         }
     }
+
+    /// <summary>Java <c>ToolBarButton()</c>.</summary>
+    public ToolBarButton()
+    {
+    }
+
+    /// <summary>Java <c>ToolBarButton(String name)</c>.</summary>
+    public ToolBarButton(string? name)
+    {
+        Name = name;
+    }
+
+    /// <summary>Java <c>getName()</c>.</summary>
+    public string? getName() => Name;
+
+    /// <summary>Java <c>setName(String)</c>.</summary>
+    public void setName(string? name) => Name = name;
+
+    /// <summary>Java <c>isPressed()</c>.</summary>
+    public bool isPressed() => pressed;
+
+    /// <summary>ZK Button label (Java <c>setLabel(String)</c>).</summary>
+    public string? getLabel() => Label;
+
+    public void setLabel(string? label) => Label = label;
+
+    /// <summary>ZK Button image (Java <c>setImage(String)</c>).</summary>
+    public string? Image { get; set; }
+
+    public void setImage(string? image) => Image = image;
+
+    /// <summary>ZK event listeners (Java <c>addEventListener(String, EventListener)</c>).</summary>
+    public List<object?> Listeners { get; } = [];
+
+    public void addEventListener(string evt, object? listener) => Listeners.Add(listener);
 }
 
 

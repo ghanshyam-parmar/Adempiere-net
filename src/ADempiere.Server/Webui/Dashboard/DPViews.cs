@@ -1,4 +1,6 @@
 using Compiere.Model.Core;
+using Compiere.Util;
+using org.adempiere.webui.theme;
 using org.adempiere.webui.@event;
 using org.adempiere.webui.acct;
 using org.adempiere.webui.apps;
@@ -41,5 +43,32 @@ public class DPViews : DashboardPanel
             case "InfoCashLine" when AEnv.canAccessInfo("CASHJOURNAL"): InfoPanel.showCashLine(windowNo, ""); break;
             case "InfoAssignment" when AEnv.canAccessInfo("RESOURCE"): InfoPanel.showAssignment(windowNo, ""); break;
         }
+    }
+
+    /// <summary>Java <c>createViewPanel()</c>: the info-window buttons allowed for the role (Vbox substituted by a List).</summary>
+    public List<ToolBarButton> createViewPanel()
+    {
+        var buttons = new List<ToolBarButton>();
+        void Add(string name, string message, string image)
+        {
+            buttons.Add(new ToolBarButton(name)
+            {
+                Label = Msg.GetMsg(Env.GetCtx(), message).Replace("&", string.Empty),
+                Image = ITheme.IMAGE_FOLDER_DARK + image,
+            });
+        }
+
+        if (AEnv.canAccessInfo("PRODUCT")) Add("InfoProduct", "InfoProduct", "InfoProduct16.png");
+        if (AEnv.canAccessInfo("BPARTNER")) Add("InfoBPartner", "InfoBPartner", "InfoBPartner16.png");
+        if (MRole.GetDefault().IsShowAcct == "Y" && AEnv.canAccessInfo("ACCOUNT")) Add("InfoAccount", "InfoAccount", "InfoAccount16.png");
+        if (AEnv.canAccessInfo("SCHEDULE")) Add("InfoSchedule", "InfoSchedule", "InfoSchedule16.png");
+        if (AEnv.canAccessInfo("ORDER")) Add("InfoOrder", "InfoOrder", "Info16.png");
+        if (AEnv.canAccessInfo("INVOICE")) Add("InfoInvoice", "InfoInvoice", "Info16.png");
+        if (AEnv.canAccessInfo("INOUT")) Add("InfoInOut", "InfoInOut", "Info16.png");
+        if (AEnv.canAccessInfo("PAYMENT")) Add("InfoPayment", "InfoPayment", "Info16.png");
+        if (AEnv.canAccessInfo("CASHJOURNAL")) Add("InfoCashLine", "InfoCashLine", "Info16.png");
+        if (AEnv.canAccessInfo("RESOURCE")) Add("InfoAssignment", "InfoAssignment", "Info16.png");
+        if (AEnv.canAccessInfo("ASSET")) Add("InfoAsset", "InfoAsset", "Info16.png");
+        return buttons;
     }
 }

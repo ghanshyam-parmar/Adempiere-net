@@ -10846,3 +10846,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `IDesktop` gained `onServerPush(ServerPushTemplate)` (Java contract); `AbstractDesktop` got a virtual no-op; DefaultDesktop/NavBarDesktop/
   NavBar2Desktop marked override.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: ToolBarButton members + DPViews.createViewPanel)
+
+- `Webui/Component/ToolBarButton.cs`: added Java members - `ToolBarButton()`, `ToolBarButton(String name)`, `getName()`, `setName(String)`,
+  `isPressed()`; ZK Button substitutes `getLabel()/setLabel()`, `Image`/`setImage()`, `Listeners`/`addEventListener(evt, listener)`.
+- `Webui/Dashboard/DPViews.cs`: `createViewPanel()` now builds the list of info-window buttons the role may access, following the Java
+  order and guards: InfoProduct (PRODUCT), InfoBPartner (BPARTNER), InfoAccount (IsShowAcct && ACCOUNT), InfoSchedule (SCHEDULE),
+  InfoOrder (ORDER), InfoInvoice (INVOICE), InfoInOut (INOUT), InfoPayment (PAYMENT), InfoCashLine (CASHJOURNAL),
+  InfoAssignment (RESOURCE), InfoAsset (ASSET); labels via Msg.GetMsg + "&" cleaned, images ITheme.IMAGE_FOLDER_DARK + "<Name>.png".
+  (ZK Vbox substituted by returning List<ToolBarButton>.)
+- build 0/0, 154 checks, web gate GREEN.
