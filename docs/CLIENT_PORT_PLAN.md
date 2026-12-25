@@ -11771,3 +11771,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   setEnabledAll(enabled).
 - `component/Button.cs`: ZK setVisible/isVisible, getId, addEventListener, setPressed/isPressed, Image property.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (GridTabRowRenderer Java members from Java)
+
+- `component/GridTabRowRenderer.cs` (879 J): added currentColumn/totalColumns/currentDiv/m_windowPanel and methods
+  getCurrentColumn, setCurrentColumn (SetCurrentCol + open editor), getCurrentDiv, setCurrentDiv (createAnchorInput + focus),
+  getTotalColumns, isLastColumn (currentColumn == totalColumns), setADWindowPanel, setCurrentRowOnPage (SetCurrentRow across pages),
+  showEditor (editor visible + focus + editing), editCurrentCol(showEditor), validCondition (FieldCondition not ported).
+- build 0/0, 154 checks, web gate GREEN.

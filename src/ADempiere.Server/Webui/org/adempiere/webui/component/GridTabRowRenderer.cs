@@ -32,6 +32,18 @@ public class GridTabRowRenderer
     /// <summary>The grid (Java setGrid).</summary>
     public Grid? Grid { get; private set; }
 
+    /// <summary>Java currentColumn.</summary>
+    public int currentColumn { get; private set; }
+
+    /// <summary>Java totalColumns.</summary>
+    public int totalColumns { get; set; }
+
+    /// <summary>Java currentDiv (Col).</summary>
+    private Col? currentDiv;
+
+    /// <summary>Java m_windowPanel.</summary>
+    private org.adempiere.webui.panel.AbstractADWindowPanel? m_windowPanel;
+
     /// <summary>Java ctor.</summary>
     public GridTabRowRenderer(GridTab gridTab, int windowNo)
     {
@@ -97,6 +109,98 @@ public class GridTabRowRenderer
 
     /// <summary>Java <c>doTry()</c>.</summary>
     public void doTry()
+    {
+    }
+
+    /// <summary>Java <c>getCurrentColumn()</c>.</summary>
+    public int getCurrentColumn() => currentColumn;
+
+    /// <summary>Java <c>setCurrentColumn(int col)</c>: sets the current column and grid tab current column, focuses the
+    /// current div and opens the editor; false when out of range.</summary>
+    public bool setCurrentColumn(int col)
+    {
+        if (GridTab is not null)
+        {
+            GridTab.SetCurrentCol(col);
+        }
+
+        if (col < 0)
+        {
+            return false;
+        }
+
+        if (col <= totalColumns)
+        {
+            currentColumn = col;
+            currentDiv?.setFocus(false);
+            editCurrentCol(false);
+        }
+
+        return true;
+    }
+
+    /// <summary>Java <c>getCurrentDiv()</c>.</summary>
+    public Col? getCurrentDiv() => currentDiv;
+
+    /// <summary>Java <c>setCurrentDiv(Col col)</c>: focuses the column and stores it.</summary>
+    public void setCurrentDiv(Col col)
+    {
+        col.createAnchorInput();
+        col.setFocus(true);
+        currentDiv = col;
+    }
+
+    /// <summary>Java <c>getTotalColumns()</c>.</summary>
+    public int getTotalColumns() => totalColumns;
+
+    /// <summary>Java <c>isLastColumn()</c>: currentColumn == totalColumns.</summary>
+    public bool isLastColumn() => currentColumn == totalColumns;
+
+    /// <summary>Java <c>setADWindowPanel(AbstractADWindowPanel windowPanel)</c>.</summary>
+    public void setADWindowPanel(org.adempiere.webui.panel.AbstractADWindowPanel? windowPanel) => m_windowPanel = windowPanel;
+
+    /// <summary>Java <c>setCurrentRowOnPage(int rowIndexInPage)</c>: moves the grid tab to the row across all pages.</summary>
+    public void setCurrentRowOnPage(int rowIndexInPage)
+    {
+        var currentRowInPage = getRowIndexInPage(currentRowIndex);
+        if (rowIndexInPage != currentRowInPage && rowIndexInPage != -1 && GridTab is not null)
+        {
+            GridTab.SetCurrentRow(getRowIndexAcrossAllPages(rowIndexInPage));
+            currentRowIndex = GridTab.GetCurrentRow();
+        }
+    }
+
+    /// <summary>Java <c>showEditor()</c>: makes the current div editor visible and marks the renderer editing.</summary>
+    public void showEditor()
+    {
+        if (currentDiv?.getEditor() is org.adempiere.webui.editor.WEditor editor)
+        {
+            if (!editor.isVisible())
+            {
+                editor.setVisible(true);
+                currentDiv.setFocus(false);
+                setFocusToEditor();
+                editing = true;
+            }
+        }
+    }
+
+    /// <summary>Java <c>editCurrentCol(boolean showEditor)</c>: opens the editor of the current column when there are
+    /// columns; the ZK editor-cell creation is not ported.</summary>
+    public bool editCurrentCol(bool showEditor)
+    {
+        if (totalColumns > 0 && currentDiv is not null)
+        {
+            currentDiv.setFocus(true);
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Java <c>validCondition()</c>: evaluates the field conditions for the row div style (FieldCondition is
+    /// not ported).</summary>
+    public void validCondition()
     {
     }
 }
