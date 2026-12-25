@@ -1,4 +1,4 @@
-@namespace Adempiere.Server.Components
+﻿@namespace Adempiere.Server.Components
 
 @if (Item.Items.Count > 0)
 {
@@ -16,7 +16,7 @@ else if (Item.Type == "Window" && Item.WindowId > 0)
 {
     <a class="mitem" href="#" @onclick="() => OnWindow.InvokeAsync(Item.WindowId)" @onclick:preventDefault>@Item.Name</a>
 }
-else if (Item.Type == "Process" && Item.ProcessId > 0)
+else if ((Item.Type == "Process" || Item.Type == "Report") && Item.ProcessId > 0)
 {
     <a class="mitem" href="#" @onclick="() => OnProcess.InvokeAsync(Item.ProcessId)" @onclick:preventDefault>@Item.Name</a>
 }
@@ -30,3 +30,4 @@ else
     [Parameter] public EventCallback<int> OnWindow { get; set; }
     [Parameter] public EventCallback<int> OnProcess { get; set; }
 }
+

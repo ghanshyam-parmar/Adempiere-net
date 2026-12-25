@@ -27,6 +27,14 @@
     @if (!string.IsNullOrEmpty(log))
     {
         <pre class="plog">@log</pre>
+    @if (reportUrl is not null)
+    {
+        <p><a href="@reportUrl" target="_blank">Report PDF (@reportSize bytes)</a></p>
+    }
+    @if (reportMessage is not null)
+    {
+        <div class="err">@reportMessage</div>
+    }
     }
 }
 else if (message is not null)
@@ -42,6 +50,9 @@ else if (message is not null)
     private List<ParamRow> parameters = [];
     private string? message;
     private string? log;
+    private string? reportUrl;
+    private int reportSize;
+    private string? reportMessage;
 
     private sealed class ParamRow
     {
@@ -94,6 +105,8 @@ else if (message is not null)
     {
         message = null;
         log = null;
+        reportUrl = null;
+        reportMessage = null;
         try
         {
             Env.SetCtx(Session.Ctx);
@@ -138,6 +151,40 @@ else if (message is not null)
                 ? "Error: " + (processInfo.GetSummary() ?? string.Empty)
                 : "OK: " + (processInfo.GetSummary() ?? string.Empty);
             log = processInfo.GetLogInfo();
+
+            //	Report path: AD_Process.IsReport='Y' -> ReportEngine.Get(ctx, processInfo) -> PDF (CreatePDFData) into wwwroot/reports.
+            if (!processInfo.IsError() && process.IsReport == "Y")
+            {
+                try
+                {
+                    var reportEngine = Compiere.Print.ReportEngine.Get(Session.Ctx!, processInfo);
+                    if (reportEngine is not null)
+                    {
+                        var pdf = reportEngine.CreatePDFData();
+                        if (pdf is not null && pdf.Length > 0)
+                        {
+                            var name = "report-" + ProcessId + "-" + DateTime.Now.ToString("HHmmss") + ".pdf";
+                            var dir = Path.Combine(AppContext.BaseDirectory, "wwwroot", "reports");
+                            Directory.CreateDirectory(dir);
+                            File.WriteAllBytes(Path.Combine(dir, name), pdf);
+                            reportUrl = "/reports/" + name;
+                            reportSize = pdf.Length;
+                        }
+                        else
+                        {
+                            reportMessage = "CreatePDFData returned no data";
+                        }
+                    }
+                    else
+                    {
+                        reportMessage = "ReportEngine.Get returned null";
+                    }
+                }
+                catch (Exception reportException)
+                {
+                    reportMessage = reportException.Message;
+                }
+            }
         }
         catch (Exception exception)
         {

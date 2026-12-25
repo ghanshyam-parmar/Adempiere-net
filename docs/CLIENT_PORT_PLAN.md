@@ -10354,3 +10354,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Browser-verified (Edge CDP)**: an active AD_Session (1001779) aged to Created = now()-2h -> Load roles via CDP (login ok after 1s) ->
   the row is IsActive='N' (active count 7 -> 0 after the cleanup).
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 16212), /webclient/ 200.
+
+### 2026-12-25 (Blazor client: report path attempt - ReportEngine PDF from a report process; not yet working)
+
+- `MenuNode.razor`: Report-type menu entries are now clickable (like Process -> OnProcess -> ProcessDialog).
+- `ProcessDialog.razor`: after a successful process run with ``process.IsReport == "Y"``: ``ReportEngine.Get(Session.Ctx, processInfo)`` ->
+  ``CreatePDFData()`` -> saved to ``wwwroot/reports/report-<ProcessId>-<HHmmss>.pdf`` -> link "Report PDF (N bytes)" in the dialog; diagnostics
+  reportMessage "ReportEngine.Get returned null" / "CreatePDFData returned no data" / exception.
+- **CDP test (Storage Detail, process 236, no mandatory params)**: menu link opens the ProcessDialog (title "Storage Detail Report",
+  params Warehouse/Locator/Product/...), Run -> message "OK: Report"; **no report link and no reportMessage appeared** (only .err is
+  "OK: Report") -> the IsReport block seems not to be entered (or produces neither) - cause not yet found. Also tested "Unreconciled
+  accounting facts" (53220): Run -> "Error: Fill mandatory fields: Account".
+- build 0/0, web gate GREEN; republished + restarted hidden (pid 13596), /webclient/ 200.
