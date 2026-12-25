@@ -9,18 +9,18 @@ public class WSearchEditor : WEditor
     private object? value;
 
     /// <summary>The Searchbox component (Java getComponent).</summary>
-    public Component.Searchbox Component { get; } = new();
+    public Component.Searchbox component { get; } = new();
 
     /// <summary>The action listeners (Java addActionListener).</summary>
     public List<org.adempiere.webui.@event.ActionListener> ActionListeners { get; } = [];
 
     /// <summary>Java <c>WSearchEditor(GridField)</c>.</summary>
-    public WSearchEditor(GridField gridField) : base(gridField)
+    public WSearchEditor(GridField GridField) : base(GridField)
     {
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Searchbox getComponent() => Component;
+    public Component.Searchbox getComponent() => component;
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
     public WEditorPopupMenu? getPopupMenu() => null;

@@ -9,12 +9,12 @@ public class WUrlEditor : WEditor
     private object? value = null;
 
     /// <summary>The Urlbox component (Java getComponent).</summary>
-    public Component.Urlbox? Component { get; private set; }
+    public Component.Urlbox? component { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WUrlEditor(GridField gridField) : base(gridField)
+    public WUrlEditor(GridField GridField) : base(GridField)
     {
-        Component = new Component.Urlbox();
+        component = new Component.Urlbox();
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -27,6 +27,6 @@ public class WUrlEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Urlbox? getComponent() => Component;
+    public Component.Urlbox? getComponent() => component;
 }
 

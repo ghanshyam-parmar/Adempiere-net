@@ -9,10 +9,10 @@ public class WAssignmentEditor : WEditor
     private object? value = null;
 
     /// <summary>The EditorBox component (Java getComponent).</summary>
-    public Component.EditorBox? Component { get; } = null;
+    public Component.EditorBox? component { get; } = null;
 
     /// <summary>Java ctor.</summary>
-    public WAssignmentEditor(GridField gridField) : base(gridField)
+    public WAssignmentEditor(GridField GridField) : base(GridField)
     {
     }
 
@@ -20,7 +20,7 @@ public class WAssignmentEditor : WEditor
     public string[] getEvents() => [];
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.EditorBox? getComponent() => Component;
+    public Component.EditorBox? getComponent() => component;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
     public string getDisplay() => getValue()?.ToString() ?? string.Empty;

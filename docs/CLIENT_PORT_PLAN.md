@@ -10680,3 +10680,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   editor.Mandatory, editor.GridField), so the property rename needs the same cross-package call-site pass as the method renames and was
   not applied blindly. Gate re-run: build 0/0, 154 checks, web gate GREEN; no code changes this round.
 - Remaining: 364 properties across root (23), editor (29), window (57), panel (42), apps, component; bodies; DB lookup search (e1093dd).
+
+### 2026-12-25 (strict Java alignment - field/property rename: editor package)
+
+- `Webui/Editor/*` properties -> Java field style: component (all editors), mandatory (WBinaryEditor/WButtonEditor/WChartEditor/WImageEditor/...),
+  windowNo (WChartEditor), gridField (WEditor.GridField -> gridField). ~29 property occurrences across the 28 editor files.
+- Fixes: `Component` namespace alias lines restored (`using Component = org.adempiere.webui.component;`), `GridField` type positions restored
+  (`GridField gridField` parameters), ctor/toggle self-assignments fixed with `this.` (`this.mandatory = mandatory`, `this.windowNo = windowNo`).
+- build 0/0, 154 checks, web gate GREEN.

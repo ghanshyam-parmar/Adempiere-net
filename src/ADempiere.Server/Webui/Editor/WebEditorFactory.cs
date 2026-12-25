@@ -11,8 +11,8 @@ namespace org.adempiere.webui.editor;
 public static class WebEditorFactory
 {
     /// <summary>Java <c>getEditor(GridField, boolean tableEditor)</c>.</summary>
-    public static WEditor getEditor(GridField gridField, bool tableEditor) => new WStringEditor(gridField);
+    public static WEditor getEditor(GridField GridField, bool tableEditor) => new WStringEditor(GridField);
 
     /// <summary>Java <c>getEditor(GridTab, GridField, boolean tableEditor)</c>.</summary>
-    public static WEditor getEditor(GridTab gridTab, GridField gridField, bool tableEditor) => new WStringEditor(gridField);
+    public static WEditor getEditor(GridTab gridTab, GridField GridField, bool tableEditor) => new WStringEditor(GridField);
 }

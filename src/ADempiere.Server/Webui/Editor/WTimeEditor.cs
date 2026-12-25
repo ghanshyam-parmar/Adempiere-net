@@ -8,8 +8,8 @@ public class WTimeEditor : WEditor
 {
     private object? value;
 
-    /// <summary>The component (Java Timebox; the Component package has no Timebox type yet - object).</summary>
-    public object? Component { get; private set; }
+    /// <summary>The component (Java Timebox; the component package has no Timebox type yet - object).</summary>
+    public object? component { get; private set; }
 
     /// <summary>Java <c>WTimeEditor()</c>.</summary>
     public WTimeEditor() : base(null)
@@ -17,7 +17,7 @@ public class WTimeEditor : WEditor
     }
 
     /// <summary>Java <c>WTimeEditor(GridField)</c>.</summary>
-    public WTimeEditor(GridField gridField) : base(gridField)
+    public WTimeEditor(GridField GridField) : base(GridField)
     {
     }
 
@@ -31,6 +31,6 @@ public class WTimeEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public object? getComponent() => Component;
+    public object? getComponent() => component;
 }
 

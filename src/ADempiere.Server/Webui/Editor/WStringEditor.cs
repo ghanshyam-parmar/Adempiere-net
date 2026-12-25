@@ -12,7 +12,7 @@ public class WStringEditor : WEditor
     public bool Readonly { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WStringEditor(GridField? gridField) : base(gridField)
+    public WStringEditor(GridField? GridField) : base(GridField)
     {
     }
 

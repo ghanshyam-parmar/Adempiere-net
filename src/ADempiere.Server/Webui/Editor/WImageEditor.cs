@@ -9,18 +9,18 @@ public class WImageEditor : WEditor
     private object? value = null;
 
     /// <summary>The image component (Java Image; no Image component class in the port - object).</summary>
-    public object? Component { get; private set; }
+    public object? component { get; private set; }
 
-    /// <summary>Mandatory (Java isMandatory/setMandatory).</summary>
-    public bool Mandatory { get; private set; }
+    /// <summary>mandatory (Java isMandatory/setMandatory).</summary>
+    public bool mandatory { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WImageEditor(GridField gridField) : base(gridField)
+    public WImageEditor(GridField GridField) : base(GridField)
     {
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public object? getComponent() => Component;
+    public object? getComponent() => component;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
     public string getDisplay() => getValue()?.ToString() ?? string.Empty;
@@ -29,9 +29,9 @@ public class WImageEditor : WEditor
     public object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
-    public bool isMandatory() => Mandatory;
+    public bool isMandatory() => mandatory;
 
     /// <summary>Java <c>setMandatory</c>.</summary>
-    public void setMandatory(bool mandatory) => Mandatory = mandatory;
+    public void setMandatory(bool mandatory) => this.mandatory = mandatory;
 }
 

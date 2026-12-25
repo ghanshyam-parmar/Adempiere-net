@@ -12,10 +12,10 @@ public class WTableDirEditor : WEditor
     private object? value;
 
     /// <summary>The combobox component (Java getComponent).</summary>
-    public Component.Combobox Component { get; } = new();
+    public Component.Combobox component { get; } = new();
 
     /// <summary>Java <c>WTableDirEditor(GridField)</c>.</summary>
-    public WTableDirEditor(GridField gridField) : base(gridField)
+    public WTableDirEditor(GridField GridField) : base(GridField)
     {
     }
 
@@ -29,7 +29,7 @@ public class WTableDirEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Combobox getComponent() => Component;
+    public Component.Combobox getComponent() => component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] getEvents() => LISTENER_EVENTS;

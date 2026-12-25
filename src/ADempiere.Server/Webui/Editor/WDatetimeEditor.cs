@@ -9,18 +9,18 @@ public class WDatetimeEditor : WEditor
     private object? value;
 
     /// <summary>The datetime box component (Java getComponent).</summary>
-    public Component.DatetimeBox? Component { get; private set; }
+    public Component.DatetimeBox? component { get; private set; }
 
     /// <summary>Java <c>WDatetimeEditor()</c>.</summary>
     public WDatetimeEditor() : base(null)
     {
-        Component = new Component.DatetimeBox();
+        component = new Component.DatetimeBox();
     }
 
     /// <summary>Java <c>WDatetimeEditor(GridField)</c>.</summary>
-    public WDatetimeEditor(GridField gridField) : base(gridField)
+    public WDatetimeEditor(GridField GridField) : base(GridField)
     {
-        Component = new Component.DatetimeBox();
+        component = new Component.DatetimeBox();
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -33,6 +33,6 @@ public class WDatetimeEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.DatetimeBox? getComponent() => Component;
+    public Component.DatetimeBox? getComponent() => component;
 }
 

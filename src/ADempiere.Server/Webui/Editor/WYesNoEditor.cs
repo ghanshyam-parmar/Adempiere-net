@@ -12,12 +12,12 @@ public class WYesNoEditor : WEditor
     private object? value;
 
     /// <summary>The checkbox component (Java getComponent).</summary>
-    public Component.Checkbox? Component { get; private set; }
+    public Component.Checkbox? component { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WYesNoEditor(GridField gridField) : base(gridField)
+    public WYesNoEditor(GridField GridField) : base(GridField)
     {
-        Component = new Component.Checkbox();
+        component = new Component.Checkbox();
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -35,7 +35,7 @@ public class WYesNoEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Checkbox? getComponent() => Component;
+    public Component.Checkbox? getComponent() => component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] getEvents() => LISTENER_EVENTS;

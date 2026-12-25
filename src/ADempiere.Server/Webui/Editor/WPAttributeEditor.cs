@@ -10,10 +10,10 @@ public class WPAttributeEditor : WEditor
     private object? oldValue;
 
     /// <summary>The PAttributebox component (Java getComponent).</summary>
-    public Component.PAttributebox Component { get; } = new();
+    public Component.PAttributebox component { get; } = new();
 
     /// <summary>Java <c>WPAttributeEditor(GridTab, GridField)</c>.</summary>
-    public WPAttributeEditor(GridTab gridTab, GridField gridField) : base(gridField)
+    public WPAttributeEditor(GridTab gridTab, GridField GridField) : base(GridField)
     {
     }
 
@@ -21,7 +21,7 @@ public class WPAttributeEditor : WEditor
     public WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.PAttributebox getComponent() => Component;
+    public Component.PAttributebox getComponent() => component;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
     public void setValue(object? newValue) => value = newValue;

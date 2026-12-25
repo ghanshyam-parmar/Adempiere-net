@@ -14,7 +14,7 @@ public class WLocatorEditor : WEditor
     }
 
     /// <summary>Java <c>WLocatorEditor(GridField)</c>.</summary>
-    public WLocatorEditor(GridField gridField) : base(gridField)
+    public WLocatorEditor(GridField GridField) : base(GridField)
     {
     }
 

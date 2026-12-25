@@ -9,13 +9,13 @@ namespace org.adempiere.webui.editor;
 public abstract class WEditor
 {
     /// <summary>The grid field (Java getGridField).</summary>
-    public GridField? GridField { get; }
+    public GridField? gridField { get; }
 
     /// <summary>Java ctor.</summary>
-    protected WEditor(GridField? gridField) => GridField = gridField;
+    protected WEditor(GridField? GridField) => gridField = gridField;
 
     /// <summary>Java <c>getGridField()</c>.</summary>
-    public GridField? getGridField() => GridField;
+    public GridField? getGridField() => gridField;
 
     /// <summary>Java <c>isReadWrite()</c>.</summary>
     public virtual bool isReadWrite() => true;

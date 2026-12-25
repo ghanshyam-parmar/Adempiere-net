@@ -9,15 +9,15 @@ public class WBinaryEditor : WEditor
     private object? value = null;
 
     /// <summary>The button component (Java getComponent).</summary>
-    public Component.Button? Component { get; private set; }
+    public Component.Button? component { get; private set; }
 
-    /// <summary>Mandatory (Java isMandatory/setMandatory).</summary>
-    public bool Mandatory { get; private set; }
+    /// <summary>mandatory (Java isMandatory/setMandatory).</summary>
+    public bool mandatory { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WBinaryEditor(GridField gridField) : base(gridField)
+    public WBinaryEditor(GridField GridField) : base(GridField)
     {
-        Component = new Component.Button();
+        component = new Component.Button();
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -27,12 +27,12 @@ public class WBinaryEditor : WEditor
     public object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
-    public bool isMandatory() => Mandatory;
+    public bool isMandatory() => mandatory;
 
     /// <summary>Java <c>setMandatory</c>.</summary>
-    public void setMandatory(bool mandatory) => Mandatory = mandatory;
+    public void setMandatory(bool mandatory) => this.mandatory = mandatory;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Button? getComponent() => Component;
+    public Component.Button? getComponent() => component;
 }
 

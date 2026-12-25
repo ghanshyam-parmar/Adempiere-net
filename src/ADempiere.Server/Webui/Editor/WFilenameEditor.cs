@@ -9,12 +9,12 @@ public class WFilenameEditor : WEditor
     private object? value = null;
 
     /// <summary>The FilenameBox component (Java getComponent).</summary>
-    public Component.FilenameBox? Component { get; private set; }
+    public Component.FilenameBox? component { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WFilenameEditor(GridField gridField) : base(gridField)
+    public WFilenameEditor(GridField GridField) : base(GridField)
     {
-        Component = new Component.FilenameBox();
+        component = new Component.FilenameBox();
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -27,6 +27,6 @@ public class WFilenameEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.FilenameBox? getComponent() => Component;
+    public Component.FilenameBox? getComponent() => component;
 }
 

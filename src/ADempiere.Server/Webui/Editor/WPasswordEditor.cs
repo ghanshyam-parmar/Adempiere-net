@@ -6,5 +6,5 @@ namespace org.adempiere.webui.editor;
 public class WPasswordEditor : WStringEditor
 {
     /// <summary>Java ctor: a password-type string editor.</summary>
-    public WPasswordEditor(GridField gridField) : base(gridField) => setTypePassword(true);
+    public WPasswordEditor(GridField GridField) : base(GridField) => setTypePassword(true);
 }

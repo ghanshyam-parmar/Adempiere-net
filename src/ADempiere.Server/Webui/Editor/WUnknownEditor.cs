@@ -6,5 +6,5 @@ namespace org.adempiere.webui.editor;
 public class WUnknownEditor : WStringEditor
 {
     /// <summary>Java ctor: setComponentReadonly(true).</summary>
-    public WUnknownEditor(GridField gridField) : base(gridField) => setComponentReadonly(true);
+    public WUnknownEditor(GridField GridField) : base(GridField) => setComponentReadonly(true);
 }

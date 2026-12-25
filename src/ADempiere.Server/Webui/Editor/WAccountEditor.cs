@@ -9,12 +9,12 @@ public class WAccountEditor : WEditor
     private object? value;
 
     /// <summary>The combination box component (Java getComponent).</summary>
-    public Component.Combinationbox? Component { get; private set; }
+    public Component.Combinationbox? component { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WAccountEditor(GridField gridField) : base(gridField)
+    public WAccountEditor(GridField GridField) : base(GridField)
     {
-        Component = new Component.Combinationbox();
+        component = new Component.Combinationbox();
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -27,7 +27,7 @@ public class WAccountEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Combinationbox? getComponent() => Component;
+    public Component.Combinationbox? getComponent() => component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] getEvents() => [];

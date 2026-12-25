@@ -18,24 +18,24 @@ public class WNumberEditor : WEditor
     private object? value;
 
     /// <summary>The number box component (Java getComponent).</summary>
-    public Component.NumberBox? Component { get; private set; }
+    public Component.NumberBox? component { get; private set; }
 
     /// <summary>Java <c>WNumberEditor()</c>.</summary>
     public WNumberEditor() : base(null)
     {
-        Component = new Component.NumberBox(false);
+        component = new Component.NumberBox(false);
     }
 
     /// <summary>Java <c>WNumberEditor(GridField)</c>.</summary>
-    public WNumberEditor(GridField? gridField) : base(gridField)
+    public WNumberEditor(GridField? GridField) : base(GridField)
     {
-        Component = new Component.NumberBox(false);
+        component = new Component.NumberBox(false);
     }
 
     /// <summary>Java <c>WNumberEditor(GridField, boolean integral)</c>.</summary>
-    public WNumberEditor(GridField? gridField, bool integral) : base(gridField)
+    public WNumberEditor(GridField? GridField, bool integral) : base(GridField)
     {
-        Component = new Component.NumberBox(integral);
+        component = new Component.NumberBox(integral);
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -48,6 +48,6 @@ public class WNumberEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.NumberBox? getComponent() => Component;
+    public Component.NumberBox? getComponent() => component;
 }
 

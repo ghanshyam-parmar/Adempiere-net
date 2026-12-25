@@ -12,12 +12,12 @@ public class WRadioEditor : WEditor
     private object? value;
 
     /// <summary>The radio component (Java getComponent).</summary>
-    public Component.Radio? Component { get; private set; }
+    public Component.Radio? component { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WRadioEditor(GridField gridField) : base(gridField)
+    public WRadioEditor(GridField GridField) : base(GridField)
     {
-        Component = new Component.Radio();
+        component = new Component.Radio();
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -30,6 +30,6 @@ public class WRadioEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Radio? getComponent() => Component;
+    public Component.Radio? getComponent() => component;
 }
 

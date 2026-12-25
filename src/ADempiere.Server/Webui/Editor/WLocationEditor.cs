@@ -9,12 +9,12 @@ public class WLocationEditor : WEditor
     private object? value;
 
     /// <summary>The location box component (Java getComponent).</summary>
-    public Component.Locationbox? Component { get; private set; }
+    public Component.Locationbox? component { get; private set; }
 
     /// <summary>Java <c>WLocationEditor(GridField)</c>.</summary>
-    public WLocationEditor(GridField gridField) : base(gridField)
+    public WLocationEditor(GridField GridField) : base(GridField)
     {
-        Component = new Component.Locationbox();
+        component = new Component.Locationbox();
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
@@ -27,7 +27,7 @@ public class WLocationEditor : WEditor
     public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Locationbox? getComponent() => Component;
+    public Component.Locationbox? getComponent() => component;
 
     /// <summary>Java <c>getC_Location_ID()</c>.</summary>
     public int getC_Location_ID() => 0;

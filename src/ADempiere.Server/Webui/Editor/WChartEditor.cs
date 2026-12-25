@@ -9,16 +9,16 @@ public class WChartEditor : WEditor
     private object? value;
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>The panel component (Java getComponent).</summary>
-    public Component.Panel Component { get; } = new();
+    public Component.Panel component { get; } = new();
 
-    /// <summary>Mandatory (Java isMandatory/setMandatory).</summary>
-    public bool Mandatory { get; private set; }
+    /// <summary>mandatory (Java isMandatory/setMandatory).</summary>
+    public bool mandatory { get; private set; }
 
     /// <summary>Java ctor.</summary>
-    public WChartEditor(GridField gridField, int windowNo) : base(gridField) => WindowNo = windowNo;
+    public WChartEditor(GridField gridField, int windowNo) : base(gridField) => this.windowNo = windowNo;
 
     /// <summary>Java <c>createChart()</c>.</summary>
     public void createChart()
@@ -26,7 +26,7 @@ public class WChartEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Panel getComponent() => Component;
+    public Component.Panel getComponent() => component;
 
     /// <summary>Java <c>chartMouseClicked(String key, String category)</c>.</summary>
     public void chartMouseClicked(string key, string category)
@@ -40,10 +40,10 @@ public class WChartEditor : WEditor
     public object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
-    public bool isMandatory() => Mandatory;
+    public bool isMandatory() => mandatory;
 
     /// <summary>Java <c>setMandatory</c>.</summary>
-    public void setMandatory(bool mandatory) => Mandatory = mandatory;
+    public void setMandatory(bool mandatory) => this.mandatory = mandatory;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
     public void setValue(object? newValue) => value = newValue;
