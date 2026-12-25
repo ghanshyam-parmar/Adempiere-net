@@ -11027,3 +11027,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Integer key), `addItem(KeyNamePair)` / `addItem(ValueNamePair)`, `appendItem(String, String)` overload, action/drop/double-click
   listener lists (`addActionListener`, `removeActionListener`, `addOnDropListener`, `addDoubleClickListener`).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: component.WListbox cell/value/selection from Java)
+
+- `WListbox` (extends Listbox): added Java behaviour - m_readWriteColumn; `isCellEditable(row, column)` (first column boolean false blocks
+  editing; then read-write columns); `getValueAt(row, col)` = model.getDataAt(row, convertColumnIndexToModel(col));
+  `setValueAt(value, row, col)` = model.setDataAt(...); `convertColumnIndexToModel`; `setColumnReadOnly(index, readOnly)`;
+  `getRowCount()` = model.getRowCount(); `setRowCount(n)` = model.setNoRows(n); `getSelectedRowKey()` = Integer key of the selected
+  row's key column (m_keyColumnIndex) else null.
+- build 0/0, 154 checks, web gate GREEN.
