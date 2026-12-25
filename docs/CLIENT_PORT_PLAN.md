@@ -11091,3 +11091,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   attributeLookup.GetDisplay(value) and sets attributeWhere to the Java EXISTS (M_Storage ... M_Product_ID=p.M_Product_ID) clause;
   `getDisplay()` = component text.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: InfoPanel.show* + AEnv.showWindow from Java)
+
+- `AEnv.showWindow(object)` ported (Java: SessionManager.getAppDesktop().showWindow(win)); `IDesktop` gained the Java single-argument
+  `showWindow(Object)` (AbstractDesktop already had it).
+- `InfoPanel`: the 9 static `showBPartner/showAsset/showProduct/showOrder/showInvoice/showInOut/showPayment/showCashLine/showAssignment`
+  now build the matching Info*Panel and show it via AEnv.showWindow (Java `AEnv.showWindow(info)`); the ported Info*Panel ctors take the
+  reduced parameter list (windowNo, recordId, value) - documented reduction vs the Java 7-argument ctors.
+- build 0/0, 154 checks, web gate GREEN.

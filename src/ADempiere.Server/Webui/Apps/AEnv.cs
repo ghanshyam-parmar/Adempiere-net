@@ -102,4 +102,13 @@ namespace org.adempiere.webui.apps;
                 desktop.showZoomWindow(adWindowId, query);
             }
         }
+
+        /// <summary>Java <c>showWindow(Window win)</c>: the application desktop shows the window.</summary>
+        public static void showWindow(object? win)
+        {
+            if (SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+            {
+                desktop.showWindow(win);
+            }
+        }
 }
