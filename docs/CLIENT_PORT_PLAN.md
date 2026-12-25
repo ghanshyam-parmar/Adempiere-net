@@ -11477,3 +11477,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ported), showLastError(), private setActiveTab(int) (sort tab / NeedSave / Env.IsAutoCommit auto-save / FDialog ask / DataIgnore /
   adTab.updateSelectedIndex / TabSwitchJumpGo warn).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WSortTab filled from Java + AbstractADWindowPanel getToolbar/getADTab/getWindowNo)
+
+- `panel/WSortTab.cs` (647 J): isChanged + setIsChanged, registerAPanel/unregisterPanel, saveData() (Java: return when
+  adWindowPanel == null or toolbar.isSaveEnable() is false, otherwise the SortTabController save; the controller is WinForms-only so
+  the port clears isChanged), loadData() stub (WinForms SortTabController), getGlobalToolbar/setGlobalToolbar, get_ValueAsString
+  (Env.GetContext(ctx, windowNo, name)), query()/query(currentRows, currentDays, i)/refresh() -> loadData, dynamicDisplay/editRecord/
+  switchRowPresentation/afterSave (no-ops as Java), onEnterKey() false, activate(b) -> createUI() when uiCreated false, createUI()
+  (Java init + SortTabController construction args read from GridTab: AD_ColumnSortOrder_ID / AD_ColumnSortYesNo_ID /
+  Parent_Column_ID), getDisplayLogic = GridTab.GetDisplayLogic(), getTabLevel = GridTab.GetTabLevel(), isCurrent =
+  GridTab.IsCurrent(), getTitle = GridTab.GetName(); isEmbedded property.
+- `panel/AbstractADWindowPanel`: added the Java getters getToolbar(), getADTab(), getWindowNo().
+- build 0/0, 154 checks, web gate GREEN.

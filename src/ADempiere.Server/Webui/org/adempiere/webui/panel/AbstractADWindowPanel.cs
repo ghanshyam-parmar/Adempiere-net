@@ -48,6 +48,15 @@ public abstract class AbstractADWindowPanel
     /// <summary>Java <c>getTitle()</c>.</summary>
     public string? getTitle() => title;
 
+    /// <summary>Java <c>getToolbar()</c>: the window toolbar (CWindowToolbar).</summary>
+    public object? getToolbar() => toolbar;
+
+    /// <summary>Java <c>getADTab()</c>: the tab container (IADTab).</summary>
+    public object? getADTab() => adTab;
+
+    /// <summary>Java <c>getWindowNo()</c>.</summary>
+    public int getWindowNo() => windowNo;
+
     /// <summary>Java <c>isEmbedded()</c>.</summary>
     public bool isEmbedded() => false;
 
