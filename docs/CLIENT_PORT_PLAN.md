@@ -11787,3 +11787,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   selects the first item), removeChild (remove ListItem + select mold), getOddRowSclass/setOddRowSclass, ToString ("[a, b]"),
   set_oldValue/get_oldValue/hasChanged.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WListItemRenderer column members from Java)
+
+- `component/WListItemRenderer.cs` (955 J): added setColumnHeader (Util.CleanAmp header value), setColumnClass(index, Type), 
+  setColumnVisibility(index, visible) and setColumnVisibility(WTableColumn, visible) (hiddenColumns list), and
+  ColumnComparator.getColumnIndex(). (compare/render/renderListHead/onEvent need the ZK list-item/event model; not ported.)
+- build 0/0, 154 checks, web gate GREEN.

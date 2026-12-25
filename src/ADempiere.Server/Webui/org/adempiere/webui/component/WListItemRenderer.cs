@@ -116,6 +116,9 @@ public class WListItemRenderer
         /// <summary>The column index.</summary>
         public int ColumnIndex => columnIndex;
 
+        /// <summary>Java <c>getColumnIndex()</c>.</summary>
+        public int getColumnIndex() => columnIndex;
+
         /// <summary>Compares two values by their string form (the Java comparator's simple fallback).</summary>
         public int Compare(object? a, object? b)
         {
@@ -173,6 +176,51 @@ public class WListItemRenderer
     {
         var cell = new ListCell();
         return cell;
+    }
+
+    /// <summary>Java <c>setColumnHeader(int index, String header)</c>: sets the header value with '&amp;' cleaned.</summary>
+    public void setColumnHeader(int index, string? header)
+    {
+        if (index >= 0 && index < columns.Count)
+        {
+            columns[index].setHeaderValue(Compiere.Util.Util.CleanAmp(header ?? string.Empty));
+        }
+    }
+
+    /// <summary>Java <c>setColumnClass(int index, Class classType)</c>.</summary>
+    public void setColumnClass(int index, Type? classType)
+    {
+        if (index >= 0 && index < columns.Count)
+        {
+            columns[index].setColumnClass(classType);
+        }
+    }
+
+    /// <summary>Java <c>setColumnVisibility(int index, boolean visible)</c>.</summary>
+    public void setColumnVisibility(int index, bool visible)
+    {
+        if (index >= 0 && index < columns.Count)
+        {
+            setColumnVisibility(columns[index], visible);
+        }
+    }
+
+    /// <summary>Java <c>setColumnVisibility(WTableColumn column, boolean visible)</c>.</summary>
+    public void setColumnVisibility(WTableColumn? column, bool visible)
+    {
+        if (column is null)
+        {
+            return;
+        }
+
+        if (visible)
+        {
+            hiddenColumns.Remove(column);
+        }
+        else if (!hiddenColumns.Contains(column))
+        {
+            hiddenColumns.Add(column);
+        }
     }
 }
 
