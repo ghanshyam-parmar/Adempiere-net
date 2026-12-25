@@ -10983,3 +10983,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   -> CreatePDFData -> SimplePDFViewer + desktop.showWindow(viewer, "center")). `print(List<PO>, ...)` keeps the Java label list + loop.
 - Contract additions: `IDesktop.showWindow(object?, string?)` (Java), AbstractDesktop.showWindow made virtual.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (final republish + end-to-end CDP verification of the strict-Java work)
+
+- Republished C:\ADempiereNetServer (pid 11764), health 200 / webclient 200; AD_Session total 1781 / active 3.
+- Edge CDP end-to-end after all renames + behaviour fills:
+  1. login -> menu a.mitem=662
+  2. Dashboard (DPActivities Java SQL) -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 3"
+  3. Menu window -> 100 rows
+  4. Find Name LIKE Import% -> rows 1-33 of 33
+  5. Editor -> 18 fields
+  6. Info (Client) -> search Garden -> Search DB -> rows=1, "1 row(s) from AD_Client"
+- build 0/0, 154 checks, web gate GREEN.
