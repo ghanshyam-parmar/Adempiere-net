@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 using Compiere.Model.Core;
 
@@ -16,8 +16,8 @@ public class WAutoCompleterCity : Component.AutoComplete
     /// <summary>Java <c>getC_City_ID()</c>.</summary>
     public int getC_City_ID() => 0;
 
-    /// <summary>Java <c>getAD_Client_ID()</c>.</summary>
-    public int getAD_Client_ID() => 0;
+    /// <summary>Java <c>getAD_Client_ID()</c>: Env.getAD_Client_ID(Env.getCtx()).</summary>
+    public int getAD_Client_ID() => Compiere.Util.Env.GetAD_Client_ID(Compiere.Util.Env.GetCtx());
 
     /// <summary>Java <c>getC_Country_ID()</c>.</summary>
     public int getC_Country_ID() => 0;

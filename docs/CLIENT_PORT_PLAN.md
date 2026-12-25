@@ -10805,3 +10805,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - **Browser-verified (Edge CDP)**: login -> Dashboard -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 5";
   DB cross-check: notices 0 (AD_Note client 11, user 0/101, Processed='N'), workflows 0, requests 1.
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 7372).
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WAutoCompleterCity getAD_Client_ID; DPViews reviewed)
+
+- `WAutoCompleterCity.getAD_Client_ID()` now returns `Env.GetAD_Client_ID(Env.GetCtx())` as in Java (was 0). The remaining members need
+  ZK AutoComplete / CityVO (lives in ADempiere.Client) and the Env TAB_INFO overload that the port does not have - not filled.
+- Reviewed Java DPViews.createViewPanel/onEvent (MRole.isAllow_Info_* + AEnv.canAccessInfo + InfoPanel.show*) -> the port's MRole has no
+  isAllow_Info_* members and AEnv has no canAccessInfo; needs those helpers first (next).
+- build 0/0, 154 checks, web gate GREEN.
