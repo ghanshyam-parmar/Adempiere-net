@@ -11490,3 +11490,23 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   GridTab.IsCurrent(), getTitle = GridTab.GetName(); isEmbedded property.
 - `panel/AbstractADWindowPanel`: added the Java getters getToolbar(), getADTab(), getWindowNo().
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (FINAL republish + full Edge CDP verification of all wired Java behaviour)
+
+- build 0/0, 154 checks, web gate GREEN; republished C:\ADempiereNetServer -> pid 31188, /health 200, /webclient/ 200.
+- Full Edge CDP pass (single session):
+  A login -> menu a.mitem=662
+  B header: "GardenAdmin@GardenWorld.*" + buttons Dashboard, Context, Preference, GardenWorld Admin, Change Role, Log Out
+  C accordion: Application Menu | Favourites | Activities | Views
+  D Home dashboard (PA_DASHBOARDCONTENT): 3 columns / 5 panels - Favorites (User), Recent Items, Document tasks, Calendar, Performance
+  E Views: 11 info buttons (DPViews.createViewPanel / AEnv.canAccessInfo)
+  F About dialog: tabs About:Credit:Info:Errors; About = "Smart Suite ERP,CRM and SCM  Release 3.9.4 @ 2023-01-24  Github ..."
+  G Preferences: 4 checkboxes + 1 select + 1 text (Java WPreference widgets)
+  H Menu window: 100 rows, tabs "Menu | Menu*" (Home + window, WindowContainer), nav=1, adwindow-status=1
+  I toolbar clean: New,Delete,Ignore(off),Save(off),Refresh,Find,Attachment,Print
+  J editor: 18 rows, 5 checkboxes, 11 selects (Java editor widgets)
+  K after editing a field: Delete(off), Ignore on, Save on, Refresh(off) (Java AbstractADWindowPanel toolbar update)
+  L Find Name LIKE Import%: 33 rows, status "Find applied (1 restriction(s)) - 33 record(s)" (FindWindow.getNoOfRecords)
+  M page errors: none
+- Previously verified in this phase: WindowTabPlacement Right moves the tab nav East; WindowTabCollapsible Y shows the tab title +
+  collapse toggle; ZK_PAGING_SIZE 25/100 changes the page size; About/Credits/Info/Errors tabs; grid tabs/selection.
