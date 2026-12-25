@@ -11570,3 +11570,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `component/Textbox`: ZK getText()/setText(String) added (used by the InfoPanel SQL text helpers).
 - InfoAssetPanel.saveSelectionDetail / InfoProductPanel.showHistory became `new` (they hide the new base hooks).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (InfoProductPanel getFromClause/zoom/hasHistory/showHistory + InfoPanel.getAD_Window_ID)
+
+- `panel/InfoProductPanel.cs`: `getFromClause()` = the Java M_Product FROM clause (M_AttributeSet, M_Product_PO current vendor,
+  M_Product_Category, C_BPartner, C_UOM joins; price-list join omitted - no fPriceList_ID in the port); `zoom()` = selected key ->
+  MQuery("M_Product") with M_Product_ID EQUAL + SetRecordCount(1) -> AEnv.zoom(getAD_Window_ID("M_Product", true), query);
+  `hasHistory()` -> true; `showHistory()` -> new InvoiceHistory(this) for the selected product.
+- `panel/InfoPanel.cs`: Java `getAD_Window_ID(String tableName, boolean isSOTrx)` ported (SELECT AD_Window_ID / PO_Window_ID FROM
+  AD_Table WHERE TableName=?, cached in m_SO_Window_ID/m_PO_Window_ID); the overridable hooks (hasHistory/showHistory/customize/
+  hasCustomize/hasZoom/saveSelectionDetail) made virtual.
+- build 0/0, 154 checks, web gate GREEN.

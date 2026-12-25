@@ -235,26 +235,64 @@ public abstract class InfoPanel : Component.Window
     }
 
     /// <summary>Java <c>hasHistory()</c> - false (overridden by concrete info panels).</summary>
-    protected bool hasHistory() => false;
+    protected virtual bool hasHistory() => false;
 
     /// <summary>Java <c>showHistory()</c> - no-op.</summary>
-    protected void showHistory()
+    protected virtual void showHistory()
     {
     }
 
     /// <summary>Java <c>customize()</c> - no-op.</summary>
-    protected void customize()
+    protected virtual void customize()
     {
     }
 
     /// <summary>Java <c>hasCustomize()</c> - false.</summary>
-    protected bool hasCustomize() => false;
+    protected virtual bool hasCustomize() => false;
 
     /// <summary>Java <c>hasZoom()</c> - false.</summary>
-    protected bool hasZoom() => false;
+    protected virtual bool hasZoom() => false;
 
     /// <summary>Java <c>saveSelectionDetail()</c> - no-op.</summary>
-    protected void saveSelectionDetail()
+    protected virtual void saveSelectionDetail()
     {
+    }
+
+    /// <summary>SO window id of the info table (Java m_SO_Window_ID).</summary>
+    protected int m_SO_Window_ID;
+
+    /// <summary>PO window id of the info table (Java m_PO_Window_ID).</summary>
+    protected int m_PO_Window_ID;
+
+    /// <summary>Java <c>getAD_Window_ID(String tableName, boolean isSOTrx)</c>: the SO/PO window of the table
+    /// (SELECT AD_Window_ID, PO_Window_ID FROM AD_Table WHERE TableName=?), cached.</summary>
+    protected int getAD_Window_ID(string? tableName, bool isSOTrx)
+    {
+        if (!isSOTrx && m_PO_Window_ID > 0)
+        {
+            return m_PO_Window_ID;
+        }
+
+        if (m_SO_Window_ID > 0)
+        {
+            return m_SO_Window_ID;
+        }
+
+        try
+        {
+            m_SO_Window_ID = Compiere.Util.DB.GetSQLValue(null, "SELECT AD_Window_ID FROM AD_Table WHERE TableName=?", tableName);
+            m_PO_Window_ID = Compiere.Util.DB.GetSQLValue(null, "SELECT PO_Window_ID FROM AD_Table WHERE TableName=?", tableName);
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine("[InfoPanel] getAD_Window_ID: " + exception.Message);
+        }
+
+        if (!isSOTrx && m_PO_Window_ID > 0)
+        {
+            return m_PO_Window_ID;
+        }
+
+        return m_SO_Window_ID;
     }
 }
