@@ -126,4 +126,65 @@ public class WListbox : Listbox
 
         return null;
     }
+
+    /// <summary>Multiple selection (Java setMultiple/isMultiple).</summary>
+    private bool m_multiSelection;
+
+    /// <summary>Show totals (Java showTotals).</summary>
+    private bool showTotals;
+
+    /// <summary>Java <c>setMultiSelection(boolean)</c>.</summary>
+    public void setMultiSelection(bool multiSelection) => m_multiSelection = multiSelection;
+
+    /// <summary>Java <c>isMultiSelection()</c>.</summary>
+    public bool isMultiSelection() => m_multiSelection;
+
+    /// <summary>Java <c>setShowTotals(boolean)</c>.</summary>
+    public void setShowTotals(bool show) => showTotals = show;
+
+    /// <summary>Java <c>getShowTotals()</c>.</summary>
+    public bool getShowTotals() => showTotals;
+
+    /// <summary>Java <c>getColumnCount()</c>: model.getNoColumns(), 0 when no model.</summary>
+    public int getColumnCount() => (Model as ListModelTable<object?>)?.getNoColumns() ?? 0;
+
+    /// <summary>Java <c>getKeyColumnIndex()</c>.</summary>
+    public int getKeyColumnIndex() => m_keyColumnIndex;
+
+    /// <summary>Java <c>setKeyColumnIndex(int)</c>.</summary>
+    public void setKeyColumnIndex(int keyColumnIndex) => m_keyColumnIndex = keyColumnIndex;
+
+    /// <summary>Java <c>convertColumnIndexToView(int modelColumnIndex)</c>.</summary>
+    public int convertColumnIndexToView(int modelColumnIndex) => modelColumnIndex;
+
+    /// <summary>Java <c>convertRowIndexToModel(int row)</c>.</summary>
+    public int convertRowIndexToModel(int row) => row;
+
+    /// <summary>Java <c>getLeadRowKey()</c>: selected row key, 0 when none.</summary>
+    public int getLeadRowKey() => getSelectedRowKey() ?? 0;
+
+    /// <summary>Java <c>isRowChecked(int row)</c>: the key-column Boolean value (IDColumn not ported).</summary>
+    public bool isRowChecked(int row)
+    {
+        var keyColumn = getKeyColumnIndex();
+        if (keyColumn < 0)
+        {
+            return false;
+        }
+
+        var data = getValueAt(row, convertColumnIndexToView(keyColumn));
+        return data is bool value && value;
+    }
+
+    /// <summary>Java <c>setRowChecked(int row, boolean setValue)</c>: toggle the key-column Boolean.</summary>
+    public void setRowChecked(int row, bool setValue)
+    {
+        var data = getValueAt(row, convertColumnIndexToView(getKeyColumnIndex()));
+        if (data is not bool)
+        {
+            return;
+        }
+
+        setValueAt(setValue, row, convertColumnIndexToView(getKeyColumnIndex()));
+    }
 }

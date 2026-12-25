@@ -11163,3 +11163,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   M_Warehouse_ID), `getOnly_Product_ID` (0 for PO / context M_Product_ID), `setDefault_Locator_ID` (MWarehouse.Get ->
   GetDefaultLocator -> setValue(id)).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: component.WListbox remaining accessors from Java)
+
+- `WListbox`: added the remaining Java accessors - setMultiSelection/isMultiSelection, setShowTotals/getShowTotals,
+  getColumnCount (model.getNoColumns), getKeyColumnIndex/setKeyColumnIndex, convertColumnIndexToView/convertRowIndexToModel,
+  getLeadRowKey (selected row key or 0), isRowChecked/setRowChecked (key-column Boolean; IDColumn is not ported).
+- build 0/0, 154 checks, web gate GREEN.
