@@ -15,18 +15,18 @@ public class NewPassPanel : Component.Window
     }
 
     /// <summary>Java <c>validateLogin()</c>.</summary>
-    public void ValidateLogin()
+    public void validateLogin()
     {
     }
 
     /// <summary>Java <c>getTypedPassword()</c>.</summary>
-    public string? GetTypedPassword() => TypedPassword;
+    public string? getTypedPassword() => TypedPassword;
 
     /// <summary>Java <c>setTypedPassword(String)</c>.</summary>
-    public void SetTypedPassword(string? password) => TypedPassword = password;
+    public void setTypedPassword(string? password) => TypedPassword = password;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

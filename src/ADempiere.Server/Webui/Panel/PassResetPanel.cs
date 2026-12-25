@@ -10,12 +10,12 @@ public class PassResetPanel : Component.Window
     }
 
     /// <summary>Java <c>validatePassReset()</c>.</summary>
-    public void ValidatePassReset()
+    public void validatePassReset()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

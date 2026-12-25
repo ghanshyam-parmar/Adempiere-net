@@ -21,26 +21,26 @@ public class ADTreePanel : Component.Panel
     }
 
     /// <summary>Java <c>initTree(int AD_Tree_ID, String whereClause)</c>.</summary>
-    public void InitTree(int adTreeId, string? whereClause) => TreeId = adTreeId;
+    public void initTree(int adTreeId, string? whereClause) => TreeId = adTreeId;
 
     /// <summary>Java <c>expandAll()</c>.</summary>
-    public void ExpandAll()
+    public void expandAll()
     {
     }
 
     /// <summary>Java <c>collapseAll()</c>.</summary>
-    public void CollapseAll()
+    public void collapseAll()
     {
     }
 
     /// <summary>Java <c>getTree()</c>.</summary>
-    public object? GetTree() => null;
+    public object? getTree() => null;
 
     /// <summary>Java <c>getTreeId()</c>.</summary>
-    public int GetTreeId() => TreeId;
+    public int getTreeId() => TreeId;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

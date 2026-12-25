@@ -11,10 +11,10 @@ public class InfoInvoicePanel : InfoPanel
     public InfoInvoicePanel(int windowNo, int recordId, string? value) => WindowNo = windowNo;
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void InitInfo()
+    public void initInfo()
     {
     }
 
     /// <summary>Java <c>getSQLWhere()</c>.</summary>
-    public string? GetSQLWhere() => null;
+    public string? getSQLWhere() => null;
 }

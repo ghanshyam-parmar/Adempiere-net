@@ -11,15 +11,15 @@ public class InfoPaymentPanel : InfoPanel
     public InfoPaymentPanel(int windowNo, int recordId, string? value) => WindowNo = windowNo;
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void InitInfo()
+    public void initInfo()
     {
     }
 
     /// <summary>Java <c>zoom()</c>.</summary>
-    public void Zoom()
+    public void zoom()
     {
     }
 
     /// <summary>Java <c>getSQLWhere()</c>.</summary>
-    public string? GetSQLWhere() => null;
+    public string? getSQLWhere() => null;
 }

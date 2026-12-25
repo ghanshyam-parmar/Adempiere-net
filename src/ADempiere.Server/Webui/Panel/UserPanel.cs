@@ -5,12 +5,12 @@ namespace org.adempiere.webui.panel;
 public class UserPanel
 {
     /// <summary>Java <c>cleanup()</c>.</summary>
-    public void Cleanup()
+    public void cleanup()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

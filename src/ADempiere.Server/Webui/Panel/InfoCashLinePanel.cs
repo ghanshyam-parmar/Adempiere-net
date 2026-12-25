@@ -11,12 +11,12 @@ public class InfoCashLinePanel : InfoPanel
     public InfoCashLinePanel(int windowNo, int recordId, string? value) => WindowNo = windowNo;
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void InitInfo()
+    public void initInfo()
     {
     }
 
     /// <summary>Java <c>zoom()</c>.</summary>
-    public void Zoom()
+    public void zoom()
     {
     }
 }

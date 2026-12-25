@@ -17,16 +17,16 @@ public class WDocActionPanel : Component.Window
     public WDocActionPanel(Compiere.Model.GridTab mgridTab) => GridTab = mgridTab;
 
     /// <summary>Java <c>isStartProcess()</c>.</summary>
-    public bool IsStartProcess() => StartProcess;
+    public bool isStartProcess() => StartProcess;
 
     /// <summary>Java <c>getSelectedIndex()</c>.</summary>
-    public int GetSelectedIndex() => SelectedIndex;
+    public int getSelectedIndex() => SelectedIndex;
 
     /// <summary>Java <c>getNumberOfOptions()</c>.</summary>
-    public int GetNumberOfOptions() => 0;
+    public int getNumberOfOptions() => 0;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

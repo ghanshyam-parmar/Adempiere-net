@@ -24,30 +24,30 @@ public class StatusBarPanel : Component.Panel
     }
 
     /// <summary>Java <c>setStatusDB(String)</c>.</summary>
-    public void SetStatusDB(string? text) => StatusDB = text;
+    public void setStatusDB(string? text) => StatusDB = text;
 
     /// <summary>Java <c>setStatusDB(String, DataStatusEvent)</c>.</summary>
-    public void SetStatusDB(string? text, object? dse) => StatusDB = text;
+    public void setStatusDB(string? text, object? dse) => StatusDB = text;
 
     /// <summary>Java <c>setStatusLine(String)</c>.</summary>
-    public void SetStatusLine(string? text) => StatusLine = text;
+    public void setStatusLine(string? text) => StatusLine = text;
 
     /// <summary>Java <c>setStatusLine(String, boolean error)</c>.</summary>
-    public void SetStatusLine(string? text, bool error)
+    public void setStatusLine(string? text, bool error)
     {
         StatusLine = text;
         Error = error;
     }
 
     /// <summary>Java <c>setStatusLine(String, boolean, boolean)</c>.</summary>
-    public void SetStatusLine(string? text, bool error, bool showPopup)
+    public void setStatusLine(string? text, bool error, bool showPopup)
     {
         StatusLine = text;
         Error = error;
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

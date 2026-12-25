@@ -18,42 +18,42 @@ public class WSortTab : Component.Panel, IADTabPanel
     }
 
     /// <summary>Java <c>addElement(Object)</c>.</summary>
-    public void AddElement(object? obj)
+    public void addElement(object? obj)
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 
     /// <inheritdoc />
-    public string? GetDisplayLogic() => null;
+    public string? getDisplayLogic() => null;
 
     /// <inheritdoc />
-    public int GetTabLevel() => 0;
+    public int getTabLevel() => 0;
 
     /// <inheritdoc />
-    public bool IsCurrent() => false;
+    public bool isCurrent() => false;
 
     /// <inheritdoc />
-    public string? GetTitle() => Title;
+    public string? getTitle() => Title;
 
     /// <inheritdoc />
-    public void CreateUI()
+    public void createUI()
     {
     }
 
     /// <inheritdoc />
-    public object? GetGridTab() => GridTab;
+    public object? getGridTab() => GridTab;
 
     /// <inheritdoc />
-    public void Activate(bool b)
+    public void activate(bool b)
     {
     }
 
     /// <inheritdoc />
-    public void Query()
+    public void query()
     {
     }
 

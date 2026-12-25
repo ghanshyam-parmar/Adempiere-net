@@ -11,12 +11,12 @@ public class InfoBPartnerPanel : InfoPanel
     public InfoBPartnerPanel(int recordId, string? value, int windowNo) => WindowNo = windowNo;
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void InitInfo()
+    public void initInfo()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

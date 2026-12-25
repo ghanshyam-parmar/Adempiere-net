@@ -5,5 +5,5 @@ namespace org.adempiere.webui.panel;
 public interface ITabOnCloseHandler
 {
     /// <summary>Java <c>onClose(Tabpanel)</c>.</summary>
-    void OnClose(object? tabPanel);
+    void onClose(object? tabPanel);
 }

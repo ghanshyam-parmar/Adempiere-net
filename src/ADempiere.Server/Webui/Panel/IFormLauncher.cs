@@ -5,5 +5,5 @@ namespace org.adempiere.webui.panel;
 public interface IFormLauncher
 {
     /// <summary>Java <c>init()</c>.</summary>
-    void Init();
+    void init();
 }

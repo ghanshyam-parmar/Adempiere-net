@@ -5,26 +5,26 @@ namespace org.adempiere.webui.panel;
 public interface IADTabPanel
 {
     /// <summary>Java <c>getDisplayLogic()</c>.</summary>
-    string? GetDisplayLogic();
+    string? getDisplayLogic();
 
     /// <summary>Java <c>getTabLevel()</c>.</summary>
-    int GetTabLevel();
+    int getTabLevel();
 
     /// <summary>Java <c>isCurrent()</c>.</summary>
-    bool IsCurrent();
+    bool isCurrent();
 
     /// <summary>Java <c>getTitle()</c>.</summary>
-    string? GetTitle();
+    string? getTitle();
 
     /// <summary>Java <c>createUI()</c>.</summary>
-    void CreateUI();
+    void createUI();
 
     /// <summary>Java <c>getGridTab()</c>.</summary>
-    object? GetGridTab();
+    object? getGridTab();
 
     /// <summary>Java <c>activate(boolean)</c>.</summary>
-    void Activate(bool b);
+    void activate(bool b);
 
     /// <summary>Java <c>query()</c>.</summary>
-    void Query();
+    void query();
 }

@@ -5,7 +5,7 @@ namespace org.adempiere.webui.panel;
 public class CustomForm : ADForm
 {
     /// <inheritdoc />
-    protected override void InitForm()
+    protected override void initForm()
     {
     }
 }

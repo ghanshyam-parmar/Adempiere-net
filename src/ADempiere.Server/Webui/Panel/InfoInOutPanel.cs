@@ -11,7 +11,7 @@ public class InfoInOutPanel : InfoPanel
     public InfoInOutPanel(int windowNo, int recordId, string? value) => WindowNo = windowNo;
 
     /// <summary>Java <c>zoom()</c>.</summary>
-    public void Zoom()
+    public void zoom()
     {
     }
 }

@@ -10,13 +10,13 @@ public class InfoPAttributePanel : Component.Window
     }
 
     /// <summary>Java <c>getWhereClause()</c>.</summary>
-    public string? GetWhereClause() => null;
+    public string? getWhereClause() => null;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string? GetDisplay() => null;
+    public string? getDisplay() => null;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

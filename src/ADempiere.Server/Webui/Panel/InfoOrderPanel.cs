@@ -11,15 +11,15 @@ public class InfoOrderPanel : InfoPanel
     public InfoOrderPanel(int windowNo, int recordId, string? value) => WindowNo = windowNo;
 
     /// <summary>Java <c>initComponents()</c>.</summary>
-    public void InitComponents()
+    public void initComponents()
     {
     }
 
     /// <summary>Java <c>statInit()</c>.</summary>
-    public void StatInit()
+    public void statInit()
     {
     }
 
     /// <summary>Java <c>getSQLWhere()</c>.</summary>
-    public string? GetSQLWhere() => null;
+    public string? getSQLWhere() => null;
 }

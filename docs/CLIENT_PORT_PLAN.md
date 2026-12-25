@@ -10569,3 +10569,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   resetPassword, set, setAttribute, setCc, setFrom, setMessage, setSubject, setTo, showDialog, start, valueChange, warn.
 - WMediaDialog.dispose: `new` modifier removed (no longer hides a base member after rename).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - method rename: panel package)
+
+- `Webui/Panel/*` (47 Java-named classes: ADWindowPanel, ADTabPanel, AbstractADWindowPanel, StatusBarPanel, MenuPanel, LoginPanel,
+  InfoBPartnerPanel, InfoProductPanel, InfoOrderPanel, ... Info*Panel, WAttachment, WSortTab, ...) methods -> Java camelCase (89 names):
+  activate, addElement, addMenuListener, changeRole, cleanup, collapseAll, create, createADTab, createUI, displaySelected, dynamicDisplay,
+  expandAll, getAdFormId, getCurrentDays, getDisplay, getDisplayLogic, getFormName, getFromClause, getGridTab, getM_AttributeSetInstanceName,
+  getM_AttributeSetInstance_ID, getM_AttributeSet_ID, getM_Locator_ID, getM_Product_Category_ID, getMenuTree, getNumberOfOptions,
+  getSQLWhere, getSelectedIndex, getStatusBar, getTabLevel, getTitle, getTree, getTreeId, getTypedPassword, getWhereClause, getWindowNo,
+  get_ValueAsString, init, initComponents, initForm, initInfo, initPanel, initTab, initTree, initialise, isCurrent, isEmbedded,
+  isStartProcess, onAssignmentCallback, onClose, onDelete, onDetailRecord, onEvent, onFirst, onLast, onNew, onNext, onParentRecord,
+  onPostSelect, onPrevious, onRefresh, onSave, onSelect, openOption, query, recreate, refresh, removeMenuListener, saveSelectionDetail,
+  setGridTab, setStatusDB, setStatusLine, setTypedPassword, showAsset, showAssignment, showBPartner, showCashLine, showHistory, showInOut,
+  showInvoice, showOrder, showPayment, showProduct, statInit, validateLogin, validatePassReset, validateRoles, wasCancelled, zoom.
+- build 0/0, 154 checks, web gate GREEN.

@@ -11,7 +11,7 @@ public class InfoAssignmentPanel : InfoPanel
     public InfoAssignmentPanel(int windowNo, int recordId = 0, string? value = null) => WindowNo = windowNo;
 
     /// <summary>Java <c>zoom()</c>.</summary>
-    public void Zoom()
+    public void zoom()
     {
     }
 }

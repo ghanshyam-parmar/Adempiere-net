@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.panel;
@@ -24,10 +24,10 @@ public class ADWindowPanel : AbstractADWindowPanel
     }
 
     /// <summary>Java <c>initPanel(int adWindowId, MQuery query)</c>.</summary>
-    public override bool InitPanel(int adWindowId, MQuery? query) => true;
+    public override bool initPanel(int adWindowId, MQuery? query) => true;
 
     /// <summary>Java <c>onSelect()</c>.</summary>
-    public void OnSelect()
+    public void onSelect()
     {
     }
 
@@ -35,10 +35,10 @@ public class ADWindowPanel : AbstractADWindowPanel
     public object? getComponent() => this;
 
     /// <inheritdoc />
-    protected override object? CreateADTab() => null;
+    protected override object? createADTab() => null;
 
     /// <summary>Java <c>onClose(Tabpanel)</c>.</summary>
-    public void OnClose(object? tabPanel)
+    public void onClose(object? tabPanel)
     {
     }
 }

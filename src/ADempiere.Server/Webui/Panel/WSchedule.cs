@@ -10,17 +10,17 @@ public class WSchedule : Component.Panel
     }
 
     /// <summary>Java <c>recreate(int S_Resource_ID, Date date)</c>.</summary>
-    public void Recreate(int sResourceId, object? date)
+    public void recreate(int sResourceId, object? date)
     {
     }
 
     /// <summary>Java <c>onAssignmentCallback()</c>.</summary>
-    public void OnAssignmentCallback()
+    public void onAssignmentCallback()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

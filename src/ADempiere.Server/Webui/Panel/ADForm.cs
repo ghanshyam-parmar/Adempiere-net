@@ -11,23 +11,23 @@ public abstract class ADForm : Component.Window
     protected int m_AD_Form_ID;
 
     /// <summary>Java <c>getWindowNo()</c>.</summary>
-    public int GetWindowNo() => m_WindowNo;
+    public int getWindowNo() => m_WindowNo;
 
     /// <summary>Java <c>getAdFormId()</c>.</summary>
-    protected int GetAdFormId() => m_AD_Form_ID;
+    protected int getAdFormId() => m_AD_Form_ID;
 
     /// <summary>Java <c>init(int adFormId, String name)</c>.</summary>
-    protected void Init(int adFormId, string? name)
+    protected void init(int adFormId, string? name)
     {
         m_AD_Form_ID = adFormId;
         Title = name;
     }
 
     /// <summary>Java <c>getFormName()</c>.</summary>
-    public string? GetFormName() => Title;
+    public string? getFormName() => Title;
 
     /// <summary>Java <c>initForm()</c>.</summary>
-    protected virtual void InitForm()
+    protected virtual void initForm()
     {
     }
 }

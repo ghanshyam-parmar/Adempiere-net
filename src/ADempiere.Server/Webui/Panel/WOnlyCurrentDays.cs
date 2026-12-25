@@ -13,10 +13,10 @@ public class WOnlyCurrentDays : Component.Window
     }
 
     /// <summary>Java <c>getCurrentDays()</c>.</summary>
-    public int GetCurrentDays() => CurrentDays;
+    public int getCurrentDays() => CurrentDays;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

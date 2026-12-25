@@ -17,21 +17,21 @@ public class MenuPanel : Component.Panel
     }
 
     /// <summary>Java <c>addMenuListener</c>.</summary>
-    public void AddMenuListener(org.adempiere.webui.@event.MenuListener menuListener) => listeners.Add(menuListener);
+    public void addMenuListener(org.adempiere.webui.@event.MenuListener menuListener) => listeners.Add(menuListener);
 
     /// <summary>Java <c>removeMenuListener</c>.</summary>
-    public void RemoveMenuListener(org.adempiere.webui.@event.MenuListener menuListener) => listeners.Remove(menuListener);
+    public void removeMenuListener(org.adempiere.webui.@event.MenuListener menuListener) => listeners.Remove(menuListener);
 
     /// <summary>Java <c>getMenuTree()</c>.</summary>
-    public object? GetMenuTree() => null;
+    public object? getMenuTree() => null;
 
     /// <summary>Java <c>expandAll()</c>.</summary>
-    public void ExpandAll()
+    public void expandAll()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

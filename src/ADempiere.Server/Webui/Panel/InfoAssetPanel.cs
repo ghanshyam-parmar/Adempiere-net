@@ -11,17 +11,17 @@ public class InfoAssetPanel : InfoPanel
     public InfoAssetPanel(int windowNo, int recordId, string? value) => WindowNo = windowNo;
 
     /// <summary>Java <c>saveSelectionDetail()</c>.</summary>
-    public void SaveSelectionDetail()
+    public void saveSelectionDetail()
     {
     }
 
     /// <summary>Java <c>zoom(int record_id)</c>.</summary>
-    public void Zoom(int recordId)
+    public void zoom(int recordId)
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

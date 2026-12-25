@@ -20,17 +20,17 @@ public class TreeSearchPanel : Component.Panel
     }
 
     /// <summary>Java <c>initialise()</c>.</summary>
-    public void Initialise()
+    public void initialise()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 
     /// <summary>Java <c>onPostSelect()</c>.</summary>
-    public void OnPostSelect()
+    public void onPostSelect()
     {
     }
 }

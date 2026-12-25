@@ -5,6 +5,6 @@ namespace org.adempiere.webui.panel;
 public interface InfoPanelFactory
 {
     /// <summary>Java <c>create(WindowNo, modal, tableName, keyColumn, record_id, value, multipleSelection, saveResults, whereClause)</c>.</summary>
-    InfoPanel? Create(int windowNo, bool modal, string? tableName, string? keyColumn, int recordId, string? value,
+    InfoPanel? create(int windowNo, bool modal, string? tableName, string? keyColumn, int recordId, string? value,
         bool multipleSelection, bool saveResults, string? whereClause);
 }

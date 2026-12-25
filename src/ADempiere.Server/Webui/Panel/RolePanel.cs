@@ -14,22 +14,22 @@ public class RolePanel : Component.Window
     }
 
     /// <summary>Java <c>validateRoles()</c>.</summary>
-    public void ValidateRoles()
+    public void validateRoles()
     {
     }
 
     /// <summary>Java <c>changeRole(Properties ctx)</c>.</summary>
-    public void ChangeRole(IDictionary<string, object?> ctx)
+    public void changeRole(IDictionary<string, object?> ctx)
     {
     }
 
     /// <summary>Java <c>cleanup()</c>.</summary>
-    public void Cleanup()
+    public void cleanup()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

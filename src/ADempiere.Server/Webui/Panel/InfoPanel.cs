@@ -16,43 +16,43 @@ public abstract class InfoPanel : Component.Window
     }
 
     /// <summary>Java static <c>create(int WindowNo, ...)</c>.</summary>
-    public static InfoPanel? Create(int windowNo, bool modal, string? tableName, string? keyColumn, int recordId,
+    public static InfoPanel? create(int windowNo, bool modal, string? tableName, string? keyColumn, int recordId,
         string? value, bool multipleSelection, bool saveResults, string? whereClause) => null;
 
     /// <summary>Java static <c>showBPartner(int)</c>.</summary>
-    public static void ShowBPartner(int windowNo) { }
+    public static void showBPartner(int windowNo) { }
 
     /// <summary>Java static <c>showAsset(int)</c>.</summary>
-    public static void ShowAsset(int windowNo) { }
+    public static void showAsset(int windowNo) { }
 
     /// <summary>Java static <c>showProduct(int)</c>.</summary>
-    public static void ShowProduct(int windowNo) { }
+    public static void showProduct(int windowNo) { }
 
     /// <summary>Java static <c>showOrder(int, String)</c>.</summary>
-    public static void ShowOrder(int windowNo, string? value) { }
+    public static void showOrder(int windowNo, string? value) { }
 
     /// <summary>Java static <c>showInvoice(int, String)</c>.</summary>
-    public static void ShowInvoice(int windowNo, string? value) { }
+    public static void showInvoice(int windowNo, string? value) { }
 
     /// <summary>Java static <c>showInOut(int, String)</c>.</summary>
-    public static void ShowInOut(int windowNo, string? value) { }
+    public static void showInOut(int windowNo, string? value) { }
 
     /// <summary>Java static <c>showPayment(int, String)</c>.</summary>
-    public static void ShowPayment(int windowNo, string? value) { }
+    public static void showPayment(int windowNo, string? value) { }
 
     /// <summary>Java static <c>showCashLine(int, String)</c>.</summary>
-    public static void ShowCashLine(int windowNo, string? value) { }
+    public static void showCashLine(int windowNo, string? value) { }
 
     /// <summary>Java static <c>showAssignment(int, String)</c>.</summary>
-    public static void ShowAssignment(int windowNo, string? value) { }
+    public static void showAssignment(int windowNo, string? value) { }
 
     /// <summary>Java <c>init()</c>.</summary>
-    protected void Init()
+    protected void init()
     {
     }
 
     /// <summary>Java <c>onSelect()</c>.</summary>
-    public void OnSelect()
+    public void onSelect()
     {
     }
 

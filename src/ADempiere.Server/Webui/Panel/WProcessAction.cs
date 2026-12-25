@@ -11,12 +11,12 @@ public class WProcessAction
     public WProcessAction(object? parent) => Parent = parent;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 
     /// <summary>Java <c>openOption(Component invoker)</c>.</summary>
-    public void OpenOption(object? invoker)
+    public void openOption(object? invoker)
     {
     }
 }

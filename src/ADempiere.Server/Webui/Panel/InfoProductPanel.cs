@@ -20,34 +20,34 @@ public class InfoProductPanel : InfoPanel
     }
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void InitInfo()
+    public void initInfo()
     {
     }
 
     /// <summary>Java <c>getFromClause()</c>.</summary>
-    public string? GetFromClause() => null;
+    public string? getFromClause() => null;
 
     /// <summary>Java <c>getSQLWhere()</c>.</summary>
-    public string? GetSQLWhere() => null;
+    public string? getSQLWhere() => null;
 
     /// <summary>Java <c>zoom()</c>.</summary>
-    public void Zoom()
+    public void zoom()
     {
     }
 
     /// <summary>Java <c>showHistory()</c>.</summary>
-    public void ShowHistory()
+    public void showHistory()
     {
     }
 
     /// <summary>Java <c>getM_Product_Category_ID()</c>.</summary>
-    public int GetM_Product_Category_ID() => M_Product_Category_ID;
+    public int getM_Product_Category_ID() => M_Product_Category_ID;
 
     /// <summary>Java <c>getM_AttributeSet_ID()</c>.</summary>
-    public int GetM_AttributeSet_ID() => M_AttributeSet_ID;
+    public int getM_AttributeSet_ID() => M_AttributeSet_ID;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

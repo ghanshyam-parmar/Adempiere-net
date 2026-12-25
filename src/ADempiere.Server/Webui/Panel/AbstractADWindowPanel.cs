@@ -43,52 +43,52 @@ public abstract class AbstractADWindowPanel
     }
 
     /// <summary>Java <c>getStatusBar()</c>.</summary>
-    public StatusBarPanel? GetStatusBar() => statusBar;
+    public StatusBarPanel? getStatusBar() => statusBar;
 
     /// <summary>Java <c>getTitle()</c>.</summary>
-    public string? GetTitle() => title;
+    public string? getTitle() => title;
 
     /// <summary>Java <c>isEmbedded()</c>.</summary>
-    public bool IsEmbedded() => false;
+    public bool isEmbedded() => false;
 
     /// <summary>Java abstract <c>createADTab()</c>.</summary>
-    protected abstract object? CreateADTab();
+    protected abstract object? createADTab();
 
     /// <summary>Java <c>initPanel(int adWindowId, MQuery query)</c>.</summary>
-    public virtual bool InitPanel(int adWindowId, MQuery? query) => true;
+    public virtual bool initPanel(int adWindowId, MQuery? query) => true;
 
     /// <summary>Java <c>initTab(MQuery, int tabIndex)</c>.</summary>
-    protected void InitTab(MQuery? query, int tabIndex)
+    protected void initTab(MQuery? query, int tabIndex)
     {
     }
 
     /// <summary>Java <c>onDetailRecord()</c>.</summary>
-    public void OnDetailRecord() { }
+    public void onDetailRecord() { }
 
     /// <summary>Java <c>onParentRecord()</c>.</summary>
-    public void OnParentRecord() { }
+    public void onParentRecord() { }
 
     /// <summary>Java <c>onFirst()</c>.</summary>
-    public void OnFirst() { }
+    public void onFirst() { }
 
     /// <summary>Java <c>onLast()</c>.</summary>
-    public void OnLast() { }
+    public void onLast() { }
 
     /// <summary>Java <c>onNext()</c>.</summary>
-    public void OnNext() { }
+    public void onNext() { }
 
     /// <summary>Java <c>onPrevious()</c>.</summary>
-    public void OnPrevious() { }
+    public void onPrevious() { }
 
     /// <summary>Java <c>onRefresh()</c>.</summary>
-    public void OnRefresh() { }
+    public void onRefresh() { }
 
     /// <summary>Java <c>onSave()</c>.</summary>
-    public void OnSave() { }
+    public void onSave() { }
 
     /// <summary>Java <c>onNew()</c>.</summary>
-    public void OnNew() { }
+    public void onNew() { }
 
     /// <summary>Java <c>onDelete()</c>.</summary>
-    public void OnDelete() { }
+    public void onDelete() { }
 }

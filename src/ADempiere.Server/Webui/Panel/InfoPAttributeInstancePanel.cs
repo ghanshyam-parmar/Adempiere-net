@@ -23,19 +23,19 @@ public class InfoPAttributeInstancePanel : Component.Window
     }
 
     /// <summary>Java <c>getM_AttributeSetInstance_ID()</c>.</summary>
-    public int GetM_AttributeSetInstance_ID() => M_AttributeSetInstance_ID;
+    public int getM_AttributeSetInstance_ID() => M_AttributeSetInstance_ID;
 
     /// <summary>Java <c>getM_AttributeSetInstanceName()</c>.</summary>
-    public string? GetM_AttributeSetInstanceName() => M_AttributeSetInstanceName;
+    public string? getM_AttributeSetInstanceName() => M_AttributeSetInstanceName;
 
     /// <summary>Java <c>getM_Locator_ID()</c>.</summary>
-    public int GetM_Locator_ID() => M_Locator_ID;
+    public int getM_Locator_ID() => M_Locator_ID;
 
     /// <summary>Java <c>wasCancelled()</c>.</summary>
-    public bool WasCancelled() => Cancelled;
+    public bool wasCancelled() => Cancelled;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }
