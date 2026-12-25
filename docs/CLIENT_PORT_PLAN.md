@@ -11630,3 +11630,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   "Both Only Receipt and Only Payment selected" warning), `zoom()` (MQuery C_Payment + AEnv.zoom with
   getAD_Window_ID("C_Payment", fCheckReceipt)), `hasZoom()` true, `hasOutstandingChanges()`.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (InfoCashLinePanel getSQLWhere/zoom from Java)
+
+- `panel/InfoCashLinePanel.cs` (687 J): added the Java filter fields (fieldID, fAmtFrom/fAmtTo, fCash_ID, fCashBook_ID,
+  fBankAccount_ID, fCharge_ID, fInvoice_ID, fPayment_ID, fDateFrom/fDateTo, cbAbsolute) and ported `getSQLWhere()` (C_CashLine_ID /
+  C_Cash_ID / C_CashBook_ID / C_BankAccount_ID / C_Charge_ID / Invoice+Payment either-or-both / StatementDate from-to TRUNC /
+  Amount from-to with ABS per cbAbsolute and =? when from==to), `zoom()` (MQuery C_CashLine with SetZoomTableName/SetZoomColumnName/
+  SetZoomValue + AEnv.zoom(getAD_Window_ID("C_Cash", true), query)), `hasZoom()` true.
+- build 0/0, 154 checks, web gate GREEN.

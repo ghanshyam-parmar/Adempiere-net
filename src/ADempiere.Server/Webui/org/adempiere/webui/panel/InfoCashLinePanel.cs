@@ -1,3 +1,4 @@
+using Compiere.Model;
 using Component = org.adempiere.webui.component;
 namespace org.adempiere.webui.panel;
 
@@ -15,8 +16,158 @@ public class InfoCashLinePanel : InfoPanel
     {
     }
 
-    /// <summary>Java <c>zoom()</c>.</summary>
+    //	Filter fields (Java InfoCashLinePanel fields; ZK widgets substituted by their values)
+    /// <summary>Java fieldID.</summary>
+    public int fieldID { get; set; }
+
+    /// <summary>Java fAmtFrom.</summary>
+    public decimal? fAmtFrom { get; set; }
+
+    /// <summary>Java fAmtTo.</summary>
+    public decimal? fAmtTo { get; set; }
+
+    /// <summary>Java fCash_ID (WSearchEditor value).</summary>
+    public object? fCash_ID { get; set; }
+
+    /// <summary>Java fCashBook_ID (WSearchEditor value).</summary>
+    public object? fCashBook_ID { get; set; }
+
+    /// <summary>Java fBankAccount_ID (WSearchEditor value).</summary>
+    public object? fBankAccount_ID { get; set; }
+
+    /// <summary>Java fCharge_ID (WSearchEditor value).</summary>
+    public object? fCharge_ID { get; set; }
+
+    /// <summary>Java fInvoice_ID (WSearchEditor value).</summary>
+    public object? fInvoice_ID { get; set; }
+
+    /// <summary>Java fPayment_ID (WSearchEditor value).</summary>
+    public object? fPayment_ID { get; set; }
+
+    /// <summary>Java fDateFrom.</summary>
+    public DateTime? fDateFrom { get; set; }
+
+    /// <summary>Java fDateTo.</summary>
+    public DateTime? fDateTo { get; set; }
+
+    /// <summary>Java cbAbsolute (Checkbox: ABS(Amount)).</summary>
+    public bool cbAbsolute { get; set; }
+
+    /// <summary>Java <c>getSQLWhere()</c>: C_CashLine filter clauses (ID / Cash / CashBook / BankAccount / Charge /
+    /// Invoice+Payment (either or both) / StatementDate from-to / Amount from-to, ABS per cbAbsolute, equality when from==to).</summary>
+    public string getSQLWhere()
+    {
+        var sql = new System.Text.StringBuilder();
+        if (fieldID != 0)
+        {
+            sql.Append(" AND cl.C_CashLine_ID = ?");
+        }
+
+        if (fCash_ID is not null)
+        {
+            sql.Append(" AND c.C_Cash_ID=?");
+        }
+
+        if (fCashBook_ID is not null)
+        {
+            sql.Append(" AND c.C_CashBook_ID=?");
+        }
+
+        if (fBankAccount_ID is not null)
+        {
+            sql.Append(" AND cl.C_BankAccount_ID=?");
+        }
+
+        if (fCharge_ID is not null)
+        {
+            sql.Append(" AND cl.C_Charge_ID=?");
+        }
+
+        if (fInvoice_ID is not null && fPayment_ID is null)
+        {
+            sql.Append(" AND cl.C_Invoice_ID=?");
+        }
+        else if (fInvoice_ID is null && fPayment_ID is not null)
+        {
+            sql.Append(" AND cl.C_Payment_ID=?");
+        }
+        else if (fInvoice_ID is not null && fPayment_ID is not null)
+        {
+            sql.Append(" AND (cl.C_Invoice_ID=?");
+            sql.Append(" OR cl.C_Payment_ID=?)");
+        }
+
+        if (fDateFrom is not null || fDateTo is not null)
+        {
+            if (fDateFrom is null && fDateTo is not null)
+            {
+                sql.Append(" AND TRUNC(c.StatementDate, 'DD') <= ?");
+            }
+            else if (fDateFrom is not null && fDateTo is null)
+            {
+                sql.Append(" AND TRUNC(c.StatementDate, 'DD') >= ?");
+            }
+            else if (fDateFrom is not null && fDateTo is not null)
+            {
+                sql.Append(" AND TRUNC(c.StatementDate, 'DD') BETWEEN ? AND ?");
+            }
+        }
+
+        if (fAmtFrom is not null || fAmtTo is not null)
+        {
+            if (cbAbsolute)
+            {
+                sql.Append(" AND ABS(cl.Amount)");
+            }
+            else
+            {
+                sql.Append(" AND cl.Amount");
+            }
+
+            if (fAmtFrom is null && fAmtTo is not null)
+            {
+                sql.Append(" <=?");
+            }
+            else if (fAmtFrom is not null && fAmtTo is null)
+            {
+                sql.Append(" >=?");
+            }
+            else if (fAmtFrom is not null && fAmtTo is not null)
+            {
+                if (fAmtFrom.Value.CompareTo(fAmtTo.Value) == 0)
+                {
+                    sql.Append(" =?");
+                }
+                else
+                {
+                    sql.Append(" BETWEEN ? AND ?");
+                }
+            }
+        }
+
+        return sql.ToString();
+    }
+
+    /// <summary>Java <c>zoom()</c>: zoom to C_CashLine for the selected key (SO window of C_Cash, zoom table/column/value set).</summary>
     public void zoom()
     {
+        var key = getSelectedKey();
+        if (key is null)
+        {
+            return;
+        }
+
+        var cashLineId = Convert.ToInt32(key);
+        var query = new MQuery("C_CashLine");
+        query.SetZoomTableName("C_CashLine");
+        query.SetZoomColumnName("C_CashLine_ID");
+        query.SetZoomValue(cashLineId);
+        query.AddRestriction("C_CashLine_ID", MQuery.EQUAL, cashLineId);
+        query.SetRecordCount(1);
+        var adWindowId = getAD_Window_ID("C_Cash", true);
+        org.adempiere.webui.apps.AEnv.zoom(adWindowId, query);
     }
+
+    /// <summary>Java <c>hasZoom()</c> - true.</summary>
+    protected override bool hasZoom() => true;
 }
