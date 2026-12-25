@@ -11463,3 +11463,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - CDP verification (pid 26348, ZK_PAGING_SIZE temporarily 25): Menu window rows=25, pager "rows 1-25 of 996"; after restoring
   ZK_PAGING_SIZE=100 and restarting (pid 32616): rows=100, pager "rows 1-100 of 996". The AD_SysConfig value is back to 100.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (AbstractADWindowPanel navigation and action callbacks from Java)
+
+- Filled the Java observer callbacks in `panel/AbstractADWindowPanel.cs` (previously empty): onDetailRecord / onParentRecord
+  (tab switch via adTab.getTabCount/getSelectedIndex + setActiveTab), onFirst / onLast / onNext / onPrevious (GridTab.Navigate /
+  NavigateRelative + focusToActivePanel), onRefresh() / onRefresh(bool fireEvent) (onSave(false) + DataRefreshAll(fireEvent,true)),
+  onSave() + private onSave(bool) (commit-warning ask "SaveChanges?", DataSave(onSaveEvent), showLastError via
+  CLogger.RetrieveErrorString + StatusBarPanel.setStatusLine, set current row when not firing events), autoSave(), onNew()
+  (IsInsertRecord check + autoSave + DataNew(false)), onDelete() (IsReadOnly guard + FDialog.ask "DeleteRecord?" + DataDelete()),
+  onIgnore() (DataIgnore + DataRefresh(true) + enableIgnore(false)), onToggle().
+- Helpers added like Java: currentTabIndex/currentTab + getActiveGridTab(), resolveCurrentTab(), focusToActivePanel() (ZK focus not
+  ported), showLastError(), private setActiveTab(int) (sort tab / NeedSave / Env.IsAutoCommit auto-save / FDialog ask / DataIgnore /
+  adTab.updateSelectedIndex / TabSwitchJumpGo warn).
+- build 0/0, 154 checks, web gate GREEN.
