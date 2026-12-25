@@ -11393,3 +11393,21 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Views -> 11 buttons; Activities -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 0"; Favourites -> the on-bar nodes
   (Menu, System Configurator, Cache Reset, Business Partner, Sales Order, Product ...); collapse -> menu width 43px and back.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (web UI mirrors Java HeaderPanel/UserPanel + P_WINDOW_TAB_COLLAPSIBLE)
+
+- Header (`WLogin.razor` .uibar) now follows Java HeaderPanel + UserPanel:
+  * logo click = Java HeaderPanel.onEvent -> AboutWindow (About message)
+  * label = Java `userName + "@" + clientName + "." + orgName` (MUser.Name, MClient.Name, MOrg.Name or "*" when org <= 0), e.g.
+    "GardenAdmin@GardenWorld.*"
+  * buttons with the Java AD_Message texts: Context (WContext -> first context values), Preference (WPreference popup),
+    the role name button (MRole.getDefault(ctx,false).Name -> MRole.ToStringX(ctx), Role Info), `changeRole` -> "Change Role",
+    `Logout` -> "Log Out" (all via Msg.GetMsg(Env.GetCtx(), ...)).
+- `P_WINDOW_TAB_COLLAPSIBLE` (previously only read): the window tab navigation region now renders the Java title
+  `Msg.getElement(ctx, "AD_Tab_ID")` + collapse toggle when the user preference is Y (Java west.setTitle(...); setCollapsible(true)),
+  hides the tab list and shows an expand button; navigated by the Java West/East placement rule.
+- CDP verification (pid 21968): header caption "GardenAdmin@GardenWorld.*"; buttons "Dashboard | Context | Preference |
+  GardenWorld Admin | Change Role | Log Out"; role info shows MRole.toStringX; accordion 4 sections / 662 menu items; window rows 100.
+  With WindowTabCollapsible=Y (fresh login): navTitle=1 "Tab"; collapse -> hidden=1 tabs=0 expand=1 width=60px; expand -> tabs=1.
+  Preference restored to N afterwards.
+- build 0/0, 154 checks, web gate GREEN.

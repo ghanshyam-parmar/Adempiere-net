@@ -74,14 +74,7 @@
     <div class="adwindow-layout">
         @if (!isRightNav)
         {
-            <div class="@NavRegionClass">
-                <div class="adwindow-nav-content">
-                    @foreach (var tab in TabButtons())
-                    {
-                        @tab
-                    }
-                </div>
-            </div>
+            @NavRegion()
         }
         <div class="adwindow-content">
             @if (message is not null)
@@ -92,14 +85,7 @@
         </div>
         @if (isRightNav)
         {
-            <div class="@NavRegionClass">
-                <div class="adwindow-nav-content">
-                    @foreach (var tab in TabButtons())
-                    {
-                        @tab
-                    }
-                </div>
-            </div>
+            @NavRegion()
         }
     </div>
     <div class="adwindow-status">
@@ -137,6 +123,50 @@
 
     /// <summary>The West/East region classes (Java LayoutUtils.addSclass("adwindow-nav adwindow-left-nav"/"adwindow-right-nav")).</summary>
     private string NavRegionClass => "adwindow-nav " + (isRightNav ? "adwindow-right-nav" : "adwindow-left-nav");
+
+    /// <summary>Navigation region collapsed by the Java collapsible title (only when P_WINDOW_TAB_COLLAPSIBLE = Y).</summary>
+    private bool navHidden;
+
+    /// <summary>The Java West/East region: adTab.getTabSelectionComponent() with a title and collapse toggle when
+    /// UserPreference.P_WINDOW_TAB_COLLAPSIBLE is Y (Java setTitle(Msg.getElement(ctx, "AD_Tab_ID")); setCollapsible(true)).</summary>
+    private RenderFragment NavRegion() => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "class", NavRegionClass + (navCollapsible && navHidden ? " adwindow-nav-hidden" : string.Empty));
+        if (navCollapsible)
+        {
+            builder.OpenElement(2, "div");
+            builder.AddAttribute(3, "class", "adwindow-nav-title");
+            builder.AddContent(4, Msg.GetElement(Env.GetCtx(), "AD_Tab_ID"));
+            builder.OpenElement(5, "button");
+            builder.AddAttribute(6, "class", "navtoggle");
+            builder.AddAttribute(7, "onclick", EventCallback.Factory.Create<MouseEventArgs>(this, () => navHidden = !navHidden));
+            builder.AddContent(8, navHidden ? "»" : "«");
+            builder.CloseElement();
+            builder.CloseElement();
+        }
+
+        if (!navHidden)
+        {
+            builder.OpenElement(9, "div");
+            builder.AddAttribute(10, "class", "adwindow-nav-content");
+            foreach (var tab in TabButtons())
+            {
+                builder.AddContent(11, tab);
+            }
+            builder.CloseElement();
+        }
+        else
+        {
+            builder.OpenElement(12, "button");
+            builder.AddAttribute(13, "class", "navtoggle adwindow-nav-expand");
+            builder.AddAttribute(14, "onclick", EventCallback.Factory.Create<MouseEventArgs>(this, () => navHidden = false));
+            builder.AddContent(15, "» " + Msg.GetElement(Env.GetCtx(), "AD_Tab_ID"));
+            builder.CloseElement();
+        }
+
+        builder.CloseElement();
+    };
 
     /// <summary>The tab selector buttons (Java adTab.getTabSelectionComponent()).</summary>
     private IEnumerable<RenderFragment> TabButtons()

@@ -46,6 +46,9 @@
     .adwindow-nav-content button.active { background: #2d6da3; color: #fff; border-color: #245a88; }
     .adwindow-content { flex: 1 1 auto; min-width: 0; }
     .adwindow-status { margin-top: 4px; }
+    .adwindow-nav-title { display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin-bottom: 3px; }
+    .adwindow-nav.adwindow-nav-hidden { flex: 0 0 auto; width: auto; }
+    .adwindow-nav-expand { writing-mode: vertical-rl; padding: 6px 2px; }
 
     /* Java NavBarDesktop: the Navigation Accordion (headers + selected section body) */
     .uimenu.collapsed { width: 34px; padding: 4px; }
@@ -63,14 +66,22 @@
 @if (Session.LoggedIn)
 {
     <div class="ui-app">
+        @* Java HeaderPanel (desktop-header): logo (click -> About) + UserPanel: user@client.org label, Context, Preference, role, Change Role, Log Out *@
         <div class="uibar">
-            <img src="/Logo.png" alt="ADempiere" style="height:28px; vertical-align:middle" /> <b>Web Client Â· .NET</b>
-            <span>user @Session.UserId Â· role @Session.RoleId Â· client @Session.ClientId Â· org @Session.OrgId Â· warehouse @Session.WarehouseId Â· @Session.Language</span>
+            <img src="/Logo.png" alt="ADempiere" style="height:28px; vertical-align:middle; cursor:pointer" @onclick="ShowAbout" title="About" /> <b>Web Client</b>
+            <span class="header-user" title="@headerCaption">@headerCaption</span>
             <span class="spacer"></span>
             <button @onclick="ToggleDashboard"><i class="fa-solid fa-gauge"></i> Dashboard</button>
-            <button @onclick="OpenPrefs"><i class="fa-solid fa-gear"></i> Preferences</button>
-            <button @onclick="Logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            <button @onclick="OpenContext">@Msg.GetMsg(Env.GetCtx(), "Context")</button>
+            <button @onclick="OpenPrefs">@Msg.GetMsg(Env.GetCtx(), "Preference")</button>
+            <button @onclick="ShowRoleInfo" title="@Msg.GetMsg(Env.GetCtx(), "RoleInfo")">@headerRole</button>
+            <button @onclick="OpenChangeRole">@Msg.GetMsg(Env.GetCtx(), "changeRole")</button>
+            <button @onclick="Logout">@Msg.GetMsg(Env.GetCtx(), "Logout")</button>
         </div>
+        @if (headerMessage is not null)
+        {
+            <div class="dashpanel header-message"><b>@headerMessage</b> <button @onclick="() => headerMessage = null">Close</button></div>
+        }
         @if (showDashboard)
         {
             <div class="dashpanel">
@@ -307,6 +318,15 @@ else
     private int processId;
     private bool showPrefs;
     private bool showDashboard;
+
+    /// <summary>Java UserPanel label: userName + "@" + clientName + "." + orgName.</summary>
+    private string headerCaption = string.Empty;
+
+    /// <summary>Java UserPanel role button label: MRole.getDefault(ctx, false).getName().</summary>
+    private string headerRole = string.Empty;
+
+    /// <summary>Role info (Java Messagebox.showDialog(MRole.toStringX, "RoleInfo")).</summary>
+    private string? headerMessage;
 
     /// <summary>Java Accordion selected section: 0 Application Menu, 1 Favourites, 2 Activities, 3 Views.</summary>
     private int accordionIndex;
@@ -575,6 +595,22 @@ else
             preferences.loadPreference(Session.UserId);
             menuCollapsed = preferences.isPropertyBool(org.adempiere.webui.util.UserPreference.P_MENU_COLLAPSED);
             viewButtons = new org.adempiere.webui.dashboard.DPViews().createViewPanel();
+            try
+            {
+                var userName = Compiere.Model.Core.MUser.Get(Env.GetCtx())?.Name ?? string.Empty;
+                var clientName = Compiere.Model.MClient.Get(Env.GetCtx())?.Name ?? string.Empty;
+                var orgId = Env.GetAD_Org_ID(Env.GetCtx());
+                var orgName = orgId > 0 ? Compiere.Model.MOrg.Get(Env.GetCtx(), orgId)?.Name ?? string.Empty : "*";
+                headerCaption = userName + "@" + clientName + "." + orgName;
+                headerRole = Compiere.Model.Core.MRole.GetDefault(Env.GetCtx(), false)?.Name ?? string.Empty;
+            }
+            catch (Exception exception)
+            {
+                headerCaption = "user " + Session.UserId;
+                headerRole = "role " + Session.RoleId;
+                headerMessage = exception.Message;
+            }
+
             dashNotices = org.adempiere.webui.dashboard.DPActivities.getNoticeCount();
             dashRequests = org.adempiere.webui.dashboard.DPActivities.getRequestCount();
             dashWorkflows = org.adempiere.webui.dashboard.DPActivities.getWorkflowCount();
@@ -609,6 +645,57 @@ else
         {
             message = exception.Message;
         }
+    }
+
+    /// <summary>Java HeaderPanel.onEvent: clicking the logo opens the AboutWindow.</summary>
+    private void ShowAbout()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            _ = new org.adempiere.webui.window.AboutWindow();
+            headerMessage = Msg.GetMsg(Env.GetCtx(), "About") + ": ADempiere " + org.adempiere.webui.AdempiereWebUI.APP_NAME
+                + " " + org.adempiere.webui.AdempiereWebUI.UID;
+        }
+        catch (Exception exception)
+        {
+            headerMessage = exception.Message;
+        }
+    }
+
+    /// <summary>Java UserPanel: the Context button (WContext) - shows the session context values.</summary>
+    private void OpenContext()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            headerMessage = "Context: " + string.Join(", ", Env.GetCtx().Where(p => p.Key != null).Take(12).Select(p => p.Key + "=" + p.Value));
+        }
+        catch (Exception exception)
+        {
+            headerMessage = exception.Message;
+        }
+    }
+
+    /// <summary>Java UserPanel: the role button shows MRole.getDefault().toStringX(ctx) (RoleInfo).</summary>
+    private void ShowRoleInfo()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var role = Compiere.Model.Core.MRole.GetDefault(Env.GetCtx(), false);
+            headerMessage = role is null ? string.Empty : role.ToStringX(Env.GetCtx());
+        }
+        catch (Exception exception)
+        {
+            headerMessage = exception.Message;
+        }
+    }
+
+    /// <summary>Java UserPanel: changeRole - go back to the role selection (the login window).</summary>
+    private void OpenChangeRole()
+    {
+        headerMessage = Msg.GetMsg(Env.GetCtx(), "changeRole") + ": log out and sign in with another role";
     }
 
     private void OpenWindow(int id) { windowId = id; processId = 0; }
