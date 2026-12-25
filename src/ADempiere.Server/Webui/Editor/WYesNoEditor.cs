@@ -20,19 +20,47 @@ public class WYesNoEditor : WEditor
         component = new Component.Checkbox();
     }
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue() switch
+    /// <summary>The old value (Java Boolean oldValue).</summary>
+    private bool oldValue;
+
+    /// <summary>Java <c>getDisplay()</c>: Y/N translated.</summary>
+    public string getDisplay()
     {
-        bool b => b ? "Y" : "N",
-        null => string.Empty,
-        _ => getValue()!.ToString() ?? string.Empty,
-    };
+        var display = getComponent()?.isChecked() == true ? "Y" : "N";
+        return Compiere.Util.Msg.Translate(Compiere.Util.Env.GetCtx(), display);
+    }
 
-    /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    /// <summary>Java <c>getValue()</c>: the checked state.</summary>
+    public object? getValue() => getComponent()?.isChecked() ?? false;
 
-    /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    /// <summary>Java <c>setValue(Object)</c>: null/bool or "Y"/"N" strings; unknown types log and uncheck.</summary>
+    public void setValue(object? newValue)
+    {
+        value = newValue;
+        if (newValue is null || newValue is bool)
+        {
+            var val = newValue is bool b && b;
+            getComponent()?.setChecked(val);
+            oldValue = val;
+        }
+        else if (newValue is string text)
+        {
+            var val = text == "Y";
+            getComponent()?.setChecked(val);
+            oldValue = val;
+        }
+        else
+        {
+            Console.Error.WriteLine("[WYesNoEditor] New field value of unknown type, Type: " + newValue.GetType() + ", Value: " + newValue);
+            getComponent()?.setChecked(false);
+        }
+    }
+
+    /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
+    public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
+    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Checkbox? getComponent() => component;

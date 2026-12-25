@@ -21,6 +21,15 @@ public class Checkbox
     /// <summary>Java <c>setText</c>: '&amp;' removed.</summary>
     public void setText(string? label) => Text = label?.Replace("&", string.Empty);
 
+    /// <summary>Checked state (Java isChecked/setChecked).</summary>
+    public bool Checked { get; set; }
+
+    /// <summary>Java <c>isChecked()</c>.</summary>
+    public bool isChecked() => Checked;
+
+    /// <summary>Java <c>setChecked(boolean)</c>.</summary>
+    public void setChecked(bool value) => Checked = value;
+
     /// <summary>Java <c>isSelected</c>.</summary>
     public bool isSelected() => Selected;
 

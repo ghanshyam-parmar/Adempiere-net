@@ -17,14 +17,36 @@ public class WFilenameEditor : WEditor
         component = new Component.FilenameBox();
     }
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    /// <summary>The old value (Java oldValue String).</summary>
+    private string? oldValue;
 
-    /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
+    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
-    /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    /// <summary>Java <c>getValue()</c>: the component text.</summary>
+    public object? getValue() => getComponent()?.getText();
+
+    /// <summary>Java <c>setValue(Object)</c>: null -> clear; else oldValue = String.valueOf(value) and setText.</summary>
+    public void setValue(object? newValue)
+    {
+        value = newValue;
+        if (newValue is null)
+        {
+            oldValue = null;
+            getComponent()?.setText(string.Empty);
+        }
+        else
+        {
+            oldValue = newValue.ToString();
+            getComponent()?.setText(oldValue);
+        }
+    }
+
+    /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
+    public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
+    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.FilenameBox? getComponent() => component;

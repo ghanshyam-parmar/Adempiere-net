@@ -11140,3 +11140,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   5. Editor -> 18 fields
   6. Info (Client) -> Garden -> Search DB -> rows=1, "1 row(s) from AD_Client"
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WYesNoEditor, WUrlEditor, WFilenameEditor, WFileDirectoryEditor from Java)
+
+- `Component/Checkbox`: added Checked + isChecked()/setChecked(boolean).
+- `WYesNoEditor`: getDisplay = Msg.Translate(ctx, checked ? "Y" : "N"); getValue = checked; setValue = null/bool -> setChecked,
+  "Y"/"N" String -> setChecked(value == "Y"), other types log + uncheck; isReadWrite/setReadWrite via component enabled.
+- `WUrlEditor`, `WFilenameEditor`, `WFileDirectoryEditor`: getDisplay/getValue = component.getText(); setValue = null -> oldValue null +
+  setText(""), else oldValue = String.valueOf(value) + setText(oldValue); isReadWrite/setReadWrite via component enabled (all Java).
+- build 0/0, 154 checks, web gate GREEN.
