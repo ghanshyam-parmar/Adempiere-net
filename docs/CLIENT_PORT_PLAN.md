@@ -10550,3 +10550,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Webui/Process/*`: WProcessInfo methods camelCased; CacheReset/InvoicePrint keep `Prepare()` and `DoIt()` because they override the
   Core ported SvrProcess (PascalCase C# base) - cannot rename without changing Core.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - method rename: editor package)
+
+- `Webui/Editor/*` (28 Java-named editor classes) methods -> Java camelCase: actionZoom, addActionListener, chartMouseClicked, createChart,
+  dynamicDisplay, getAttributeWhere, getC_Location_ID, getDisplay, getEditor, getEvents, getGridField, getM_Locator_ID, getPopupMenu,
+  getProcess_ID, getSelectSQL, getValue, getValues, get_oldValue, hasChanged, isMandatory, isReadWrite, setComponentReadonly,
+  setMandatory, setTypePassword, setValue, set_oldValue, updateListData (27 names). Call sites (Window/etc.) compiled unchanged.
+- build 0/0, 154 checks, web gate GREEN.

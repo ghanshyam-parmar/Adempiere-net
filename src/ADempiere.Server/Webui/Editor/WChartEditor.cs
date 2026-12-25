@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -21,7 +21,7 @@ public class WChartEditor : WEditor
     public WChartEditor(GridField gridField, int windowNo) : base(gridField) => WindowNo = windowNo;
 
     /// <summary>Java <c>createChart()</c>.</summary>
-    public void CreateChart()
+    public void createChart()
     {
     }
 
@@ -29,26 +29,26 @@ public class WChartEditor : WEditor
     public Component.Panel getComponent() => Component;
 
     /// <summary>Java <c>chartMouseClicked(String key, String category)</c>.</summary>
-    public void ChartMouseClicked(string key, string category)
+    public void chartMouseClicked(string key, string category)
     {
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
+    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? GetValue() => value;
+    public object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
-    public bool IsMandatory() => Mandatory;
+    public bool isMandatory() => Mandatory;
 
     /// <summary>Java <c>setMandatory</c>.</summary>
-    public void SetMandatory(bool mandatory) => Mandatory = mandatory;
+    public void setMandatory(bool mandatory) => Mandatory = mandatory;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? newValue) => value = newValue;
+    public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] GetEvents() => [];
+    public string[] getEvents() => [];
 }
 

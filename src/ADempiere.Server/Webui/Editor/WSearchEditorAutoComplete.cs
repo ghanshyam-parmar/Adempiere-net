@@ -23,8 +23,8 @@ public class WSearchEditorAutoComplete : Component.AutoCompleter
     }
 
     /// <summary>Java <c>updateListData()</c>.</summary>
-    protected bool UpdateListData() => false;
+    protected bool updateListData() => false;
 
     /// <summary>Java <c>getSelectSQL(String, List&lt;Object&gt;)</c>.</summary>
-    protected string? GetSelectSQL(string? search, List<object?>? parameters) => null;
+    protected string? getSelectSQL(string? search, List<object?>? parameters) => null;
 }

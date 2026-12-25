@@ -1,4 +1,4 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
 
@@ -17,12 +17,12 @@ public class WStringEditor : WEditor
     }
 
     /// <summary>Java <c>setTypePassword</c>.</summary>
-    public void SetTypePassword(bool typePassword) => TypePassword = typePassword;
+    public void setTypePassword(bool typePassword) => TypePassword = typePassword;
 
     /// <summary>Java <c>getComponent()</c> - the ZK component substitution.</summary>
     public object? getComponent() => null;
 
     /// <summary>Sets the readonly state (Java getComponent().setReadonly).</summary>
-    public void SetComponentReadonly(bool readOnly) => Readonly = readOnly;
+    public void setComponentReadonly(bool readOnly) => Readonly = readOnly;
 }
 

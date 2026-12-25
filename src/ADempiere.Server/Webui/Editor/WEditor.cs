@@ -15,8 +15,8 @@ public abstract class WEditor
     protected WEditor(GridField? gridField) => GridField = gridField;
 
     /// <summary>Java <c>getGridField()</c>.</summary>
-    public GridField? GetGridField() => GridField;
+    public GridField? getGridField() => GridField;
 
     /// <summary>Java <c>isReadWrite()</c>.</summary>
-    public virtual bool IsReadWrite() => true;
+    public virtual bool isReadWrite() => true;
 }

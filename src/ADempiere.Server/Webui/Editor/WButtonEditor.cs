@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -30,33 +30,33 @@ public class WButtonEditor : WEditor
     }
 
     /// <summary>Java <c>getProcess_ID</c>.</summary>
-    public int GetProcess_ID() => Process_ID;
+    public int getProcess_ID() => Process_ID;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
+    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? GetValue() => value;
+    public object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
-    public bool IsMandatory() => Mandatory;
+    public bool isMandatory() => Mandatory;
 
     /// <summary>Java <c>setMandatory</c>.</summary>
-    public void SetMandatory(bool mandatory) => Mandatory = mandatory;
+    public void setMandatory(bool mandatory) => Mandatory = mandatory;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? newValue) => value = newValue;
+    public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Button? getComponent() => Component;
 
     /// <summary>Java <c>getValues()</c>.</summary>
-    public Dictionary<string, string> GetValues() => Values;
+    public Dictionary<string, string> getValues() => Values;
 
     /// <summary>Java <c>addActionListener</c>.</summary>
-    public void AddActionListener(org.adempiere.webui.@event.ActionListener actionListener) => ActionListeners.Add(actionListener);
+    public void addActionListener(org.adempiere.webui.@event.ActionListener actionListener) => ActionListeners.Add(actionListener);
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] GetEvents() => [];
+    public string[] getEvents() => [];
 }
 

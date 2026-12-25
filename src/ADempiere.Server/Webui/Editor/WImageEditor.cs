@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -23,15 +23,15 @@ public class WImageEditor : WEditor
     public object? getComponent() => Component;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
+    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? GetValue() => value;
+    public object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
-    public bool IsMandatory() => Mandatory;
+    public bool isMandatory() => Mandatory;
 
     /// <summary>Java <c>setMandatory</c>.</summary>
-    public void SetMandatory(bool mandatory) => Mandatory = mandatory;
+    public void setMandatory(bool mandatory) => Mandatory = mandatory;
 }
 

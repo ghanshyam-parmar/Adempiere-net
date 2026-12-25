@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -23,26 +23,26 @@ public class WSearchEditor : WEditor
     public Component.Searchbox getComponent() => Component;
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
-    public WEditorPopupMenu? GetPopupMenu() => null;
+    public WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? newValue) => value = newValue;
+    public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? GetValue() => value;
+    public object? getValue() => value;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
+    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>addActionListener</c>.</summary>
-    public void AddActionListener(org.adempiere.webui.@event.ActionListener listener) => ActionListeners.Add(listener);
+    public void addActionListener(org.adempiere.webui.@event.ActionListener listener) => ActionListeners.Add(listener);
 
     /// <summary>Java <c>actionZoom()</c>.</summary>
-    public void ActionZoom()
+    public void actionZoom()
     {
     }
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] GetEvents() => [];
+    public string[] getEvents() => [];
 }
 

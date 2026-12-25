@@ -6,5 +6,5 @@ namespace org.adempiere.webui.editor;
 public interface IZoomableEditor
 {
     /// <summary>Java <c>actionZoom()</c>.</summary>
-    void ActionZoom();
+    void actionZoom();
 }

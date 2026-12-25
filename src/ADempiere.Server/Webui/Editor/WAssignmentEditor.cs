@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -17,18 +17,18 @@ public class WAssignmentEditor : WEditor
     }
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] GetEvents() => [];
+    public string[] getEvents() => [];
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.EditorBox? getComponent() => Component;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
+    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? GetValue() => value;
+    public object? getValue() => value;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? newValue) => value = newValue;
+    public void setValue(object? newValue) => value = newValue;
 }
 

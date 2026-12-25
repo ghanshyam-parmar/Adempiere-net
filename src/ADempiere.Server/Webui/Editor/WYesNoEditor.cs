@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -21,23 +21,23 @@ public class WYesNoEditor : WEditor
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string GetDisplay() => GetValue() switch
+    public string getDisplay() => getValue() switch
     {
         bool b => b ? "Y" : "N",
         null => string.Empty,
-        _ => GetValue()!.ToString() ?? string.Empty,
+        _ => getValue()!.ToString() ?? string.Empty,
     };
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? GetValue() => value;
+    public object? getValue() => value;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? newValue) => value = newValue;
+    public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Checkbox? getComponent() => Component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] GetEvents() => LISTENER_EVENTS;
+    public string[] getEvents() => LISTENER_EVENTS;
 }
 

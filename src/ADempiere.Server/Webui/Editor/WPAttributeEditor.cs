@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -18,38 +18,38 @@ public class WPAttributeEditor : WEditor
     }
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
-    public WEditorPopupMenu? GetPopupMenu() => null;
+    public WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.PAttributebox getComponent() => Component;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? newValue) => value = newValue;
+    public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? GetValue() => value;
+    public object? getValue() => value;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
+    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getAttributeWhere()</c>.</summary>
-    public string? GetAttributeWhere() => null;
+    public string? getAttributeWhere() => null;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] GetEvents() => [];
+    public string[] getEvents() => [];
 
     /// <summary>Java <c>actionZoom()</c>.</summary>
-    public void ActionZoom()
+    public void actionZoom()
     {
     }
 
     /// <summary>Java <c>set_oldValue()</c>.</summary>
-    public void Set_oldValue() => oldValue = value;
+    public void set_oldValue() => oldValue = value;
 
     /// <summary>Java <c>get_oldValue()</c>.</summary>
-    public object? Get_oldValue() => oldValue;
+    public object? get_oldValue() => oldValue;
 
     /// <summary>Java <c>hasChanged()</c>.</summary>
-    public bool HasChanged() => !Equals(oldValue, value);
+    public bool hasChanged() => !Equals(oldValue, value);
 }
 

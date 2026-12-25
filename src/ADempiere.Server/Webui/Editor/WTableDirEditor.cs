@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -20,22 +20,22 @@ public class WTableDirEditor : WEditor
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
+    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? GetValue() => value;
+    public object? getValue() => value;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? newValue) => value = newValue;
+    public void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Combobox getComponent() => Component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] GetEvents() => LISTENER_EVENTS;
+    public string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>dynamicDisplay()</c>.</summary>
-    public void DynamicDisplay()
+    public void dynamicDisplay()
     {
     }
 }
