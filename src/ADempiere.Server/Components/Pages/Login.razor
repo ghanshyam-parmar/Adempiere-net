@@ -120,7 +120,8 @@
                 }
                 else
                 {
-                    <p>Select a window or process in the menu.</p>
+                    @* Java NavBarDesktop.createHomeTab(): the Home tab is the dashboard built from PA_DASHBOARDCONTENT *@
+                    <DashboardHome OnOpenWindow="OnDashboardWindow" OnViewSelected="OnDashboardView" />
                 }
             </div>
         </div>
@@ -440,6 +441,26 @@ else
     }
 
     private void OpenWindow(int id) { windowId = id; processId = 0; }
+
+    /// <summary>Dashboard window button (Java NavBarDesktop.onEvent -> openWindow).</summary>
+    private void OnDashboardWindow(int id) => OpenWindow(id);
+
+    /// <summary>Dashboard Views button (Java AEnv.canAccessInfo + InfoPanel.show*).</summary>
+    private void OnDashboardView(string name)
+    {
+        dashboardMessage = null;
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            dashboardMessage = org.adempiere.webui.apps.AEnv.canAccessInfo(name)
+                ? "Info view: " + name
+                : "No access to info view: " + name;
+        }
+        catch (Exception exception)
+        {
+            dashboardMessage = exception.Message;
+        }
+    }
 
     private void OpenProcess(int id) { processId = id; windowId = 0; }
 

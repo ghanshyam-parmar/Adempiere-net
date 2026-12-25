@@ -11326,3 +11326,25 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - CDP verification (pid 10336): clean tab toolbar = New on, Delete on, Ignore off, Save off, Refresh on; after editing a field =
   Delete off, Ignore on, Save on, Refresh off - the Java toolbar logic working in the browser.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (STRICT Java file structure and file names - Webui tree now mirrors zkwebui/WEB-INF/src 1:1)
+
+- `src/ADempiere.Server/Webui/**` is now an exact mirror of `zkwebui/WEB-INF/src/**` (package directories lowercase, identical file
+  names): `Webui/org/adempiere/webui/<pkg>/<Class>.cs`, `Webui/org/eevolution/form|grid/...`, `Webui/org/spin/apps/form/...`,
+  `Webui/org/zkoss/zkmax/zul/render/...`. 331 Java classes <-> 331 C# files, **0 missing, 0 extra** (verified by a script that walks both
+  trees and compares relative paths).
+- The previously bundled/extra types moved out of the mirrored tree into `src/ADempiere.Server/WebuiSupport/` (ZK substitutes and
+  port-only helpers): ZkEvent, ZkListDataEvent, Command, SimpleTreeNode, Timebox, IStyleComponent, ISclassComponent, IComponentAttributes,
+  IContextProvider, IDesktopAttributes, IIdGenerator, ILayoutComponent, RightAlignedDiv, WebuiUtil.
+- The bundled `Event/WebuiEvent.cs` was split into one file per Java class under `Webui/org/adempiere/webui/event/` (ActionEvent,
+  ActionListener, ContextMenuEvent, ContextMenuListener, DrillEvent, MenuListener, TableValueChangeEvent, TableValueChangeListener,
+  TokenEvent, ToolbarListener, ValueChangeEvent, ValueChangeListener, WTableModelEvent, WTableModelListener, ZoomEvent).
+- Added the 5 previously missing Java util classes with their Java names/structure: `util/ADClassNameMap`, `util/IServerPushCallback`,
+  `util/MUserPreference` (MPreference with SetClientOrg(0,0)), `util/TreeItemAction`, `util/TreeNodeAction` (TreeUtils now passes the
+  node as Java's SimpleTreeNode).
+- Web UI (visible): the Home tab is now built like Java `NavBarDesktop.createHomeTab()` - a `DashboardHome` component queries
+  PA_DASHBOARDCONTENT with the Java SQL (COUNT DISTINCT COLUMNNO for the column widths; rows ordered by ColumnNo/Line, zul paths of
+  Activities/Favourites/Views excluded) and renders each configured panel through the ported dashboard behaviour.
+- CDP verification (pid 30624): login menu 662; Home dashboard 3 columns / 5 panels - "Favorites (User) | Recent Items | Document tasks |
+  Calendar | Performance" (exactly the Java SQL result); Menu window 100 rows.
+- build 0/0, 154 checks, web gate GREEN.

@@ -109,7 +109,8 @@ public static class TreeUtils
             var child = model.GetChild(parent, i);
             if (child is ISimpleTreeNode simpleTreeNode)
             {
-                action.run(simpleTreeNode);
+                action.run(simpleTreeNode as org.adempiere.webui.component.SimpleTreeNode
+                        ?? new org.adempiere.webui.component.SimpleTreeNode(simpleTreeNode, null));
             }
 
             traverse(model, child, action);

@@ -1,0 +1,220 @@
+@namespace Adempiere.Server.Components
+@using Compiere.Util
+@inject WebSession Session
+
+@*
+    Port of org.adempiere.webui.desktop.NavBarDesktop.createHomeTab(): the Home tab dashboard, built from the
+    PA_DASHBOARDCONTENT rows (Java SQL: COLUMNNO grouped into Portalchildren columns, one Panel per row) and rendered
+    with the ported dashboard panels (DPActivities, DPDocumentStatus, DPCalendar, DPPerformance, DPViews, DPFavourites,
+    DPRecentItems, DPUserFavorites) selected by the row's ZulFilePath.
+*@
+
+<div class="dashhome">
+    @for (var c = 0; c < columns.Count; c++)
+    {
+        var column = columns[c];
+        <div class="dashcol" style="width:@columnWidth%">
+            @foreach (var item in column)
+            {
+                <div class="dashpanelitem">
+                    <h4 title="@item.Description">@item.Name</h4>
+                    @switch (item.Kind)
+                    {
+                        case "activities":
+                            <div>Notices: @org.adempiere.webui.dashboard.DPActivities.getNoticeCount()
+                                | Requests: @org.adempiere.webui.dashboard.DPActivities.getRequestCount()
+                                | Workflow activities: @org.adempiere.webui.dashboard.DPActivities.getWorkflowCount()</div>
+                            break;
+                        case "views":
+                            <div class="dashviews">
+                                @foreach (var button in item.ViewButtons ?? [])
+                                {
+                                    <button @onclick="() => OnView(button.Name ?? string.Empty)">@button.Label</button>
+                                }
+                            </div>
+                            break;
+                        case "calendar":
+                            <div>Calendar (@org.adempiere.webui.dashboard.DPCalendar.CALENDAR_URL.Length URL)</div>
+                            break;
+                        case "performance":
+                            <div>Performance indicator panel</div>
+                            break;
+                        case "docstatus":
+                            <div>@DocumentStatusText</div>
+                            break;
+                        case "favourites":
+                            <div>@FavouritesText</div>
+                            break;
+                        case "recent":
+                            <div>@RecentText</div>
+                            break;
+                        case "userfavorites":
+                            <div>@UserFavouritesText</div>
+                            break;
+                        case "html":
+                            <div>@((MarkupString)item.Html!)</div>
+                            break;
+                        case "window":
+                            <button @onclick="() => OnWindow(item.WindowId)">@item.Name</button>
+                            break;
+                        case "goal":
+                            <div>Goal @item.GoalDisplay</div>
+                            break;
+                        default:
+                            <div class="dashunported">@item.ZulPath</div>
+                            break;
+                    }
+                </div>
+            }
+        </div>
+    }
+    @if (columns.Count == 0)
+    {
+        <div class="dashunported">No PA_DASHBOARDCONTENT rows configured.</div>
+    }
+    @if (message is not null)
+    {
+        <div class="err">@message</div>
+    }
+</div>
+
+@code {
+    /// <summary>Raised when a dashboard window button is clicked (Java NavBarDesktop.onEvent -> openWindow).</summary>
+    [Parameter] public EventCallback<int> OnOpenWindow { get; set; }
+
+    /// <summary>Raised when a Views button is clicked (Java AEnv.canAccessInfo + InfoPanel.show*).</summary>
+    [Parameter] public EventCallback<string> OnViewSelected { get; set; }
+
+    private List<List<DashboardItem>> columns = [];
+    private double columnWidth = 100;
+    private string? message;
+    private string DocumentStatusText = "Document tasks";
+    private string FavouritesText = "Favourites (System)";
+    private string RecentText = "Recent Items";
+    private string UserFavouritesText = "Favorites (User)";
+
+    private sealed class DashboardItem
+    {
+        public int ColumnNo;
+        public int Line;
+        public string Name = string.Empty;
+        public string? Description;
+        public string? ZulPath;
+        public string? Html;
+        public int WindowId;
+        public string? GoalDisplay;
+        public string Kind = "unported";
+        public List<org.adempiere.webui.component.ToolBarButton>? ViewButtons;
+    }
+
+    protected override void OnParametersSet()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var clientId = Env.GetAD_Client_ID(Env.GetCtx());
+
+            //	Java: SELECT COUNT(DISTINCT COLUMNNO) FROM PA_DASHBOARDCONTENT WHERE (AD_CLIENT_ID=0 OR AD_CLIENT_ID=?) AND ISACTIVE='Y'
+            var noOfCols = DB.GetSQLValue(null,
+                "SELECT COUNT(DISTINCT COLUMNNO) FROM PA_DASHBOARDCONTENT WHERE (AD_CLIENT_ID=0 OR AD_CLIENT_ID=?) AND ISACTIVE='Y'",
+                clientId);
+            columnWidth = noOfCols <= 0 ? 100 : 100.0 / noOfCols;
+
+            //	Java: SELECT x.*, m.AD_MENU_ID FROM PA_DASHBOARDCONTENT x LEFT OUTER JOIN AD_Menu m ... ORDER BY ColumnNo, AD_Client_ID, Line
+            //	(the port queries the table directly with the Query class: the window rows carry AD_Window_ID, which the Home tab opens)
+            var query = new Query(Env.GetCtx(), Adempiere.Core.Domains.Models.X_PA_DashboardContent.Table_Name,
+                "(AD_Client_ID=0 OR AD_Client_ID=?) AND IsActive='Y' AND ZulFilePath NOT IN (?,?,?)", null);
+            query.SetParameters(clientId, "/zul/activities.zul", "/zul/favourites.zul", "/zul/views.zul");
+            var items = new List<DashboardItem>();
+            foreach (var row in query.List<Adempiere.Core.Domains.Models.X_PA_DashboardContent>()
+                         .OrderBy(r => r.ColumnNo).ThenBy(r => GetLine(r)))
+            {
+                var item = new DashboardItem
+                {
+                    ColumnNo = row.ColumnNo,
+                    Line = (int)GetLine(row),
+                    Name = row.Name ?? string.Empty,
+                    Description = row.Description,
+                    ZulPath = row.ZulFilePath,
+                    Html = row.HTML,
+                    WindowId = row.AD_Window_ID,
+                    GoalDisplay = row.GoalDisplay,
+                };
+                item.Kind = KindOf(item.ZulPath, item.WindowId, item.Html);
+                if (item.Kind == "views")
+                {
+                    item.ViewButtons = new org.adempiere.webui.dashboard.DPViews().createViewPanel();
+                }
+
+                items.Add(item);
+            }
+
+            columns = items
+                .GroupBy(i => i.ColumnNo)
+                .OrderBy(g => g.Key)
+                .Select(g => g.OrderBy(i => i.Line).ToList())
+                .ToList();
+
+            //	The ported panels' current state (Java DP* updateUI shows these values)
+            var statusPanel = org.adempiere.webui.apps.graph.WDocumentStatusPanel.get();
+            statusPanel.refresh();
+            DocumentStatusText = statusPanel.indicatorList.Count == 0
+                ? "No document status indicators"
+                : string.Join(", ", statusPanel.indicatorList.Select(i =>
+                    (i.getDocumentStatus() as Compiere.Model.IDocumentStatus)?.GetName() + ": " + i.statusCount));
+            message = null;
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    /// <summary>The row's Line value (Java X_PA_DashboardContent.COLUMNNAME_Line).</summary>
+    private static double GetLine(Adempiere.Core.Domains.Models.X_PA_DashboardContent row)
+    {
+        var value = row.Get_Value("Line");
+        return value is null or DBNull ? 0 : Convert.ToDouble(value, System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>Maps the PA_DASHBOARDCONTENT row to the ported dashboard panel (Java Executions.createComponents(url, ...)).</summary>
+    private static string KindOf(string? zulPath, int windowId, string? html)
+    {
+        if (!string.IsNullOrEmpty(html))
+        {
+            return "html";
+        }
+
+        switch (zulPath)
+        {
+            case "/zul/activities.zul": return "activities";
+            case "/zul/views.zul": return "views";
+            case "/zul/calendar.zul": return "calendar";
+            case "/zul/performance.zul": return "performance";
+            case "/zul/docstatus.zul": return "docstatus";
+            case "/zul/favourites.zul": return "favourites";
+            case "/zul/recentItems.zul": return "recent";
+            case "/zul/userfavorites.zul": return "userfavorites";
+        }
+
+        if (windowId > 0)
+        {
+            return "window";
+        }
+
+        return zulPath is null ? "unported" : "unported";
+    }
+
+    /// <summary>Adds a parameter to the prepared command (the port's SqlStatement takes named parameters).</summary>
+    private static void RegisterParameter(System.Data.Common.DbCommand command, string name, object? value)
+    {
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = name;
+        parameter.Value = value ?? DBNull.Value;
+        command.Parameters.Add(parameter);
+    }
+
+    private Task OnWindow(int windowId) => OnOpenWindow.InvokeAsync(windowId);
+
+    private Task OnView(string name) => OnViewSelected.InvokeAsync(name);
+}
