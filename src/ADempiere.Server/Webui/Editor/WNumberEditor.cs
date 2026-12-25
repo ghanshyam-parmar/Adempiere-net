@@ -38,14 +38,45 @@ public class WNumberEditor : WEditor
         component = new Component.NumberBox(integral);
     }
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    /// <summary>The old value (Java oldValue: BigDecimal).</summary>
+    private decimal? oldValue;
 
-    /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    /// <summary>Java <c>getDisplay()</c>: the number box text.</summary>
+    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
-    /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    /// <summary>Java <c>getValue()</c>: the number box value.</summary>
+    public object? getValue() => getComponent()?.getValue();
+
+    /// <summary>Java <c>setValue(Object)</c>: java.math.BigDecimal oldValue conversion, then component.setValue.</summary>
+    public void setValue(object? newValue)
+    {
+        if (newValue is null)
+        {
+            oldValue = null;
+        }
+        else if (newValue is decimal decValue)
+        {
+            oldValue = decValue;
+        }
+        else if (newValue is IConvertible)
+        {
+            oldValue = Convert.ToDecimal(newValue);
+        }
+        else
+        {
+            oldValue = decimal.TryParse(newValue.ToString(), System.Globalization.NumberStyles.Any,
+                System.Globalization.CultureInfo.InvariantCulture, out var parsed) ? parsed : null;
+        }
+
+        value = newValue;
+        getComponent()?.setValue(oldValue);
+    }
+
+    /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
+    public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
+    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.NumberBox? getComponent() => component;

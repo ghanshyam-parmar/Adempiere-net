@@ -11036,3 +11036,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `getRowCount()` = model.getRowCount(); `setRowCount(n)` = model.setNoRows(n); `getSelectedRowKey()` = Integer key of the selected
   row's key column (m_keyColumnIndex) else null.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WNumberEditor from Java)
+
+- `WNumberEditor`: `getDisplay()` = component.getText(); `getValue()` = component.getValue(); `setValue(Object)` = Java BigDecimal oldValue
+  conversion (null / decimal / IConvertible / parse) then component.setValue(oldValue); `isReadWrite()` = component.isEnabled(),
+  `setReadWrite(bool)` = component.setEnabled (both Java).
+- build 0/0, 154 checks, web gate GREEN.
