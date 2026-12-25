@@ -11812,3 +11812,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   createFrom -> ADTreeFavoriteOnDropListener.create -> setItemDraggable(true) -> addOnDropEventListener), render(...) and onEvent(...)
   (ZK Treeitem/Event not ported; getRoot/getChild/getParent/find/isItemDraggable already inherited from SimpleTreeModel).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (AEnv static helpers from Java)
+
+- `apps/AEnv.cs` (793 J): added cacheReset (CacheMgt.Reset), contains (identity; no parent chain in the port), getImage(file) /
+  getImage(file, dark) (theme folder Uri), getMenuIconFile(action) (MMenu.ACTION_* -> ITheme.MENU_*_IMAGE), isFirefox2 /
+  isInternetExplorer (false: no HTTP request), showCenterWindow (showScreen parent,center), startWorkflowProcess(tableId,
+  recordId) (AD_Window 'Workflow Process' id cached in s_workflow_Window_ID + MQuery table/record + zoom).
+- build 0/0, 154 checks, web gate GREEN.

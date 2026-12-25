@@ -200,4 +200,95 @@ namespace org.adempiere.webui.apps;
 
         /// <summary>Java <c>getDesktop()</c>.</summary>
         public static object? getDesktop() => SessionManager.getAppDesktop();
+
+        /// <summary>Java s_workflow_Window_ID.</summary>
+        private static int s_workflow_Window_ID;
+
+        /// <summary>Java <c>cacheReset(String tableName, int Record_ID)</c>: resets the cached records (the port's
+        /// CacheMgt has a global Reset).</summary>
+        public static void cacheReset(string? tableName, int recordId)
+        {
+            CacheMgt.Get().Reset();
+        }
+
+        /// <summary>Java <c>contains(Component parent, Component child)</c>: true when parent == child or parent is an
+        /// ancestor of child (the port components do not expose their parent chain).</summary>
+        public static bool contains(object? parent, object? child) => ReferenceEquals(parent, child);
+
+        /// <summary>Java <c>getImage(String fileNameInImageDir)</c>.</summary>
+        public static Uri? getImage(string fileNameInImageDir) => getImage(fileNameInImageDir, false);
+
+        /// <summary>Java <c>getImage(String fileNameInImageDir, boolean dark)</c>: the theme folder + file name URI.</summary>
+        public static Uri? getImage(string fileNameInImageDir, bool dark)
+        {
+            var folder = dark ? org.adempiere.webui.theme.ITheme.IMAGE_FOLDER_DARK : org.adempiere.webui.theme.ITheme.IMAGE_FOLDER;
+            return Uri.TryCreate(folder + fileNameInImageDir, UriKind.RelativeOrAbsolute, out var uri) ? uri : null;
+        }
+
+        /// <summary>Java <c>getMenuIconFile(String action)</c>: the menu image for the MMenu action type.</summary>
+        public static string getMenuIconFile(string? action)
+        {
+            if (Compiere.Model.MMenu.ACTION_Report.Equals(action))
+            {
+                return org.adempiere.webui.theme.ITheme.MENU_REPORT_IMAGE;
+            }
+
+            if (Compiere.Model.MMenu.ACTION_Process.Equals(action))
+            {
+                return org.adempiere.webui.theme.ITheme.MENU_PROCESS_IMAGE;
+            }
+
+            if (Compiere.Model.MMenu.ACTION_WorkFlow.Equals(action))
+            {
+                return org.adempiere.webui.theme.ITheme.MENU_WORKFLOW_IMAGE;
+            }
+
+            if (Compiere.Model.MMenu.ACTION_Task.Equals(action))
+            {
+                return org.adempiere.webui.theme.ITheme.MENU_TASK_IMAGE;
+            }
+
+            if (Compiere.Model.MMenu.ACTION_Workbench.Equals(action))
+            {
+                return org.adempiere.webui.theme.ITheme.MENU_WORKBENCH_IMAGE;
+            }
+
+            if (Compiere.Model.MMenu.ACTION_SmartBrowse.Equals(action))
+            {
+                return org.adempiere.webui.theme.ITheme.MENU_BROWSER_IMAGE;
+            }
+
+            return org.adempiere.webui.theme.ITheme.MENU_WINDOW_IMAGE;
+        }
+
+        /// <summary>Java <c>isFirefox2()</c>: the HTTP user agent is not available in the port - false.</summary>
+        public static bool isFirefox2() => false;
+
+        /// <summary>Java <c>isInternetExplorer()</c>: the HTTP user agent is not available in the port - false.</summary>
+        public static bool isInternetExplorer() => false;
+
+        /// <summary>Java <c>showCenterWindow(Window parent, Window window)</c>: attaches the window to the parent and shows
+        /// it centered (the port has no ZK appendChild).</summary>
+        public static void showCenterWindow(object? parent, object? window) => showScreen(window, "parent,center");
+
+        /// <summary>Java <c>startWorkflowProcess(int AD_Table_ID, int Record_ID)</c>: zooms to the Workflow Process window
+        /// restricted to the table + record.</summary>
+        public static void startWorkflowProcess(int adTableId, int recordId)
+        {
+            if (s_workflow_Window_ID <= 0)
+            {
+                s_workflow_Window_ID = DB.GetSQLValue(null,
+                    "SELECT AD_Window_ID FROM AD_Window WHERE Name = 'Workflow Process'");
+            }
+
+            if (s_workflow_Window_ID <= 0)
+            {
+                return;
+            }
+
+            var query = new Compiere.Model.MQuery();
+            query.AddRestriction("AD_Table_ID", Compiere.Model.MQuery.EQUAL, adTableId);
+            query.AddRestriction("Record_ID", Compiere.Model.MQuery.EQUAL, recordId);
+            zoom(s_workflow_Window_ID, query);
+        }
 }
