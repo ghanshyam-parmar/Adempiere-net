@@ -23,14 +23,59 @@ public class WDatetimeEditor : WEditor
         component = new Component.DatetimeBox();
     }
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    /// <summary>The old value (Java oldValue).</summary>
+    private DateTime? oldValue;
 
-    /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    /// <summary>Java <c>getDisplay()</c>: the datetime box text.</summary>
+    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
-    /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    /// <summary>Java <c>getValue()</c>: the component's value as DateTime (null when none).</summary>
+    public object? getValue()
+    {
+        var componentValue = getComponent()?.getValue();
+        if (componentValue is null)
+        {
+            return null;
+        }
+
+        return componentValue is DateTime dateTime ? dateTime : Convert.ToDateTime(componentValue);
+    }
+
+    /// <summary>Java <c>setValue(Object)</c>: null/empty clears; DateTime copies the value; else setText.</summary>
+    public void setValue(object? newValue)
+    {
+        value = newValue;
+        if (newValue is null || newValue.ToString()?.Trim().Length == 0)
+        {
+            oldValue = null;
+            getComponent()?.setValue(null);
+        }
+        else if (newValue is DateTime dateTime)
+        {
+            //	ADEMPIERE-30: new object copy
+            getComponent()?.setValue(dateTime);
+            oldValue = dateTime;
+        }
+        else
+        {
+            try
+            {
+                getComponent()?.setText(newValue.ToString());
+            }
+            catch (Exception)
+            {
+                //	Java swallows the exception here as well
+            }
+
+            oldValue = getComponent()?.getValue() is DateTime parsed ? parsed : null;
+        }
+    }
+
+    /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
+    public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
+    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.DatetimeBox? getComponent() => component;

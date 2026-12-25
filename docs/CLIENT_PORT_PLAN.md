@@ -11052,3 +11052,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `setValue(Object)` = null/empty clears, DateTime -> component.setValue + oldValue, else component.setText(...) and read back
   oldValue; `isReadWrite()`/`setReadWrite(bool)` via the component's enabled state.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WDatetimeEditor from Java)
+
+- `WDatetimeEditor`: `getDisplay()` = component.getText(); `getValue()` = component value as DateTime (null when none);
+  `setValue(Object)` = null/empty clears, DateTime -> component.setValue (new copy per ADEMPIERE-30) + oldValue, else setText and read back;
+  `isReadWrite()` / `setReadWrite(bool)` via the component's enabled state.
+- build 0/0, 154 checks, web gate GREEN.
