@@ -79,8 +79,8 @@ public class WSortTab : Component.Panel, IADTabPanel
     public string? Title { get; set; }
 
     /// <summary>Java <c>isEmbedded</c> / <c>uiCreated</c> state.</summary>
-    /// <summary>Java isEmbedded.</summary>
-    public bool isEmbedded { get; set; }
+    /// <summary>Java isEmbedded (renamed: C# cannot have a property and method with the same name).</summary>
+    private bool m_isEmbedded;
 
     private bool uiCreated;
 
@@ -135,7 +135,7 @@ public class WSortTab : Component.Panel, IADTabPanel
     public org.adempiere.webui.component.CWindowToolbar? getGlobalToolbar() => globalToolbar;
 
     /// <summary>Java <c>setGlobalToolbar(CWindowToolbar)</c>.</summary>
-    public void setGlobalToolbar(org.adempiere.webui.component.CWindowToolbar globalToolbar) => this.globalToolbar = globalToolbar;
+    public void setGlobalToolbar(org.adempiere.webui.component.CWindowToolbar? globalToolbar) => this.globalToolbar = globalToolbar;
 
     /// <summary>Java <c>get_ValueAsString(String variableName)</c>: Env.getContext(ctx, windowNo, variableName).</summary>
     public string? get_ValueAsString(string? variableName) => Compiere.Util.Env.GetContext(Compiere.Util.Env.GetCtx(), windowNo, variableName);
@@ -168,4 +168,38 @@ public class WSortTab : Component.Panel, IADTabPanel
 
     /// <summary>Java <c>onEnterKey()</c> - false.</summary>
     public bool onEnterKey() => false;
+
+    /// <summary>Java <c>isGridView()</c> - false (a sort tab is never a grid view).</summary>
+    public bool isGridView() => false;
+
+    /// <summary>Java <c>getGrid()</c> - null for the sort tab.</summary>
+    public object? getGrid() => null;
+
+    /// <summary>Java <c>getListPanel()</c> - null for the sort tab.</summary>
+    public object? getListPanel() => null;
+
+    /// <summary>Java <c>getIncludedPanel()</c> - empty for the sort tab.</summary>
+    public List<ADTabPanel.EmbeddedPanel> getIncludedPanel() => [];
+
+    /// <summary>Java <c>getHorizontalIncludedPanel()</c> - empty for the sort tab.</summary>
+    public List<ADTabPanel.HorizontalEmbeddedPanel> getHorizontalIncludedPanel() => [];
+
+    /// <summary>Java <c>getWindowNo()</c>.</summary>
+    public int getWindowNo() => windowNo;
+
+    /// <summary>Java <c>setIsEmbedded(boolean)</c>.</summary>
+    public void setIsEmbedded(bool isEmbedded) => m_isEmbedded = isEmbedded;
+
+    /// <summary>Java <c>isEmbedded()</c>.</summary>
+    public bool isEmbedded() => m_isEmbedded;
+
+    /// <summary>Java <c>setSelected(IADTabPanel)</c> - no-op for the sort tab.</summary>
+    public void setSelected(IADTabPanel panel)
+    {
+    }
+
+    /// <summary>Java <c>setUnselected(IADTabPanel)</c> - no-op for the sort tab.</summary>
+    public void setUnselected(IADTabPanel panel)
+    {
+    }
 }

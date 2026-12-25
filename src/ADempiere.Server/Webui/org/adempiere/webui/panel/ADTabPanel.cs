@@ -1,3 +1,4 @@
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.panel;
@@ -25,6 +26,57 @@ public class ADTabPanel : IADTabPanel
 
     /// <summary>Current tab (Java isCurrent).</summary>
     private bool m_current;
+
+    /// <summary>Java CWindowToolbar globalToolbar.</summary>
+    private Component.CWindowToolbar? globalToolbar;
+
+    /// <summary>Java GridPanel quickPanel.</summary>
+    private Component.GridPanel? quickPanel;
+
+    /// <summary>Java boolean isSwitchRow.</summary>
+    private bool isSwitchRow;
+
+    /// <summary>Java boolean isEmbedded (renamed: C# cannot have a field and method with the same name).</summary>
+    private bool m_isEmbedded;
+
+    /// <summary>Java formComponent.isVisible() (the form view visibility).</summary>
+    private bool formVisible = true;
+
+    /// <summary>Java editor list.</summary>
+    public List<org.adempiere.webui.editor.WEditor> editors = [];
+
+    /// <summary>Java includedPanel (embedded detail tabs).</summary>
+    private readonly List<EmbeddedPanel> includedPanel = [];
+
+    /// <summary>Java horizontalIncludedPanel.</summary>
+    private readonly List<HorizontalEmbeddedPanel> horizontalIncludedPanel = [];
+
+    /// <summary>Last autoResize height (Java sets the window height to TAB_INCLUDING_HEIGHT in grid view).</summary>
+    public int autoResizeHeight { get; private set; }
+
+    /// <summary>Java inner class EmbeddedPanel.</summary>
+    public class EmbeddedPanel
+    {
+        /// <summary>The embedded tab panel.</summary>
+        public object? tabPanel;
+
+        /// <summary>The grid window.</summary>
+        public GridWindow? gridWindow;
+
+        /// <summary>The tab index.</summary>
+        public int tabIndex;
+
+        /// <summary>The AD_Tab id.</summary>
+        public int adTabId;
+
+        /// <summary>The window panel.</summary>
+        public object? windowPanel;
+    }
+
+    /// <summary>Java inner class HorizontalEmbeddedPanel.</summary>
+    public class HorizontalEmbeddedPanel : EmbeddedPanel
+    {
+    }
 
     /// <summary>Java <c>ADTabPanel()</c>.</summary>
     public ADTabPanel()
@@ -87,4 +139,222 @@ public class ADTabPanel : IADTabPanel
 
     /// <summary>Java <c>get_ValueAsString(String)</c>.</summary>
     public string? get_ValueAsString(string variableName) => null;
+
+    /// <summary>Java <c>getGlobalToolbar()</c>.</summary>
+    public Component.CWindowToolbar? getGlobalToolbar() => globalToolbar;
+
+    /// <summary>Java <c>setGlobalToolbar(CWindowToolbar)</c>.</summary>
+    public void setGlobalToolbar(Component.CWindowToolbar? globalToolbar) => this.globalToolbar = globalToolbar;
+
+    /// <summary>Java <c>getQuickPanel()</c>.</summary>
+    public Component.GridPanel? getQuickPanel() => quickPanel;
+
+    /// <summary>Java <c>setQuickPanel(GridPanel)</c>.</summary>
+    public void setQuickPanel(Component.GridPanel? gridPanel) => quickPanel = gridPanel;
+
+    /// <summary>Java <c>getListPanel()</c>.</summary>
+    public object? getListPanel() => listPanel;
+
+    /// <summary>Java <c>getGrid()</c>.</summary>
+    public object? getGrid() => grid;
+
+    /// <summary>Java <c>isGridView()</c>: listPanel.isVisible().</summary>
+    public bool isGridView() => listPanel is Component.GridPanel gp ? gp.isVisible() : true;
+
+    /// <summary>Java <c>isSwitchRowPresentation()</c>.</summary>
+    public bool isSwitchRowPresentation() => isSwitchRow;
+
+    /// <summary>Java <c>setSwitchRowPresentation(boolean)</c>.</summary>
+    public void setSwitchRowPresentation(bool isSwitchRow) => this.isSwitchRow = isSwitchRow;
+
+    /// <summary>Java <c>switchRowPresentation()</c>: toggles form/grid view, refreshes the grid when switching and
+    /// auto-resizes.</summary>
+    public void switchRowPresentation()
+    {
+        if (formVisible)
+        {
+            formVisible = false;
+        }
+        else
+        {
+            m_gridTab?.DataRefresh(m_gridTab.GetCurrentRow());
+            formVisible = true;
+            repaintComponents(false);
+        }
+
+        if (listPanel is Component.GridPanel gp)
+        {
+            gp.showGrid(!formVisible);
+            if (!formVisible)
+            {
+                gp.refresh(m_gridTab!);
+            }
+            else
+            {
+                gp.deactivate();
+            }
+        }
+
+        autoResize();
+    }
+
+    /// <summary>Java <c>isEmbedded()</c>.</summary>
+    public bool isEmbedded() => m_isEmbedded;
+
+    /// <summary>Java <c>setIsEmbedded(boolean)</c>.</summary>
+    public void setIsEmbedded(bool isEmbedded) => m_isEmbedded = isEmbedded;
+
+    /// <summary>Java <c>getIncludedPanel()</c>.</summary>
+    public List<EmbeddedPanel> getIncludedPanel() => includedPanel;
+
+    /// <summary>Java <c>getHorizontalIncludedPanel()</c>.</summary>
+    public List<HorizontalEmbeddedPanel> getHorizontalIncludedPanel() => horizontalIncludedPanel;
+
+    /// <summary>Java <c>findEmbeddedPanel(GridTab)</c>: the embedded panel for the grid tab, or null.</summary>
+    public IADTabPanel? findEmbeddedPanel(GridTab? gTab)
+    {
+        foreach (var ep in includedPanel)
+        {
+            if (ep.tabPanel is IADTabPanel panel && panel.getGridTab() is GridTab tab && Equals(tab, gTab))
+            {
+                return panel;
+            }
+        }
+
+        foreach (var ep in horizontalIncludedPanel)
+        {
+            if (ep.tabPanel is IADTabPanel panel && panel.getGridTab() is GridTab tab && Equals(tab, gTab))
+            {
+                return panel;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Java <c>setSelected(IADTabPanel)</c>: sets the current panel on the global toolbar.</summary>
+    public void setSelected(IADTabPanel panel)
+    {
+        if (panel is not null)
+        {
+            getGlobalToolbar()?.setCurrentPanel(panel);
+        }
+    }
+
+    /// <summary>Java <c>setUnselected(IADTabPanel)</c>: sets the previous panel on the global toolbar.</summary>
+    public void setUnselected(IADTabPanel panel)
+    {
+        if (panel is not null)
+        {
+            getGlobalToolbar()?.setPreviousPanel(panel);
+        }
+    }
+
+    /// <summary>Java <c>repaintComponents(boolean isRow)</c>: repaints every editor.</summary>
+    public void repaintComponents(bool isRow)
+    {
+        foreach (var editor in editors)
+        {
+            editor.repaintComponent(isRow);
+        }
+    }
+
+    /// <summary>Java <c>setFocusToField(String columnName)</c>: marks the editor matching the column as focused (and
+    /// clears the others); in grid view the list panel takes the focus.</summary>
+    public void setFocusToField(string? columnName)
+    {
+        if (formVisible)
+        {
+            var found = false;
+            foreach (var editor in editors)
+            {
+                if (found)
+                {
+                    editor.setHasFocus(false);
+                }
+                else if (string.Equals(columnName, editor.getColumnName(), StringComparison.Ordinal))
+                {
+                    editor.setHasFocus(true);
+                    found = true;
+                }
+            }
+        }
+    }
+
+    /// <summary>Java <c>updateMandatoryLabels()</c>: re-applies the mandatory style of the editors.</summary>
+    public void updateMandatoryLabels()
+    {
+        if (formVisible)
+        {
+            foreach (var editor in editors)
+            {
+                if (editor.isMandatoryStyle())
+                {
+                    editor.setMandatoryStyle();
+                }
+            }
+        }
+    }
+
+    /// <summary>Java <c>onEnterKey()</c>: delegates to the list panel when visible.</summary>
+    public bool onEnterKey()
+    {
+        if (listPanel is Component.GridPanel gp && gp.isVisible())
+        {
+            return gp.onEnterKey();
+        }
+
+        return false;
+    }
+
+    /// <summary>Java <c>focus()</c>: focuses the list panel.</summary>
+    public void focus()
+    {
+        if (!formVisible && listPanel is Component.GridPanel gp)
+        {
+            gp.focus();
+        }
+    }
+
+    /// <summary>Java <c>autoResize()</c>: in grid view sets the height from MSysConfig TAB_INCLUDING_HEIGHT (default 400).</summary>
+    public void autoResize()
+    {
+        if (isGridView())
+        {
+            autoResizeHeight = Compiere.Model.MSysConfig.GetIntValue("TAB_INCLUDING_HEIGHT", 400);
+        }
+    }
+
+    /// <summary>Java <c>afterSave(boolean onSaveEvent)</c>: re-queries the embedded (detail) tab panels.</summary>
+    public void afterSave(bool onSaveEvent)
+    {
+        foreach (var panel in includedPanel)
+        {
+            if (panel.tabPanel is IADTabPanel tabPanel)
+            {
+                tabPanel.query(false, 0, 0);
+            }
+        }
+
+        foreach (var panel in horizontalIncludedPanel)
+        {
+            if (panel.tabPanel is IADTabPanel tabPanel)
+            {
+                tabPanel.query(false, 0, 0);
+            }
+        }
+    }
+
+    /// <summary>Java <c>reloadFieldTrxInfo()</c>: walks the editors and reloads the field context info of displayed fields.</summary>
+    public void reloadFieldTrxInfo()
+    {
+        foreach (var comp in editors)
+        {
+            var mField = comp.getGridField();
+            if (mField is not null && mField.IsDisplayed(true))
+            {
+                //	Java reloadFieldTrxInfo(comp) reloads the label context; the port has no per-editor context reload yet
+            }
+        }
+    }
 }

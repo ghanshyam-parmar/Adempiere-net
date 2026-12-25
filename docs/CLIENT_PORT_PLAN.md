@@ -11712,3 +11712,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getName/setName, getErrorMessage/clearErrorMessage, getValue, maxlength/cols/tabindex/multiline/type, select, constraint,
   rawValue/rawText, isValid, selection range, rows, width/height, focus, addEventListener/addFocusListener).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (ADTabPanel behaviour members + IADTabPanel interface expansion from Java)
+
+- `panel/IADTabPanel.cs` (144 J): added the missing Java interface members - refresh, query(currentRows, currentDays, maxRows),
+  switchRowPresentation, isGridView, dynamicDisplay, afterSave, onEnterKey, setUnselected, setSelected, getGrid, getListPanel,
+  getIncludedPanel, getHorizontalIncludedPanel, getWindowNo, setGlobalToolbar/getGlobalToolbar, setIsEmbedded, isEmbedded.
+- `panel/ADTabPanel.cs` (1995 J): added globalToolbar/quickPanel/isSwitchRow/embedded flags, formVisible, editors list,
+  includedPanel/horizontalIncludedPanel + Java inner classes EmbeddedPanel/HorizontalEmbeddedPanel; getGlobalToolbar/
+  setGlobalToolbar, getQuickPanel/setQuickPanel, getListPanel, getGrid, isGridView (listPanel.isVisible), isSwitchRowPresentation/
+  setSwitchRowPresentation, switchRowPresentation (form/grid toggle + dataRefresh + listPanel.refresh/deactivate + autoResize),
+  isEmbedded/setIsEmbedded, getIncludedPanel/getHorizontalIncludedPanel, findEmbeddedPanel, setSelected/setUnselected (toolbar current/
+  previous panel), repaintComponents(isRow), setFocusToField, updateMandatoryLabels, onEnterKey, focus, autoResize
+  (MSysConfig TAB_INCLUDING_HEIGHT default 400), afterSave (re-query embedded panels), reloadFieldTrxInfo.
+- `panel/WSortTab.cs`: implemented the new interface members (isGridView false, getGrid/getListPanel null, empty included panels,
+  getWindowNo, setIsEmbedded/isEmbedded, setSelected/setUnselected no-op).
+- build 0/0, 154 checks, web gate GREEN.
