@@ -28,10 +28,10 @@ public class GridTableListModel
     public object? getElementAt(int rowIndex) => rowIndex >= 0 && rowIndex < tableModel.GetRowCount() ? rowIndex : null;
 
     /// <summary>Java <c>setPage</c>.</summary>
-    public void SetPage(int pg) => Page = pg;
+    public void setPage(int pg) => Page = pg;
 
     /// <summary>Java <c>getPage</c>.</summary>
-    public int GetPage() => Page;
+    public int getPage() => Page;
 
     /// <summary>Java <c>setPageSize</c>.</summary>
     public void setPageSize(int pgSize) => pageSize = pgSize;

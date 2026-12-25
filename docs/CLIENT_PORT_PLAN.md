@@ -11255,3 +11255,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Menu window 100 rows; Find Name LIKE Import% -> 33 of 33; editor 18 fields; Info (Client) Search DB "Garden" -> 1 row
   ("1 row(s) from AD_Client").
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - remaining PascalCase method leaks renamed to the Java camelCase names)
+
+- 13 files: renamed the last C#-style method names that the earlier sweeps missed, including the IADTab interface surface and its
+  AbstractADTab/FolderBrowser implementations: IsDisplay->isDisplay, GetPath->getPath, AddSelectionEventListener->addSelectionEventListener,
+  GetSelectedTabpanel->getSelectedTabpanel, GetTabSelectionComponent->getTabSelectionComponent,
+  IsUseExternalSelection->isUseExternalSelection, IsReadOnly->isReadOnly; CWindowToolbar AddListener/RemoveListener->addListener/
+  removeListener; GridPanel/ListPanel IsInit->isInit; GridTableListModel SetPage/GetPage->setPage/getPage;
+  GridTabListItemRenderer/GridTabRowRenderer GetControls->getControls; GridTabRowRenderer SetGrid->setGrid; ListModelTable
+  AddTableModelListener->addTableModelListener; ToolBarButton IsDisabled->isDisabled; DynamicDashBoard CreateRows->createRows and
+  PrepareSelectQuery->prepareSelectQuery; WebuiEvent GetContextEvent->getContextEvent; GridPanel OnEnterKey->onEnterKey.
+- Only C#-mandated overrides remain PascalCase: IComparer.Compare (x3), Stream members in ReaderInputStream (Read/ReadByte/Flush/Seek/
+  SetLength/Write), SvrProcess.Prepare, AbstractDocumentSearch.OpenWindow.
+- build 0/0, 154 checks, web gate GREEN.

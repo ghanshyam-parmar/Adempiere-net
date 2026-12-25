@@ -39,13 +39,13 @@ public class ToolBarButton : ISclassComponent
     }
 
     /// <summary>Java <c>isDisabled</c>.</summary>
-    public bool IsDisabled() => disabled;
+    public bool isDisabled() => disabled;
 
     /// <summary>Java <c>setPressed</c>: adds/removes the depressed class when not disabled.</summary>
     public void setPressed(bool pressed)
     {
         this.pressed = pressed;
-        if (!IsDisabled())
+        if (!isDisabled())
         {
             if (pressed)
             {

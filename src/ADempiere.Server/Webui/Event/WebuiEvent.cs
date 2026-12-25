@@ -105,7 +105,7 @@ public class ContextMenuEvent
     public ContextMenuEvent(string contextEvent) => this.contextEvent = contextEvent;
 
     /// <summary>The context event name.</summary>
-    public string GetContextEvent() => contextEvent;
+    public string getContextEvent() => contextEvent;
 }
 
 /// <summary>Port of <c>ContextMenuListener</c> (29 J).</summary>

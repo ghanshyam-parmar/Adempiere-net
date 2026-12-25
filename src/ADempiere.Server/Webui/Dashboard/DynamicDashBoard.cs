@@ -11,10 +11,10 @@ public class DynamicDashBoard : DashboardPanel
     }
 
     /// <summary>Java <c>prepareSelectQuery()</c>.</summary>
-    public string? PrepareSelectQuery() => null;
+    public string? prepareSelectQuery() => null;
 
     /// <summary>Java <c>createRows()</c>.</summary>
-    public object? CreateRows() => null;
+    public object? createRows() => null;
 
     /// <inheritdoc />
     public override void refresh(ServerPushTemplate template)

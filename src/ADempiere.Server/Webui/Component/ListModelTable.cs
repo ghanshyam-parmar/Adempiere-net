@@ -102,7 +102,7 @@ public class ListModelTable<T>
     }
 
     /// <summary>Java <c>addTableModelListener</c>.</summary>
-    public void AddTableModelListener(WTableModelListener listener) => m_listeners.Add(listener);
+    public void addTableModelListener(WTableModelListener listener) => m_listeners.Add(listener);
 
     /// <summary>Java <c>removeTableModelListener</c>.</summary>
     public void removeTableModelListener(WTableModelListener listener) => m_listeners.Remove(listener);

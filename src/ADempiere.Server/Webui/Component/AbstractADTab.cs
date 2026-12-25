@@ -46,16 +46,16 @@ public abstract class AbstractADTab
     protected abstract void doTabSelectionChanged(int oldIndex, int newIndex);
 
     /// <summary>Java <c>isReadOnly(int index)</c>.</summary>
-    public virtual bool IsReadOnly(int index) => false;
+    public virtual bool isReadOnly(int index) => false;
 
     /// <summary>Java <c>isDisplay(int index)</c>.</summary>
-    public virtual bool IsDisplay(int index) => index >= 0 && index < tabPanelList.Count;
+    public virtual bool isDisplay(int index) => index >= 0 && index < tabPanelList.Count;
 
     /// <summary>Java <c>canNavigateTo(int fromIndex, int toIndex)</c>.</summary>
     public virtual bool canNavigateTo(int fromIndex, int toIndex) => toIndex >= 0 && toIndex < tabPanelList.Count;
 
     /// <summary>Java <c>getPath()</c>.</summary>
-    public virtual string GetPath() => string.Empty;
+    public virtual string getPath() => string.Empty;
 
     /// <summary>Java <c>evaluate(DataStatusEvent)</c>.</summary>
     public virtual void evaluate(object? e)

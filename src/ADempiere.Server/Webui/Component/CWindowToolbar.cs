@@ -138,10 +138,10 @@ public class CWindowToolbar
     }
 
     /// <summary>Java <c>addListener(ToolbarListener)</c>.</summary>
-    public void AddListener(ToolbarListener toolbarListener) => listeners.Add(toolbarListener);
+    public void addListener(ToolbarListener toolbarListener) => listeners.Add(toolbarListener);
 
     /// <summary>Java <c>removeListener(ToolbarListener)</c>.</summary>
-    public void RemoveListener(ToolbarListener toolbarListener) => listeners.Remove(toolbarListener);
+    public void removeListener(ToolbarListener toolbarListener) => listeners.Remove(toolbarListener);
 
     /// <summary>Java <c>enableHistoryRecords</c>.</summary>
     public void enableHistoryRecords(bool enabled) => historyRecordsEnabled = enabled;

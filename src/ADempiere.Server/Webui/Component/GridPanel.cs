@@ -53,7 +53,7 @@ public class gridPanel : Borderlayout
     }
 
     /// <summary>Java <c>isInit()</c>.</summary>
-    public bool IsInit() => initDone;
+    public bool isInit() => initDone;
 
     /// <summary>Java <c>activate(GridTab)</c>.</summary>
     public void activate(GridTab gridTab) => this.gridTab = gridTab;
@@ -96,5 +96,5 @@ public class gridPanel : Borderlayout
     }
 
     /// <summary>Java <c>onEnterKey()</c>.</summary>
-    public bool OnEnterKey() => false;
+    public bool onEnterKey() => false;
 }

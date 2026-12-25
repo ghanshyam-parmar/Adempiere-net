@@ -39,7 +39,7 @@ public class GridTabListItemRenderer
     }
 
     /// <summary>Java <c>getControls()</c>.</summary>
-    public int GetControls() => Controls;
+    public int getControls() => Controls;
 
     /// <summary>Java <c>newListcell(Listitem)</c>.</summary>
     public object? newListcell(object? item) => new ListCell();

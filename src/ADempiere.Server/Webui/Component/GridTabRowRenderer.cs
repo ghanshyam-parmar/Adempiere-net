@@ -66,13 +66,13 @@ public class GridTabRowRenderer
     public int getCurrentRowIndex() => currentRowIndex;
 
     /// <summary>Java <c>getControls()</c>.</summary>
-    public int GetControls() => 0;
+    public int getControls() => 0;
 
     /// <summary>Java <c>setGridPanel(gridPanel)</c>.</summary>
     public void setGridPanel(object? gridPanel) => this.gridPanel = gridPanel;
 
     /// <summary>Java <c>setGrid(Grid)</c>.</summary>
-    public void SetGrid(Grid? grid) => Grid = grid;
+    public void setGrid(Grid? grid) => Grid = grid;
 
     /// <summary>Java <c>setFocusToEditor()</c>.</summary>
     public void setFocusToEditor()

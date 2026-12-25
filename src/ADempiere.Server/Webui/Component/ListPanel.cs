@@ -38,7 +38,7 @@ public class ListPanel : Borderlayout
     }
 
     /// <summary>Java <c>isInit()</c>.</summary>
-    public bool IsInit() => initDone;
+    public bool isInit() => initDone;
 
     /// <summary>Java <c>activate(GridTab)</c>.</summary>
     public void activate(GridTab gridTab) => this.gridTab = gridTab;

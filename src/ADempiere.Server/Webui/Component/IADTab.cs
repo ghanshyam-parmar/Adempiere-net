@@ -15,13 +15,13 @@ public interface IADTab
     bool updateSelectedIndex(int oldTabIndex, int newTabIndex);
 
     /// <summary>Java <c>getSelectedTabpanel</c>.</summary>
-    object? GetSelectedTabpanel();
+    object? getSelectedTabpanel();
 
     /// <summary>Java <c>canNavigateTo</c>.</summary>
     bool canNavigateTo(int fromIndex, int toIndex);
 
     /// <summary>Java <c>isDisplay</c>.</summary>
-    bool IsDisplay(int index);
+    bool isDisplay(int index);
 
     /// <summary>Java <c>addTab(GridTab, IADTabPanel)</c>.</summary>
     void addTab(GridTab tab, object? tabPanel);
@@ -33,16 +33,16 @@ public interface IADTab
     void evaluate(object? e);
 
     /// <summary>Java <c>getPath</c>.</summary>
-    string GetPath();
+    string getPath();
 
     /// <summary>Java <c>addSelectionEventListener</c>.</summary>
-    void AddSelectionEventListener(object? listener);
+    void addSelectionEventListener(object? listener);
 
     /// <summary>Java <c>getTabSelectionComponent</c>.</summary>
-    object? GetTabSelectionComponent();
+    object? getTabSelectionComponent();
 
     /// <summary>Java <c>isUseExternalSelection</c>.</summary>
-    bool IsUseExternalSelection();
+    bool isUseExternalSelection();
 
     /// <summary>Java <c>getADTabpanel(int)</c>.</summary>
     object? getADTabpanel(int index);

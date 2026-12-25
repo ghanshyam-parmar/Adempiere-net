@@ -1,7 +1,7 @@
 namespace org.adempiere.webui.component;
 
 /// <summary>
-/// Port of <c>org.adempiere.webui.component.FolderBrowser</c> (187 J, partial): the folder browser window (showDirOnly, GetPath).
+/// Port of <c>org.adempiere.webui.component.FolderBrowser</c> (187 J, partial): the folder browser window (showDirOnly, getPath).
 /// The ZK tree/listbox UI + the onEvent navigation are not ported yet.
 /// </summary>
 public class FolderBrowser : Window
@@ -25,7 +25,7 @@ public class FolderBrowser : Window
     }
 
     /// <summary>Java <c>getPath()</c>.</summary>
-    public string? GetPath() => path;
+    public string? getPath() => path;
 
     /// <summary>Sets the selected path (the Java path field).</summary>
     public void setPath(string? path) => this.path = path;
