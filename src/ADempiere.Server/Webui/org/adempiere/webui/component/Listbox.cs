@@ -79,6 +79,9 @@ public class Listbox
     /// <summary>Java <c>setSelectedItem(ListItem)</c>: select by identity, -1 when null.</summary>
     public void setSelectedItem(ListItem? item) => selectedIndex = item is null ? -1 : Items.IndexOf(item);
 
+    /// <summary>Java ZK <c>getSelectedIndex()</c>.</summary>
+    public int getSelectedIndex() => selectedIndex;
+
     /// <summary>Java <c>setSelectedIndex(int)</c>.</summary>
     public void setSelectedIndex(int index) => selectedIndex = index;
 

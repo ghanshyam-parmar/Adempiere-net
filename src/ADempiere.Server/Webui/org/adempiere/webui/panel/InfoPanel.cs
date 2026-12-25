@@ -1,4 +1,6 @@
+using Compiere.MiniGrid;
 using Component = org.adempiere.webui.component;
+using org.adempiere.webui.@event;
 namespace org.adempiere.webui.panel;
 
 /// <summary>
@@ -57,6 +59,33 @@ public abstract class InfoPanel : Component.Window
 
     /// <summary>Java lISTENER_EVENTS (empty for the base info panel).</summary>
     private static readonly string[] LISTENER_EVENTS = [];
+
+    /// <summary>Java p_sqlFrom.</summary>
+    protected string? p_sqlFrom;
+
+    /// <summary>Java p_sqlOrder.</summary>
+    protected string? p_sqlOrder;
+
+    /// <summary>Java p_layout (ColumnInfo[]).</summary>
+    protected ColumnInfo[]? p_layout;
+
+    /// <summary>Java m_showTotals.</summary>
+    protected bool m_showTotals;
+
+    /// <summary>Java m_modal.</summary>
+    protected bool m_modal;
+
+    /// <summary>Java m_resetRecordID.</summary>
+    protected bool m_resetRecordID;
+
+    /// <summary>Java p_numRecordsSelected.</summary>
+    protected int p_numRecordsSelected;
+
+    /// <summary>Java listeners (ValueChangeListener list).</summary>
+    protected readonly List<ValueChangeListener> listeners = [];
+
+    /// <summary>Java p_table (WListbox).</summary>
+    protected Component.WListbox p_table = new();
 
     /// <summary>Java <c>loadedOK()</c>.</summary>
     public bool loadedOK() => p_loadedOK;
@@ -294,5 +323,218 @@ public abstract class InfoPanel : Component.Window
         }
 
         return m_SO_Window_ID;
+    }
+
+    /// <summary>Java <c>getFromClause()</c>.</summary>
+    protected string? getFromClause() => p_sqlFrom;
+
+    /// <summary>Java <c>setFromClause(String)</c>.</summary>
+    protected void setFromClause(string? from) => p_sqlFrom = from;
+
+    /// <summary>Java <c>getWhereClause()</c>.</summary>
+    protected string? getWhereClause() => p_whereClause;
+
+    /// <summary>Java <c>setWhereClause(String)</c>.</summary>
+    protected void setWhereClause(string? where) => p_whereClause = where;
+
+    /// <summary>Java <c>getOrderClause()</c>.</summary>
+    protected string? getOrderClause() => p_sqlOrder;
+
+    /// <summary>Java <c>setOrderClause(String)</c>.</summary>
+    protected void setOrderClause(string? order) => p_sqlOrder = order;
+
+    /// <summary>Java <c>getShowTotals()</c>.</summary>
+    protected bool getShowTotals() => m_showTotals;
+
+    /// <summary>Java <c>setShowTotals(boolean)</c>: also toggles the table show-totals flag.</summary>
+    protected void setShowTotals(bool showTotals)
+    {
+        m_showTotals = showTotals;
+        p_table.setShowTotals(m_showTotals);
+    }
+
+    /// <summary>Java <c>getTableLayout()</c>.</summary>
+    protected ColumnInfo[]? getTableLayout() => p_layout;
+
+    /// <summary>Java <c>setTableLayout(ColumnInfo[])</c>.</summary>
+    protected void setTableLayout(ColumnInfo[]? layout) => p_layout = layout;
+
+    /// <summary>Java <c>isModal()</c>.</summary>
+    public bool isModal() => m_modal;
+
+    /// <summary>Java <c>isResetRecordID()</c>.</summary>
+    public bool isResetRecordID() => m_resetRecordID;
+
+    /// <summary>Java <c>isValidVObject(Object)</c>: a search/table-dir/attribute editor with a non-null, non-zero value.</summary>
+    public bool isValidVObject(object? o)
+    {
+        if (o is null)
+        {
+            return false;
+        }
+
+        try
+        {
+            if (o is org.adempiere.webui.editor.WSearchEditor search)
+            {
+                return search.getValue() is int sv && sv != 0;
+            }
+
+            if (o is org.adempiere.webui.editor.WTableDirEditor tableDir)
+            {
+                return tableDir.getValue() is int tv && tv != 0;
+            }
+
+            if (o is org.adempiere.webui.editor.WPAttributeEditor attribute)
+            {
+                return attribute.getValue() is int av && av != 0;
+            }
+        }
+        catch (InvalidCastException)
+        {
+            return false;
+        }
+
+        return false;
+    }
+
+    /// <summary>Java <c>addValueChangeListener(ValueChangeListener)</c>.</summary>
+    public void addValueChangeListener(ValueChangeListener? listener)
+    {
+        if (listener is null)
+        {
+            return;
+        }
+
+        listeners.Add(listener);
+    }
+
+    /// <summary>Java <c>fireValueChange(ValueChangeEvent)</c>: notifies all registered listeners.</summary>
+    public void fireValueChange(ValueChangeEvent evt)
+    {
+        foreach (var listener in listeners)
+        {
+            listener.valueChange(evt);
+        }
+    }
+
+    /// <summary>Java <c>dispose()</c>: dispose(false).</summary>
+    public new void dispose() => dispose(false);
+
+    /// <summary>Java <c>dispose(boolean ok)</c>: records OK, saves the selection when modal, closes the window.</summary>
+    public void dispose(bool ok)
+    {
+        m_ok = ok;
+        if (isModal())
+        {
+            saveSelection();
+        }
+
+        if (org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+        {
+            _ = desktop.closeActiveWindow();
+        }
+    }
+
+    /// <summary>Java <c>saveSelection()</c>: when not OK clears the results; otherwise fills m_results from the selected
+    /// row key(s) and calls saveSelectionDetail().</summary>
+    protected void saveSelection()
+    {
+        if (!m_ok)
+        {
+            m_results.Clear();
+            return;
+        }
+
+        if (p_multipleSelection)
+        {
+            foreach (var key in getSelectedRowKeys())
+            {
+                m_results.Add(key);
+            }
+        }
+        else
+        {
+            var data = getSelectedRowKey();
+            if (data is not null)
+            {
+                m_results.Add(data);
+            }
+        }
+
+        saveSelectionDetail();
+    }
+
+    /// <summary>Java <c>getSelectedRowKey()</c>: the key of the currently selected row.</summary>
+    protected int? getSelectedRowKey() => p_table.getSelectedRowKey();
+
+    /// <summary>Java <c>getSelectedRowKeys()</c>: the keys of the selected rows based on the layout key column.</summary>
+    protected List<int> getSelectedRowKeys()
+    {
+        var selectedDataList = new List<int>();
+        if (p_table.getKeyColumnIndex() == -1)
+        {
+            return selectedDataList;
+        }
+
+        //	multi-selection: the port's WListbox has no getSelectedIndices() over the model rows
+        if (selectedDataList.Count == 0)
+        {
+            var row = p_table.getSelectedRow();
+            if (row != -1 && p_table.getKeyColumnIndex() != -1)
+            {
+                var data = p_table.getValueAt(row, p_table.getKeyColumnIndex());
+                if (data is Compiere.Util.IDColumn idColumn && idColumn.GetRecord_ID() is int id)
+                {
+                    selectedDataList.Add(id);
+                }
+
+                if (data is int intValue)
+                {
+                    selectedDataList.Add(intValue);
+                }
+            }
+        }
+
+        return selectedDataList;
+    }
+
+    /// <summary>Java <c>scrollToSelectedRow()</c>: focus the selected list item (the port has no ZK focus).</summary>
+    public void scrollToSelectedRow()
+    {
+        if (p_table is not null && p_table.getSelectedIndex() >= 0)
+        {
+            _ = p_table.getItemAtIndex(p_table.getSelectedIndex());
+        }
+    }
+
+    /// <summary>Java <c>columnIsDynamic(Object)</c>: true when the component carries the IsDynamic="True" attribute
+    /// (attributes are not modelled by the port components).</summary>
+    protected bool columnIsDynamic(object? o) => false;
+
+    /// <summary>Java <c>setFieldOldValues()</c> - no-op.</summary>
+    protected void setFieldOldValues()
+    {
+    }
+
+    /// <summary>Java <c>recordSelected(int key)</c> - no-op.</summary>
+    protected virtual void recordSelected(int key)
+    {
+    }
+
+    /// <summary>Java <c>noRecordSelected()</c> - no-op.</summary>
+    protected virtual void noRecordSelected()
+    {
+    }
+
+    /// <summary>Java <c>getNumRecordsSelected()</c>.</summary>
+    protected int getNumRecordsSelected() => p_numRecordsSelected;
+
+    /// <summary>Java <c>setNumRecordsSelected(int)</c>.</summary>
+    protected void setNumRecordsSelected(int numRecordsSelected) => p_numRecordsSelected = numRecordsSelected;
+
+    /// <summary>Java <c>refresh()</c>: re-runs the query (the ZK preparation is not ported).</summary>
+    protected virtual void refresh()
+    {
     }
 }

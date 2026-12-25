@@ -26,7 +26,7 @@ public class InfoProductPanel : InfoPanel
 
     /// <summary>Java <c>getFromClause()</c>: M_Product with the attribute set / current vendor / category / bpartner / UOM joins
     /// (the Java price-list join is omitted: the port has no fPriceList_ID field).</summary>
-    public string getFromClause()
+    public new string getFromClause()
     {
         var from = "M_Product p";
         from += " LEFT OUTER JOIN M_AttributeSet pa ON (p.M_AttributeSet_ID=pa.M_AttributeSet_ID)"

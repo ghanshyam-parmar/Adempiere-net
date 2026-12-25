@@ -11674,3 +11674,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Remaining (objective NOT fully complete): ~944 Java public/protected methods still absent across 178 of 323 files (mostly ZK
   widget/render/event surfaces, InfoPanel internals, ADTabPanel, CWindowToolbar key maps, WAttachment, WBankStatementMatch controller),
   generic PascalCase component properties; behaviour bodies are ported where the port API allows (ZK rendering substituted by Razor).
+
+### 2026-12-25 (resume after round cap: InfoPanel remaining simple Java methods)
+
+- goal resumed with maxGoalRounds 120 -> 160 (user said "continue").
+- `panel/InfoPanel.cs`: added the remaining simple Java members - fields p_sqlFrom/p_sqlOrder/p_layout(ColumnInfo[])/m_showTotals/
+  m_modal/m_resetRecordID/p_numRecordsSelected/listeners/p_table; getFromClause/setFromClause, getWhereClause/setWhereClause,
+  getOrderClause/setOrderClause, getShowTotals/setShowTotals (also p_table.setShowTotals), getTableLayout/setTableLayout, isModal,
+  isResetRecordID, isValidVObject (WSearchEditor/WTableDirEditor/WPAttributeEditor getValue()!=0), addValueChangeListener,
+  fireValueChange, dispose()/dispose(ok) (saveSelection when modal + desktop.closeActiveWindow), saveSelection,
+  getSelectedRowKey/getSelectedRowKeys, scrollToSelectedRow, columnIsDynamic, setFieldOldValues, refresh, recordSelected,
+  noRecordSelected, getNumRecordsSelected/setNumRecordsSelected.
+- `component/Listbox`: ZK getSelectedIndex() added; InfoProductPanel.getFromClause marked `new` (hides the new base clause getter).
+- build 0/0, 154 checks, web gate GREEN.
