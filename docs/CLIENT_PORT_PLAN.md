@@ -10905,3 +10905,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   4. Find Name LIKE Import% -> rows 1-33 of 33
   5. Edit -> Info (Client) -> search Garden -> Search DB -> rows=1, "1 row(s) from AD_Client"
 - build 0/0, 154 checks, web gate GREEN; no code changes this round.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: DPUserFavorites initTree/reInitTree from Java)
+
+- `DPUserFavorites`: ctor reads AD_Client_ID/AD_Role_ID/AD_User_ID/AD_Org_ID from Env + calls initTree();
+  `initTree()` = new MTreeFavorite(ctx, 0, null) -> GetTreeID(role, user, client) else set AD_Client_ID/AD_Org_ID/AD_Role_ID/AD_User_ID via
+  Set_ValueOfColumn + Save() -> AD_Tree_Favorite_ID (Java "Could not create Tree." exception); `reInitTree()` = initTree().
+  ZK Tree / SimpleFavoriteTreeModel.initADTree part not ported (no ZK).
+- build 0/0, 154 checks, web gate GREEN.
