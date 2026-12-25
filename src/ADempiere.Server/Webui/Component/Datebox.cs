@@ -14,7 +14,38 @@ public class Datebox
     /// <summary>The display format (Java setFormat).</summary>
     public string? Format { get; set; }
 
+    /// <summary>The text (Java getText/setText).</summary>
+    public string? Text { get; set; }
+
     private object? m_oldValue;
+
+    /// <summary>Java <c>getValue()</c>.</summary>
+    public object? getValue() => Value;
+
+    /// <summary>Java <c>setValue(Object value)</c>: sets the value and its text.</summary>
+    public void setValue(object? value)
+    {
+        Value = value;
+        Text = value?.ToString();
+    }
+
+    /// <summary>Java <c>getText()</c>.</summary>
+    public string? getText() => Text;
+
+    /// <summary>Java <c>setText(String)</c>: sets the text and parses a date value.</summary>
+    public void setText(string? text)
+    {
+        Text = text;
+        if (DateTime.TryParse(text, System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None, out var parsed))
+        {
+            Value = parsed;
+        }
+        else if (string.IsNullOrWhiteSpace(text))
+        {
+            Value = null;
+        }
+    }
 
     /// <summary>Java <c>setEnabled</c>: setReadonly(!enabled).</summary>
     public void setEnabled(bool enabled) => readOnly = !enabled;

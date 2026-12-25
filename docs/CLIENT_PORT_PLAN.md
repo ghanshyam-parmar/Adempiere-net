@@ -11043,3 +11043,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   conversion (null / decimal / IConvertible / parse) then component.setValue(oldValue); `isReadWrite()` = component.isEnabled(),
   `setReadWrite(bool)` = component.setEnabled (both Java).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WDateEditor from Java + Datebox text/value API)
+
+- `Component/Datebox`: added missing Java API - Text (getText/setText), getValue(), setValue(Object) (sets value + text),
+  setText parses an invariant-culture date.
+- `WDateEditor`: `getDisplay()` = component.getText(); `getValue()` = component value as DateTime (null when none);
+  `setValue(Object)` = null/empty clears, DateTime -> component.setValue + oldValue, else component.setText(...) and read back
+  oldValue; `isReadWrite()`/`setReadWrite(bool)` via the component's enabled state.
+- build 0/0, 154 checks, web gate GREEN.
