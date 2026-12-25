@@ -1,3 +1,4 @@
+using Component = org.adempiere.webui.component;
 namespace Adempiere.Server.Webui.Panel;
 
 /// <summary>Port of <c>org.adempiere.webui.panel.WSortTab</c> (647 J, partial): the sort-tab panel (implements IADTabPanel).</summary>

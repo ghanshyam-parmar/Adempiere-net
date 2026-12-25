@@ -1,3 +1,4 @@
+using Component = org.adempiere.webui.component;
 namespace Adempiere.Server.Webui.Window;
 
 /// <summary>Port of <c>org.adempiere.webui.window.WStringEditorDialog</c> (120 J, partial): the string editor dialog.</summary>

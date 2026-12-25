@@ -1,3 +1,4 @@
+using Component = org.adempiere.webui.component;
 namespace Adempiere.Server.Webui.Apps.Form
 {
     /// <summary>Port of <c>org.adempiere.webui.apps.form.WCreateFromStatementUI</c> (332 J, partial): the create-from-statement form.</summary>

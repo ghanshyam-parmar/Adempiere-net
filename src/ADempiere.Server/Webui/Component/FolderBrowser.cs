@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.FolderBrowser</c> (187 J, partial): the folder browser window (ShowDirOnly, GetPath).

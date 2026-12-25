@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.WTableColumn</c> (275 J, partial): the table column descriptor

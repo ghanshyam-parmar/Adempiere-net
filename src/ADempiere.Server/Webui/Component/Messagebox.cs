@@ -1,6 +1,6 @@
 using Compiere.Util;
 
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.Messagebox</c> (322 J, partial): the message-box constants and the dialog entry points.

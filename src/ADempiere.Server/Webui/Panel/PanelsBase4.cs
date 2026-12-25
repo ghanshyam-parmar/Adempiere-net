@@ -1,3 +1,4 @@
+using Component = org.adempiere.webui.component;
 namespace Adempiere.Server.Webui.Panel;
 
 /// <summary>Port of <c>org.adempiere.webui.panel.StatusBarPanel</c> (369 J, partial): the status bar panel.</summary>

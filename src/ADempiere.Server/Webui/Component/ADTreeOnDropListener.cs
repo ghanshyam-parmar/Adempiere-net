@@ -1,8 +1,8 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 using Compiere.Model.Core;
 using Compiere.Util;
 
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.ADTreeOnDropListener</c> (269 J, partial): the tree drop listener (tree, SimpleTreeModel,

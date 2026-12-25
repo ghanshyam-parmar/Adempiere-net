@@ -10414,3 +10414,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Call sites: Login.razor (`org.adempiere.webui.util.UserPreference`, prefs.loadPreference/setProperty/getProperty/savePreference),
   usings in DashboardBase/DashboardBase2/DesktopBase.
 - build 0/0, 154 checks, web gate GREEN. Next: component.
+
+### 2026-12-25 (strict Java alignment - package 4: component - split bundles into Java-named files)
+
+- User pointed out the numbered files (`ComponentWrappers2..10.cs`, `EditorBase5.cs` ...) do not follow Java file naming: they were
+  batch-generation artefacts with several Java classes per file. `Webui/Component` is now **one .cs per Java class, named exactly like the
+  Java source**: the 10 `ComponentWrappers*.cs` bundles + SimpleTreeModel.cs + ZkCssHelper.cs were split into 80 Java-named files
+  (WListbox.cs, Listbox.cs, ToolBar.cs, Button.cs, Label.cs, Window.cs, Panel.cs, Tabbox.cs, Grid.cs, ...) plus 3 helper files (Command.cs,
+  SimpleTreeNode.cs, IStyleComponent.cs). 83 files, no numbered/bundle names. Namespace -> `org.adempiere.webui.component`.
+- 104 files used the relative `Component.X` namespace qualifier (sibling namespace resolution) -> added `using Component =
+  org.adempiere.webui.component;` in the 33 files that needed it; Label/ToolBarButton keep the port's own `ISclassComponent` (WebuiRoot2)
+  and got `using Adempiere.Server.Webui;`. 3 helper classes with no Java component counterpart: Command, SimpleTreeNode (nested in
+  FindWindow.java), IStyleComponent (ZK substitute).
+- Also fixed a pre-existing mis-rename `ISclassComponent` -> left as is (it is the WebuiRoot2 interface, distinct from IStyleComponent).
+- NOT yet done for component: method/field names are still PascalCase (next round).
+- build 0/0, 154 checks, web gate GREEN. (No republish: library naming only.)

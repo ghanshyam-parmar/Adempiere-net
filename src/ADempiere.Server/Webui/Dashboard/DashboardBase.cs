@@ -1,3 +1,4 @@
+using Component = org.adempiere.webui.component;
 using org.adempiere.webui.util;
 
 namespace Adempiere.Server.Webui.Dashboard;

@@ -1,3 +1,4 @@
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace Adempiere.Server.Webui.Apps.Graph

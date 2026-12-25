@@ -1,3 +1,4 @@
+using Component = org.adempiere.webui.component;
 using Adempiere.Server.Webui.Part;
 using Compiere.Model.Core;
 

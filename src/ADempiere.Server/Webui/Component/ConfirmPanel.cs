@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.ConfirmPanel</c> (574 J, partial): the button-name constants, CreateButton and the

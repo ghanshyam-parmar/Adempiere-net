@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.NumberBox</c> (500 J, partial): the numeric editor state (integral, format, value/text,
 /// enabled/readonly, calculator, old value). The ZK Decimalbox/Popup children and the event plumbing are not ported yet.</summary>

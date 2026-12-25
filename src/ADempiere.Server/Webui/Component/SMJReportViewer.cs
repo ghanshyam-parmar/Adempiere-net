@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.SMJReportViewer</c> (285 J, partial): the Jasper report viewer window

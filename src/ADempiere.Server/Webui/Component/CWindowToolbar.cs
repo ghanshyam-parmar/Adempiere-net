@@ -1,6 +1,6 @@
-﻿using org.adempiere.webui.@event;
+using org.adempiere.webui.@event;
 
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.CWindowToolbar</c> (710 J, partial): the window toolbar state.</summary>
 /// <remarks>The Blazor counterpart is <see cref="Adempiere.Server.Components.CWindowToolbar"/> (Razor component); this class is the

@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.AbstractADTab</c> (377 J, partial): the abstract tab container (tabPanelList, addTab,

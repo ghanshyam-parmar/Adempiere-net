@@ -1,6 +1,6 @@
 using Compiere.Model;
 
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.GridTabListItemRenderer</c> (376 J, partial): the renderer state of the grid-tab list rows

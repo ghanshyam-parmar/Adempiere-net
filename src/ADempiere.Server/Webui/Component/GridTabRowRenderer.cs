@@ -1,6 +1,6 @@
 using Compiere.Model;
 
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.GridTabRowRenderer</c> (879 J, partial): the grid row renderer state (GridTab, windowNo,

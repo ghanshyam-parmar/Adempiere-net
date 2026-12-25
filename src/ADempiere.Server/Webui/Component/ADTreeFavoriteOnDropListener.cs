@@ -1,6 +1,6 @@
 using Compiere.Model;
 
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.ADTreeFavoriteOnDropListener</c> (709 J, partial): the favorites-tree drop/menu listener.

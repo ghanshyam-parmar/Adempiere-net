@@ -1,6 +1,6 @@
-﻿using org.adempiere.webui.@event;
+using org.adempiere.webui.@event;
 
-namespace Adempiere.Server.Webui.Component;
+namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.ListModelTable</c> (396 J, partial): the generic list/table model (rows x columns,
