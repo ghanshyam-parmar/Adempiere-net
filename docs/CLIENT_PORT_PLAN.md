@@ -11411,3 +11411,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   With WindowTabCollapsible=Y (fresh login): navTitle=1 "Tab"; collapse -> hidden=1 tabs=0 expand=1 width=60px; expand -> tabs=1.
   Preference restored to N afterwards.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (web UI mirrors Java WindowContainer: the Home tab + one tab per opened window)
+
+- Desktop window tabs (Java NavBarDesktop.createHomeTab registerWindow(homeTab) + TabbedDesktop/WindowContainer.addWindow(tabPanel, title, closeable)):
+  * Home tab first, title = `Msg.getMsg(ctx, "Home").replaceAll("&", "")` (in this DB the "Home" AD_Message text is "&Menu", so the tab reads
+    "Menu" exactly like Java would render it); activating it shows the PA_DASHBOARDCONTENT dashboard (window 0).
+  * Opening a window adds a tab titled `GridWindow.Get(ctx, 1, windowId).GetName()` (= Java adWindow.getTitle()); opening the same window
+    again focuses the existing tab instead of duplicating it (Java WindowContainer semantics).
+  * Clicking a tab re-activates that window; the tab's close button removes it and, when it was the active one, falls back to Home.
+  * Logout clears the tabs.
+- CDP verification (pid 20452): tabs start ["Menu" (Home)]; after Menu window ["Menu", "Menu*"]; after Business Partner
+  ["Menu", "Menu", "Business Partner*"] with heading "Business Partner — Maintain Business Partners"; Home click shows 5 dashboard panels
+  (active Menu); back to window -> heading "Menu — Maintain Menu"; close active tab -> Home active, tabs ["Menu*", "Business Partner"].
+- build 0/0, 154 checks, web gate GREEN.

@@ -46,6 +46,13 @@
     .adwindow-nav-content button.active { background: #2d6da3; color: #fff; border-color: #245a88; }
     .adwindow-content { flex: 1 1 auto; min-width: 0; }
     .adwindow-status { margin-top: 4px; }
+
+    /* Java WindowContainer: the desktop window tabs (Home + opened windows) */
+    .window-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; border-bottom: 1px solid #c6ced6; padding-bottom: 4px; }
+    .window-tab-wrap { display: inline-flex; align-items: center; }
+    .window-tab { padding: 3px 10px; border: 1px solid #b1cbd5; background: #eef4fa; border-radius: 3px 3px 0 0; cursor: pointer; }
+    .window-tab.active { background: #2d6da3; color: #fff; border-color: #245a88; }
+    .window-tab-close { margin-left: 2px; padding: 1px 6px; }
     .adwindow-nav-title { display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin-bottom: 3px; }
     .adwindow-nav.adwindow-nav-hidden { flex: 0 0 auto; width: auto; }
     .adwindow-nav-expand { writing-mode: vertical-rl; padding: 6px 2px; }
@@ -209,6 +216,21 @@
                 }
             </div>
             <div class="uicontent">
+                @* Java NavBarDesktop.createHomeTab + WindowContainer.addWindow: the Home tab first, then one tab per opened window *@
+                <div class="window-tabs">
+                    <button class="window-tab @(windowId == 0 && processId == 0 ? "active" : "")" @onclick="OpenHome">@HomeTabTitle</button>
+                    @foreach (var tab in openTabs)
+                    {
+                        var current = tab;
+                        <span class="window-tab-wrap @(windowId == current.Id ? "active" : "")">
+                            <button class="window-tab @(windowId == current.Id ? "active" : "")" @onclick="() => OpenTab(current)">@current.Title</button>
+                            @if (current.Closeable)
+                            {
+                                <button class="window-tab-close" title="Close" @onclick="() => CloseTab(current)">×</button>
+                            }
+                        </span>
+                    }
+                </div>
                 @if (windowId > 0)
                 {
                     <ADWindowPanel WindowId="windowId" />
@@ -318,6 +340,19 @@ else
     private int processId;
     private bool showPrefs;
     private bool showDashboard;
+
+    /// <summary>The Java WindowContainer tabs: Home (window 0) + one tab per opened window (Java addWindow(tabPanel, title, closeable)).</summary>
+    private List<WindowTab> openTabs = [];
+
+    /// <summary>The Java Home tab title: Msg.getMsg(ctx, "Home").replaceAll("&", "").</summary>
+    private string HomeTabTitle => Msg.GetMsg(Env.GetCtx(), "Home").Replace("&", string.Empty);
+
+    private sealed class WindowTab
+    {
+        public int Id;
+        public string Title = string.Empty;
+        public bool Closeable = true;
+    }
 
     /// <summary>Java UserPanel label: userName + "@" + clientName + "." + orgName.</summary>
     private string headerCaption = string.Empty;
@@ -698,7 +733,54 @@ else
         headerMessage = Msg.GetMsg(Env.GetCtx(), "changeRole") + ": log out and sign in with another role";
     }
 
-    private void OpenWindow(int id) { windowId = id; processId = 0; }
+    /// <summary>Java WindowContainer.addWindow(adWindow.getTitle()): open (or focus) the window's tab and make it active.</summary>
+    private void OpenWindow(int id)
+    {
+        processId = 0;
+        var existing = openTabs.FirstOrDefault(t => t.Id == id);
+        if (existing is null)
+        {
+            string title;
+            try
+            {
+                Env.SetCtx(Session.Ctx);
+                title = Compiere.Model.GridWindow.Get(Session.Ctx!, 1, id)?.GetName() ?? ("Window " + id);
+            }
+            catch (Exception)
+            {
+                title = "Window " + id;
+            }
+
+            existing = new WindowTab { Id = id, Title = title, Closeable = true };
+            openTabs.Add(existing);
+        }
+
+        windowId = existing.Id;
+    }
+
+    /// <summary>Java Home tab: show the dashboard (window 0).</summary>
+    private void OpenHome()
+    {
+        windowId = 0;
+        processId = 0;
+    }
+
+    /// <summary>Java WindowContainer: selecting a window tab re-activates that window.</summary>
+    private void OpenTab(WindowTab tab)
+    {
+        windowId = tab.Id;
+        processId = 0;
+    }
+
+    /// <summary>Java WindowContainer close tab: remove the tab; when it was active, fall back to the Home tab.</summary>
+    private void CloseTab(WindowTab tab)
+    {
+        openTabs.Remove(tab);
+        if (windowId == tab.Id)
+        {
+            OpenHome();
+        }
+    }
 
     /// <summary>Dashboard window button (Java NavBarDesktop.onEvent -> openWindow).</summary>
     private void OnDashboardWindow(int id) => OpenWindow(id);
@@ -826,6 +908,7 @@ else
 
     private void Logout()
     {
+        openTabs = [];
         Session.Logout();
         loaded = false;
         roles = [];
