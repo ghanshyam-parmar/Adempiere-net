@@ -8,6 +8,9 @@ public class WAccountEditor : WEditor
 {
     private object? value;
 
+    /// <summary>The account lookup (Java m_mAccount: MAccountLookup).</summary>
+    private Compiere.Model.Lookup.MAccountLookup? m_mAccount;
+
     /// <summary>The combination box component (Java getComponent).</summary>
     public Component.Combinationbox? component { get; private set; }
 
@@ -15,16 +18,30 @@ public class WAccountEditor : WEditor
     public WAccountEditor(GridField GridField) : base(GridField)
     {
         component = new Component.Combinationbox();
+        m_mAccount = new Compiere.Model.Lookup.MAccountLookup(Compiere.Util.Env.GetCtx(), gridField?.GetWindowNo() ?? 0);
     }
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    /// <summary>Java <c>getDisplay()</c>: the combination box text.</summary>
+    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
-    /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    /// <summary>Java <c>getValue()</c>: the lookup's C_ValidCombination_ID, -1 when there is no lookup.</summary>
+    public object? getValue()
+    {
+        if (m_mAccount == null)
+        {
+            return -1;
+        }
 
-    /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+        return m_mAccount.C_ValidCombination_ID;
+    }
+
+    /// <summary>Java <c>setValue(Object)</c>: show the account display text + tooltip description.</summary>
+    public void setValue(object? newValue)
+    {
+        value = newValue;
+        getComponent()?.setText(m_mAccount?.GetDisplay(newValue));
+        getComponent()?.setToolTipText(m_mAccount?.GetDescription());
+    }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Combinationbox? getComponent() => component;

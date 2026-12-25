@@ -11068,3 +11068,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `setValue(Object)` = null clears, DateTime -> component.setValue + oldValue, anything else logs "New field value is not of type timestamp"
   (Java); `isReadWrite()` = !isReadonly(); `setReadWrite(bool)` = setReadonly(!readWrite).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WAccountEditor from Java)
+
+- `WAccountEditor`: ctor creates MAccountLookup(ctx, gridField.GetWindowNo()); `getDisplay()` = component.getText();
+  `getValue()` = m_mAccount.C_ValidCombination_ID (or -1 when the lookup is null); `setValue(Object)` = component text from
+  m_mAccount.GetDisplay(value) and tooltip from GetDescription (Java).
+- build 0/0, 154 checks, web gate GREEN.
