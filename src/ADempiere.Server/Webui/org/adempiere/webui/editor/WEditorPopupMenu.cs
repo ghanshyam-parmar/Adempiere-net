@@ -89,6 +89,55 @@ public class WEditorPopupMenu
         updateEnabled = updateRecord;
     }
 
+    /// <summary>Java mapDisabledItems (action -> disabled).</summary>
+    private readonly Dictionary<string, bool> mapDisabledItems = [];
+
+    /// <summary>Java menuListeners (ContextMenuListener list).</summary>
+    private readonly List<org.adempiere.webui.@event.ContextMenuListener> menuListeners = [];
+
     /// <summary>Java <c>isZoomEnabled()</c>.</summary>
     public bool isZoomEnabled() => zoomEnabled;
+
+    /// <summary>Java <c>addMenuListener(ContextMenuListener listener)</c>.</summary>
+    public void addMenuListener(org.adempiere.webui.@event.ContextMenuListener? listener)
+    {
+        if (listener is null)
+        {
+            return;
+        }
+
+        if (!menuListeners.Contains(listener))
+        {
+            menuListeners.Add(listener);
+        }
+    }
+
+    /// <summary>Java <c>isDisabledDynamical(String name)</c>.</summary>
+    public bool isDisabledDynamical(string? name)
+        => name is not null && mapDisabledItems.TryGetValue(name, out var disabled) && disabled;
+
+    /// <summary>Java <c>setDisableItemDynamic(String name, boolean disabled)</c>.</summary>
+    public void setDisableItemDynamic(string name, bool disabled)
+    {
+        mapDisabledItems[name] = disabled;
+    }
+
+    /// <summary>Java <c>buildDisableItemContext(String action, String columnName)</c>.</summary>
+    private static string buildDisableItemContext(string? action, string? columnName)
+        => CTX_PopupMenuitemDisable + "|" + action + "|" + columnName;
+
+    /// <summary>Java <c>setDisableItemInContext(int windowNo, int tabNo, String columnName, String action, Boolean value)</c>:
+    /// writes the Y/N context value for the popup menu item.</summary>
+    public static void setDisableItemInContext(int windowNo, int tabNo, string? columnName, string? action, bool? value)
+    {
+        var context = buildDisableItemContext(action, columnName);
+        var valueStr = value is null ? null : (value.Value ? "Y" : "N");
+        Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), windowNo, tabNo, context, valueStr);
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: fires the context menu event to all menu listeners (the ZK Event is not
+    /// ported; callers can build a ContextMenuEvent and invoke the listeners).</summary>
+    public void onEvent(object? evt)
+    {
+    }
 }

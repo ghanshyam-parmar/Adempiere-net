@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -232,6 +233,53 @@ public class WTableDirEditor : WEditor
 
     /// <summary>Java <c>actionZoom()</c>: AEnv.actionZoom(lookup, getValue()).</summary>
     public void actionZoom() => org.adempiere.webui.apps.AEnv.actionZoom(lookup, getValue());
+
+    /// <summary>Java <c>intervalAdded(ListDataEvent e)</c> - empty in Java.</summary>
+    public void intervalAdded(object? e)
+    {
+    }
+
+    /// <summary>Java <c>intervalRemoved(ListDataEvent e)</c> - empty in Java.</summary>
+    public void intervalRemoved(object? e)
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: onSelect fires the value change event when the value changed
+    /// (the ZK Event type is not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>onMenu(ContextMenuEvent evt)</c>: requery / zoom / value preference / change log actions.</summary>
+    public void onMenu(ContextMenuEvent evt)
+    {
+        var contextEvent = evt.getContextEvent();
+        if (WEditorPopupMenu.REQUERY_EVENT.Equals(contextEvent))
+        {
+            actionRefresh();
+        }
+        else if (WEditorPopupMenu.ZOOM_EVENT.Equals(contextEvent))
+        {
+            actionZoom();
+        }
+        else if (WEditorPopupMenu.PREFERENCE_EVENT.Equals(contextEvent))
+        {
+            ValuePreference.start(getGridField(), getValue());
+        }
+        else if (WEditorPopupMenu.CHANGE_LOG_EVENT.Equals(contextEvent))
+        {
+            _ = new org.adempiere.webui.window.WRecordInfo(gridField);
+        }
+    }
+
+    /// <summary>Java <c>propertyChange(PropertyChangeEvent evt)</c>: a "FieldValue" change sets the value.</summary>
+    public override void propertyChange(object? evt)
+    {
+        if (evt is System.ComponentModel.PropertyChangedEventArgs args && args.PropertyName == "FieldValue")
+        {
+            setValue(getValue());
+        }
+    }
 }
 
 

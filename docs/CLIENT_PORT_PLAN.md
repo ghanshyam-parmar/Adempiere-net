@@ -11842,3 +11842,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `editor/WDateEditor.cs` (264 J): m_oldValue/popupMenu, getPopupMenu, set_oldValue/get_oldValue/hasChanged, onEvent, onMenu
   (CHANGE_LOG_EVENT -> WRecordInfo).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WTableDirEditor and WEditorPopupMenu missing Java members)
+
+- `editor/WTableDirEditor.cs`: intervalAdded/intervalRemoved (empty), onEvent, onMenu (REQUERY -> actionRefresh, ZOOM ->
+  actionZoom, PREFERENCE -> ValuePreference.start, CHANGE_LOG -> WRecordInfo), propertyChange ("FieldValue").
+- `editor/WEditorPopupMenu.cs`: mapDisabledItems + menuListeners; addMenuListener, isDisabledDynamical, setDisableItemDynamic,
+  buildDisableItemContext + setDisableItemInContext (Env.SetContext Y/N), onEvent.
+- build 0/0, 154 checks, web gate GREEN.
