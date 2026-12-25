@@ -10600,3 +10600,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   showCenterScreen, showScreen, title, updateDisplay, validate, validateScreen, valueChange, zoom.
   Fix: WFNodeContainer List.Add restored (the generic 'Add' name had been swept).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - ported the 8 zkwebui sources outside org/adempiere/webui)
+
+- New files (Java namespace + Java class/method names, structural/partial like the other ports):
+  `Webui/Eevolution/Form/WBrowser.cs` (org.eevolution.form.WBrowser: openBrowse, init, onClose, setStatusLine, setStatusDB,
+  getSelectedRowKeys, onEvent), `WBrowserSearch.cs` (initComponents, getPanel, createEditor, formatEditor, setComponentVisibility),
+  `WPrintDocument.cs` (print(PO,...) / print(List,...)), `WScanBarUI.cs` (valueChange, onEvent, createConfirmPanel, close, getForm,
+  getProcessInfo); `Webui/Eevolution/Grid/WBrowserListItemRenderer.cs` (render, updateColumn, addColumn, getNoColumns, setRO,
+  setListHeader, renderListHead, onEvent, clearColumns, clearSelection, nested ColumnComparator (compare via IComparer.Compare,
+  getColumnIndex)), `WBrowserTable.cs` (isAutoResize, setAutoResize, setData, setModel, isCellEditable, getValueAt, getModel,
+  setValueAt, convertColumnIndexToModel, setColumnReadOnly, prepareTable, addColumn);
+  `Webui/Spin/Apps/Form/WBankStatementMatch.cs` (setProcessInfo, dynInit, onEvent, dispose, tableChanged, valueChange, saveData, run,
+  getForm); `Webui/Zk/Zkmax/Zul/Render/Combobox2Default.cs` (render).
+- Component methods rename attempt was reverted (generic names like Add/Clear/Get/Set collide with BCL: List.Add etc.; needs curated
+  call-site-driven approach) - component methods remain PascalCase.
+- build 0/0, 154 checks, web gate GREEN.
