@@ -11588,3 +11588,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Edge CDP after the publish: menu 662, home dashboard 5 panels / 4 accordion sections, header "GardenAdmin@GardenWorld.*",
   Menu window 100 rows, tabs "Menu | Menu" (Home + window), nav=1, adwindow-status=1, editor 18 rows (5 checkboxes, 11 selects),
   Find Name LIKE Import% -> 33 rows and "Find applied (1 restriction(s)) - 33 record(s)", no page errors.
+
+### 2026-12-25 (InfoBPartnerPanel getSQLWhere/zoom/history from Java)
+
+- `panel/InfoBPartnerPanel.cs` (817 J): added the Java filter fields (fieldID, fieldValue/fieldName/fieldContact/fieldEMail/fieldPostal/
+  fieldPhone Textboxes, checkAND (default selected), checkCustomer, m_isSOTrx) and ported `getSQLWhere()` (ID / Value / Name /
+  Contact / EMail / Phone / Postal clauses, AND or OR per checkAND, then the customer or vendor restriction per checkCustomer/m_isSOTrx),
+  `hasHistory()` true, `showHistory()` (InvoiceHistory for the selected partner), `zoom()` (MQuery C_BPartner + AEnv.zoom with the SO
+  window), `hasZoom()` true, `hasOutstandingChanges()`.
+- build 0/0, 154 checks, web gate GREEN.
