@@ -10920,3 +10920,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   location and component text, else new MLocation(ctx, Convert.ToInt32(value), null) -> component.Text = location.ToString();
   `getDisplay()` = component.Text; `getC_Location_ID()` = location?.C_Location_ID ?? 0 (was 0).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (republish + CDP smoke after DPUserFavorites & WLocationEditor fills)
+
+- Republished C:\ADempiereNetServer (pid 32380), health 200 / webclient 200.
+- Edge CDP smoke: login -> menu a.mitem=662; Dashboard -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 2";
+  Menu window -> 100 rows.
+- build 0/0, 154 checks, web gate GREEN; no code changes this round.
