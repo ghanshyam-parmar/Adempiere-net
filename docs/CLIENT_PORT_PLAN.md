@@ -11887,3 +11887,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getComboItem(saveName) (match fSavedName item label), getQtyRow, onEvent, openResult(MQuery), saveParameters/validateParameters
   (null when valid).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (ADTabPanel remaining embedded-panel members)
+
+- `panel/ADTabPanel.cs`: getGridView (listPanel), doAutoSize (sum of includedAutoResize over vertical + horizontal embedded
+  panels), includedAutoResize(EmbeddedPanel) (TAB_INCLUDING_HEIGHT when the window is embedded and the tab is not single-row) and
+  the HorizontalEmbeddedPanel overload, embed(ctx, windowNo, gridWindow, adTabId, tabIndex, tabPanel) (registers the vertical
+  EmbeddedPanel + ADWindowPanel, listPanel.setPageSize(-1)), HorizontalEmbedded(...) (horizontal equivalent).
+- build 0/0, 154 checks, web gate GREEN.

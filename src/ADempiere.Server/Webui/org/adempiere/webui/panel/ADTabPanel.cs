@@ -357,4 +357,82 @@ public class ADTabPanel : IADTabPanel
             }
         }
     }
+
+    /// <summary>Java <c>getGridView()</c>: the list panel.</summary>
+    public object? getGridView() => listPanel;
+
+    /// <summary>Java <c>doAutoSize()</c>: the summed auto-resize height of the embedded panels.</summary>
+    public int doAutoSize()
+    {
+        var size = 0;
+        foreach (var panel in includedPanel)
+        {
+            size += includedAutoResize(panel);
+        }
+
+        foreach (var panel in horizontalIncludedPanel)
+        {
+            size += includedAutoResize(panel);
+        }
+
+        return size;
+    }
+
+    /// <summary>Java <c>includedAutoResize(EmbeddedPanel)</c> (vertical embedded panel): the TAB_INCLUDING_HEIGHT when the
+    /// panel's tab is not single-row and its window is embedded.</summary>
+    public int includedAutoResize(EmbeddedPanel embeddedpanel)
+    {
+        if (embeddedpanel.windowPanel is AbstractADWindowPanel wp && wp.isEmbedded())
+        {
+            if (embeddedpanel.tabPanel is IADTabPanel tab && !(tab.getGridTab() is GridTab gt && gt.IsSingleRow()))
+            {
+                return Compiere.Model.MSysConfig.GetIntValue("TAB_INCLUDING_HEIGHT", 400);
+            }
+        }
+
+        return 0;
+    }
+
+    /// <summary>Java <c>includedAutoResize(HorizontalEmbeddedPanel)</c> (horizontal embedded panel).</summary>
+    public int includedAutoResize(HorizontalEmbeddedPanel embeddedPanel) => includedAutoResize((EmbeddedPanel)embeddedPanel);
+
+    /// <summary>Java <c>embed(Properties ctx, int windowNo, GridWindow gridWindow, int adTabId, int tabIndex,
+    /// IADTabPanel tabPanel)</c>: registers a vertical embedded detail panel and its window panel.</summary>
+    public void embed(IDictionary<string, object?>? ctx, int windowNo, GridWindow gridWindow, int adTabId, int tabIndex, IADTabPanel tabPanel)
+    {
+        var ep = new EmbeddedPanel
+        {
+            tabPanel = tabPanel,
+            adTabId = adTabId,
+            tabIndex = tabIndex,
+            gridWindow = gridWindow,
+        };
+        includedPanel.Add(ep);
+        if (tabPanel is ADTabPanel atp && atp.listPanel is Component.GridPanel gp)
+        {
+            gp.setPageSize(-1);
+        }
+
+        ep.windowPanel = new ADWindowPanel(ctx ?? new Dictionary<string, object?>(), windowNo, gridWindow, tabPanel);
+    }
+
+    /// <summary>Java <c>HorizontalEmbedded(Properties ctx, int windowNo, GridWindow gridWindow, int adTabId, int tabIndex,
+    /// IADTabPanel tabPanel)</c>: registers a horizontal embedded detail panel and its window panel.</summary>
+    public void HorizontalEmbedded(IDictionary<string, object?>? ctx, int windowNo, GridWindow gridWindow, int adTabId, int tabIndex, IADTabPanel tabPanel)
+    {
+        var ep = new HorizontalEmbeddedPanel
+        {
+            tabPanel = tabPanel,
+            adTabId = adTabId,
+            tabIndex = tabIndex,
+            gridWindow = gridWindow,
+        };
+        horizontalIncludedPanel.Add(ep);
+        if (tabPanel is ADTabPanel atp && atp.listPanel is Component.GridPanel gp)
+        {
+            gp.setPageSize(-1);
+        }
+
+        ep.windowPanel = new ADWindowPanel(ctx ?? new Dictionary<string, object?>(), windowNo, gridWindow, tabPanel);
+    }
 }
