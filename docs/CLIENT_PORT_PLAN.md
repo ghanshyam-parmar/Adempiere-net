@@ -11100,3 +11100,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   now build the matching Info*Panel and show it via AEnv.showWindow (Java `AEnv.showWindow(info)`); the ported Info*Panel ctors take the
   reduced parameter list (windowNo, recordId, value) - documented reduction vs the Java 7-argument ctors.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: org.eevolution.form.WBrowser from Java)
+
+- `WBrowser`: `openBrowse` follows Java (modal when windowNo > 0, multiSelection true, whereClause/isSOTrx kept); added the Java state
+  Modal/MultiSelection/WhereClause/IsSOTrx; `init()` = status line "<rows> SearchRows_EnterQuery" + statusDB (Java init/statInit tail;
+  the ZK search panel is not ported); `onClose()` = Env.ClearWinContext(ctx, windowNo) (Java BR [394]); `setStatusLine`/`setStatusDB`
+  store the statusBar text.
+- build 0/0, 154 checks, web gate GREEN.
