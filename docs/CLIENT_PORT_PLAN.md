@@ -10878,3 +10878,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Created, CreatedBy, Updated, UpdatedBy) ... / DELETE AD_TreeBar ... via DB.ExecuteUpdate; `onEvent` = onClick ToolBarButton ->
   int.Parse(btn.getName()) -> SessionManager.getAppDesktop() IDesktop.onMenuSelected(menuId). addItem still ZK-only (Treeitem).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: DPRecentItems refresh from Java)
+
+- `DPRecentItems`: `refresh()` = MRecentItem.DeleteExtraItems(ctx), GetFromUserAndRole(ctx) -> for each item: label null -> recentItem.Delete(true)
+  (Java deleteEx(true)), else add to recentItems; `refresh(ServerPushTemplate)` = template.execute(this); `updateUI()` = refresh()
+  (DashboardPanel.updateUI virtual).
+- build 0/0, 154 checks, web gate GREEN.

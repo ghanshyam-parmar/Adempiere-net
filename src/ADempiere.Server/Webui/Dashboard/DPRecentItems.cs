@@ -1,3 +1,5 @@
+using Compiere.Model;
+using Compiere.Util;
 using org.adempiere.webui.util;
 
 namespace org.adempiere.webui.dashboard;
@@ -16,14 +18,41 @@ public class DPRecentItems : DashboardPanel
     {
     }
 
-    /// <summary>Java <c>refresh()</c>.</summary>
+    /// <summary>The recent items loaded by <c>refresh()</c>.</summary>
+    private readonly List<MRecentItem> recentItems = [];
+
+    /// <summary>Java <c>refresh()</c>: delete extra items, load the user/role recent items (MRecentItem).</summary>
     public void refresh()
     {
+        recentItems.Clear();
+        MRecentItem.DeleteExtraItems(Env.GetCtx());
+        var recentItemList = MRecentItem.GetFromUserAndRole(Env.GetCtx());
+        if (recentItemList is not null)
+        {
+            foreach (var recentItem in recentItemList)
+            {
+                if (recentItem.GetLabel() is null)
+                {
+                    //	record could have been deleted
+                    recentItem.Delete(true);
+                    continue;
+                }
+
+                recentItems.Add(recentItem);
+            }
+        }
     }
 
     /// <inheritdoc />
     public override void refresh(ServerPushTemplate template)
     {
+        template.execute(this);
+    }
+
+    /// <inheritdoc />
+    public override void updateUI()
+    {
+        refresh();
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
