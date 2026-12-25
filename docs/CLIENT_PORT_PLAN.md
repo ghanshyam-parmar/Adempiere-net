@@ -11535,3 +11535,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   added renderer/modeless/isVisible fields.
 - `component/GridTabRowRenderer`: Java `editing` flag + `isEditing()` (used by GridPanel deactivate/focus/onEnterKey).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (ProcessDialog / ProcessPanel filled from Java)
+
+- `apps/ProcessDialog.cs` (164 J) filled from Java: windowNo (registerWindow via SessionManager.getAppDesktop() as IDesktop),
+  WProcessInfo, processPanel, aSyncProcess; ctor registers the window, builds WProcessInfo(null, processId), sets Env context
+  "IsSOTrx" (windowNo) and calls init(); init() sets the process info AD_User_ID / AD_Client_ID / INTERFACE_TYPE_ZK, builds and
+  inits the ProcessPanel, Title = processPanel.getName(), valid = true; isValid()/isUILocked()/dispose() (closeWindow + valid false)/
+  runProcess()/afterInit()/getParentContainer()/getParentProcess().
+- `apps/ProcessPanel.cs`: added Java isLocked + lockUI/unlockUI, isUILocked(), init() (initComponents), runProcess() (ZK AuEcho
+  response substituted by process()), process()/process(saveName), afterInit()/validateAutoStart(), getName().
+- build 0/0, 154 checks, web gate GREEN.
