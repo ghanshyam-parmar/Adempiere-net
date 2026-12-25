@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Event;
+namespace org.adempiere.webui.@event;
 
 /// <summary>
 /// Port of org.adempiere.webui.event (15 Java files): the webui event/listener pairs.
@@ -29,6 +29,15 @@ public class ZkEvent
         Target = target;
         Data = data;
     }
+
+    /// <summary>Java <c>getName()</c>.</summary>
+    public string? getName() => Name;
+
+    /// <summary>Java <c>getTarget()</c>.</summary>
+    public object? getTarget() => Target;
+
+    /// <summary>Java <c>getData()</c>.</summary>
+    public object? getData() => Data;
 }
 
 /// <summary>Minimal substitute for <c>org.zkoss.zul.event.ListDataEvent</c> (type constants + constructor data).</summary>
@@ -71,20 +80,20 @@ public class ActionEvent
     }
 
     /// <summary>The property name.</summary>
-    public string? GetPropertyName() => propertyName;
+    public string? getPropertyName() => propertyName;
 
     /// <summary>The source.</summary>
-    public object? GetSource() => source;
+    public object? getSource() => source;
 
     /// <summary>The event name.</summary>
-    public string? GetEventName() => eventName;
+    public string? getEventName() => eventName;
 }
 
 /// <summary>Port of <c>ActionListener</c> (30 J).</summary>
 public interface ActionListener
 {
     /// <summary>Handles the event (Java <c>actionPerformed</c>).</summary>
-    void ActionPerformed(ActionEvent e);
+    void actionPerformed(ActionEvent e);
 }
 
 /// <summary>Port of <c>ContextMenuEvent</c> (39 J).</summary>
@@ -103,7 +112,7 @@ public class ContextMenuEvent
 public interface ContextMenuListener
 {
     /// <summary>Handles the menu event (Java <c>onMenu</c>).</summary>
-    void OnMenu(ContextMenuEvent evt);
+    void onMenu(ContextMenuEvent evt);
 }
 
 /// <summary>Port of <c>DrillEvent</c> (33 J; extends ZK Event).</summary>
@@ -125,7 +134,7 @@ public class DrillEvent : ZkEvent
 public interface MenuListener
 {
     /// <summary>Handles a selected menu (Java <c>onMenuSelected</c>).</summary>
-    void OnMenuSelected(int menuId);
+    void onMenuSelected(int menuId);
 }
 
 /// <summary>Port of <c>ValueChangeEvent</c> (79 J; @Deprecated in Java as well).</summary>
@@ -148,23 +157,23 @@ public class ValueChangeEvent
     }
 
     /// <summary>The new value.</summary>
-    public object? GetNewValue() => newValue;
+    public object? getNewValue() => newValue;
 
     /// <summary>The old value.</summary>
-    public object? GetOldValue() => oldValue;
+    public object? getOldValue() => oldValue;
 
     /// <summary>The property name.</summary>
-    public string? GetPropertyName() => propertyName;
+    public string? getPropertyName() => propertyName;
 
     /// <summary>The source.</summary>
-    public object? GetSource() => source;
+    public object? getSource() => source;
 }
 
 /// <summary>Port of <c>ValueChangeListener</c> (30 J).</summary>
 public interface ValueChangeListener
 {
     /// <summary>Handles the event (Java <c>valueChange</c>).</summary>
-    void ValueChange(ValueChangeEvent evt);
+    void valueChange(ValueChangeEvent evt);
 }
 
 /// <summary>Port of <c>TableValueChangeEvent</c> (73 J; extends ValueChangeEvent).</summary>
@@ -182,17 +191,17 @@ public class TableValueChangeEvent : ValueChangeEvent
     }
 
     /// <summary>The column.</summary>
-    public int GetColumn() => m_column;
+    public int getColumn() => m_column;
 
     /// <summary>The row.</summary>
-    public int GetRow() => m_row;
+    public int getRow() => m_row;
 }
 
 /// <summary>Port of <c>TableValueChangeListener</c> (37 J).</summary>
 public interface TableValueChangeListener
 {
     /// <summary>Handles the event (Java <c>tableValueChange</c>).</summary>
-    void TableValueChange(TableValueChangeEvent e);
+    void TablevalueChange(TableValueChangeEvent e);
 }
 
 /// <summary>Port of <c>TokenEvent</c> (38 J; extends ZK Event).</summary>
@@ -222,79 +231,79 @@ public class ZoomEvent : ZkEvent
 public interface ToolbarListener
 {
     /// <summary>Ignore user changes.</summary>
-    void OnIgnore();
+    void onIgnore();
 
     /// <summary>Create new record.</summary>
-    void OnNew();
+    void onNew();
 
     /// <summary>Navigate to the first record.</summary>
-    void OnFirst();
+    void onFirst();
 
     /// <summary>Navigate to the last record.</summary>
-    void OnLast();
+    void onLast();
 
     /// <summary>Next record.</summary>
-    void OnNext();
+    void onNext();
 
     /// <summary>Previous record.</summary>
-    void OnPrevious();
+    void onPrevious();
 
     /// <summary>Parent record.</summary>
-    void OnParentRecord();
+    void onParentRecord();
 
     /// <summary>Detail record.</summary>
-    void OnDetailRecord();
+    void onDetailRecord();
 
     /// <summary>Refresh.</summary>
-    void OnRefresh();
+    void onRefresh();
 
     /// <summary>Print.</summary>
-    void OnPrint();
+    void onPrint();
 
     /// <summary>Report.</summary>
-    void OnReport();
+    void onReport();
 
     /// <summary>Toggle.</summary>
-    void OnToggle();
+    void onToggle();
 
     /// <summary>Help.</summary>
-    void OnHelp();
+    void onHelp();
 
     /// <summary>Delete.</summary>
-    void OnDelete();
+    void onDelete();
 
     /// <summary>Save.</summary>
-    void OnSave();
+    void onSave();
 
     /// <summary>Find.</summary>
-    void OnFind();
+    void onFind();
 
     /// <summary>Attachment.</summary>
-    void OnAttachment();
+    void onAttachment();
 
     /// <summary>History records.</summary>
-    void OnHistoryRecords();
+    void onHistoryRecords();
 
     /// <summary>Archive.</summary>
-    void OnArchive();
+    void onArchive();
 
     /// <summary>Zoom across.</summary>
-    void OnZoomAcross();
+    void onZoomAcross();
 
     /// <summary>Active workflows.</summary>
-    void OnActiveWorkflows();
+    void onActiveWorkflows();
 
     /// <summary>Process.</summary>
-    void OnProcess();
+    void onProcess();
 
     /// <summary>Requests.</summary>
-    void OnRequests();
+    void onRequests();
 
     /// <summary>Product info.</summary>
-    void OnProductInfo();
+    void onProductInfo();
 
     /// <summary>Quick entry.</summary>
-    void OnQuickEntry();
+    void onQuickEntry();
 }
 
 /// <summary>Port of <c>WTableModelEvent</c> (137 J; extends ListDataEvent).</summary>
@@ -345,21 +354,22 @@ public class WTableModelEvent : ZkListDataEvent
     }
 
     /// <summary>The column.</summary>
-    public int GetColumn() => m_column;
+    public int getColumn() => m_column;
 
     /// <summary>The first row.</summary>
-    public int GetFirstRow() => m_firstRow;
+    public int getFirstRow() => m_firstRow;
 
     /// <summary>The last row.</summary>
-    public int GetLastRow() => m_lastRow;
+    public int getLastRow() => m_lastRow;
 
     /// <summary>The event type (Java <c>getType()</c>; renamed - <c>object.GetType()</c> exists in C#).</summary>
-    public int GetEventType() => Type;
+    public int getType() => Type;
 }
 
 /// <summary>Port of <c>WTableModelListener</c> (37 J).</summary>
 public interface WTableModelListener
 {
     /// <summary>Handles the table-model event (Java <c>tableChanged</c>).</summary>
-    void TableChanged(WTableModelEvent e);
+    void tableChanged(WTableModelEvent e);
 }
+

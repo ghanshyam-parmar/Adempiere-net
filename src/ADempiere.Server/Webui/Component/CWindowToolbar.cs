@@ -1,4 +1,4 @@
-using Adempiere.Server.Webui.Event;
+﻿using org.adempiere.webui.@event;
 
 namespace Adempiere.Server.Webui.Component;
 
@@ -152,3 +152,4 @@ public class CWindowToolbar
     /// <summary>Java <c>enableTabNavigation</c>.</summary>
     public void EnableTabNavigation(bool enabled) => TabNavigationEnabled = enabled;
 }
+

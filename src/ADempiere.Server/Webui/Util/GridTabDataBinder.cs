@@ -1,6 +1,6 @@
 ﻿using Compiere.Model;
 using Compiere.Util;
-using Adempiere.Server.Webui.Event;
+using org.adempiere.webui.@event;
 
 namespace Adempiere.Server.Webui.Util;
 
@@ -37,11 +37,11 @@ public class GridTabDataBinder : ValueChangeListener
     }
 
     /// <summary>Handles a value change (Java <c>valueChange</c>).</summary>
-    public void ValueChange(ValueChangeEvent e)
+    public void valueChange(ValueChangeEvent e)
     {
         if (gridTab.IsProcessed())       //  only active records
         {
-            var source = e.GetSource();
+            var source = e.getSource();
             if (source is IWEditor editor)
             {
                 var gridField = editor.GetGridField();
@@ -49,38 +49,38 @@ public class GridTabDataBinder : ValueChangeListener
                 {
                     if (!gridField.IsEditable(true))
                     {
-                        Log.Config("(" + gridTab + ") " + e.GetPropertyName());
+                        Log.Config("(" + gridTab + ") " + e.getPropertyName());
                         return;
                     }
                 }
                 else if (!editor.IsReadWrite())
                 {
-                    Log.Config("(" + gridTab + ") " + e.GetPropertyName());
+                    Log.Config("(" + gridTab + ") " + e.getPropertyName());
                     return;
                 }
             }
             else
             {
-                Log.Config("(" + gridTab + ") " + e.GetPropertyName());
+                Log.Config("(" + gridTab + ") " + e.getPropertyName());
                 return;
             }
         }
 
-        Log.Config("(" + gridTab + ") " + e.GetPropertyName() + "=" + e.GetNewValue() + " (" + e.GetOldValue() + ")");
+        Log.Config("(" + gridTab + ") " + e.getPropertyName() + "=" + e.getNewValue() + " (" + e.getOldValue() + ")");
 
         //  Get Row/Col Info
         var mTable = gridTab.GetTableModel();
         var row = gridTab.GetCurrentRow();
-        var col = mTable.FindColumn(e.GetPropertyName());
+        var col = mTable.FindColumn(e.getPropertyName());
 
-        if (e.GetNewValue() is null && e.GetOldValue() is not null && e.GetOldValue()!.ToString()!.Length > 0)
+        if (e.getNewValue() is null && e.getOldValue() is not null && e.getOldValue()!.ToString()!.Length > 0)
         {
             //	some editors return "" instead of null
-            mTable.SetValueAt(e.GetNewValue(), row, col);
+            mTable.SetValueAt(e.getNewValue(), row, col);
         }
         else
         {
-            var newValue = e.GetNewValue();
+            var newValue = e.getNewValue();
             int[]? newValues = null;
             if (newValue is int[] integers)
             {
@@ -98,13 +98,13 @@ public class GridTabDataBinder : ValueChangeListener
             else if (newValue is object[])
             {
                 Log.Severe("Multiple values can only be processed for IDs (Integer)");
-                throw new ArgumentException("Multiple Selection values not available for this field. " + e.GetPropertyName());
+                throw new ArgumentException("Multiple Selection values not available for this field. " + e.getPropertyName());
             }
 
             mTable.SetValueAt(newValue, row, col);
 
             //  Force Callout
-            if (e.GetPropertyName() == "S_ResourceAssignment_ID")
+            if (e.getPropertyName() == "S_ResourceAssignment_ID")
             {
                 var mField = gridTab.GetField(col);
                 if (mField is not null && !string.IsNullOrEmpty(mField.GetCallout()))
@@ -127,7 +127,7 @@ public class GridTabDataBinder : ValueChangeListener
                 trx?.Start();
                 try
                 {
-                    SaveMultipleRecords(Env.GetCtx(), gridTab.GetTableName(), e.GetPropertyName(), recordId, newValues, trx?.TrxName);
+                    SaveMultipleRecords(Env.GetCtx(), gridTab.GetTableName(), e.getPropertyName(), recordId, newValues, trx?.TrxName);
                     trx?.Commit();
                     gridTab.DataRefreshAll();
                 }
@@ -178,6 +178,7 @@ public class GridTabDataBinder : ValueChangeListener
         }
     }
 }
+
 
 
 

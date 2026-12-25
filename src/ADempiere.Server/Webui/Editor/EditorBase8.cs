@@ -61,7 +61,7 @@ public class WSearchEditor : WEditor
     public Component.Searchbox Component { get; } = new();
 
     /// <summary>The action listeners (Java addActionListener).</summary>
-    public List<Event.ActionListener> ActionListeners { get; } = [];
+    public List<org.adempiere.webui.@event.ActionListener> ActionListeners { get; } = [];
 
     /// <summary>Java <c>WSearchEditor(GridField)</c>.</summary>
     public WSearchEditor(GridField gridField) : base(gridField)
@@ -84,7 +84,7 @@ public class WSearchEditor : WEditor
     public string GetDisplay() => GetValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>addActionListener</c>.</summary>
-    public void AddActionListener(Event.ActionListener listener) => ActionListeners.Add(listener);
+    public void AddActionListener(org.adempiere.webui.@event.ActionListener listener) => ActionListeners.Add(listener);
 
     /// <summary>Java <c>actionZoom()</c>.</summary>
     public void ActionZoom()

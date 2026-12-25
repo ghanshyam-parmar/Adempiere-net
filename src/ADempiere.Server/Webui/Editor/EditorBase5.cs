@@ -20,7 +20,7 @@ public class WButtonEditor : WEditor
     public Dictionary<string, string> Values { get; } = [];
 
     /// <summary>The action listeners (Java addActionListener).</summary>
-    public List<Event.ActionListener> ActionListeners { get; } = [];
+    public List<org.adempiere.webui.@event.ActionListener> ActionListeners { get; } = [];
 
     /// <summary>Java ctor.</summary>
     public WButtonEditor(GridField gridField) : base(gridField)
@@ -53,7 +53,7 @@ public class WButtonEditor : WEditor
     public Dictionary<string, string> GetValues() => Values;
 
     /// <summary>Java <c>addActionListener</c>.</summary>
-    public void AddActionListener(Event.ActionListener actionListener) => ActionListeners.Add(actionListener);
+    public void AddActionListener(org.adempiere.webui.@event.ActionListener actionListener) => ActionListeners.Add(actionListener);
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] GetEvents() => [];

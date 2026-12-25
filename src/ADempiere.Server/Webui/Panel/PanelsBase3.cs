@@ -98,7 +98,7 @@ public class MenuPanel : Component.Panel
     /// <summary>menu_item.</summary>
     public const string MENU_ITEM_DRAGGABLE_TYPE = "menu_item";
 
-    private readonly List<Event.MenuListener> listeners = [];
+    private readonly List<org.adempiere.webui.@event.MenuListener> listeners = [];
 
     /// <summary>Java ctor.</summary>
     public MenuPanel()
@@ -106,10 +106,10 @@ public class MenuPanel : Component.Panel
     }
 
     /// <summary>Java <c>addMenuListener</c>.</summary>
-    public void AddMenuListener(Event.MenuListener menuListener) => listeners.Add(menuListener);
+    public void AddMenuListener(org.adempiere.webui.@event.MenuListener menuListener) => listeners.Add(menuListener);
 
     /// <summary>Java <c>removeMenuListener</c>.</summary>
-    public void RemoveMenuListener(Event.MenuListener menuListener) => listeners.Remove(menuListener);
+    public void RemoveMenuListener(org.adempiere.webui.@event.MenuListener menuListener) => listeners.Remove(menuListener);
 
     /// <summary>Java <c>getMenuTree()</c>.</summary>
     public object? GetMenuTree() => null;

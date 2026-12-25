@@ -10385,3 +10385,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   the dialog still lists the 1 filtered lookup option (GardenWorld). => For the Client field the lookup is not an MLookup instance (or its
   MLookupInfo.TableName is empty) so the table info was not captured. Cause under investigation (next: log the lookup type / TableName).
 - build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 11908), /webclient/ 200.
+
+### 2026-12-25 (strict Java alignment - package 1: org.adempiere.webui.event)
+
+- User directive: "implement all and strictly follow java code, namespace class name and method name etc."
+- `Webui/Event/WebuiEvent.cs` (15 classes/interfaces): namespace `Adempiere.Server.Webui.Event` -> `org.adempiere.webui.@event`
+  (`@event` because `event` is a C# keyword); all methods renamed to the Java names: `actionPerformed`, `onMenu`, `onMenuSelected`,
+  `valueChange`, `tableValueChange`, `tableChanged`, `getPropertyName`, `getSource`, `getEventName`, `getNewValue`, `getOldValue`,
+  `getColumn`, `getRow`, `getFirstRow`, `getLastRow`, `getEventType` -> `getType` (not `new`, `object.GetType` is capital G), ToolbarListener
+  `onNew/onDelete/...`; `ZkEvent` gained `getName()/getTarget()/getData()`.
+- Call sites fixed: `GridTabDataBinder.valueChange`, `EditorBase5/8` `org.adempiere.webui.@event.ActionListener`, `PanelsBase3` MenuListener,
+  usings in CWindowToolbar/ListModelTable/WListItemRenderer/GridTabDataBinder.
+- build 0/0, 154 checks, web gate GREEN. Next package: theme/util.

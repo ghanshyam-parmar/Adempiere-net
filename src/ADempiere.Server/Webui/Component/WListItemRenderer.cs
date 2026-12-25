@@ -1,4 +1,4 @@
-using Adempiere.Server.Webui.Event;
+﻿using org.adempiere.webui.@event;
 
 namespace Adempiere.Server.Webui.Component;
 
@@ -119,3 +119,4 @@ public class WListItemRenderer
         }
     }
 }
+
