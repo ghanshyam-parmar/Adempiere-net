@@ -11804,3 +11804,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   onMenu (REQUERY_EVENT -> actionRefresh, ZOOM_EVENT -> actionZoom, PREFERENCE_EVENT -> ValuePreference.start).
 - `editor/WEditor.propertyChange` made virtual.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (SimpleFavoriteTreeModel createFrom/initADTree from Java)
+
+- `component/SimpleFavoriteTreeModel.cs` (443 J): added createFrom(MTreeNode root) + private populate (recursive SimpleTreeNode
+  children from MTreeNode children), initADTree(tree, adTreeFavoriteId, windowNo) (MTreeFavorite -> root -> SelectedFolderID ->
+  createFrom -> ADTreeFavoriteOnDropListener.create -> setItemDraggable(true) -> addOnDropEventListener), render(...) and onEvent(...)
+  (ZK Treeitem/Event not ported; getRoot/getChild/getParent/find/isItemDraggable already inherited from SimpleTreeModel).
+- build 0/0, 154 checks, web gate GREEN.
