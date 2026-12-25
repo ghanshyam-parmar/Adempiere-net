@@ -10951,3 +10951,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `setValueAt` = model.setValueAt(value, row, convertColumnIndexToModel(column)); `setColumnReadOnly` maintains m_readWriteColumn;
   `setModel` assigns the ListModelTable.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: org.eevolution.grid.WBrowserListItemRenderer)
+
+- `WBrowserListItemRenderer`: filled from Java - fields m_tableColumns (List<WTableColumn>), m_selectedItems; `updateColumn(index, header)` =
+  getColumn(index).setHeaderValue(Util.CleanAmp(header)); `getColumn(index)`; `addColumn(header)` = new WTableColumn + CleanAmp + add;
+  `getNoColumns()` = m_tableColumns.Count; `clearColumns()` = m_tableColumns.Clear(); `clearSelection()` = m_selectedItems.Clear().
+- build 0/0, 154 checks, web gate GREEN.

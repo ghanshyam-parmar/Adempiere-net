@@ -1,3 +1,5 @@
+using org.adempiere.webui.component;
+
 namespace org.eevolution.grid;
 
 /// <summary>
@@ -6,23 +8,37 @@ namespace org.eevolution.grid;
 /// </summary>
 public class WBrowserListItemRenderer
 {
+    /// <summary>Table columns (Java m_tableColumns).</summary>
+    protected readonly List<WTableColumn> m_tableColumns = [];
+
+    /// <summary>Selected items (Java m_selectedItems).</summary>
+    protected readonly List<object?> m_selectedItems = [];
+
     /// <summary>Java <c>render(Listitem item, Object data)</c>.</summary>
     public void render(object? item, object? data)
     {
     }
 
-    /// <summary>Java <c>updateColumn(int index, String header)</c>.</summary>
+    /// <summary>Java <c>updateColumn(int index, String header)</c>: set the column header (Util.cleanAmp).</summary>
     public void updateColumn(int index, string? header)
     {
+        var tableColumn = getColumn(index);
+        tableColumn?.setHeaderValue(Compiere.Util.Util.CleanAmp(header));
     }
 
-    /// <summary>Java <c>addColumn(String header)</c>.</summary>
+    /// <summary>Java <c>getColumn(int index)</c>.</summary>
+    public WTableColumn? getColumn(int index) => index >= 0 && index < m_tableColumns.Count ? m_tableColumns[index] : null;
+
+    /// <summary>Java <c>addColumn(String header)</c>: new WTableColumn with the cleaned header.</summary>
     public void addColumn(string? header)
     {
+        var tableColumn = new WTableColumn();
+        tableColumn.setHeaderValue(Compiere.Util.Util.CleanAmp(header));
+        m_tableColumns.Add(tableColumn);
     }
 
-    /// <summary>Java <c>getNoColumns()</c>.</summary>
-    public int getNoColumns() => 0;
+    /// <summary>Java <c>getNoColumns()</c>: m_tableColumns.size().</summary>
+    public int getNoColumns() => m_tableColumns.Count;
 
     /// <summary>Java <c>setRO(int colIndex, Boolean readOnly)</c>.</summary>
     public void setRO(int colIndex, bool readOnly)
@@ -44,15 +60,11 @@ public class WBrowserListItemRenderer
     {
     }
 
-    /// <summary>Java <c>clearColumns()</c>.</summary>
-    public void clearColumns()
-    {
-    }
+    /// <summary>Java <c>clearColumns()</c>: reset the renderer.</summary>
+    public void clearColumns() => m_tableColumns.Clear();
 
-    /// <summary>Java <c>clearSelection()</c>.</summary>
-    public void clearSelection()
-    {
-    }
+    /// <summary>Java <c>clearSelection()</c>: m_selectedItems.clear().</summary>
+    public void clearSelection() => m_selectedItems.Clear();
 
     /// <summary>Java <c>static class ColumnComparator implements Comparator&lt;Object&gt;</c>.</summary>
     public sealed class ColumnComparator : IComparer<object?>
