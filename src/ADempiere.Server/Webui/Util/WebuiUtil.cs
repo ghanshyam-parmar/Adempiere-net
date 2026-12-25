@@ -1,4 +1,4 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 
 namespace org.adempiere.webui.util;
 
@@ -33,7 +33,7 @@ public interface IServerPushCallback
 public interface TreeItemAction
 {
     /// <summary>Runs the action on a tree item (Java <c>run(Treeitem)</c>).</summary>
-    void Run(object? treeItem);
+    void run(object? treeItem);
 }
 
 /// <summary>
@@ -43,7 +43,7 @@ public interface TreeItemAction
 public interface TreeNodeAction
 {
     /// <summary>Runs the action on a tree node (Java <c>run(SimpleTreeNode)</c>).</summary>
-    void Run(object? treeNode);
+    void run(object? treeNode);
 }
 
 /// <summary>Port of <c>org.adempiere.webui.util.MUserPreference</c> (33 J): a preference row with client/org forced to 0/0.</summary>

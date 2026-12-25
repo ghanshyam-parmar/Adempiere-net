@@ -19,7 +19,7 @@ public class Accordion : Borderlayout
     }
 
     /// <summary>Java <c>setLabel(int, String)</c>.</summary>
-    public void SetLabel(int index, string? label)
+    public void setLabel(int index, string? label)
     {
         if (index >= 0 && index < labels.Count)
         {

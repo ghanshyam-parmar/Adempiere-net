@@ -52,17 +52,17 @@ public class SimpleTreeModel
 
     /// <summary>Java <c>addNode(SimpleTreeNode newNode)</c>: appends to the root's children.</summary>
 
-    public virtual void AddNode(SimpleTreeNode newNode) => (root ??= newNode).Children.Add(newNode);
+    public virtual void addNode(SimpleTreeNode newNode) => (root ??= newNode).Children.Add(newNode);
 
 
 
     /// <summary>Java <c>removeNode(SimpleTreeNode)</c>.</summary>
 
-    public virtual void RemoveNode(SimpleTreeNode treeNode)
+    public virtual void removeNode(SimpleTreeNode treeNode)
 
     {
 
-        foreach (var child in AllNodes())
+        foreach (var child in allNodes())
 
         {
 
@@ -86,7 +86,7 @@ public class SimpleTreeModel
 
     {
 
-        foreach (var child in AllNodes())
+        foreach (var child in allNodes())
 
         {
 
@@ -178,7 +178,7 @@ public class SimpleTreeModel
 
 
 
-    private IEnumerable<SimpleTreeNode> AllNodes()
+    private IEnumerable<SimpleTreeNode> allNodes()
 
     {
 

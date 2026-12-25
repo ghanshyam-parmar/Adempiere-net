@@ -24,13 +24,13 @@ public interface IADTab
     bool IsDisplay(int index);
 
     /// <summary>Java <c>addTab(GridTab, IADTabPanel)</c>.</summary>
-    void AddTab(GridTab tab, object? tabPanel);
+    void addTab(GridTab tab, object? tabPanel);
 
     /// <summary>Java <c>getTabCount</c>.</summary>
     int getTabCount();
 
     /// <summary>Java <c>evaluate(DataStatusEvent)</c>.</summary>
-    void Evaluate(object? e);
+    void evaluate(object? e);
 
     /// <summary>Java <c>getPath</c>.</summary>
     string GetPath();

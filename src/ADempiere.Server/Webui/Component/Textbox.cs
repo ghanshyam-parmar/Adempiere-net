@@ -41,5 +41,5 @@ public class Textbox
     public object? get_oldValue() => m_oldValue;
 
     /// <summary>Java <c>hasChanged</c>.</summary>
-    public bool HasChanged() => !Equals(m_oldValue, Value);
+    public bool hasChanged() => !Equals(m_oldValue, Value);
 }

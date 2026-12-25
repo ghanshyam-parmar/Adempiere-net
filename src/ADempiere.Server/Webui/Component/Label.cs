@@ -33,7 +33,7 @@ public class Label : ISclassComponent
     public bool IsMandatory() => mandatory;
 
     /// <summary>Java <c>setMandatory</c>: sets the mandatory-field-label class.</summary>
-    public void SetMandatory(bool mandatory)
+    public void setMandatory(bool mandatory)
     {
         this.mandatory = mandatory;
         if (mandatory)

@@ -31,13 +31,13 @@ public class SimpleFavoriteTreeModel : SimpleTreeModel
     public void renameNode(SimpleTreeNode simpleTreeNode, string newName) => simpleTreeNode.Name = newName;
 
     /// <inheritdoc />
-    public override void RemoveNode(SimpleTreeNode treeNode) => base.RemoveNode(treeNode);
+    public override void removeNode(SimpleTreeNode treeNode) => base.removeNode(treeNode);
 
     /// <inheritdoc />
-    public override void AddNode(SimpleTreeNode newNode) => base.AddNode(newNode);
+    public override void addNode(SimpleTreeNode newNode) => base.addNode(newNode);
 
     /// <summary>Java <c>addNode(SimpleTreeNode newParent, SimpleTreeNode newNode, int index)</c>.</summary>
-    public void AddNode(SimpleTreeNode newParent, SimpleTreeNode newNode, int index)
+    public void addNode(SimpleTreeNode newParent, SimpleTreeNode newNode, int index)
     {
         if (index < 0 || index > newParent.Children.Count)
         {

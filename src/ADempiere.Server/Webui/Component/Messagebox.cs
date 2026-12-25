@@ -74,7 +74,7 @@ public class Messagebox : Window
         LastTitle = title;
         LastButtons = buttons;
         LastIcon = icon;
-        return DefaultButton(buttons);
+        return defaultButton(buttons);
     }
 
     /// <summary>Java static <c>showDialog(String message, String title, int buttons, String icon)</c>.</summary>
@@ -85,10 +85,10 @@ public class Messagebox : Window
         LastButtons = buttons;
         LastIcon = icon;
         Log.Fine("showDialog: " + title + " / " + message);
-        return DefaultButton(buttons);
+        return defaultButton(buttons);
     }
 
-    private static int DefaultButton(int buttons)
+    private static int defaultButton(int buttons)
     {
         if ((buttons & YES) != 0)
         {

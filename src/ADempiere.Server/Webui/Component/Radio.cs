@@ -33,5 +33,5 @@ public class Radio
     public object? get_oldValue() => oldValue;
 
     /// <summary>Java <c>hasChanged()</c>.</summary>
-    public bool HasChanged() => !Equals(oldValue, Value);
+    public bool hasChanged() => !Equals(oldValue, Value);
 }

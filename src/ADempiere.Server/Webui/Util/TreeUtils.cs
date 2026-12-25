@@ -80,7 +80,7 @@ public static class TreeUtils
             }
             else if (o is ITreeitem treeitem)
             {
-                action.Run(treeitem);
+                action.run(treeitem);
                 var treeitemChildren = treeitem.GetChildren();
                 for (var childIndex = 0; childIndex < treeitemChildren.Count; childIndex++)
                 {
@@ -109,7 +109,7 @@ public static class TreeUtils
             var child = model.GetChild(parent, i);
             if (child is ISimpleTreeNode simpleTreeNode)
             {
-                action.Run(simpleTreeNode);
+                action.run(simpleTreeNode);
             }
 
             traverse(model, child, action);
@@ -122,7 +122,7 @@ public static class TreeUtils
 
         public CollapseAction(bool open) => this.open = open;
 
-        public void Run(object? treeItem)
+        public void run(object? treeItem)
         {
             if (treeItem is ITreeitem item)
             {

@@ -17,17 +17,17 @@ public class DPUserFavorites : DashboardPanel
     }
 
     /// <summary>Java <c>initTree()</c>.</summary>
-    public void InitTree()
+    public void initTree()
     {
     }
 
     /// <summary>Java <c>reInitTree()</c>.</summary>
-    public void ReInitTree()
+    public void reInitTree()
     {
     }
 
     /// <summary>Java <c>run(Treeitem)</c>.</summary>
-    public void Run(object? treeItem)
+    public void run(object? treeItem)
     {
     }
 }

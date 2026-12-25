@@ -55,7 +55,7 @@ public class ADTreeFavoriteOnDropListener
     }
 
     /// <summary>Java static <c>deleteNodeMenu(SimpleTreeNode node)</c>.</summary>
-    public static void DeleteNodeMenu(SimpleTreeNode node)
+    public static void deleteNodeMenu(SimpleTreeNode node)
     {
     }
 

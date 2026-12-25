@@ -10885,3 +10885,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (Java deleteEx(true)), else add to recentItems; `refresh(ServerPushTemplate)` = template.execute(this); `updateUI()` = refresh()
   (DashboardPanel.updateUI virtual).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - fix the 24 missed PascalCase methods)
+
+- Case-sensitive scan found 24 remaining PascalCase method declarations: renamed the 15 missed ones to Java camelCase:
+  AbstractADTab.addTab/evaluate, Accordion.setLabel, ADTreeFavoriteOnDropListener.deleteNodeMenu, Datebox.hasChanged, Label.setMandatory,
+  ListModelTable.addRow, Messagebox.defaultButton, SimpleFavoriteTreeModel.addNode, SimpleTreeModel.removeNode/allNodes,
+  DPUserFavorites.initTree/reInitTree/run, TreeUtils CollapseAction + TreeItemAction/TreeNodeAction run (WebuiUtil) - and DPUserFavorites.run.
+- Remaining 9 are the legitimate C# overrides: IComparer.Compare (WListItemRenderer/SortComparator), SvrProcess.Prepare (CacheReset/InvoicePrint),
+  AbstractDocumentSearch.OpenWindow (DocumentSearch), Stream.ReadByte/Read/Dispose/Flush (ReaderInputStream).
+- build 0/0, 154 checks, web gate GREEN.

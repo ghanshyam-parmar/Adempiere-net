@@ -25,7 +25,7 @@ public class ListModelTable<T>
     {
         foreach (var item in collection)
         {
-            _ = AddRow(item);
+            _ = addRow(item);
         }
     }
 
@@ -94,7 +94,7 @@ public class ListModelTable<T>
     }
 
     /// <summary>Adds a row (the collection ctor helper).</summary>
-    public int AddRow(T item)
+    public int addRow(T item)
     {
         rows.Add(new object?[noColumns]);
         rows[^1][0] = item;

@@ -17,7 +17,7 @@ public abstract class AbstractADTab
     protected int SelectedIndexValue = -1;
 
     /// <summary>Java <c>addTab(GridTab, IADTabPanel)</c>.</summary>
-    public void AddTab(object? gTab, object? tabPanel)
+    public void addTab(object? gTab, object? tabPanel)
     {
         tabPanelList.Add(tabPanel);
         doAddTab(gTab, tabPanel);
@@ -58,7 +58,7 @@ public abstract class AbstractADTab
     public virtual string GetPath() => string.Empty;
 
     /// <summary>Java <c>evaluate(DataStatusEvent)</c>.</summary>
-    public virtual void Evaluate(object? e)
+    public virtual void evaluate(object? e)
     {
     }
 

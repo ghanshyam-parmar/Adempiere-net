@@ -29,7 +29,7 @@ public class Datebox
     public object? get_oldValue() => m_oldValue;
 
     /// <summary>Java <c>hasChanged</c>.</summary>
-    public bool HasChanged()
+    public bool hasChanged()
     {
         if (Value is not null)
         {
