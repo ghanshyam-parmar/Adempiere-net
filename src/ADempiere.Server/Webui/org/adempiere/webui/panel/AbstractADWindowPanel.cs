@@ -30,6 +30,27 @@ public abstract class AbstractADWindowPanel
     /// <summary>The grid window.</summary>
     protected GridWindow? gridWindow;
 
+    /// <summary>Java Component parent (getParent()).</summary>
+    protected object? parent;
+
+    /// <summary>Java m_uiLocked.</summary>
+    private bool m_uiLocked;
+
+    /// <summary>Java boolChanges (pending changes flag).</summary>
+    protected bool boolChanges;
+
+    /// <summary>Java quickGridPanel.</summary>
+    protected object? quickGridPanel;
+
+    /// <summary>Java m_onlyCurrentDays.</summary>
+    protected int m_onlyCurrentDays;
+
+    /// <summary>Java m_onlyCurrentRows.</summary>
+    protected bool m_onlyCurrentRows;
+
+    /// <summary>Java isNewRecord / newRecord flag.</summary>
+    protected bool newRecord;
+
     /// <summary>Java ctor.</summary>
     protected AbstractADWindowPanel(IDictionary<string, object?> ctx, int windowNo)
     {
@@ -413,5 +434,184 @@ public abstract class AbstractADWindowPanel
     public void onToggle()
     {
         focusToActivePanel();
+    }
+
+    /// <summary>Java <c>getParent()</c>.</summary>
+    public object? getParent() => parent;
+
+    /// <summary>Java <c>getQuickGridPanel()</c>.</summary>
+    public object? getQuickGridPanel() => quickGridPanel;
+
+    /// <summary>Java <c>isFirstTab()</c>: true when the selected tab index is 0.</summary>
+    public bool isFirstTab()
+    {
+        if (adTab is org.adempiere.webui.component.IADTab tabs)
+        {
+            return tabs.getSelectedIndex() == 0;
+        }
+
+        return true;
+    }
+
+    /// <summary>Java <c>isUILocked()</c>.</summary>
+    public bool isUILocked() => m_uiLocked;
+
+    /// <summary>Java <c>lockUI(ProcessInfo)</c>: marks the UI locked (the ZK busy mask is not ported).</summary>
+    public void lockUI(object? pi)
+    {
+        if (m_uiLocked)
+        {
+            return;
+        }
+
+        m_uiLocked = true;
+    }
+
+    /// <summary>Java <c>unlockUI(ProcessInfo)</c>: clears the lock and refreshes the current tab.</summary>
+    public void unlockUI(object? pi)
+    {
+        if (!m_uiLocked)
+        {
+            return;
+        }
+
+        m_uiLocked = false;
+        currentTab?.DataRefresh();
+    }
+
+    /// <summary>Java <c>executeASync(ProcessInfo)</c> - empty in Java.</summary>
+    public void executeASync(object? pi)
+    {
+    }
+
+    /// <summary>Java <c>onExit()</c>: true when there are no pending changes; otherwise shows the SaveBeforeClose message.</summary>
+    public bool onExit()
+    {
+        var message = Compiere.Util.Msg.GetMsg(Ctx ?? Compiere.Util.Env.GetCtx(), "SaveBeforeClose");
+        if (!boolChanges)
+        {
+            return true;
+        }
+
+        org.adempiere.webui.window.FDialog.info(windowNo, null, message);
+        return false;
+    }
+
+    /// <summary>Java <c>onProductInfo()</c>: shows the product info panel.</summary>
+    public void onProductInfo() => InfoPanel.showProduct(0);
+
+    /// <summary>Java <c>onActiveWorkflows()</c>: opens the workflow activity list for the current record.</summary>
+    public void onActiveWorkflows()
+    {
+        var tab = getActiveGridTab();
+        if (tab is null || tab.GetRecord_ID() <= 0)
+        {
+            return;
+        }
+
+        //	Java: AEnv.startWorkflowProcess(currentTab.getAD_Table_ID(), currentTab.getRecord_ID());
+        //	the port's AEnv has no startWorkflowProcess yet
+        _ = tab.GetAD_Table_ID();
+    }
+
+    /// <summary>Java <c>onHistoryRecords()</c>: asks the only-current-days option, then re-queries the tab.</summary>
+    public void onHistoryRecords()
+    {
+        var tab = getActiveGridTab();
+        if (tab is null)
+        {
+            return;
+        }
+
+        if (gridWindow?.IsTransaction() == true)
+        {
+            if (tab.NeedSave(true, true) && !onSave(false))
+            {
+                return;
+            }
+
+            var ocd = new WOnlyCurrentDays();
+            m_onlyCurrentDays = ocd.getCurrentDays();
+            history(m_onlyCurrentDays);
+        }
+
+        focusToActivePanel();
+    }
+
+    /// <summary>Java <c>history(int onlyCurrentDays)</c>: sets the only-current-rows flags and re-queries the tab.</summary>
+    private void history(int onlyCurrentDays)
+    {
+        if (onlyCurrentDays == 1)
+        {
+            m_onlyCurrentRows = true;
+            onlyCurrentDays = 0;
+        }
+        else
+        {
+            m_onlyCurrentRows = false;
+        }
+
+        if (currentTab is null)
+        {
+            return;
+        }
+
+        currentTab.SetQuery(null);
+        var role = Compiere.Model.Core.MRole.GetDefault();
+        var maxRows = role.MaxQueryRecords;
+        currentTab.Query(m_onlyCurrentRows, onlyCurrentDays, maxRows);
+    }
+
+    /// <summary>Java <c>onAttachment()</c>: opens the attachment window for the current record and reloads the attachment state.</summary>
+    public void onAttachment()
+    {
+        var tab = getActiveGridTab();
+        if (tab is null)
+        {
+            return;
+        }
+
+        var recordId = tab.GetRecord_ID();
+        if (recordId == -1)
+        {
+            return;
+        }
+
+        _ = new WAttachment(windowNo, tab.GetAD_AttachmentID());
+        tab.LoadAttachments();
+        if (toolbar is org.adempiere.webui.component.CWindowToolbar toolbarModel)
+        {
+            toolbarModel.enableAttachment(true);
+        }
+
+        focusToActivePanel();
+    }
+
+    /// <summary>Java <c>onCopy()</c>: copies the current record (dataNew(true)) and updates the toolbar like onNew.</summary>
+    public void onCopy()
+    {
+        var tab = getActiveGridTab();
+        if (tab is null)
+        {
+            return;
+        }
+
+        if (!tab.IsInsertRecord())
+        {
+            Console.Error.WriteLine("[ADWindowPanel] Insert Record disabled for Tab");
+            return;
+        }
+
+        newRecord = tab.DataNew(true);
+        if (newRecord)
+        {
+            if (toolbar is org.adempiere.webui.component.CWindowToolbar toolbarModel)
+            {
+                toolbarModel.enableChanges(false);
+                toolbarModel.enableDelete(false);
+                toolbarModel.enableDeleteSelection(false);
+                toolbarModel.enableNavigation(false);
+            }
+        }
     }
 }

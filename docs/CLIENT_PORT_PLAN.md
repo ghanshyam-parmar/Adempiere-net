@@ -11728,3 +11728,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `panel/WSortTab.cs`: implemented the new interface members (isGridView false, getGrid/getListPanel null, empty included panels,
   getWindowNo, setIsEmbedded/isEmbedded, setSelected/setUnselected no-op).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (AbstractADWindowPanel remaining callbacks from Java)
+
+- `panel/AbstractADWindowPanel.cs`: added the remaining Java members - fields parent/m_uiLocked/boolChanges/quickGridPanel/
+  m_onlyCurrentDays/m_onlyCurrentRows/newRecord; getParent, getQuickGridPanel, isFirstTab (adTab selected index == 0), isUILocked,
+  lockUI/unlockUI (m_uiLocked + dataRefresh), executeASync (empty in Java), onExit (SaveBeforeClose when boolChanges),
+  onProductInfo (InfoPanel.showProduct(0)), onActiveWorkflows (record id guard; AEnv.startWorkflowProcess not ported),
+  onHistoryRecords + history(onlyCurrentDays) (WOnlyCurrentDays currentDays -> onlyCurrentRows flags -> SetQuery(null) ->
+  MRole.MaxQueryRecords -> Query(onlyCurrentRows, days, maxRows)), onAttachment (WAttachment(windowNo, AD_AttachmentID) +
+  LoadAttachments + enableAttachment), onCopy (IsInsertRecord guard + DataNew(true) + toolbar enableChanges/Delete/DeleteSelection/
+  Navigation(false)).
+- build 0/0, 154 checks, web gate GREEN.
