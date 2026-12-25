@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -11,6 +11,18 @@ public class WLocatorEditor : WEditor
 
     private object? value;
 
+    /// <summary>The old value (Java oldValue).</summary>
+    private object? oldValue;
+
+    /// <summary>The locator lookup (Java m_mLocator: MLocatorLookup).</summary>
+    private Compiere.Model.Lookup.MLocatorLookup? m_mLocator;
+
+    /// <summary>The window number (Java m_WindowNo).</summary>
+    private int m_WindowNo;
+
+    /// <summary>The editor box component (Java component).</summary>
+    private Component.EditorBox? component;
+
     /// <summary>Java <c>WLocatorEditor()</c>.</summary>
     public WLocatorEditor() : base(null)
     {
@@ -19,24 +31,105 @@ public class WLocatorEditor : WEditor
     /// <summary>Java <c>WLocatorEditor(GridField)</c>.</summary>
     public WLocatorEditor(GridField GridField) : base(GridField)
     {
+        component = new Component.EditorBox();
+        m_WindowNo = GridField?.GetWindowNo() ?? 0;
+        m_mLocator = GridField?.GetLookup() as Compiere.Model.Lookup.MLocatorLookup
+            ?? new Compiere.Model.Lookup.MLocatorLookup(Compiere.Util.Env.GetCtx(), m_WindowNo);
+        component.setButtonImage("/images/Locator10.png");
+        setDefault_Locator_ID();
     }
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
+    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: null while getM_Locator_ID() == 0.</summary>
     public object? getValue() => getM_Locator_ID() == 0 ? null : value;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    public void setValue(object? newValue) => setValue(newValue, false);
 
-    /// <summary>Java <c>getComponent()</c> - the EditorBox substitute.</summary>
-    public Component.EditorBox? getComponent() => null;
+    /// <summary>Java <c>setValue(Object value, boolean fire)</c>: validate via the locator lookup, show the display text.</summary>
+    private void setValue(object? newValue, bool fire)
+    {
+        if (newValue is not null && m_mLocator is not null)
+        {
+            m_mLocator.SetOnly_Warehouse_ID(getOnly_Warehouse_ID());
+            m_mLocator.SetOnly_Product_ID(getOnly_Product_ID());
+
+            if (!m_mLocator.IsValid(newValue))
+            {
+                newValue = null;
+                gridField?.SetValue(null, false);
+            }
+        }
+
+        oldValue = value;
+        value = newValue;
+        getComponent()?.setText(m_mLocator?.GetDisplay(newValue));
+    }
+
+    /// <summary>Java <c>getComponent()</c>.</summary>
+    public Component.EditorBox? getComponent() => component;
+
+    /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
+    public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
+    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getM_Locator_ID()</c>: the value when it is an Integer, else 0.</summary>
     public int getM_Locator_ID() => value is int id ? id : 0;
 
+    /// <summary>Java <c>getOnly_Warehouse_ID()</c>: the window context M_Warehouse_ID restriction.</summary>
+    private int getOnly_Warehouse_ID()
+    {
+        var onlyWarehouse = Compiere.Util.Env.GetContext(Compiere.Util.Env.GetCtx(), m_WindowNo, "M_Warehouse_ID", true);
+        return int.TryParse(onlyWarehouse, out var id) ? id : 0;
+    }
+
+    /// <summary>Java <c>getOnly_Product_ID()</c>: no restriction for PO; else the window context M_Product_ID.</summary>
+    private int getOnly_Product_ID()
+    {
+        if (Compiere.Util.Env.GetContext(Compiere.Util.Env.GetCtx(), m_WindowNo, "IsSOTrx") != "Y")
+        {
+            return 0; //	No product restrictions for PO
+        }
+
+        var onlyProduct = Compiere.Util.Env.GetContext(Compiere.Util.Env.GetCtx(), m_WindowNo, "M_Product_ID", true);
+        return int.TryParse(onlyProduct, out var id) ? id : 0;
+    }
+
+    /// <summary>Java <c>setDefault_Locator_ID()</c>: mandatory + warehouse restriction -> the warehouse's default locator.</summary>
+    private void setDefault_Locator_ID()
+    {
+        if (!isMandatory() || m_mLocator is null)
+        {
+            return;
+        }
+
+        var mWarehouseId = getOnly_Warehouse_ID();
+        if (mWarehouseId <= 0)
+        {
+            return;
+        }
+
+        var warehouse = MWarehouse.Get(Compiere.Util.Env.GetCtx(), mWarehouseId);
+        if (warehouse is null || warehouse.GetID() <= 0)
+        {
+            return;
+        }
+
+        var locator = warehouse.GetDefaultLocator();
+        if (locator is null || locator.GetID() <= 0)
+        {
+            return;
+        }
+
+        setValue(locator.GetID());
+    }
+
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] getEvents() => LISTENER_EVENTS;
 }
+
 

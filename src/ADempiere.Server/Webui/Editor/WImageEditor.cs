@@ -29,10 +29,10 @@ public class WImageEditor : WEditor
     public object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
-    public bool isMandatory() => mandatory;
+    public override bool isMandatory() => mandatory;
 
     /// <summary>Java <c>setMandatory</c>.</summary>
-    public void setMandatory(bool mandatory) => this.mandatory = mandatory;
+    public override void setMandatory(bool mandatory) => this.mandatory = mandatory;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onClick"];

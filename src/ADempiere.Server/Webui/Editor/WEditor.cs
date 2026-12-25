@@ -29,6 +29,15 @@ public abstract class WEditor
     /// <summary>Java <c>isReadWrite()</c>.</summary>
     public virtual bool isReadWrite() => true;
 
+    /// <summary>The mandatory flag (Java mandatory).</summary>
+    private bool editorMandatory;
+
+    /// <summary>Java <c>isMandatory()</c>.</summary>
+    public virtual bool isMandatory() => editorMandatory;
+
+    /// <summary>Java <c>setMandatory(boolean)</c>.</summary>
+    public virtual void setMandatory(bool mandatory) => editorMandatory = mandatory;
+
     /// <summary>Java <c>fillHorizontal()</c>: stretch the component to fill the grid cell (ZK only).</summary>
     public virtual void fillHorizontal()
     {

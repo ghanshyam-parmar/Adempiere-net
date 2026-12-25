@@ -1,7 +1,7 @@
 namespace org.adempiere.webui.component;
 
 /// <summary>Common surface of the component package's EditorBox subclasses (Text + the setText of the String constructors).</summary>
-public abstract class EditorBox
+public class EditorBox
 {
     /// <summary>The text (Java getText/setText).</summary>
     public string? Text { get; set; }
@@ -22,12 +22,12 @@ public abstract class EditorBox
     public string? toolTipText { get; set; }
 
     /// <summary>Java <c>EditorBox()</c>.</summary>
-    protected EditorBox()
+    public EditorBox()
     {
     }
 
     /// <summary>Java <c>EditorBox(String text)</c>.</summary>
-    protected EditorBox(string text) => Text = text;
+    public EditorBox(string text) => Text = text;
 
     /// <summary>Java <c>setText(String)</c>.</summary>
     public void setText(string? text) => Text = text;

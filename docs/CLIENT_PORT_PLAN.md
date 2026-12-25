@@ -11149,3 +11149,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `WUrlEditor`, `WFilenameEditor`, `WFileDirectoryEditor`: getDisplay/getValue = component.getText(); setValue = null -> oldValue null +
   setText(""), else oldValue = String.valueOf(value) + setText(oldValue); isReadWrite/setReadWrite via component enabled (all Java).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - WLocatorEditor full behaviour + WEditor.isMandatory/setMandatory)
+
+- `Component/EditorBox` made concrete (Java does `new EditorBox()`; WLocatorEditor needs it as its component); ctors public.
+- `WEditor`: Java `isMandatory()`/`setMandatory(boolean)` added (virtual); WBinaryEditor/WButtonEditor/WChartEditor/WImageEditor declarations
+  became `override`.
+- `WLocatorEditor` (Java 526 J): real `EditorBox` component + `m_mLocator` (MLocatorLookup from gridField.getLookup(), fallback new
+  MLocatorLookup(ctx, windowNo)) + m_WindowNo; ctor setButtonImage("/images/Locator10.png") + setDefault_Locator_ID();
+  `setValue(Object)`/private setValue(value, fire): only-Warehouse/Product restrictions, `m_mLocator.IsValid` (invalid -> null +
+  gridField.SetValue(null,false)), display text from m_mLocator.GetDisplay(value); `getValue` null while getM_Locator_ID()==0;
+  `getComponent`, `getDisplay` = component text, `isReadWrite`/`setReadWrite`; private `getOnly_Warehouse_ID` (Env.GetContext window
+  M_Warehouse_ID), `getOnly_Product_ID` (0 for PO / context M_Product_ID), `setDefault_Locator_ID` (MWarehouse.Get ->
+  GetDefaultLocator -> setValue(id)).
+- build 0/0, 154 checks, web gate GREEN.
