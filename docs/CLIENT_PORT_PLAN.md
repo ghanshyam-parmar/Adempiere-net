@@ -11425,3 +11425,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ["Menu", "Menu", "Business Partner*"] with heading "Business Partner — Maintain Business Partners"; Home click shows 5 dashboard panels
   (active Menu); back to window -> heading "Menu — Maintain Menu"; close active tab -> Home active, tabs ["Menu*", "Business Partner"].
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (AboutWindow filled from Java + the Razor About dialog with its four tabs)
+
+- `window/AboutWindow.cs` (533 J) filled from Java: title = ThemeManager.getBrowserTitle(), width 500px / height 490px, subtitle =
+  Adempiere.GetSubtitle(), version = Adempiere.GetVersion(), the five About links (Github Project Site, ADempiere.io, ADempiere.net,
+  ADempiere Wiki, ADempiere Documentation), the Credits credit note + 8 sponsors, the Info lines and the Errors list
+  (updateLogTable refreshes from CLogger.RetrieveError).
+- The HeaderPanel logo click in `WLogin.razor` now opens a Razor dialog driven by the ported AboutWindow: tabs About / Credits(Java
+  Msg "Credits") / Info / Errors with the Java content, OK closes.
+- CDP verification (pid 25068): dialog title "ADempiere"; tabs About*/Credit/Info/Errors; About = "Smart Suite ERP,CRM and SCM |
+  Release 3.9.4 @ 2023-01-24 | Github Project Site | ADempiere.io | ..."; Credits = note + e-Evolution..Idalica; Info = Client 11 / Log
+  level Info / Version / Subtitle; Errors = "No errors"; OK closes.
+- build 0/0, 154 checks, web gate GREEN.

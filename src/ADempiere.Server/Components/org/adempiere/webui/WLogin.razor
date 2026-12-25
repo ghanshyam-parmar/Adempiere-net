@@ -47,6 +47,13 @@
     .adwindow-content { flex: 1 1 auto; min-width: 0; }
     .adwindow-status { margin-top: 4px; }
 
+    /* Java AboutWindow dialog (Tabbox: About / Credits / Info / Errors) */
+    .aboutdialog { position: fixed; top: 60px; left: 50%; transform: translateX(-50%); width: 520px; max-height: 80vh; overflow: auto; background: #fff; border: 1px solid #2d6da3; box-shadow: 0 4px 18px rgba(0,0,0,.25); z-index: 50; padding: 10px 14px; }
+    .abouttabs { display: flex; gap: 4px; border-bottom: 1px solid #c6ced6; margin-bottom: 6px; }
+    .abouttabs button.active { background: #2d6da3; color: #fff; border-color: #245a88; }
+    .aboutbody { min-height: 120px; padding: 6px 2px; }
+    .aboutbody a { color: #1a4d73; }
+
     /* Java WindowContainer: the desktop window tabs (Home + opened windows) */
     .window-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; border-bottom: 1px solid #c6ced6; padding-bottom: 4px; }
     .window-tab-wrap { display: inline-flex; align-items: center; }
@@ -88,6 +95,59 @@
         @if (headerMessage is not null)
         {
             <div class="dashpanel header-message"><b>@headerMessage</b> <button @onclick="() => headerMessage = null">Close</button></div>
+        }
+        @if (aboutWindow is not null)
+        {
+            @* Java AboutWindow: the Tabbox with About / Credits / Info / Errors tabs *@
+            <div class="aboutdialog">
+                <h4>@aboutWindow.title</h4>
+                <div class="abouttabs">
+                    <button class="@(aboutTab == 0 ? "active" : "")" @onclick="() => SelectAboutTab(0)">@Msg.GetMsg(Env.GetCtx(), "About")</button>
+                    <button class="@(aboutTab == 1 ? "active" : "")" @onclick="() => SelectAboutTab(1)">@Msg.GetMsg(Env.GetCtx(), "Credits")</button>
+                    <button class="@(aboutTab == 2 ? "active" : "")" @onclick="() => SelectAboutTab(2)">@Msg.GetMsg(Env.GetCtx(), "Info")</button>
+                    <button class="@(aboutTab == 3 ? "active" : "")" @onclick="() => SelectAboutTab(3)">Errors</button>
+                </div>
+                @if (aboutTab == 0)
+                {
+                    <div class="aboutbody">
+                        <div><b>@aboutWindow.subtitle</b></div>
+                        <div>@aboutWindow.version</div>
+                        @foreach (var link in aboutWindow.links)
+                        {
+                            <div><a href="@link.href" target="_blank" rel="noopener">@link.label</a></div>
+                        }
+                    </div>
+                }
+                else if (aboutTab == 1)
+                {
+                    <div class="aboutbody">
+                        <div>@aboutWindow.creditNote</div>
+                        @foreach (var sponsor in aboutWindow.sponsors)
+                        {
+                            <div><a href="@sponsor.href" target="_blank" rel="noopener">@sponsor.label</a></div>
+                        }
+                    </div>
+                }
+                else if (aboutTab == 2)
+                {
+                    <div class="aboutbody">
+                        @foreach (var line in aboutWindow.info)
+                        {
+                            <div>@line</div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="aboutbody">
+                        @foreach (var line in aboutWindow.errors)
+                        {
+                            <div>@line</div>
+                        }
+                    </div>
+                }
+                <button @onclick="CloseAbout">OK</button>
+            </div>
         }
         @if (showDashboard)
         {
@@ -362,6 +422,12 @@ else
 
     /// <summary>Role info (Java Messagebox.showDialog(MRole.toStringX, "RoleInfo")).</summary>
     private string? headerMessage;
+
+    /// <summary>The Java AboutWindow dialog (HeaderPanel logo click).</summary>
+    private org.adempiere.webui.window.AboutWindow? aboutWindow;
+
+    /// <summary>The selected AboutWindow tab (About / Credits / Info / Errors, the Java Tabbox).</summary>
+    private int aboutTab;
 
     /// <summary>Java Accordion selected section: 0 Application Menu, 1 Favourites, 2 Activities, 3 Views.</summary>
     private int accordionIndex;
@@ -688,15 +754,20 @@ else
         try
         {
             Env.SetCtx(Session.Ctx);
-            _ = new org.adempiere.webui.window.AboutWindow();
-            headerMessage = Msg.GetMsg(Env.GetCtx(), "About") + ": ADempiere " + org.adempiere.webui.AdempiereWebUI.APP_NAME
-                + " " + org.adempiere.webui.AdempiereWebUI.UID;
+            aboutWindow = new org.adempiere.webui.window.AboutWindow();
+            aboutTab = 0;
+            headerMessage = null;
         }
         catch (Exception exception)
         {
             headerMessage = exception.Message;
         }
     }
+
+    /// <summary>Java AboutWindow Tabbox: select the About / Credits / Info / Errors tab.</summary>
+    private void SelectAboutTab(int tab) => aboutTab = tab;
+
+    private void CloseAbout() => aboutWindow = null;
 
     /// <summary>Java UserPanel: the Context button (WContext) - shows the session context values.</summary>
     private void OpenContext()
