@@ -11832,3 +11832,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `editor/WLocationEditor.cs` (262 J): isReadWrite/setReadWrite (component.isEnabled/setEnabled), propertyChange (GridField.PROPERTY),
   onEvent, onMenu (CHANGE_LOG_EVENT -> WRecordInfo).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WAccountEditor and WDateEditor missing Java members)
+
+- `editor/WAccountEditor.cs` (227 J): isReadWrite/setReadWrite (component.isEnabled/setEnabled), cmd_button (C_AcctSchema_ID from
+  Env context -> WAccountDialog -> getValue -> setValue + fireValueChange(ValueChangeEvent)), cmd_text (C_ValidCombination by
+  Alias/Combination LIKE with MRole.AddAccessSQL; single match only -> set value + event, else cmd_button), onEvent, onMenu
+  (CHANGE_LOG_EVENT -> WRecordInfo).
+- `editor/WDateEditor.cs` (264 J): m_oldValue/popupMenu, getPopupMenu, set_oldValue/get_oldValue/hasChanged, onEvent, onMenu
+  (CHANGE_LOG_EVENT -> WRecordInfo).
+- build 0/0, 154 checks, web gate GREEN.

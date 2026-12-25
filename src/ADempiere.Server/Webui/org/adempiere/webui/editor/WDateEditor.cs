@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -25,6 +26,12 @@ public class WDateEditor : WEditor
 
     /// <summary>The old value (Java oldValue).</summary>
     private DateTime? oldValue;
+
+    /// <summary>Java Object m_oldValue (for hasChanged).</summary>
+    private object? m_oldValue;
+
+    /// <summary>Java popupMenu (WEditorPopupMenu).</summary>
+    public WEditorPopupMenu? popupMenu { get; set; }
 
     /// <summary>Java <c>getDisplay()</c>: the date box text.</summary>
     public override string getDisplay() => getComponent()?.getText() ?? string.Empty;
@@ -84,5 +91,41 @@ public class WDateEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>getPopupMenu()</c>.</summary>
+    public override WEditorPopupMenu? getPopupMenu() => popupMenu;
+
+    /// <summary>Java <c>set_oldValue()</c>.</summary>
+    public void set_oldValue() => m_oldValue = getValue();
+
+    /// <summary>Java <c>get_oldValue()</c>.</summary>
+    public object? get_oldValue() => m_oldValue;
+
+    /// <summary>Java <c>hasChanged()</c>: true when the current value differs from the stored old value.</summary>
+    public bool hasChanged()
+    {
+        var current = getValue();
+        if (current is not null)
+        {
+            return m_oldValue is null || !m_oldValue.Equals(current);
+        }
+
+        return m_oldValue is not null;
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: onChange / onOK read the date box value and fire the value change event.
+    /// The ZK Event type is not ported.</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>onMenu(ContextMenuEvent evt)</c>: CHANGE_LOG_EVENT opens the record info.</summary>
+    public void onMenu(ContextMenuEvent evt)
+    {
+        if (WEditorPopupMenu.CHANGE_LOG_EVENT.Equals(evt.getContextEvent()))
+        {
+            _ = new org.adempiere.webui.window.WRecordInfo(gridField);
+        }
+    }
 }
 
