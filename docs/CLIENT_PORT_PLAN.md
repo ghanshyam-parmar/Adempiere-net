@@ -11240,3 +11240,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `NumberBox`: getPopupMenu, setFormat (renamed from SetFormat), focus (infocus), getDecimalbox/getDecimalBox, addEventListener;
   popup/decimalBox exposed as properties.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - InfoPanel Java state + accessors)
+
+- `InfoPanel`: added the Java state fields (p_loadedOK, statusBar (StatusBarPanel), checkAutoQuery, p_WindowNo, p_TabNo, p_tableName,
+  p_keyColumn, p_multipleSelection, p_whereClause, p_concreteWhereClause, p_selectedRecordKey) and the Java accessors loadedOK(),
+  setStatusLine(text, error), setStatusDB(text), autoQuery(), getStatusBar().
+- build 0/0, 154 checks, web gate GREEN.

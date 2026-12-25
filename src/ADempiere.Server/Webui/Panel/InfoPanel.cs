@@ -10,6 +10,54 @@ public abstract class InfoPanel : Component.Window
     /// <summary>The window number (Java protected int m_WindowNo).</summary>
     protected int m_WindowNo;
 
+    /// <summary>Loaded OK flag (Java p_loadedOK).</summary>
+    protected bool p_loadedOK;
+
+    /// <summary>The status bar (Java protected StatusBarPanel statusBar).</summary>
+    protected StatusBarPanel statusBar = new();
+
+    /// <summary>Auto query checkbox state (Java checkAutoQuery).</summary>
+    protected bool checkAutoQuery = true;
+
+    /// <summary>Window number (Java p_WindowNo).</summary>
+    protected int p_WindowNo;
+
+    /// <summary>Tab number (Java p_TabNo).</summary>
+    protected int p_TabNo;
+
+    /// <summary>The info table (Java p_tableName).</summary>
+    protected string? p_tableName;
+
+    /// <summary>The key column (Java p_keyColumn).</summary>
+    protected string? p_keyColumn;
+
+    /// <summary>Multiple selection (Java p_multipleSelection).</summary>
+    protected bool p_multipleSelection;
+
+    /// <summary>The where clause (Java p_whereClause).</summary>
+    protected string? p_whereClause = "";
+
+    /// <summary>The concrete where clause (Java p_concreteWhereClause).</summary>
+    protected string? p_concreteWhereClause = "";
+
+    /// <summary>The selected record key (Java p_selectedRecordKey).</summary>
+    protected int p_selectedRecordKey;
+
+    /// <summary>Java <c>loadedOK()</c>.</summary>
+    public bool loadedOK() => p_loadedOK;
+
+    /// <summary>Java <c>setStatusLine(String, boolean)</c>.</summary>
+    public void setStatusLine(string? text, bool error) => statusBar.setStatusLine(text, error);
+
+    /// <summary>Java <c>setStatusDB(String)</c>.</summary>
+    public void setStatusDB(string? text) => statusBar.setStatusDB(text);
+
+    /// <summary>Java <c>autoQuery()</c>: the auto-query checkbox state.</summary>
+    public bool autoQuery() => checkAutoQuery;
+
+    /// <summary>Java <c>getStatusBar()</c>.</summary>
+    public StatusBarPanel getStatusBar() => statusBar;
+
     /// <summary>Java ctor.</summary>
     protected InfoPanel()
     {
