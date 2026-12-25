@@ -1,9 +1,12 @@
+using Compiere.Util;
+
 namespace org.adempiere.webui.session;
 
 /// <summary>Port of <c>org.adempiere.webui.session.SessionManager</c> (367 J, partial): the session registry.</summary>
 public static class SessionManager
 {
     private static readonly Dictionary<string, object?> Sessions = [];
+    private static readonly Dictionary<string, object?> DesktopCache = [];
     private static readonly Dictionary<string, object?> Contexts = [];
 
     /// <summary>Java <c>isUserLoggedIn(Properties ctx)</c>.</summary>
@@ -51,6 +54,16 @@ public static class SessionManager
     public static IDictionary<string, object?>? getSessionContext(string sessionId)
         => Contexts.TryGetValue(sessionId, out var ctx) ? ctx as IDictionary<string, object?> : null;
 
-    /// <summary>Java <c>getAppDesktop()</c>.</summary>
-    public static object? getAppDesktop() => null;
+    /// <summary>Java <c>setApplicationDesktop(String sessionId, IDesktop desktop)</c>.</summary>
+    public static void setApplicationDesktop(string sessionId, object? desktop) => DesktopCache[sessionId] = desktop;
+
+    /// <summary>Java <c>getApplicationDesktop(String sessionId)</c>.</summary>
+    public static object? getApplicationDesktop(string sessionId) => DesktopCache.TryGetValue(sessionId, out var desktop) ? desktop : null;
+
+    /// <summary>Java <c>getAppDesktop()</c>: the application desktop registered for the current servlet session.</summary>
+    public static object? getAppDesktop()
+    {
+        var sessionId = Env.GetContext(Env.GetCtx(), SessionContextListener.SERVLET_SESSION_ID);
+        return string.IsNullOrEmpty(sessionId) ? null : getApplicationDesktop(sessionId);
+    }
 }

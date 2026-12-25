@@ -10863,3 +10863,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `DPDocumentStatus`: ctor gets singleton `WDocumentStatusPanel.get()` (apps.graph); `refresh(ServerPushTemplate)` = statusPanel.refresh() +
   template.execute(this); `updateUI()` = statusPanel.updateUI(); DashboardPanel.updateUI made virtual to allow the override.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: SessionManager desktop cache / getAppDesktop)
+
+- `Webui/Session/SessionManager.cs`: added DesktopCache + Java methods `setApplicationDesktop(String sessionId, IDesktop desktop)`,
+  `getApplicationDesktop(String sessionId)`; `getAppDesktop()` now reads the servlet session id from the context
+  (`Env.GetContext(Env.GetCtx(), SessionContextListener.SERVLET_SESSION_ID)`) and returns the registered desktop (was `=> null`).
+- build 0/0, 154 checks, web gate GREEN.
