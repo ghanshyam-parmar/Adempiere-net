@@ -31,4 +31,39 @@ public class Button
 
     /// <summary>Java <c>isEnabled</c>.</summary>
     public bool isEnabled() => Enabled;
+
+    /// <summary>The visible state (Java ZK setVisible/isVisible).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
+    /// <summary>Java ZK <c>getId()</c>: the action command / name of the button.</summary>
+    public string? getId() => Name;
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>.</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is not null && listener is not null)
+        {
+            eventListeners[evt] = listener;
+        }
+    }
+
+    private readonly Dictionary<string, object?> eventListeners = [];
+
+    /// <summary>Java <c>setPressed(boolean)</c>.</summary>
+    /// <summary>Java ZK <c>setImage(String)</c>.</summary>
+    public string? Image { get; set; }
+
+    public bool pressed { get; private set; }
+
+    /// <summary>Java <c>setPressed(boolean)</c>.</summary>
+    public void setPressed(bool pressed) => this.pressed = pressed;
+
+    /// <summary>Java <c>isPressed()</c>.</summary>
+    public bool isPressed() => pressed;
 }

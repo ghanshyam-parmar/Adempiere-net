@@ -66,6 +66,9 @@ public class ConfirmPanel
     /// <summary>All created buttons.</summary>
     public List<Button> Buttons { get; } = [];
 
+    /// <summary>Java buttonMap (id -> button).</summary>
+    private readonly Dictionary<string, Button> buttonMap = [];
+
     /// <summary>Left buttons.</summary>
     public List<Button> Left { get; } = [];
 
@@ -95,6 +98,7 @@ public class ConfirmPanel
     {
         var button = new Button(name) { Name = name };
         Buttons.Add(button);
+        buttonMap[name] = button;
         return button;
     }
 
@@ -106,4 +110,116 @@ public class ConfirmPanel
 
     /// <summary>Java <c>addComponentsCenter</c>.</summary>
     public void addComponentsCenter(Button button) => Center.Add(button);
+
+    /// <summary>Java <c>getButton(String id)</c>.</summary>
+    public Button? getButton(string? id) => id is not null && buttonMap.TryGetValue(id, out var button) ? button : null;
+
+    /// <summary>Java <c>getOKButton()</c>: alias for getButton("Ok").</summary>
+    public Button? getOKButton() => getButton(A_OK);
+
+    /// <summary>Java <c>addActionListener(String event, EventListener listener)</c>: adds the listener to the left, right
+    /// and center buttons.</summary>
+    public void addActionListener(string? evt, object? listener)
+    {
+        foreach (var button in Left)
+        {
+            button.addEventListener(evt, listener);
+        }
+
+        foreach (var button in Right)
+        {
+            button.addEventListener(evt, listener);
+        }
+
+        foreach (var button in Center)
+        {
+            button.addEventListener(evt, listener);
+        }
+    }
+
+    /// <summary>Java <c>addButton(Button)</c>: alias for addComponentsLeft.</summary>
+    public void addButton(Button button) => addComponentsLeft(button);
+
+    /// <summary>Java <c>addComponentLeftBefore(Component comp, Button button)</c>: registers the button and puts the
+    /// component before it in the left list.</summary>
+    public void addComponentLeftBefore(object? comp, Button button)
+    {
+        if (button.getId() is string id && !buttonMap.ContainsKey(id))
+        {
+            buttonMap[id] = button;
+        }
+
+        var index = Left.IndexOf(button);
+        if (comp is Button compButton)
+        {
+            if (index >= 0)
+            {
+                Left.Insert(index, compButton);
+            }
+            else
+            {
+                Left.Add(compButton);
+            }
+        }
+    }
+
+    /// <summary>Java <c>addProcessButton(String btName, String imgName)</c>: creates the button, adds it to the center
+    /// buttons and returns it.</summary>
+    public Button addProcessButton(string btName, string? imgName)
+    {
+        var btProcess = createButton(btName);
+        addComponentsCenter(btProcess);
+        if (!string.IsNullOrEmpty(imgName))
+        {
+            btProcess.Image = "images/" + imgName;
+        }
+
+        return btProcess;
+    }
+
+    /// <summary>Java <c>setVisible(String id, boolean visible)</c>.</summary>
+    public void setVisible(string? id, bool visible)
+    {
+        var button = getButton(id);
+        if (button is not null)
+        {
+            button.setVisible(visible);
+        }
+    }
+
+    /// <summary>Java <c>isVisible(String btnName)</c>: the button visibility; false when the button is missing.</summary>
+    public bool isVisible(string? btnName)
+    {
+        var button = getButton(btnName);
+        return button?.isVisible() ?? false;
+    }
+
+    /// <summary>Java <c>setEnabled(String id, boolean enabled)</c>.</summary>
+    public void setEnabled(string? id, bool enabled)
+    {
+        var button = getButton(id);
+        if (button is not null)
+        {
+            button.setEnabled(enabled);
+        }
+    }
+
+    /// <summary>Java <c>setEnabledAll(boolean enabled)</c>: enables/disables all left, right and center buttons.</summary>
+    public void setEnabledAll(bool enabled)
+    {
+        foreach (var button in Left)
+        {
+            button.setEnabled(enabled);
+        }
+
+        foreach (var button in Right)
+        {
+            button.setEnabled(enabled);
+        }
+
+        foreach (var button in Center)
+        {
+            button.setEnabled(enabled);
+        }
+    }
 }

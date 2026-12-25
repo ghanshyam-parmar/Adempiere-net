@@ -11762,3 +11762,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   + header/class), clearTable, getRowKey (IDColumn record id in the key column), getSelectedKeys (selected IDColumn rows),
   isDefaultSelected, autoSize, repaint, recreateListHead, addTotals (BigDecimal/Double totals + total row with the sum marker).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (ConfirmPanel missing Java members + Button visibility/listener/id API)
+
+- `component/ConfirmPanel.cs` (574 J): added buttonMap (id -> button, filled by createButton) and the Java members
+  getButton, getOKButton, addActionListener(event, listener) (left/right/center buttons), addButton, addComponentLeftBefore,
+  addProcessButton (createButton + addComponentsCenter + image), setVisible(id, visible), isVisible(btName), setEnabled(id, enabled),
+  setEnabledAll(enabled).
+- `component/Button.cs`: ZK setVisible/isVisible, getId, addEventListener, setPressed/isPressed, Image property.
+- build 0/0, 154 checks, web gate GREEN.
