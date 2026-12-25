@@ -11621,3 +11621,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   POReference / C_BPartner_ID / M_Shipper_ID / MovementDate from-to TRUNC / IsSOTrx), `zoom()` (MQuery M_InOut + AEnv.zoom with
   getAD_Window_ID("M_InOut", fIsSOTrx)), `hasZoom()` true, `hasOutstandingChanges()`.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (InfoPaymentPanel getSQLWhere/zoom from Java)
+
+- `panel/InfoPaymentPanel.cs` (578 J): added the Java filter fields (fieldID, fDocumentNo, fAmtFrom/fAmtTo, fBPartner_ID,
+  fBankAccount_ID, fDateFrom/fDateTo, fCheckReceipt, fCheckPayment) and ported `getSQLWhere()` (C_Payment_ID / DocumentNo /
+  C_BPartner_ID / C_BankAccount_ID / DateTrx from-to TRUNC / PayAmt from-to / IsReceipt per the receipt/payment checks incl. the Java
+  "Both Only Receipt and Only Payment selected" warning), `zoom()` (MQuery C_Payment + AEnv.zoom with
+  getAD_Window_ID("C_Payment", fCheckReceipt)), `hasZoom()` true, `hasOutstandingChanges()`.
+- build 0/0, 154 checks, web gate GREEN.
