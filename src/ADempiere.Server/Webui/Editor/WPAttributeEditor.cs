@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -9,9 +9,15 @@ public class WPAttributeEditor : WEditor
     /// <summary>Java LISTENER_EVENTS (Events.ON_CLICK, ON_CHANGE, ON_OK).</summary>
     public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
 
+    /// <summary>Java NO_INSTANCE (Integer 0).</summary>
+    private static readonly int NO_INSTANCE = 0;
+
     private object? value;
     private object? oldValue;
     private string? attributeWhere = null;
+
+    /// <summary>The attribute lookup (Java attributeLookup: MPAttributeLookup).</summary>
+    private Compiere.Model.Lookup.MPAttributeLookup? attributeLookup;
 
     /// <summary>The PAttributebox component (Java getComponent).</summary>
     public Component.PAttributebox component { get; } = new();
@@ -19,6 +25,7 @@ public class WPAttributeEditor : WEditor
     /// <summary>Java <c>WPAttributeEditor(GridTab, GridField)</c>.</summary>
     public WPAttributeEditor(GridTab gridTab, GridField GridField) : base(GridField)
     {
+        attributeLookup = new Compiere.Model.Lookup.MPAttributeLookup(Compiere.Util.Env.GetCtx(), GridField?.GetWindowNo() ?? 0);
     }
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
@@ -27,14 +34,34 @@ public class WPAttributeEditor : WEditor
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.PAttributebox getComponent() => component;
 
-    /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    /// <summary>Java <c>setValue(Object)</c>: null/NO_INSTANCE clears, same value ignored, else display + attributeWhere EXISTS clause.</summary>
+    public void setValue(object? newValue)
+    {
+        if (newValue is null || (newValue is int i && i == NO_INSTANCE))
+        {
+            getComponent().setText(string.Empty);
+            value = newValue;
+            attributeWhere = string.Empty;
+            return;
+        }
+
+        //	The same
+        if (Equals(newValue, value))
+        {
+            return;
+        }
+
+        value = newValue;
+        getComponent().setText(attributeLookup?.GetDisplay(newValue));
+        attributeWhere = "EXISTS (SELECT * FROM M_Storage s WHERE s.M_AttributeSetInstance_ID=" + newValue
+            + " AND s.M_Product_ID=p.M_Product_ID)";
+    }
 
     /// <summary>Java <c>getValue()</c>.</summary>
     public object? getValue() => value;
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
+    public string getDisplay() => getComponent().getText() ?? string.Empty;
 
     /// <summary>Java <c>getAttributeWhere()</c>.</summary>
     public string? getAttributeWhere() => attributeWhere;

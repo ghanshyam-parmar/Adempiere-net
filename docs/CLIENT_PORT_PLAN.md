@@ -11083,3 +11083,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   setChecked, "Y"/"N" String -> setChecked(value == "Y"), other types log "New field value of unknown type" and uncheck (all Java);
   `isReadWrite()` / `setReadWrite(bool)` via the component's enabled state.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WPAttributeEditor setValue/getDisplay from Java)
+
+- `WPAttributeEditor`: ctor creates MPAttributeLookup(ctx, gridField.GetWindowNo()); `setValue(Object)` follows Java exactly - null or
+  NO_INSTANCE (0) clears text/value/attributeWhere, an equal value returns, else stores the value, shows
+  attributeLookup.GetDisplay(value) and sets attributeWhere to the Java EXISTS (M_Storage ... M_Product_ID=p.M_Product_ID) clause;
+  `getDisplay()` = component text.
+- build 0/0, 154 checks, web gate GREEN.
