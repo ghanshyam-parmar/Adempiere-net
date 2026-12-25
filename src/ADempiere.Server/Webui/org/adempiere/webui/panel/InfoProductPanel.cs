@@ -36,7 +36,7 @@ public class InfoProductPanel : InfoPanel
     }
 
     /// <summary>Java <c>showHistory()</c>.</summary>
-    public void showHistory()
+    public new void showHistory()
     {
     }
 

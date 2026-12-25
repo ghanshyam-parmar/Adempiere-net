@@ -11,7 +11,7 @@ public class InfoAssetPanel : InfoPanel
     public InfoAssetPanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
     /// <summary>Java <c>saveSelectionDetail()</c>.</summary>
-    public void saveSelectionDetail()
+    public new void saveSelectionDetail()
     {
     }
 

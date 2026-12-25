@@ -11559,3 +11559,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   overrides, filled behaviour classes, Razor wiring, verification evidence, remaining gaps incl. 982 Java public/protected methods absent
   across 178 files).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (InfoPanel getters, selected keys / SQL and SQLText wildcard helpers from Java)
+
+- `panel/InfoPanel.cs`: added the Java state m_ok / m_cancel / m_results / LISTENER_EVENTS and methods getTableName(),
+  getKeyColumn(), getEvents(), isCancelled(), isOk(), getSelectedKeys() (null unless OK + results), getSelectedKey(),
+  getSelectedSQL() (KeyCol=value / KeyCol IN (...) with quoting unless the key column ends with _ID), isValidSQLText(Textbox/String),
+  getSQLText(Textbox/String) (uppercase + % wild cards per MSysConfig INFO_AUTO_WILDCARD, default "*%"), hasHistory()/showHistory()/
+  customize()/hasCustomize()/hasZoom()/saveSelectionDetail().
+- `component/Textbox`: ZK getText()/setText(String) added (used by the InfoPanel SQL text helpers).
+- InfoAssetPanel.saveSelectionDetail / InfoProductPanel.showHistory became `new` (they hide the new base hooks).
+- build 0/0, 154 checks, web gate GREEN.

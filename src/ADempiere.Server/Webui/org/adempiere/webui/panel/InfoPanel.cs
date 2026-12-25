@@ -43,6 +43,21 @@ public abstract class InfoPanel : Component.Window
     /// <summary>The selected record key (Java p_selectedRecordKey).</summary>
     protected int p_selectedRecordKey;
 
+    /// <summary>OK pressed (Java m_ok).</summary>
+    protected bool m_ok;
+
+    /// <summary>Cancel pressed (Java m_cancel).</summary>
+    protected bool m_cancel;
+
+    /// <summary>The selected keys (Java m_results).</summary>
+    protected List<object?> m_results = [];
+
+    /// <summary>Java GET_TEXT/auto wildcard sysconfig key.</summary>
+    private const string SYSCONFIG_INFO_AUTO_WILDCARD = "INFO_AUTO_WILDCARD";
+
+    /// <summary>Java lISTENER_EVENTS (empty for the base info panel).</summary>
+    private static readonly string[] LISTENER_EVENTS = [];
+
     /// <summary>Java <c>loadedOK()</c>.</summary>
     public bool loadedOK() => p_loadedOK;
 
@@ -104,4 +119,142 @@ public abstract class InfoPanel : Component.Window
     {
     }
 
+
+    /// <summary>Java <c>getTableName()</c>.</summary>
+    protected string? getTableName() => p_tableName;
+
+    /// <summary>Java <c>getKeyColumn()</c>.</summary>
+    protected string? getKeyColumn() => p_keyColumn;
+
+    /// <summary>Java <c>getEvents()</c>.</summary>
+    public string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>isCancelled()</c>.</summary>
+    public bool isCancelled() => m_cancel;
+
+    /// <summary>Java <c>isOk()</c>.</summary>
+    public bool isOk() => m_ok;
+
+    /// <summary>Java <c>getSelectedKeys()</c>: the selected keys when OK was pressed and results exist.</summary>
+    public object?[]? getSelectedKeys()
+    {
+        if (!m_ok || m_results.Count == 0)
+        {
+            return null;
+        }
+
+        return m_results.ToArray();
+    }
+
+    /// <summary>Java <c>getSelectedKey()</c>: the first selected key.</summary>
+    public object? getSelectedKey()
+    {
+        if (!m_ok || m_results.Count == 0)
+        {
+            return null;
+        }
+
+        return m_results[0];
+    }
+
+    /// <summary>Java <c>getSelectedSQL()</c>: "KeyCol=value" or "KeyCol IN (v1,v2)" built from the selected keys
+    /// (values quoted unless the key column ends with _ID).</summary>
+    public string getSelectedSQL()
+    {
+        var keys = getSelectedKeys();
+        if (keys is null || keys.Length == 0)
+        {
+            return string.Empty;
+        }
+
+        var keyColumn = getKeyColumn() ?? string.Empty;
+        var sb = new System.Text.StringBuilder(keyColumn);
+        sb.Append(keys.Length > 1 ? " IN (" : "=");
+        for (var i = 0; i < keys.Length; i++)
+        {
+            if (keyColumn.EndsWith("_ID", StringComparison.Ordinal))
+            {
+                sb.Append(keys[i]?.ToString()).Append(',');
+            }
+            else
+            {
+                sb.Append('\'').Append(keys[i]?.ToString()).Append("',");
+            }
+        }
+
+        sb.Remove(sb.Length - 1, 1);
+        if (keys.Length > 1)
+        {
+            sb.Append(')');
+        }
+
+        return sb.ToString();
+    }
+
+    /// <summary>Java <c>isValidSQLText(Textbox)</c>.</summary>
+    public static bool isValidSQLText(Component.Textbox? f)
+    {
+        if (f is not null && f.getText() is not null)
+        {
+            return isValidSQLText(f.getText() ?? string.Empty);
+        }
+
+        return false;
+    }
+
+    /// <summary>Java <c>isValidSQLText(String)</c>: true when the SQL text is not empty.</summary>
+    public static bool isValidSQLText(string? s) => !string.IsNullOrEmpty(s);
+
+    /// <summary>Java <c>getSQLText(Textbox)</c>.</summary>
+    public static string getSQLText(Component.Textbox? f) => getSQLText(f?.getText() ?? string.Empty);
+
+    /// <summary>Java <c>getSQLText(String)</c>: uppercase text with the % wild card per MSysConfig INFO_AUTO_WILDCARD
+    /// (default "*%": last-only; a leading "%" also prefixes, a trailing "%" also suffixes).</summary>
+    public static string getSQLText(string? s)
+    {
+        s = (s ?? string.Empty).ToUpperInvariant();
+        var wildCardPattern = Compiere.Model.MSysConfig.GetValue(SYSCONFIG_INFO_AUTO_WILDCARD, "*%",
+            Compiere.Util.Env.GetAD_Client_ID(Compiere.Util.Env.GetCtx())) ?? "*%";
+        if (wildCardPattern.StartsWith("%", StringComparison.Ordinal))
+        {
+            if (!s.StartsWith("%", StringComparison.Ordinal))
+            {
+                s = "%" + s;
+            }
+        }
+
+        if (wildCardPattern.EndsWith("%", StringComparison.Ordinal))
+        {
+            if (!s.EndsWith("%", StringComparison.Ordinal))
+            {
+                s += "%";
+            }
+        }
+
+        return s;
+    }
+
+    /// <summary>Java <c>hasHistory()</c> - false (overridden by concrete info panels).</summary>
+    protected bool hasHistory() => false;
+
+    /// <summary>Java <c>showHistory()</c> - no-op.</summary>
+    protected void showHistory()
+    {
+    }
+
+    /// <summary>Java <c>customize()</c> - no-op.</summary>
+    protected void customize()
+    {
+    }
+
+    /// <summary>Java <c>hasCustomize()</c> - false.</summary>
+    protected bool hasCustomize() => false;
+
+    /// <summary>Java <c>hasZoom()</c> - false.</summary>
+    protected bool hasZoom() => false;
+
+    /// <summary>Java <c>saveSelectionDetail()</c> - no-op.</summary>
+    protected void saveSelectionDetail()
+    {
+    }
 }

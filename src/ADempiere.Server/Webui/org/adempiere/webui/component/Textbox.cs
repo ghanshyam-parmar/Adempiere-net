@@ -54,4 +54,10 @@ public class Textbox
 
     /// <summary>Java ZK <c>setValue(String)</c>.</summary>
     public void setValue(string? value) => Value = value;
+
+    /// <summary>Java ZK <c>getText()</c>.</summary>
+    public string? getText() => Value;
+
+    /// <summary>Java ZK <c>setText(String)</c>.</summary>
+    public void setText(string? text) => Value = text;
 }
