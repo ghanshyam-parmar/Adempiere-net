@@ -69,19 +69,42 @@
             <button @onclick="ClearFind">Clear</button>
         </div>
     }
-    <div class="wtabs">
-        @for (var i = 0; i < tabNames.Count; i++)
+    @* Java ADWindowPanel.doCreatePart: Borderlayout West/East = adTab.getTabSelectionComponent() per
+       UserPreference.P_WINDOW_TAB_PLACEMENT (+ P_WINDOW_TAB_COLLAPSIBLE), Center = adTab.createPart(contentArea) *@
+    <div class="adwindow-layout">
+        @if (!isRightNav)
         {
-            var index = i;
-            <button class="@(index == currentTab ? "active" : "")" @onclick="() => SelectTab(index)">@tabNames[index]</button>
+            <div class="@NavRegionClass">
+                <div class="adwindow-nav-content">
+                    @foreach (var tab in TabButtons())
+                    {
+                        @tab
+                    }
+                </div>
+            </div>
+        }
+        <div class="adwindow-content">
+            @if (message is not null)
+            {
+                <div class="err">@message</div>
+            }
+            <ADTabpanel @key="tabKey" @ref="tabPanel" Window="window" TabIndex="currentTab" OnStatus="SetStatus" OnChanged="OnTabChanged" OnDirtyChanged="OnDirtyChanged" />
+        </div>
+        @if (isRightNav)
+        {
+            <div class="@NavRegionClass">
+                <div class="adwindow-nav-content">
+                    @foreach (var tab in TabButtons())
+                    {
+                        @tab
+                    }
+                </div>
+            </div>
         }
     </div>
-    @if (message is not null)
-    {
-        <div class="err">@message</div>
-    }
-    <ADTabpanel @key="tabKey" @ref="tabPanel" Window="window" TabIndex="currentTab" OnStatus="SetStatus" OnChanged="OnTabChanged" OnDirtyChanged="OnDirtyChanged" />
-    <StatusBarPanel Status="@statusText" Message="@message" />
+    <div class="adwindow-status">
+        <StatusBarPanel Status="@statusText" Message="@message" />
+    </div>
 }
 
 @code {
@@ -105,6 +128,50 @@
     private List<string> attachmentEntries = [];
     private string statusText = string.Empty;
     private bool showFind;
+
+    /// <summary>Java UserPreference.P_WINDOW_TAB_PLACEMENT = "Right" puts the tab selection component in the East region.</summary>
+    private bool isRightNav;
+
+    /// <summary>Java UserPreference.P_WINDOW_TAB_COLLAPSIBLE: the navigation region gets a title and can be collapsed.</summary>
+    private bool navCollapsible;
+
+    /// <summary>The West/East region classes (Java LayoutUtils.addSclass("adwindow-nav adwindow-left-nav"/"adwindow-right-nav")).</summary>
+    private string NavRegionClass => "adwindow-nav " + (isRightNav ? "adwindow-right-nav" : "adwindow-left-nav");
+
+    /// <summary>The tab selector buttons (Java adTab.getTabSelectionComponent()).</summary>
+    private IEnumerable<RenderFragment> TabButtons()
+    {
+        for (var i = 0; i < tabNames.Count; i++)
+        {
+            var index = i;
+            yield return builder =>
+            {
+                builder.OpenElement(0, "button");
+                builder.AddAttribute(1, "class", index == currentTab ? "active" : string.Empty);
+                builder.AddAttribute(2, "onclick", EventCallback.Factory.Create<MouseEventArgs>(this, () => SelectTab(index)));
+                builder.AddContent(3, tabNames[index]);
+                builder.CloseElement();
+            };
+        }
+    }
+
+    /// <summary>Reads the Java tab-placement preferences (UserPreference.P_WINDOW_TAB_PLACEMENT / P_WINDOW_TAB_COLLAPSIBLE).</summary>
+    private void LoadTabPlacement()
+    {
+        try
+        {
+            Env.SetCtx(Session.Ctx);
+            var preferences = new org.adempiere.webui.util.UserPreference();
+            preferences.loadPreference(Env.GetAD_User_ID(Env.GetCtx()));
+            var placement = preferences.getProperty(org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_PLACEMENT);
+            isRightNav = string.Equals(placement, "Right", StringComparison.OrdinalIgnoreCase);
+            navCollapsible = preferences.isPropertyBool(org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_COLLAPSIBLE);
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
 
     /// <summary>The ported Java toolbar model (CWindowToolbar: the enable flags of AbstractADWindowPanel's toolbar update).</summary>
     private readonly org.adempiere.webui.component.CWindowToolbar toolbarModel = new();
@@ -162,6 +229,7 @@
                 tabNames.Add(window.GetTab(i)?.GetName() ?? string.Empty);
             }
 
+            LoadTabPlacement();
             LoadFindColumns();
             UpdateToolbar();
         }

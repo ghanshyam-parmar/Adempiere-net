@@ -11364,3 +11364,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - CDP verification (pid 22492): login menu 662; Home dashboard 5 panels / 3 columns with the Java SQL result; Menu window 100 rows and
   8 toolbar buttons; no page errors.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (web UI mirrors Java ADWindowPanel.doCreatePart - West/East tab navigation and the status region)
+
+- `ADWindowPanel.razor` now follows the Java page layout: a flex Borderlayout-like structure with
+  * West or East region (`adwindow-nav adwindow-left-nav` / `adwindow-nav adwindow-right-nav`) holding the tab selector
+    (Java adTab.getTabSelectionComponent()) - side chosen by `UserPreference.P_WINDOW_TAB_PLACEMENT` (Left default / Right) read in
+    LoadTabPlacement() from the user's AD_Preference rows; `P_WINDOW_TAB_COLLAPSIBLE` is read as navCollapsible;
+  * Center region (`adwindow-content`) with the message and the ADTabpanel (Java contentArea + adTab.createPart);
+  * South region (`adwindow-status`) wrapping StatusBarPanel (Java LayoutUtils.addSclass("adwindow-status", statusBar)).
+  The old top tab strip (.wtabs) is gone; CSS for the regions added in WLogin.razor.
+- CDP verification (pid 29012): window 100 rows, nav=1 left=1 right=0 content=1 status=1, nav tabs "Menu", old wtabs=0;
+  after setting Preferences -> WindowTabPlacement = Right: left=0 right=1 (the Java preference really moves the tab navigation).
+- build 0/0, 154 checks, web gate GREEN.

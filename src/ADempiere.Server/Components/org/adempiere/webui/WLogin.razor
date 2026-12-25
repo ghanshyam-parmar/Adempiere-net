@@ -35,6 +35,17 @@
     table.grid th { background: #e9eef4; text-align: left; font-weight: 600; }
     .gridwrap { overflow: auto; margin-top: 6px; }
     .pager { margin-top: 6px; }
+
+    /* Java ADWindowPanel.doCreatePart: the Borderlayout regions (West/East tab nav, Center content, South status) */
+    .adwindow-layout { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; }
+    .adwindow-nav { flex: 0 0 190px; border: 1px solid #b1cbd5; background: #f4f8fb; padding: 4px; border-radius: 3px; position: sticky; top: 4px; }
+    .adwindow-left-nav { order: 0; }
+    .adwindow-right-nav { order: 2; }
+    .adwindow-nav-content { display: flex; flex-direction: column; gap: 3px; }
+    .adwindow-nav-content button { text-align: left; }
+    .adwindow-nav-content button.active { background: #2d6da3; color: #fff; border-color: #245a88; }
+    .adwindow-content { flex: 1 1 auto; min-width: 0; }
+    .adwindow-status { margin-top: 4px; }
     @@media print { .uibar, .uimenu, .wtoolbar, .wtabs, .findbar, .attachpanel, .dashpanel, .prefdialog, .pager, .editor { display: none !important; } }
 </style>
 
