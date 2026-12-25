@@ -11546,3 +11546,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `apps/ProcessPanel.cs`: added Java isLocked + lockUI/unlockUI, isUILocked(), init() (initComponents), runProcess() (ZK AuEcho
   response substituted by process()), process()/process(saveName), afterInit()/validateAutoStart(), getName().
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WBankStatementMatch self-contained fill + CLIENT_PORT_AUDIT.md)
+
+- `org.spin.apps.form.WBankStatementMatch` (the last external port): filled the self-contained Java members - windowNo/bankAccountId/
+  isFromStatement/form (CustomForm)/statusBar/processInfo, getWindowNo/setWindowNo/getBankAccountId, ctor (new CustomForm),
+  setProcessInfo (windowNo from ProcessInfo.GetWindowNo), dynInit (empty status line + status DB), dispose (from-statement -> form.dispose,
+  else desktop.closeActiveWindow), valueChange (log property=newValue), run (status line; controller saveData lives in WinForms),
+  getForm. The remaining methods (onEvent match/unmatch, tableChanged, saveData) are the BankStatementMatchController model which lives
+  in the Swing client (org.spin.apps.form.BankStatementMatchController -> ADempiere.Client.WinForms).
+- New `docs/CLIENT_PORT_AUDIT.md`: full status report (structure 331<->331, 0 missing/extra, type names, namespaces, PascalCase method
+  overrides, filled behaviour classes, Razor wiring, verification evidence, remaining gaps incl. 982 Java public/protected methods absent
+  across 178 files).
+- build 0/0, 154 checks, web gate GREEN.
