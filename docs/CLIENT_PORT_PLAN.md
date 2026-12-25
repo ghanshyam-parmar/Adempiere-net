@@ -10672,3 +10672,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   C_BPartner_ID. (Ctor self-assignments fixed with this.X = X; after the rename.)
 - Remaining: 381-17 properties in root (23), editor (29), window (57), panel (42), apps, component, ... (per-package passes).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - property rename planning for editor/window/panel/apps/component)
+
+- Audited Editor public properties before renaming: Component (almost every editor), Mandatory (WBinaryEditor, WButtonEditor, WChartEditor,
+  WImageEditor, ...), Process_ID, WindowNo, GridField - these are referenced from Panel/Window/Apps classes (e.g. editor.Component,
+  editor.Mandatory, editor.GridField), so the property rename needs the same cross-package call-site pass as the method renames and was
+  not applied blindly. Gate re-run: build 0/0, 154 checks, web gate GREEN; no code changes this round.
+- Remaining: 364 properties across root (23), editor (29), window (57), panel (42), apps, component; bodies; DB lookup search (e1093dd).
