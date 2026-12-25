@@ -10820,3 +10820,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `SELECT COUNT(AD_Role_ID) AS ROWCOUNT FROM AD_Role WHERE AD_Role_ID=<role> AND ALLOW_INFO_<name>='Y'` via DB.GetSQLValue;
   returns true when > 0; exception logged and false. (This is the helper `DPViews`/`FormFrame` used for MRole.isAllow_Info_*.)
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: DPViews.onEvent from Java)
+
+- `Webui/Dashboard/DPViews.cs` `onEvent`: Java translation - requires a ZkEvent named "onClick" with a ToolBarButton target; dispatches
+  on the button Name through AEnv.canAccessInfo(...) guards to InfoPanel.showProduct/showBPartner/showAsset/showOrder/showInvoice/
+  showInOut/showPayment/showCashLine/showAssignment, `new WAcctViewer()` (with MRole.GetDefault().IsShowAcct == "Y" &&
+  canAccessInfo("ACCOUNT")) and `new InfoSchedule(null, false)` (SCHEDULE).
+- `createViewPanel()` not filled: it needs ToolBarButton.setLabel/setImage/addEventListener and ZK Vbox/ToolBar widgets the port does not
+  have (Timer etc.).
+- build 0/0, 154 checks, web gate GREEN.
