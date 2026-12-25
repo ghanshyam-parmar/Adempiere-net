@@ -10453,3 +10453,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `DesktopBase.cs` `new Window.ADWindow(...)` -> `new org.adempiere.webui.window.ADWindow(...)`.
 - `tools/_split_pkg.py` added: reusable bundle-splitter (file-scoped namespaces) used for editor/window and next packages.
 - build 0/0, 154 checks, web gate GREEN. Methods still PascalCase.
+
+### 2026-12-25 (strict Java alignment - package 7: panel - split bundles into Java-named files)
+
+- `Webui/Panel/PanelsBase.cs..PanelsBase7.cs` (7 bundles, 47 classes) split into 47 Java-named files via tools/_split_pkg.py:
+  IFormLauncher, IFormController, ITabOnCloseHandler, InfoPanelFactory, InfoPanel, ADForm, CustomForm, RequestNoticePanel,
+  ConfigurationPanel, ChatPanel, LogoPanel, SidePanel, FooterPanel, LogoutPanel, HeaderPanel, WProcessAction, IADTabPanel,
+  WOnlyCurrentDays, WSchedule, PassResetPanel, ADTreePanel, UserPanel, AbstractADWindowPanel, MenuPanel, TreeSearchPanel, ADWindowPanel,
+  NewPassPanel, StatusBarPanel, WDocActionPanel, InfoAssetPanel, InfoAssignmentPanel, InfoPAttributeInstancePanel, InfoInOutPanel,
+  InfoGeneralPanel, RolePanel, LoginPanel, InfoOrderPanel, WAttachment, InfoPaymentPanel, WSortTab, InfoInvoicePanel, InfoCashLinePanel,
+  InfoPAttributePanel, InfoBPartnerPanel, InvoiceHistory, InfoProductPanel, ADTabPanel.
+  namespace -> `org.adempiere.webui.panel`. (Razor components ADTabpanel.razor/ADWindowPanel.razor stay in Adempiere.Server.Components.)
+- build 0/0, 154 checks, web gate GREEN. Methods still PascalCase.

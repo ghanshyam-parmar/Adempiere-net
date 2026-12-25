@@ -1,0 +1,29 @@
+using Component = org.adempiere.webui.component;
+namespace org.adempiere.webui.panel;
+
+/// <summary>Port of <c>org.adempiere.webui.panel.WAttachment</c> (587 J, partial): the attachment window.</summary>
+public class WAttachment : Component.Window
+{
+    /// <summary>The window number.</summary>
+    public int WindowNo { get; }
+
+    /// <summary>AD_Attachment_ID.</summary>
+    public int AD_Attachment_ID { get; }
+
+    /// <summary>Java ctor.</summary>
+    public WAttachment(int windowNo, int adAttachmentId)
+    {
+        WindowNo = windowNo;
+        AD_Attachment_ID = adAttachmentId;
+    }
+
+    /// <summary>Java <c>displaySelected()</c>.</summary>
+    public void DisplaySelected()
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event)</c>.</summary>
+    public void OnEvent(object? e)
+    {
+    }
+}
