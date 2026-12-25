@@ -11170,3 +11170,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getColumnCount (model.getNoColumns), getKeyColumnIndex/setKeyColumnIndex, convertColumnIndexToView/convertRowIndexToModel,
   getLeadRowKey (selected row key or 0), isRowChecked/setRowChecked (key-column Boolean; IDColumn is not ported).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (republish + Edge CDP verification after WLocatorEditor/WListbox/editor fills)
+
+- Republished C:\ADempiereNetServer (pid 8668), health 200 / webclient 200.
+- CDP end-to-end green again: login menu 662; dashboard "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 2";
+  Menu window 100 rows; Find Name LIKE Import% -> 33 of 33; editor 18 fields; Info (Client) Search DB "Garden" -> 1 row ("1 row(s) from
+  AD_Client").
+- build 0/0, 154 checks, web gate GREEN.
