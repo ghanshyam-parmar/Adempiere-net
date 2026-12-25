@@ -51,6 +51,12 @@ public class GridTabRowRenderer
     /// <summary>Java <c>setPaging(paging)</c>.</summary>
     public void setPaging(object? paging) => this.paging = paging;
 
+    /// <summary>The editing state (Java editing).</summary>
+    public bool editing { get; set; }
+
+    /// <summary>Java <c>isEditing()</c>.</summary>
+    public bool isEditing() => editing;
+
     /// <summary>Java <c>stopColEditing(boolean)</c>.</summary>
     public void stopColEditing(bool updateCellLabel)
     {

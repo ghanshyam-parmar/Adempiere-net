@@ -11524,3 +11524,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   a C# keyword); remaining companion types are Java-inner-class equivalents (ADTabLabel, AddFolderListener, ColumnComparator).
 - Republished C:\ADempiereNetServer -> pid 2848; CDP smoke: menu 662, header "GardenAdmin@GardenWorld.*", window rows 100.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (GridPanel remaining Java methods from Java + GridTabRowRenderer editing state)
+
+- `component/GridPanel.cs` (1184 J): filled the remaining stubs from Java - `init(GridTab)` (skip when init && !IsQuickEntry;
+  pageSize < 0 -> getSysConfigPageSizeOrDefault(100); modeless = getSysConfigModelessOrDefault(false); gridTab/tableModel/numColumns),
+  `activate(GridTab)` (init when not init), `refresh(GridTab)` (re-init when tab changed or not init), `clear()`, `showGrid(bool)`
+  (visibility), `deactivate()` (renderer.stopColEditing(true) when editing), `repaintComponents()` (iterate renderer editors),
+  `focus()` (renderer.setFocusToEditor when editing), `onEnterKey()` (!modeless && renderer != null && !renderer.isEditing());
+  added renderer/modeless/isVisible fields.
+- `component/GridTabRowRenderer`: Java `editing` flag + `isEditing()` (used by GridPanel deactivate/focus/onEnterKey).
+- build 0/0, 154 checks, web gate GREEN.
