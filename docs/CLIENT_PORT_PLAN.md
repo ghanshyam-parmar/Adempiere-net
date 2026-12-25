@@ -11008,3 +11008,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `WSearchEditor`: `setValue` = store + lookup GetDisplay text with leading "_" stripped (or "" when empty); `getDisplay` = component text;
   `actionZoom` = AEnv.actionZoom(gridField.GetLookup(), getValue()).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - component.Combobox Java API + WTableDirEditor behaviour)
+
+- `Component/Combobox.cs`: ported the Java API that was missing - `getSelectedItem()`/`setSelectedItem()`, `removeItemAt(int)`,
+  `appendItem(String name, Object value)` ("" -> " " like ZK), `setValue(Object)` (select by value, string comparison when the classes
+  differ, exactly Java), `isSelected(Object)`.
+- `WTableDirEditor`: `getDisplay()` = selected ComboItem label; `getValue()` = selected value (null when -1); `setValue(Object)` =
+  Java logic (select, refresh lookup when not shown, dynamicDisplay, reset to null for non-ID display types); `dynamicDisplay()` rebuilds
+  the items from lookup.GetData (NamePair name/id); `actionZoom()` = AEnv.actionZoom(lookup, getValue()).
+- build 0/0, 154 checks, web gate GREEN.

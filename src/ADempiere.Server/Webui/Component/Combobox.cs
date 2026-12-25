@@ -36,4 +36,84 @@ public class Combobox
 
     /// <summary>Java <c>getItemCount</c>.</summary>
     public int getItemCount() => items.Count;
+
+    /// <summary>The selected item (Java getSelectedItem/setSelectedItem).</summary>
+    public ComboItem? SelectedItem { get; set; }
+
+    /// <summary>Java <c>getSelectedItem()</c>.</summary>
+    public ComboItem? getSelectedItem() => SelectedItem;
+
+    /// <summary>Java <c>setSelectedItem(Comboitem)</c>.</summary>
+    public void setSelectedItem(ComboItem? item) => SelectedItem = item;
+
+    /// <summary>Java ZK <c>removeItemAt(int)</c>.</summary>
+    public void removeItemAt(int index)
+    {
+        if (index >= 0 && index < items.Count)
+        {
+            var removed = items[index];
+            items.RemoveAt(index);
+            if (ReferenceEquals(SelectedItem, removed))
+            {
+                SelectedItem = null;
+            }
+        }
+    }
+
+    /// <summary>Java <c>appendItem(String name, Object value)</c>: "" becomes " " (ZK skips null labels).</summary>
+    public void appendItem(string? name, object? value)
+    {
+        if (name == string.Empty)
+        {
+            name = " ";
+        }
+
+        items.Add(new ComboItem(name ?? " ", value));
+    }
+
+    /// <summary>Java <c>setValue(Object)</c>: select the item whose value equals the given value.</summary>
+    public void setValue(object? value)
+    {
+        setSelectedItem(null);
+        if (value is null)
+        {
+            return;
+        }
+
+        foreach (var item in items)
+        {
+            var itemValue = item.Value;
+            if (itemValue is null)
+            {
+                continue;
+            }
+
+            if (value.GetType() != itemValue.GetType())
+            {
+                //	Java: different classes -> compare as strings
+                if (string.Equals(value.ToString(), itemValue.ToString(), StringComparison.Ordinal))
+                {
+                    setSelectedItem(item);
+                    break;
+                }
+            }
+            else if (value.Equals(itemValue))
+            {
+                setSelectedItem(item);
+                break;
+            }
+        }
+    }
+
+    /// <summary>Java <c>isSelected(Object)</c>.</summary>
+    public bool isSelected(object? value)
+    {
+        if (value is null)
+        {
+            return false;
+        }
+
+        var item = getSelectedItem();
+        return item is not null && Equals(item.Value, value);
+    }
 }
