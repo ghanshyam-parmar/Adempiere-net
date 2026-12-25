@@ -10836,3 +10836,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `DPPerformance`: ctor appends the singleton `WPAPanel.get()` (Java); added `paPanel` property (using org.adempiere.webui.apps.graph).
 - `DPCalendar`: filled Java Iframe constants - `CALENDAR_URL` (Google Calendar embed URL), `url`, `width` "300px", `height` "310px".
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: DashboardRunnable + IDesktop.onServerPush)
+
+- `Webui/Dashboard/DashboardRunnable.cs`: filled from Java - interval (MSysConfig.GetIntValue("ZK_DASHBOARD_REFRESH_INTERVAL", 60000)),
+  dashboardPanels list, `add(DashboardPanel)`, `start()` (daemon Thread(run)), `stop()`, `interrupt()` (+worker.Interrupt()),
+  `run()` (loop Thread.Sleep(interval) -> refreshDashboard, cleanup, stopped=true), `refreshDashboard()` (ServerPushTemplate(desktop),
+  panels.refresh(template), IDesktop.onServerPush(template)), `cleanup()`.
+- `IDesktop` gained `onServerPush(ServerPushTemplate)` (Java contract); `AbstractDesktop` got a virtual no-op; DefaultDesktop/NavBarDesktop/
+  NavBar2Desktop marked override.
+- build 0/0, 154 checks, web gate GREEN.

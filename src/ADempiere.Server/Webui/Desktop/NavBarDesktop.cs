@@ -18,7 +18,7 @@ public class NavBarDesktop : TabbedDesktop
     public override object? getComponent() => this;
 
     /// <summary>Java <c>onServerPush(ServerPushTemplate)</c>.</summary>
-    public void onServerPush(ServerPushTemplate template)
+    public override void onServerPush(ServerPushTemplate template)
     {
     }
 

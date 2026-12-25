@@ -23,7 +23,7 @@ public class DefaultDesktop : TabbedDesktop
     }
 
     /// <summary>Java <c>onServerPush(ServerPushTemplate)</c>.</summary>
-    public void onServerPush(ServerPushTemplate template)
+    public override void onServerPush(ServerPushTemplate template)
     {
     }
 

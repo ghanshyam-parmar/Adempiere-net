@@ -21,6 +21,11 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     }
 
     /// <inheritdoc />
+    public virtual void onServerPush(ServerPushTemplate template)
+    {
+    }
+
+    /// <inheritdoc />
     public ClientInfo? getClientInfo() => clientInfo;
 
     /// <summary>Java <c>setClientInfo(ClientInfo)</c>.</summary>

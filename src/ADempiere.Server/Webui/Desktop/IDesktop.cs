@@ -32,5 +32,8 @@ public interface IDesktop : UIPart
 
     /// <summary>Java <c>showURL(String, String, boolean)</c>.</summary>
     void showURL(string? url, string? title, bool closeable);
+
+    /// <summary>Java <c>onServerPush(ServerPushTemplate)</c>.</summary>
+    void onServerPush(ServerPushTemplate template);
 }
 
