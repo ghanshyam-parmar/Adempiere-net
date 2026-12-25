@@ -11438,3 +11438,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Release 3.9.4 @ 2023-01-24 | Github Project Site | ADempiere.io | ..."; Credits = note + e-Evolution..Idalica; Info = Client 11 / Log
   level Info / Version / Subtitle; Errors = "No errors"; OK closes.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (FindWindow core behaviour from Java + wired into the Find panel)
+
+- `window/FindWindow.cs` (Java 2018 J) filled with the core query behaviour: `getQuery()` (Java MRole.IsQueryMax guard ->
+  MQuery.GetNoRecordQuery(tableName,false) and total 0), `getTotalRecords()`, `getNoOfRecords(MQuery, boolean)` (SELECT COUNT(*) FROM
+  table [WHERE whereExtended] [AND query.GetWhereClause()], MRole.AddAccessSQL(SQL_NOTQUALIFIED, SQL_RO), the final SQL stored in
+  the window context `_TabInfo_FindSQL`, total 0 when over the query maximum), `parseValue(GridField, Object)` (Integer / ID ending
+  _ID -> int, numeric -> decimal, date -> DateTime, Boolean -> Y/N, otherwise unchanged; conversion error -> validationError like
+  Java FDialog.error "ValidationError"), `dispose()`, plus setTableName/setWhereExtended/setQuery/isCancel helpers.
+- `ADWindowPanel.razor` Find panel now uses the ported FindWindow: FindColumn carries the GridField; ApplyFind converts both values
+  through parseValue (error shown in the window message, like Java), builds the MQuery from the converted values, calls
+  getNoOfRecords and reports "Find applied (N restriction(s)) - M record(s)".
+- CDP verification (pid 11428): Find Name LIKE Import% -> rows 1..33 of 33, status "Find applied (1 restriction(s)) - 33 record(s)";
+  AD_Client_ID = abc -> validation error "AD_Client_ID = abc - The input string 'abc' was not in a correct format."
+- build 0/0, 154 checks, web gate GREEN.

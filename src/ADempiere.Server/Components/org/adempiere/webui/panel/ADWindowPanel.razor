@@ -223,6 +223,7 @@
     {
         public string ColumnName = string.Empty;
         public string Header = string.Empty;
+        public GridField? Field;
     }
 
     protected override async Task OnParametersSetAsync()
@@ -292,6 +293,7 @@
             {
                 ColumnName = field.GetColumnName() ?? string.Empty,
                 Header = field.GetHeader(),
+                Field = field,
             });
         }
     }
@@ -452,6 +454,9 @@
             }
 
             var query = new MQuery(tableName);
+            var findWindow = new org.adempiere.webui.window.FindWindow(1, "Find");
+            findWindow.setTableName(tableName);
+            findWindow.setWhereExtended(tab.GetWhereExtended());
             var count = 0;
             foreach (var row in findRows)
             {
@@ -460,21 +465,41 @@
                     continue;
                 }
 
+                var column = findColumns.FirstOrDefault(c => c.ColumnName == row.Column);
+                var field = column?.Field;
+                //	Java FindWindow.parseValue: convert the text by the field's display type (Integer/ID, numeric, date, Boolean).
+                //	Java shows the FDialog error immediately inside parseValue, so check after each call (the second call resets it).
+                var value = findWindow.parseValue(field, row.Value);
+                if (findWindow.validationError is not null)
+                {
+                    message = findWindow.validationError;
+                    return Task.CompletedTask;
+                }
+
+                var value2 = findWindow.parseValue(field, row.Value2);
+                if (findWindow.validationError is not null)
+                {
+                    message = findWindow.validationError;
+                    return Task.CompletedTask;
+                }
+
                 var andCondition = row.AndOr != "OR";
                 if (row.Operator == MQuery.BETWEEN)
                 {
-                    query.AddRangeRestriction(row.Column, row.Value, row.Value2, null, null, null, andCondition, 0);
+                    query.AddRangeRestriction(row.Column, value, value2, null, null, null, andCondition, 0);
                 }
                 else
                 {
-                    query.AddRestriction(row.Column, row.Operator, row.Value, null, null, andCondition, 0);
+                    query.AddRestriction(row.Column, row.Operator, value, null, null, andCondition, 0);
                 }
 
                 count++;
             }
 
-            tab.SetQuery(query);
-            statusText = "Find applied (" + count + " restriction(s))";
+            var total = findWindow.getNoOfRecords(query, true);
+            findWindow.setQuery(query);
+            tab.SetQuery(findWindow.getQuery() ?? query);
+            statusText = "Find applied (" + count + " restriction(s)) - " + total + " record(s)";
             tabKey++;
         }
         catch (Exception exception)
