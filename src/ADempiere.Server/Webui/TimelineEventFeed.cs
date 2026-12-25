@@ -16,7 +16,7 @@ namespace org.adempiere.webui;
 public class TimelineEventFeed
 {
     /// <summary>The last requested S_Resource_ID.</summary>
-    public int ResourceId { get; private set; }
+    public int resourceId { get; private set; }
 
     /// <summary>The last requested date.</summary>
     public DateTime? Date { get; private set; }
@@ -24,7 +24,7 @@ public class TimelineEventFeed
     /// <summary>Java <c>doGet(HttpServletRequest, HttpServletResponse)</c> - parameter handling.</summary>
     public void doGet(int resourceId, DateTime? date)
     {
-        ResourceId = resourceId;
+        this.resourceId = resourceId;
         Date = date;
     }
 }

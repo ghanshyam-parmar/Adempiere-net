@@ -8,7 +8,7 @@ namespace org.adempiere.webui;
 public class WArchive
 {
     /// <summary>The invoker (ZK component).</summary>
-    public object? Invoker { get; }
+    public object? invoker { get; }
 
     /// <summary>AD_Table_ID.</summary>
     public int AD_Table_ID { get; }
@@ -19,7 +19,7 @@ public class WArchive
     /// <summary>Java ctor.</summary>
     public WArchive(object? invoker, int adTableId, int recordId)
     {
-        Invoker = invoker;
+        this.invoker = invoker;
         AD_Table_ID = adTableId;
         Record_ID = recordId;
     }

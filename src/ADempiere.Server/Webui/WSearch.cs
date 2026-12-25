@@ -11,21 +11,21 @@ public class WSearch
     public object? Panel { get; }
 
     /// <summary>The invoker.</summary>
-    public object? Invoker { get; }
+    public object? invoker { get; }
 
     /// <summary>The current grid tab.</summary>
-    public object? CurrentTab { get; }
+    public object? currentTab { get; }
 
     /// <summary>The grid fields.</summary>
-    public object? GridFields { get; }
+    public object? gridFields { get; }
 
     /// <summary>Java ctor.</summary>
     public WSearch(object? panel, object? invoker, object? currentTab, object? gridFields)
     {
         Panel = panel;
-        Invoker = invoker;
-        CurrentTab = currentTab;
-        GridFields = gridFields;
+        this.invoker = invoker;
+        this.currentTab = currentTab;
+        this.gridFields = gridFields;
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>

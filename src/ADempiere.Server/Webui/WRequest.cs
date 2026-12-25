@@ -8,24 +8,24 @@ namespace org.adempiere.webui;
 public class WRequest
 {
     /// <summary>The invoker.</summary>
-    public object? Invoker { get; }
+    public object? invoker { get; }
 
     /// <summary>The table id.</summary>
-    public int TableId { get; }
+    public int tableId { get; }
 
     /// <summary>The record id.</summary>
-    public int RecordId { get; }
+    public int recordId { get; }
 
     /// <summary>The partner id.</summary>
-    public int PartnerId { get; }
+    public int partnerId { get; }
 
     /// <summary>Java ctor.</summary>
     public WRequest(object? invoker, int tableId, int recordId, int partnerId)
     {
-        Invoker = invoker;
-        TableId = tableId;
-        RecordId = recordId;
-        PartnerId = partnerId;
+        this.invoker = invoker;
+        this.tableId = tableId;
+        this.recordId = recordId;
+        this.partnerId = partnerId;
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>

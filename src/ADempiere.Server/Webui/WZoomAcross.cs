@@ -8,13 +8,13 @@ namespace org.adempiere.webui;
 public class WZoomAcross
 {
     /// <summary>The invoker.</summary>
-    public object? Invoker { get; }
+    public object? invoker { get; }
 
     /// <summary>The table name (Java ctor 1).</summary>
-    public string? TableName { get; }
+    public string? tableName { get; }
 
     /// <summary>The window id.</summary>
-    public int WindowID { get; }
+    public int windowID { get; }
 
     /// <summary>The query.</summary>
     public Compiere.Model.MQuery? Query { get; }
@@ -25,18 +25,18 @@ public class WZoomAcross
     /// <summary>Java ctor (table name).</summary>
     public WZoomAcross(object? invoker, string? tableName, int windowId, Compiere.Model.MQuery? query)
     {
-        Invoker = invoker;
-        TableName = tableName;
-        WindowID = windowId;
+        this.invoker = invoker;
+        this.tableName = tableName;
+        windowID = windowId;
         Query = query;
     }
 
     /// <summary>Java ctor (PO).</summary>
     public WZoomAcross(object? invoker, object? po, int windowId)
     {
-        Invoker = invoker;
+        this.invoker = invoker;
         PO = po;
-        WindowID = windowId;
+        windowID = windowId;
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>

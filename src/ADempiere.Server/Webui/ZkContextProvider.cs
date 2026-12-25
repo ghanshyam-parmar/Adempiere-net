@@ -1,4 +1,4 @@
-﻿namespace org.adempiere.webui;
+namespace org.adempiere.webui;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.ZkContextProvider</c> (76 J): the ZK ContextProvider exposing the server context and showURL.
@@ -19,10 +19,10 @@ public class ZkContextProvider : IContextProvider
     public static ServerContextCallback getCallback() => Callback;
 
     /// <summary>The URL the last showURL call asked for.</summary>
-    public string? LastShowUrl { get; private set; }
+    public string? lastShowUrl { get; private set; }
 
     /// <summary>The title of the last showURL call.</summary>
-    public string? LastShowUrlTitle { get; private set; }
+    public string? lastShowUrlTitle { get; private set; }
 
     /// <summary>Raised with (url, title) so the UI can open the URL.</summary>
     public event Action<string, string>? ShowUrlRequested;
@@ -36,8 +36,8 @@ public class ZkContextProvider : IContextProvider
     /// <inheritdoc />
     public void showURL(string url, string title)
     {
-        LastShowUrl = url;
-        LastShowUrlTitle = title;
+        lastShowUrl = url;
+        lastShowUrlTitle = title;
         ShowUrlRequested?.Invoke(url, title);
     }
 }

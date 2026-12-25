@@ -11,12 +11,12 @@ public class ValuePreference : Component.Window
     public const string NAME = "ValuePreference";
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>Java ctor.</summary>
     public ValuePreference(int windowNo)
     {
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
     }
 
     /// <summary>Java static <c>start(GridField, Object)</c>.</summary>

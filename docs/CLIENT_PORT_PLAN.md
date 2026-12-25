@@ -10688,3 +10688,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Fixes: `Component` namespace alias lines restored (`using Component = org.adempiere.webui.component;`), `GridField` type positions restored
   (`GridField gridField` parameters), ctor/toggle self-assignments fixed with `this.` (`this.mandatory = mandatory`, `this.windowNo = windowNo`).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - field/property rename: root package)
+
+- Root (`Webui/*.cs`) distinctive properties -> Java field style: windowNo, typedPassword, tableId, recordId, partnerId, currentTab,
+  gridFields, tableName, windowID, resourceId, lastShowUrl, lastShowUrlTitle, invoker (in RightAlignedDiv, TimelineEventFeed,
+  ValuePreference, WArchive, WLogin, WRequest, WSearch, WZoomAcross, ZkContextProvider).
+- Kept (type-name collisions / Java caps): Label, Date, Panel, Query, PO, AD_Table_ID, Record_ID.
+- Ctor self-assignments fixed with this.X = X.
+- build 0/0, 154 checks, web gate GREEN.
