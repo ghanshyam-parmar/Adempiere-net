@@ -1,5 +1,5 @@
-﻿using Adempiere.Server.Webui.Part;
-using Adempiere.Server.Webui.Util;
+using Adempiere.Server.Webui.Part;
+using org.adempiere.webui.util;
 
 namespace Adempiere.Server.Webui.Desktop;
 

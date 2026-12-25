@@ -1,6 +1,6 @@
 using Compiere.Model;
 
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.util.ADClassNameMap</c> (31 J): maps Swing window class names to the webui class names.
@@ -13,10 +13,10 @@ public static class ADClassNameMap
     };
 
     /// <summary>Looks up the webui class of a source class (Java <c>get</c>).</summary>
-    public static string? Get(string src) => Map.TryGetValue(src, out var target) ? target : null;
+    public static string? get(string src) => Map.TryGetValue(src, out var target) ? target : null;
 
     /// <summary>Adds a mapping (Java <c>add</c>).</summary>
-    public static void Add(string src, string target) => Map[src] = target;
+    public static void add(string src, string target) => Map[src] = target;
 }
 
 /// <summary>Port of <c>org.adempiere.webui.util.IServerPushCallback</c> (29 J): the server-push callback.</summary>

@@ -1,8 +1,8 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 using Compiere.Util;
 using org.adempiere.webui.@event;
 
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Substitute for <c>org.adempiere.webui.editor.WEditor</c> (the editor package is a later zkwebui package): the two members the binder reads.
@@ -127,7 +127,7 @@ public class GridTabDataBinder : ValueChangeListener
                 trx?.Start();
                 try
                 {
-                    SaveMultipleRecords(Env.GetCtx(), gridTab.GetTableName(), e.getPropertyName(), recordId, newValues, trx?.TrxName);
+                    saveMultipleRecords(Env.GetCtx(), gridTab.GetTableName(), e.getPropertyName(), recordId, newValues, trx?.TrxName);
                     trx?.Commit();
                     gridTab.DataRefreshAll();
                 }
@@ -146,7 +146,7 @@ public class GridTabDataBinder : ValueChangeListener
     }
 
     /// <summary>Clones the record per selected ID and saves it (Java <c>saveMultipleRecords</c>).</summary>
-    protected void SaveMultipleRecords(IDictionary<string, object?> ctx, string? tableName, string? columnName,
+    protected void saveMultipleRecords(IDictionary<string, object?> ctx, string? tableName, string? columnName,
         int recordId, int[]? values, string? trxName)
     {
         if (values is null)

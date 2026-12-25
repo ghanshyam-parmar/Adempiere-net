@@ -1,8 +1,8 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Compiere.Model;
 using Compiere.Util;
 
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.util.UserPreference</c> (250 J): the per-user web preferences (language, role, client, org, warehouse,
@@ -17,7 +17,7 @@ public sealed class UserPreference
     /// <summary>P_LANGUAGE.</summary>
     public const string P_LANGUAGE = "Language";
 
-    private static readonly string DefaultLanguage = GetDefaultLanguage();
+    private static readonly string DefaultLanguage = getDefaultLanguage();
 
     /// <summary>P_ROLE.</summary>
     public const string P_ROLE = "Role";
@@ -74,7 +74,7 @@ public sealed class UserPreference
     private int m_AD_User_ID;
 
     /// <summary>Saves the preferences as AD_Preference rows (Java <c>savePreference</c>).</summary>
-    public void SavePreference()
+    public void savePreference()
     {
         if (m_AD_User_ID <= 0)
         {
@@ -84,7 +84,7 @@ public sealed class UserPreference
         for (var i = 0; i < PROPERTIES.Length; i++)
         {
             var attribute = PROPERTIES[i];
-            var value = GetProperty(attribute);
+            var value = getProperty(attribute);
             var query = new Query(Env.GetCtx(), "AD_Preference",
                 "AD_User_ID = ? AND Attribute = ? AND AD_Window_ID Is NULL", null);
             var preference = query.SetParameters(m_AD_User_ID, attribute).First<MPreference>();
@@ -108,7 +108,7 @@ public sealed class UserPreference
     }
 
     /// <summary>Loads the preferences of a user (Java <c>loadPreference</c>).</summary>
-    public void LoadPreference(int adUserId)
+    public void loadPreference(int adUserId)
     {
         if (adUserId <= 0)
         {
@@ -134,7 +134,7 @@ public sealed class UserPreference
     }
 
     /// <summary>Deletes the preference rows of the user (Java <c>deletePreference</c>).</summary>
-    public void DeletePreference()
+    public void deletePreference()
     {
         if (m_AD_User_ID <= 0)
         {
@@ -156,16 +156,16 @@ public sealed class UserPreference
     }
 
     /// <summary>Sets a string preference (Java <c>setProperty(String, String)</c>).</summary>
-    public void SetProperty(string key, string? value) => props[key] = value ?? string.Empty;
+    public void setProperty(string key, string? value) => props[key] = value ?? string.Empty;
 
     /// <summary>Sets a boolean preference as Y/N (Java <c>setProperty(String, boolean)</c>).</summary>
-    public void SetProperty(string key, bool value) => SetProperty(key, value ? "Y" : "N");
+    public void setProperty(string key, bool value) => setProperty(key, value ? "Y" : "N");
 
     /// <summary>Sets an int preference (Java <c>setProperty(String, int)</c>).</summary>
-    public void SetProperty(string key, int value) => SetProperty(key, value.ToString(CultureInfo.InvariantCulture));
+    public void setProperty(string key, int value) => setProperty(key, value.ToString(CultureInfo.InvariantCulture));
 
     /// <summary>Gets a preference (Java <c>getProperty</c>): "" when the key is null or not set.</summary>
-    public string GetProperty(string? key)
+    public string getProperty(string? key)
     {
         if (key is null)
         {
@@ -176,9 +176,9 @@ public sealed class UserPreference
     }
 
     /// <summary>True when the preference is "Y" (Java <c>isPropertyBool</c>).</summary>
-    public bool IsPropertyBool(string key) => GetProperty(key) == "Y";
+    public bool isPropertyBool(string key) => getProperty(key) == "Y";
 
-    private static string GetDefaultLanguage()
+    private static string getDefaultLanguage()
     {
         try
         {

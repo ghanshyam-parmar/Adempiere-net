@@ -2,7 +2,7 @@
 using System.Text;
 using Compiere.Util;
 
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.util.OSTask</c> (209 J): runs an OS command and captures its stdout/stderr.
@@ -12,11 +12,11 @@ namespace Adempiere.Server.Webui.Util;
 /// then it polls exitValue). .NET's Thread has no interrupting readers, so the port keeps the same state (m_cmd, m_child, m_out,
 /// m_err, m_outStream/m_errStream/m_inStream) and API (Run / Start / GetOut / GetErr / GetInStream), with:
 /// <list type="bullet">
-/// <item><description>Run() starts <see cref="Process"/> via <c>cmd /c</c> on Windows (the Java string command), then two reader threads
+/// <item><description>run() starts <see cref="Process"/> via <c>cmd /c</c> on Windows (the Java string command), then two reader threads
 /// read the streams character by character like the Java outReader/errReader;</description></item>
-/// <item><description><see cref="Interrupt"/> sets an interrupted flag (Java <c>isInterrupted()</c> via <c>Thread.interrupt()</c>) and
+/// <item><description><see cref="Interrupt"/> sets an interrupted flag (Java <c>isInterrupted()</c> via <c>Thread.Interrupt()</c>) and
 /// CheckInterrupted kills the child and closes the streams like Java's checkInterrupted;</description></item>
-/// <item><description>StringBuffer -&gt; the thread-safe <see cref="StringBuilder"/> (all appends lock on it, the caller reads GetOut().ToString()).</description></item>
+/// <item><description>StringBuffer -&gt; the thread-safe <see cref="StringBuilder"/> (all appends lock on it, the caller reads getOut().ToString()).</description></item>
 /// </list>
 /// </remarks>
 public class OSTask
@@ -39,20 +39,20 @@ public class OSTask
         m_cmd = cmd;
     }
 
-    /// <summary>Starts the task on a background thread (Java <c>Thread.start()</c>).</summary>
-    public void Start()
+    /// <summary>Starts the task on a background thread (Java <c>Thread.Start()</c>).</summary>
+    public void start()
     {
         if (m_thread is not null)
         {
             return;
         }
 
-        m_thread = new Thread(Run) { IsBackground = true, Name = "OSTask" };
+        m_thread = new Thread(run) { IsBackground = true, Name = "OSTask" };
         m_thread.Start();
     }
 
     /// <summary>Runs the command (Java <c>run()</c>).</summary>
-    public void Run()
+    public void run()
     {
         Log.Info(m_cmd);
         try
@@ -85,20 +85,20 @@ public class OSTask
             m_errStream = m_child.StandardError.BaseStream;
             m_inStream = m_child.StandardInput.BaseStream;
 
-            if (CheckInterrupted())
+            if (checkInterrupted())
             {
                 return;
             }
 
-            var outReader = new Thread(() => ReadStream(m_outStream, m_out, "outReader")) { IsBackground = true };
-            var errReader = new Thread(() => ReadStream(m_errStream, m_err, "errReader")) { IsBackground = true };
+            var outReader = new Thread(() => readStream(m_outStream, m_out, "outReader")) { IsBackground = true };
+            var errReader = new Thread(() => readStream(m_errStream, m_err, "errReader")) { IsBackground = true };
             outReader.Start();
             errReader.Start();
 
             while (true)
             {
                 Thread.Sleep(500);
-                if (CheckInterrupted())
+                if (checkInterrupted())
                 {
                     return;
                 }
@@ -123,7 +123,7 @@ public class OSTask
         }
     }
 
-    private static void ReadStream(Stream? stream, StringBuilder buffer, string name)
+    private static void readStream(Stream? stream, StringBuilder buffer, string name)
     {
         Log.Fine(name);
         try
@@ -149,14 +149,14 @@ public class OSTask
         Log.Fine(name + " - done");
     }
 
-    /// <summary>Interrupts the task (Java <c>Thread.interrupt()</c>).</summary>
-    public void Interrupt()
+    /// <summary>Interrupts the task (Java <c>Thread.Interrupt()</c>).</summary>
+    public void interrupt()
     {
         m_interrupted = true;
-        CheckInterrupted();
+        checkInterrupted();
     }
 
-    private bool CheckInterrupted()
+    private bool checkInterrupted()
     {
         if (!m_interrupted)
         {
@@ -187,12 +187,13 @@ public class OSTask
     }
 
     /// <summary>Standard output captured so far (Java <c>getOut()</c>).</summary>
-    public StringBuilder GetOut() => m_out;
+    public StringBuilder getOut() => m_out;
 
     /// <summary>Standard error captured so far (Java <c>getErr()</c>).</summary>
-    public StringBuilder GetErr() => m_err;
+    public StringBuilder getErr() => m_err;
 
     /// <summary>Standard input stream (Java <c>getInStream()</c>).</summary>
-    public Stream? GetInStream() => m_inStream;
+    public Stream? getInStream() => m_inStream;
 }
+
 

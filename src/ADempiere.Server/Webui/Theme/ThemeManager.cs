@@ -1,7 +1,7 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 using Compiere.Util;
 
-namespace Adempiere.Server.Webui.Theme;
+namespace org.adempiere.webui.theme;
 
 /// <summary>
 /// Port of org.adempiere.webui.theme.ThemeManager (219 J): the theme key, the stylesheet/panel/icon URLs and the client logo files.
@@ -21,7 +21,7 @@ public static class ThemeManager
     private const string APP_NAME = "ADempiere";
     private static readonly CCache<string, string> LogoCache = new("ZKLogo", 40, 0);
 
-    private static string GetLogo(int clientId, string type, string logoFile, string defaultValue)
+    private static string getLogo(int clientId, string type, string logoFile, string defaultValue)
     {
         var clientInfo = MClientInfo.Get(Env.GetCtx(), clientId);
         var retLogoPath = defaultValue;
@@ -45,7 +45,7 @@ public static class ThemeManager
             if (clientId > 0)
             {
                 //	Return the System logo if configured.
-                return GetLogo(0, type, logoFile, defaultValue);
+                return getLogo(0, type, logoFile, defaultValue);
             }
 
             return retLogoPath;
@@ -71,13 +71,13 @@ public static class ThemeManager
         return retLogoPath;
     }
 
-    private static string? GetLogo(string type, string defaultValue)
+    private static string? getLogo(string type, string defaultValue)
     {
         var key = MClient.Get(Env.GetCtx()).Value;
         var logoFile = key + type + ".png";
         if (LogoCache.Get(logoFile) is null)
         {
-            var loadedFile = GetLogo(Env.GetAD_Client_ID(Env.GetCtx()), type, logoFile, defaultValue);
+            var loadedFile = getLogo(Env.GetAD_Client_ID(Env.GetCtx()), type, logoFile, defaultValue);
             LogoCache.Put(logoFile, loadedFile);
         }
 
@@ -85,17 +85,17 @@ public static class ThemeManager
     }
 
     /// <summary>Large login logo.</summary>
-    public static string GetLargeLogo()
+    public static string getLargeLogo()
     {
-        var theme = GetTheme();
+        var theme = getTheme();
         var def = ITheme.THEME_PATH_PREFIX + theme + ITheme.LOGIN_LOGO_IMAGE;
-        return GetLogo("ZK_LOGO_LARGE", def) ?? def;
+        return getLogo("ZK_LOGO_LARGE", def) ?? def;
     }
 
     /// <summary>Small header logo.</summary>
-    public static string GetSmallLogo()
+    public static string getSmallLogo()
     {
-        var theme = GetTheme();
+        var theme = getTheme();
         var def = ITheme.THEME_PATH_PREFIX + theme + ITheme.HEADER_LOGO_IMAGE;
         var url = MSysConfig.GetValue("ZK_LOGO_SMALL", null);
         if (url is null)
@@ -103,20 +103,20 @@ public static class ThemeManager
             url = MSysConfig.GetValue("WEBUI_LOGOURL", def);
         }
 
-        return GetLogo("ZK_LOGO_SMALL", url ?? def) ?? def;
+        return getLogo("ZK_LOGO_SMALL", url ?? def) ?? def;
     }
 
     /// <summary>The theme key from MSysConfig (ZK_THEME).</summary>
-    public static string GetTheme() => MSysConfig.GetValue(ITheme.ZK_THEME, ITheme.ZK_THEME_DEFAULT) ?? ITheme.ZK_THEME_DEFAULT;
+    public static string getTheme() => MSysConfig.GetValue(ITheme.ZK_THEME, ITheme.ZK_THEME_DEFAULT) ?? ITheme.ZK_THEME_DEFAULT;
 
     /// <summary>Theme stylesheet URL.</summary>
-    public static string GetStyleSheet() => ITheme.THEME_PATH_PREFIX + GetTheme() + ITheme.THEME_STYLESHEET;
+    public static string getStyleSheet() => ITheme.THEME_PATH_PREFIX + getTheme() + ITheme.THEME_STYLESHEET;
 
     /// <summary>Theme stylesheet URL by browser.</summary>
-    public static string GetStyleSheetByBrowser() => ITheme.THEME_PATH_PREFIX + GetTheme() + ITheme.THEME_STYLESHEET_BY_BROWSER;
+    public static string getStyleSheetByBrowser() => ITheme.THEME_PATH_PREFIX + getTheme() + ITheme.THEME_STYLESHEET_BY_BROWSER;
 
     /// <summary>Browser title.</summary>
-    public static string GetBrowserTitle()
+    public static string getBrowserTitle()
     {
         var title = MSysConfig.GetValue("ZK_BROWSER_TITLE", null, Env.GetAD_Client_ID(Env.GetCtx()));
         if (title is not null)
@@ -128,26 +128,26 @@ public static class ThemeManager
     }
 
     /// <summary>Login right panel URL.</summary>
-    public static string GetLoginRightPanel() => ITheme.THEME_PATH_PREFIX + GetTheme() + ITheme.LOGIN_RIGHT_PANEL_ZUL;
+    public static string getLoginRightPanel() => ITheme.THEME_PATH_PREFIX + getTheme() + ITheme.LOGIN_RIGHT_PANEL_ZUL;
 
     /// <summary>Login left panel URL.</summary>
-    public static string GetLoginLeftPanel() => ITheme.THEME_PATH_PREFIX + GetTheme() + ITheme.LOGIN_LEFT_PANEL_ZUL;
+    public static string getLoginLeftPanel() => ITheme.THEME_PATH_PREFIX + getTheme() + ITheme.LOGIN_LEFT_PANEL_ZUL;
 
     /// <summary>Login top panel URL.</summary>
-    public static string GetLoginTopPanel() => ITheme.THEME_PATH_PREFIX + GetTheme() + ITheme.LOGIN_TOP_PANEL_ZUL;
+    public static string getLoginTopPanel() => ITheme.THEME_PATH_PREFIX + getTheme() + ITheme.LOGIN_TOP_PANEL_ZUL;
 
     /// <summary>Login bottom panel URL.</summary>
-    public static string GetLoginBottomPanel() => ITheme.THEME_PATH_PREFIX + GetTheme() + ITheme.LOGIN_BOTTOM_PANEL_ZUL;
+    public static string getLoginBottomPanel() => ITheme.THEME_PATH_PREFIX + getTheme() + ITheme.LOGIN_BOTTOM_PANEL_ZUL;
 
     /// <summary>Browser icon URL.</summary>
-    public static string GetBrowserIcon()
+    public static string getBrowserIcon()
     {
-        var theme = GetTheme();
+        var theme = getTheme();
         var def = ITheme.THEME_PATH_PREFIX + theme + ITheme.BROWSER_ICON_IMAGE;
         return MSysConfig.GetValue("ZK_BROWSER_ICON", def) ?? def;
     }
 
     /// <summary>Theme resource URL for a name.</summary>
-    public static string GetThemeResource(string name) => ITheme.THEME_PATH_PREFIX + GetTheme() + "/" + name;
+    public static string getThemeResource(string name) => ITheme.THEME_PATH_PREFIX + getTheme() + "/" + name;
 }
 

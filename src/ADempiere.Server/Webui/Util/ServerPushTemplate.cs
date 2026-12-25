@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.util.ServerPushTemplate</c> (75 J): runs an <see cref="IServerPushCallback"/> on the ZK desktop from a
@@ -31,7 +31,7 @@ public class ServerPushTemplate
     }
 
     /// <summary>Runs the callback on the UI context (Java <c>execute(IServerPushCallback)</c>).</summary>
-    public void Execute(IServerPushCallback callback)
+    public void execute(IServerPushCallback callback)
     {
         ArgumentNullException.ThrowIfNull(callback);
         if (dispatcher is not null)
@@ -44,5 +44,5 @@ public class ServerPushTemplate
     }
 
     /// <summary>The desktop handle (Java <c>getDesktop()</c>).</summary>
-    public object? GetDesktop() => desktop;
+    public object? getDesktop() => desktop;
 }

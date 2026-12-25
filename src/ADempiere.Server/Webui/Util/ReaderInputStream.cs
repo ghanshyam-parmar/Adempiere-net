@@ -1,6 +1,6 @@
-﻿using System.Text;
+using System.Text;
 
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.util.ReaderInputStream</c> (204 J, adapted from Ant's ReaderInputStream): an <see cref="Stream"/>
@@ -61,7 +61,7 @@ public class ReaderInputStream : Stream
     {
         if (_begin >= _slack.Length)
         {
-            _slack = FillBuffer();
+            _slack = fillBuffer();
             _begin = 0;
             if (_slack.Length == 0)
             {
@@ -86,7 +86,7 @@ public class ReaderInputStream : Stream
         {
             if (_begin >= _slack.Length)
             {
-                _slack = FillBuffer();
+                _slack = fillBuffer();
                 _begin = 0;
                 if (_slack.Length == 0)
                 {
@@ -103,7 +103,7 @@ public class ReaderInputStream : Stream
         return total;
     }
 
-    private byte[] FillBuffer()
+    private byte[] fillBuffer()
     {
         var chars = new char[4096];
         var read = _in.Read(chars, 0, chars.Length);
@@ -116,7 +116,7 @@ public class ReaderInputStream : Stream
     }
 
     /// <summary>Bytes available (Java <c>available()</c>: the slack still to return).</summary>
-    public int Available() => _slack.Length - _begin;
+    public int available() => _slack.Length - _begin;
 
     /// <summary>Closes the reader (Java <c>close()</c>).</summary>
     protected override void Dispose(bool disposing)
@@ -141,10 +141,10 @@ public class ReaderInputStream : Stream
     public override void SetLength(long value) => throw new NotSupportedException();
 
     /// <summary>Not supported (Java <c>mark(int)</c>).</summary>
-    public bool MarkSupported() => false;
+    public bool markSupported() => false;
 
     /// <summary>Not supported (Java <c>reset()</c>).</summary>
-    public void Reset() => throw new NotSupportedException();
+    public void reset() => throw new NotSupportedException();
 
     /// <summary>Not supported.</summary>
     public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();

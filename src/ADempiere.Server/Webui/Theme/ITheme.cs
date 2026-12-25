@@ -1,9 +1,9 @@
-namespace Adempiere.Server.Webui.Theme;
+namespace org.adempiere.webui.theme;
 
 /// <summary>
 /// Port of org.adempiere.webui.theme.ITheme (80 J): theme keys, CSS class names and resource URLs.
 /// </summary>
-public static class ITheme
+public interface ITheme
 {
     /// <summary>theme key in MSysConfig.</summary>
     public const string ZK_THEME = "ZK_THEME";

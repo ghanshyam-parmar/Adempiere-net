@@ -1,7 +1,7 @@
 using System.Globalization;
 using Compiere.Util;
 
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.util.SortComparator</c> (146 J): compares two grid values for a column, honouring the login
@@ -21,15 +21,15 @@ public sealed class SortComparator : IComparer<object?>
         var adLanguage = language.GetAD_Language() ?? "en_US";
         var culture = CultureInfo.GetCultureInfo(adLanguage.Replace('_', '-'));
         m_collator = culture.CompareInfo;
-        SetSortAsc(ascending);
+        setSortAsc(ascending);
         this.columnIndex = columnIndex;
     }
 
     /// <summary>Ascending (1) or descending (-1) (Java <c>setSortAsc</c>).</summary>
-    public void SetSortAsc(bool ascending) => m_multiplier = ascending ? 1 : -1;
+    public void setSortAsc(bool ascending) => m_multiplier = ascending ? 1 : -1;
 
     /// <summary>The column index (Java <c>getColumnIndex</c>).</summary>
-    public int GetColumnIndex() => columnIndex;
+    public int getColumnIndex() => columnIndex;
 
     /// <summary>Compares two values (Java <c>compare</c>).</summary>
     public int Compare(object? o1, object? o2)

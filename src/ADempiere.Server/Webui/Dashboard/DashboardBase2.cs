@@ -1,4 +1,4 @@
-using Adempiere.Server.Webui.Util;
+using org.adempiere.webui.util;
 
 namespace Adempiere.Server.Webui.Dashboard;
 

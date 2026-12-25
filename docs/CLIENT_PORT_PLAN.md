@@ -10397,3 +10397,20 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Call sites fixed: `GridTabDataBinder.valueChange`, `EditorBase5/8` `org.adempiere.webui.@event.ActionListener`, `PanelsBase3` MenuListener,
   usings in CWindowToolbar/ListModelTable/WListItemRenderer/GridTabDataBinder.
 - build 0/0, 154 checks, web gate GREEN. Next package: theme/util.
+
+### 2026-12-25 (strict Java alignment - packages 2+3: theme, util)
+
+- **theme** (`Webui/Theme/ITheme.cs`, `ThemeManager.cs`): namespace -> `org.adempiere.webui.theme`; `ITheme` is now an `interface` (Java
+  style, const members); `ThemeManager` methods -> `getTheme`, `getStyleSheet`, `getStyleSheetByBrowser`, `getBrowserTitle`,
+  `getLoginRightPanel/LeftPanel/TopPanel/BottomPanel`, `getBrowserIcon`, `getThemeResource`, `getLargeLogo`, `getSmallLogo`, `getLogo`.
+- **util** (`Webui/Util/*` 10 files): namespace -> `org.adempiere.webui.util`; Java method names: BrowserToken.save/remove/load/
+  validateToken/getHomeToken/getPasswordHash; GridTabDataBinder.saveMultipleRecords; OSTask.start/run/interrupt/checkInterrupted/getOut/
+  getErr/getInStream/readStream; ReaderInputStream.available/fillBuffer/markSupported/reset; ServerPushTemplate.execute/getDesktop;
+  SortComparator.setSortAsc/getColumnIndex; TreeUtils.collapseAll/expandAll/traverse; UserPreference.savePreference/loadPreference/
+  deletePreference/setProperty/getProperty/isPropertyBool/getDefaultLanguage; WebuiUtil.get/add.
+  C# constraints kept: ReaderInputStream overrides of Stream (Read/ReadByte/...), SortComparator.Compare (IComparer<T>), CollapseAction.Run
+  (TreeItemAction), DocumentSearch.OpenWindow (override of AbstractDocumentSearch) keep their C#-required names.
+  OSTask: .NET Thread/Process/Interrupt calls restored to .Start()/.Interrupt()/Process.Start after the rename (new Thread(run)).
+- Call sites: Login.razor (`org.adempiere.webui.util.UserPreference`, prefs.loadPreference/setProperty/getProperty/savePreference),
+  usings in DashboardBase/DashboardBase2/DesktopBase.
+- build 0/0, 154 checks, web gate GREEN. Next: component.

@@ -1,10 +1,10 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
 using Compiere.Model;
 using Compiere.Model.Core;
 using Compiere.Util;
 
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.util.BrowserToken</c> (140 J): the "remember me" browser token (save/remove/load/validate).
@@ -27,12 +27,12 @@ public static class BrowserToken
     public const string REMEMBER_ME = "Login.RememberMe";
 
     /// <summary>Builds the saveUserToken script (Java <c>save(MSession, MUser)</c>).</summary>
-    public static string Save(MSession session, MUser user)
+    public static string save(MSession session, MUser user)
     {
         try
         {
-            var home = GetHomeToken();
-            var hash = GetPasswordHash(session, user);
+            var home = getHomeToken();
+            var hash = getPasswordHash(session, user);
             return "adempiere.saveUserToken('" + home + "', '" + hash + "', '" + session.AD_Session_ID + "');";
         }
         catch (Exception exception)
@@ -43,11 +43,11 @@ public static class BrowserToken
     }
 
     /// <summary>Builds the removeUserToken script (Java <c>remove()</c>).</summary>
-    public static string Remove()
+    public static string remove()
     {
         try
         {
-            var home = GetHomeToken();
+            var home = getHomeToken();
             return "adempiere.removeUserToken('" + home + "');";
         }
         catch (Exception exception)
@@ -58,11 +58,11 @@ public static class BrowserToken
     }
 
     /// <summary>Builds the findUserToken script (Java <c>load(String cmpid)</c>).</summary>
-    public static string Load(string cmpid)
+    public static string load(string cmpid)
     {
         try
         {
-            var home = GetHomeToken();
+            var home = getHomeToken();
             return "adempiere.findUserToken('" + cmpid + "', '" + home + "');";
         }
         catch (Exception exception)
@@ -73,11 +73,11 @@ public static class BrowserToken
     }
 
     /// <summary>Validates a token against the password hash (Java <c>validateToken</c>).</summary>
-    public static bool ValidateToken(MSession session, MUser user, string? token)
+    public static bool validateToken(MSession session, MUser user, string? token)
     {
         try
         {
-            var hash = GetPasswordHash(session, user);
+            var hash = getPasswordHash(session, user);
             return hash.Equals(token, StringComparison.Ordinal);
         }
         catch (Exception exception)
@@ -88,13 +88,13 @@ public static class BrowserToken
         return false;
     }
 
-    private static string GetHomeToken()
+    private static string getHomeToken()
     {
         var home = Compiere.Adempiere.GetAdempiereHome();
         return Convert.ToBase64String(Encoding.UTF8.GetBytes(home));
     }
 
-    private static string GetPasswordHash(MSession session, MUser user)
+    private static string getPasswordHash(MSession session, MUser user)
     {
         var password = MSystem.IsZKRememberPasswordAllowed()
             ? user.Get_ValueAsString("Password") ?? string.Empty

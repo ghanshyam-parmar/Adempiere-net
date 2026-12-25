@@ -1,4 +1,4 @@
-namespace Adempiere.Server.Webui.Util;
+namespace org.adempiere.webui.util;
 
 /// <summary>
 /// Minimal substitutes for the ZK tree types <c>org.adempiere.webui.util.TreeUtils</c> traverses
@@ -52,23 +52,23 @@ public interface ISimpleTreeNode
 public static class TreeUtils
 {
     /// <summary>Collapses all tree items (Java <c>collapseAll(Tree)</c>).</summary>
-    public static void CollapseAll(ITree tree) => Traverse(tree, new CollapseAction(false));
+    public static void collapseAll(ITree tree) => traverse(tree, new CollapseAction(false));
 
     /// <summary>Expands all tree items (Java <c>expandAll(Tree)</c>).</summary>
-    public static void ExpandAll(ITree tree) => Traverse(tree, new CollapseAction(true));
+    public static void expandAll(ITree tree) => traverse(tree, new CollapseAction(true));
 
     /// <summary>Traverses a tree (Java <c>traverse(Tree, TreeItemAction)</c>).</summary>
-    public static void Traverse(ITree tree, TreeItemAction action)
+    public static void traverse(ITree tree, TreeItemAction action)
     {
         var treechildren = tree.GetTreechildren();
         if (treechildren is not null)
         {
-            Traverse(treechildren, action);
+            traverse(treechildren, action);
         }
     }
 
     /// <summary>Traverses tree children (Java <c>traverse(Treechildren, TreeItemAction)</c>).</summary>
-    public static void Traverse(ITreechildren treechildren, TreeItemAction action)
+    public static void traverse(ITreechildren treechildren, TreeItemAction action)
     {
         var list = treechildren.GetChildren();
         for (var index = 0; index < list.Count; index++)
@@ -76,7 +76,7 @@ public static class TreeUtils
             var o = list[index];
             if (o is ITreechildren treechild)
             {
-                Traverse(treechild, action);
+                traverse(treechild, action);
             }
             else if (o is ITreeitem treeitem)
             {
@@ -87,7 +87,7 @@ public static class TreeUtils
                     var child = treeitemChildren[childIndex];
                     if (child is ITreechildren childTreechildren)
                     {
-                        Traverse(childTreechildren, action);
+                        traverse(childTreechildren, action);
                     }
                 }
             }
@@ -95,13 +95,13 @@ public static class TreeUtils
     }
 
     /// <summary>Traverses a TreeModel (Java <c>traverse(TreeModel, TreeNodeAction)</c>).</summary>
-    public static void Traverse(ITreeModel model, TreeNodeAction action)
+    public static void traverse(ITreeModel model, TreeNodeAction action)
     {
-        Traverse(model, model.GetRoot(), action);
+        traverse(model, model.GetRoot(), action);
     }
 
     /// <summary>Traverses a TreeModel from a parent (Java <c>traverse(TreeModel, Object, TreeNodeAction)</c>).</summary>
-    public static void Traverse(ITreeModel model, object? parent, TreeNodeAction action)
+    public static void traverse(ITreeModel model, object? parent, TreeNodeAction action)
     {
         var count = model.GetChildCount(parent);
         for (var i = 0; i < count; i++)
@@ -112,7 +112,7 @@ public static class TreeUtils
                 action.Run(simpleTreeNode);
             }
 
-            Traverse(model, child, action);
+            traverse(model, child, action);
         }
     }
 

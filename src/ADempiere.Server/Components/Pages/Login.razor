@@ -448,20 +448,20 @@ else
         {
             Env.SetCtx(Session.Ctx);
             var userId = Env.GetAD_User_ID(Session.Ctx);
-            var prefs = new Adempiere.Server.Webui.Util.UserPreference();
-            prefs.LoadPreference(userId);
+            var prefs = new org.adempiere.webui.util.UserPreference();
+            prefs.loadPreference(userId);
             prefValues = [];
             void Add(string key, string label)
             {
-                prefValues.Add(new PrefValue { Key = key, Label = label, Value = prefs.GetProperty(key) });
+                prefValues.Add(new PrefValue { Key = key, Label = label, Value = prefs.getProperty(key) });
             }
 
-            Add(Adempiere.Server.Webui.Util.UserPreference.P_AUTO_COMMIT, "AutoCommit (Y/N)");
-            Add(Adempiere.Server.Webui.Util.UserPreference.P_AUTO_NEW, "AutoNew (Y/N)");
-            Add(Adempiere.Server.Webui.Util.UserPreference.P_WINDOW_TAB_PLACEMENT, "WindowTabPlacement");
-            Add(Adempiere.Server.Webui.Util.UserPreference.P_WINDOW_TAB_COLLAPSIBLE, "WindowTabCollapsible (Y/N)");
-            Add(Adempiere.Server.Webui.Util.UserPreference.P_MENU_COLLAPSED, "MenuCollapsed (Y/N)");
-            Add(Adempiere.Server.Webui.Util.UserPreference.P_LANGUAGE, "Language");
+            Add(org.adempiere.webui.util.UserPreference.P_AUTO_COMMIT, "AutoCommit (Y/N)");
+            Add(org.adempiere.webui.util.UserPreference.P_AUTO_NEW, "AutoNew (Y/N)");
+            Add(org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_PLACEMENT, "WindowTabPlacement");
+            Add(org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_COLLAPSIBLE, "WindowTabCollapsible (Y/N)");
+            Add(org.adempiere.webui.util.UserPreference.P_MENU_COLLAPSED, "MenuCollapsed (Y/N)");
+            Add(org.adempiere.webui.util.UserPreference.P_LANGUAGE, "Language");
             prefMessage = null;
             showPrefs = true;
         }
@@ -484,14 +484,14 @@ else
         {
             Env.SetCtx(Session.Ctx);
             var userId = Env.GetAD_User_ID(Session.Ctx);
-            var prefs = new Adempiere.Server.Webui.Util.UserPreference();
-            prefs.LoadPreference(userId);
+            var prefs = new org.adempiere.webui.util.UserPreference();
+            prefs.loadPreference(userId);
             foreach (var item in prefValues)
             {
-                prefs.SetProperty(item.Key, item.Value);
+                prefs.setProperty(item.Key, item.Value);
             }
 
-            prefs.SavePreference();
+            prefs.savePreference();
             prefMessage = "Preferences saved";
         }
         catch (Exception exception)
