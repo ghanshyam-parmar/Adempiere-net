@@ -80,5 +80,42 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     public virtual void logout()
     {
     }
+
+    /// <summary>Java abstract <c>showEmbedded(Window win)</c> (default no-op in the port).</summary>
+    protected virtual void showEmbedded(object? win)
+    {
+    }
+
+    /// <summary>Java <c>showModal(Window win)</c>: falls back to highlighted (the ZK doModal is not ported).</summary>
+    protected virtual void showModal(object? win) => showHighlighted(win, null);
+
+    /// <summary>Java <c>showHighlighted(Window win, String position)</c>: shows the window highlighted at the position
+    /// (AEnv.showScreen).</summary>
+    protected virtual void showHighlighted(object? win, string? position)
+        => org.adempiere.webui.apps.AEnv.showScreen(win, position ?? "center");
+
+    /// <summary>Java <c>showOverlapped(Window win, String position)</c>.</summary>
+    protected virtual void showOverlapped(object? win, string? position)
+        => org.adempiere.webui.apps.AEnv.showScreen(win, position ?? "center");
+
+    /// <summary>Java <c>showPopup(Window win, String position)</c>.</summary>
+    protected virtual void showPopup(object? win, string? position)
+        => org.adempiere.webui.apps.AEnv.showScreen(win, position ?? "center");
+
+    /// <summary>Java <c>stripHtml(String htmlString, boolean all)</c>: removes the html/body/head tags and, when all,
+    /// encodes &gt; and &lt;.</summary>
+    protected string stripHtml(string? htmlString, bool all)
+    {
+        var result = htmlString ?? string.Empty;
+        result = result.Replace("<html>", string.Empty).Replace("</html>", string.Empty)
+            .Replace("<body>", string.Empty).Replace("</body>", string.Empty)
+            .Replace("<head>", string.Empty).Replace("</head>", string.Empty);
+        if (all)
+        {
+            result = result.Replace(">", "&gt;").Replace("<", "&lt;");
+        }
+
+        return result;
+    }
 }
 

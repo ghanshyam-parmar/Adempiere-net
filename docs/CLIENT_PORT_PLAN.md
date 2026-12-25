@@ -11861,3 +11861,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   setWindowNo.
 - `component/ToolBarButton.cs`: ZK setVisible/isVisible + Visible state.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (AbstractDesktop and WindowContainer Java members)
+
+- `desktop/AbstractDesktop.cs` (276 J): showEmbedded (virtual no-op), showModal (fallback highlighted), showHighlighted /
+  showOverlapped / showPopup (AEnv.showScreen at position or center), stripHtml(html, all) (removes html/body/head tags + encodes
+  > and < when all).
+- `part/WindowContainer.cs` (304 J): selectedIndex; insertAfter(refTab, comp, title, closeable, enable), setSelectedTab,
+  getSelectedTab, closeActiveWindow (removes the selected tab), setTabTitle(tabNo, title, tooltip), getComponent() (new; the
+  container acts as the tabbox).
+- build 0/0, 154 checks, web gate GREEN.
