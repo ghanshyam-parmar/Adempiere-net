@@ -11597,3 +11597,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `hasHistory()` true, `showHistory()` (InvoiceHistory for the selected partner), `zoom()` (MQuery C_BPartner + AEnv.zoom with the SO
   window), `hasZoom()` true, `hasOutstandingChanges()`.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (InfoOrderPanel getSQLWhere/zoom from Java)
+
+- `panel/InfoOrderPanel.cs` (552 J): added the Java filter fields (fieldID, fDocumentNo/fDescription/fPOReference Textboxes,
+  fBPartner_ID, fDateFrom/fDateTo, fAmtFrom/fAmtTo, fIsSOTrx, fIsDelivered) and ported `getSQLWhere()` (ID / DocumentNo / Description /
+  POReference / BPartner / DateOrdered from-to (TRUNC DD >=, <=, BETWEEN) / GrandTotal from-to / IsSOTrx / IsDelivered),
+  `zoom()` (MQuery C_Order + AEnv.zoom with getAD_Window_ID("C_Order", fIsSOTrx)), `hasZoom()` true, `hasOutstandingChanges()`.
+- build 0/0, 154 checks, web gate GREEN.
