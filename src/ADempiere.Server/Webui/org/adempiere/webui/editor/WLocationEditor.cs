@@ -19,13 +19,13 @@ public class WLocationEditor : WEditor
     }
 
     /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
-    public string getDisplay() => getComponent()?.Text ?? string.Empty;
+    public override string getDisplay() => getComponent()?.Text ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: the C_Location_ID of the loaded MLocation, null when none.</summary>
-    public object? getValue() => location is null ? null : location.C_Location_ID;
+    public override object? getValue() => location is null ? null : location.C_Location_ID;
 
     /// <summary>Java <c>setValue(Object)</c>: loads the MLocation and shows its display text.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         value = newValue;
         if (newValue == null)
@@ -57,6 +57,6 @@ public class WLocationEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onClick"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

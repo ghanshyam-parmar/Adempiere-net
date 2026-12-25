@@ -27,10 +27,10 @@ public class WDatetimeEditor : WEditor
     private DateTime? oldValue;
 
     /// <summary>Java <c>getDisplay()</c>: the datetime box text.</summary>
-    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
+    public override string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: the component's value as DateTime (null when none).</summary>
-    public object? getValue()
+    public override object? getValue()
     {
         var componentValue = getComponent()?.getValue();
         if (componentValue is null)
@@ -42,7 +42,7 @@ public class WDatetimeEditor : WEditor
     }
 
     /// <summary>Java <c>setValue(Object)</c>: null/empty clears; DateTime copies the value; else setText.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         value = newValue;
         if (newValue is null || newValue.ToString()?.Trim().Length == 0)
@@ -75,7 +75,7 @@ public class WDatetimeEditor : WEditor
     public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
 
     /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
-    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
+    public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.DatetimeBox? getComponent() => component;
@@ -84,6 +84,6 @@ public class WDatetimeEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

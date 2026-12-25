@@ -35,7 +35,7 @@ public class WPAttributeEditor : WEditor
     public Component.PAttributebox getComponent() => component;
 
     /// <summary>Java <c>setValue(Object)</c>: null/NO_INSTANCE clears, same value ignored, else display + attributeWhere EXISTS clause.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         if (newValue is null || (newValue is int i && i == NO_INSTANCE))
         {
@@ -58,16 +58,16 @@ public class WPAttributeEditor : WEditor
     }
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    public override object? getValue() => value;
 
     /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
-    public string getDisplay() => getComponent().getText() ?? string.Empty;
+    public override string getDisplay() => getComponent().getText() ?? string.Empty;
 
     /// <summary>Java <c>getAttributeWhere()</c>.</summary>
     public string? getAttributeWhere() => attributeWhere;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>actionZoom()</c>.</summary>
     public void actionZoom()

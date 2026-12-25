@@ -33,10 +33,10 @@ public class WTableDirEditor : WEditor
     private Compiere.Model.Lookup.Lookup? lookup => gridField?.GetLookup();
 
     /// <summary>Java <c>getDisplay()</c>: the selected item label.</summary>
-    public string getDisplay() => getComponent().getSelectedItem()?.Label ?? string.Empty;
+    public override string getDisplay() => getComponent().getSelectedItem()?.Label ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: the selected item value, null when it is -1.</summary>
-    public object? getValue()
+    public override object? getValue()
     {
         var retVal = getComponent().getSelectedItem()?.Value;
         if (retVal is int intValue && intValue == -1)
@@ -48,7 +48,7 @@ public class WTableDirEditor : WEditor
     }
 
     /// <summary>Java <c>setValue(Object)</c>: select the value, refreshing the list when it is not shown.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         value = newValue;
         if (newValue is not null and (int or string or DateTime))
@@ -91,7 +91,7 @@ public class WTableDirEditor : WEditor
     public Component.Combobox getComponent() => component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>dynamicDisplay()</c>: refresh when the lookup is not validated or not loaded.</summary>
     public override void dynamicDisplay()
@@ -197,7 +197,7 @@ public class WTableDirEditor : WEditor
     public override bool isReadWrite() => getComponent().isEnabled();
 
     /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
-    public void setReadWrite(bool readWrite) => getComponent().setEnabled(readWrite);
+    public override void setReadWrite(bool readWrite) => getComponent().setEnabled(readWrite);
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
     public override WEditorPopupMenu? getPopupMenu() => popupMenu;

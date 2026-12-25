@@ -11687,3 +11687,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   noRecordSelected, getNumRecordsSelected/setNumRecordsSelected.
 - `component/Listbox`: ZK getSelectedIndex() added; InfoProductPanel.getFromClause marked `new` (hides the new base clause getter).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WEditor base filled from Java: fields, labels, listeners, display/selection state)
+
+- `editor/WEditor.cs` (661 J): added the Java fields (gridTab, label, listeners, strLabel, description, readOnly, updateable,
+  columnName, hasFocus, rowIndex, tabPanel, LISTENER_EVENTS, style constants) and members: getADTabPanel/setADTabPanel, getDescription,
+  getField, getColumnName/setColumnName, cleanColumnName, repaintComponent()/repaintComponent(isRow), setGridTab, propertyChange,
+  addValueChangeListener/removeValuechangeListener/fireValueChange, getLabel/setLabel, setBackground(bool), ToString, 
+  getDisplayTextForGridView, getEvents, setMandatoryLabels/markMandatory, setMandatoryStyle/updateLabelStyle, isMandatoryStyle, 
+  isNullOrEmpty, isZoomable, getRowIndex/setRowIndex, isHasFocus/setHasFocus, addVetoableChangeListener, and virtual getValue/setValue/
+  getDisplay/setReadWrite (Java abstract).
+- derived editors (20 files) now override getValue/setValue/getDisplay/setReadWrite/getEvents (they already overrode isReadWrite/
+  isMandatory/setMandatory).
+- `component/Label`: ZK getStyle()/setStyle(String) added (used by the WEditor mandatory/zoomable label styles).
+- build 0/0, 154 checks, web gate GREEN.

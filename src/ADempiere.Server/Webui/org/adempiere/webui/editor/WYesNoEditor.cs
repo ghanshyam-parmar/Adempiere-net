@@ -24,17 +24,17 @@ public class WYesNoEditor : WEditor
     private bool oldValue;
 
     /// <summary>Java <c>getDisplay()</c>: Y/N translated.</summary>
-    public string getDisplay()
+    public override string getDisplay()
     {
         var display = getComponent()?.isChecked() == true ? "Y" : "N";
         return Compiere.Util.Msg.Translate(Compiere.Util.Env.GetCtx(), display);
     }
 
     /// <summary>Java <c>getValue()</c>: the checked state.</summary>
-    public object? getValue() => getComponent()?.isChecked() ?? false;
+    public override object? getValue() => getComponent()?.isChecked() ?? false;
 
     /// <summary>Java <c>setValue(Object)</c>: null/bool or "Y"/"N" strings; unknown types log and uncheck.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         value = newValue;
         if (newValue is null || newValue is bool)
@@ -60,12 +60,12 @@ public class WYesNoEditor : WEditor
     public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
 
     /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
-    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
+    public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Checkbox? getComponent() => component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

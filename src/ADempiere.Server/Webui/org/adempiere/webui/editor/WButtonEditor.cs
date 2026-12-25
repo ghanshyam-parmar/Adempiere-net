@@ -33,10 +33,10 @@ public class WButtonEditor : WEditor
     public int getProcess_ID() => Process_ID;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    public override string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    public override object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
     public override bool isMandatory() => mandatory;
@@ -45,7 +45,7 @@ public class WButtonEditor : WEditor
     public override void setMandatory(bool mandatory) => this.mandatory = mandatory;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    public override void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Button? getComponent() => component;
@@ -60,6 +60,6 @@ public class WButtonEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onClick"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

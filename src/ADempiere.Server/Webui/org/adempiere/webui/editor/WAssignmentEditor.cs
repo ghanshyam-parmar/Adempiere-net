@@ -20,18 +20,18 @@ public class WAssignmentEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onClick"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.EditorBox? getComponent() => component;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    public override string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    public override object? getValue() => value;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    public override void setValue(object? newValue) => value = newValue;
 }
 

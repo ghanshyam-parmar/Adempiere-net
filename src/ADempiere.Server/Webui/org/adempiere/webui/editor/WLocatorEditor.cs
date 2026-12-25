@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.editor;
@@ -40,13 +40,13 @@ public class WLocatorEditor : WEditor
     }
 
     /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
-    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
+    public override string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: null while getM_Locator_ID() == 0.</summary>
-    public object? getValue() => getM_Locator_ID() == 0 ? null : value;
+    public override object? getValue() => getM_Locator_ID() == 0 ? null : value;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => setValue(newValue, false);
+    public override void setValue(object? newValue) => setValue(newValue, false);
 
     /// <summary>Java <c>setValue(Object value, boolean fire)</c>: validate via the locator lookup, show the display text.</summary>
     private void setValue(object? newValue, bool fire)
@@ -75,7 +75,7 @@ public class WLocatorEditor : WEditor
     public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
 
     /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
-    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
+    public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getM_Locator_ID()</c>: the value when it is an Integer, else 0.</summary>
     public int getM_Locator_ID() => value is int id ? id : 0;
@@ -129,7 +129,7 @@ public class WLocatorEditor : WEditor
     }
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 
 

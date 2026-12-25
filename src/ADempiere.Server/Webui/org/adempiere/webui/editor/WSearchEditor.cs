@@ -26,7 +26,7 @@ public class WSearchEditor : WEditor
     public override WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>setValue(Object)</c>: store the value and show the lookup display text (leading '_' stripped).</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         value = newValue;
         var lookup = gridField?.GetLookup();
@@ -47,10 +47,10 @@ public class WSearchEditor : WEditor
     }
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    public override object? getValue() => value;
 
     /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
-    public string getDisplay() => getComponent().getText() ?? string.Empty;
+    public override string getDisplay() => getComponent().getText() ?? string.Empty;
 
     /// <summary>Java <c>addActionListener</c>.</summary>
     public void addActionListener(org.adempiere.webui.@event.ActionListener listener) => ActionListeners.Add(listener);
@@ -62,6 +62,6 @@ public class WSearchEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

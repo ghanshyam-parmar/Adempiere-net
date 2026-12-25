@@ -21,10 +21,10 @@ public class WBinaryEditor : WEditor
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    public override string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    public override object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
     public override bool isMandatory() => mandatory;
@@ -39,6 +39,6 @@ public class WBinaryEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onClick"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

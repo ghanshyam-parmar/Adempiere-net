@@ -27,10 +27,10 @@ public class WTimeEditor : WEditor
     }
 
     /// <summary>Java <c>getDisplay()</c>: the time box text.</summary>
-    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
+    public override string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: the component value as DateTime (null when none).</summary>
-    public object? getValue()
+    public override object? getValue()
     {
         var componentValue = getComponent()?.getValue();
         if (componentValue is null)
@@ -42,7 +42,7 @@ public class WTimeEditor : WEditor
     }
 
     /// <summary>Java <c>setValue(Object)</c>: null clears; DateTime sets the value; anything else is logged and ignored.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         value = newValue;
         if (newValue is null)
@@ -66,7 +66,7 @@ public class WTimeEditor : WEditor
     public override bool isReadWrite() => !(getComponent()?.isReadonly() ?? false);
 
     /// <summary>Java <c>setReadWrite(boolean)</c>: setReadonly(!readWrite).</summary>
-    public void setReadWrite(bool readWrite) => getComponent()?.setReadonly(!readWrite);
+    public override void setReadWrite(bool readWrite) => getComponent()?.setReadonly(!readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Timebox? getComponent() => component;
@@ -75,6 +75,6 @@ public class WTimeEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

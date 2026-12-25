@@ -21,13 +21,13 @@ public class WFilenameEditor : WEditor
     private string? oldValue;
 
     /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
-    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
+    public override string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: the component text.</summary>
-    public object? getValue() => getComponent()?.getText();
+    public override object? getValue() => getComponent()?.getText();
 
     /// <summary>Java <c>setValue(Object)</c>: null -> clear; else oldValue = String.valueOf(value) and setText.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         value = newValue;
         if (newValue is null)
@@ -46,7 +46,7 @@ public class WFilenameEditor : WEditor
     public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
 
     /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
-    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
+    public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.FilenameBox? getComponent() => component;
@@ -55,6 +55,6 @@ public class WFilenameEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

@@ -42,13 +42,13 @@ public class WNumberEditor : WEditor
     private decimal? oldValue;
 
     /// <summary>Java <c>getDisplay()</c>: the number box text.</summary>
-    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
+    public override string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: the number box value.</summary>
-    public object? getValue() => getComponent()?.getValue();
+    public override object? getValue() => getComponent()?.getValue();
 
     /// <summary>Java <c>setValue(Object)</c>: java.math.BigDecimal oldValue conversion, then component.setValue.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         if (newValue is null)
         {
@@ -76,7 +76,7 @@ public class WNumberEditor : WEditor
     public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
 
     /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
-    public void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
+    public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.NumberBox? getComponent() => component;

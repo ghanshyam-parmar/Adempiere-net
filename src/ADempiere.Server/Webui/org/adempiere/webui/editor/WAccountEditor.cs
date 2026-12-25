@@ -22,10 +22,10 @@ public class WAccountEditor : WEditor
     }
 
     /// <summary>Java <c>getDisplay()</c>: the combination box text.</summary>
-    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
+    public override string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>: the lookup's C_ValidCombination_ID, -1 when there is no lookup.</summary>
-    public object? getValue()
+    public override object? getValue()
     {
         if (m_mAccount == null)
         {
@@ -36,7 +36,7 @@ public class WAccountEditor : WEditor
     }
 
     /// <summary>Java <c>setValue(Object)</c>: show the account display text + tooltip description.</summary>
-    public void setValue(object? newValue)
+    public override void setValue(object? newValue)
     {
         value = newValue;
         getComponent()?.setText(m_mAccount?.GetDisplay(newValue));
@@ -50,6 +50,6 @@ public class WAccountEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

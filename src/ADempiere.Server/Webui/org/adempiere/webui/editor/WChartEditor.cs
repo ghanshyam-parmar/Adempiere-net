@@ -34,10 +34,10 @@ public class WChartEditor : WEditor
     }
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    public override string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    public override object? getValue() => value;
 
     /// <summary>Java <c>isMandatory</c>.</summary>
     public override bool isMandatory() => mandatory;
@@ -46,12 +46,12 @@ public class WChartEditor : WEditor
     public override void setMandatory(bool mandatory) => this.mandatory = mandatory;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    public override void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onClick"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

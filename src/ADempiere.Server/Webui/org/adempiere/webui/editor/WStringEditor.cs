@@ -29,6 +29,6 @@ public class WStringEditor : WEditor
     public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];
 
     /// <summary>Java <c>getEvents()</c>.</summary>
-    public string[] getEvents() => LISTENER_EVENTS;
+    public override string[] getEvents() => LISTENER_EVENTS;
 }
 

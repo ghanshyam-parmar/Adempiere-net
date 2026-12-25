@@ -28,6 +28,14 @@ public class Label : ISclassComponent
 
     private string? sclass;
 
+    private string? style;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => this.style = style;
+
     /// <inheritdoc />
     public string? getSclass() => sclass;
 
