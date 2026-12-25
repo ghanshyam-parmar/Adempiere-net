@@ -10655,3 +10655,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   List.Add/List.Clear restored in component files, GridTableListCore GetRowCount call restored in GridTableListModel.
 - build 0/0, 154 checks, web gate GREEN. (Component method names now Java camelCase; a few BCL/interface-mandated names remain:
   e.g. IComparer.Compare, IDisposable.Dispose if present.)
+
+### 2026-12-25 (strict Java alignment - status audit + republish smoke check)
+
+- Audit of what remains: 381 public PascalCase properties (C# properties standing for Java fields/getters) across Webui; 30 m_ Java-style
+  private fields already exist. Properties are referenced across packages so the rename needs per-package call-site passes (like the
+  method renames) - not started.
+- Republished + restarted the installed server with all renames: pid 21464, /health 200, /webclient/ 200 (API login stage0 responded).
+- Remaining: property/field names; behaviour bodies (structural/partial ports); DB-backed lookup search (e1093dd);
+  CDP browser re-verification after the renames.
