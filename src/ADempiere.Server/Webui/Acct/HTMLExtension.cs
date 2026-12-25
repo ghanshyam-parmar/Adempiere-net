@@ -24,14 +24,14 @@ namespace org.adempiere.webui.report;
         }
 
         /// <summary>Java <c>getClassPrefix()</c>.</summary>
-        public string? GetClassPrefix() => ClassPrefix;
+        public string? getClassPrefix() => ClassPrefix;
 
         /// <summary>Java <c>getScriptURL()</c>.</summary>
-        public string? GetScriptURL() => null;
+        public string? getScriptURL() => null;
 
         /// <summary>Java <c>getStyleURL()</c>.</summary>
-        public string? GetStyleURL() => null;
+        public string? getStyleURL() => null;
 
         /// <summary>Java <c>getComponentId()</c>.</summary>
-        public string? GetComponentId() => ComponentId;
+        public string? getComponentId() => ComponentId;
     }

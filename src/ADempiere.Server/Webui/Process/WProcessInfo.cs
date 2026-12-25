@@ -1,4 +1,4 @@
-using Compiere.Process;
+﻿using Compiere.Process;
 
 namespace org.adempiere.webui.process;
 
@@ -17,3 +17,4 @@ public class WProcessInfo : ProcessInfo
     {
     }
 }
+

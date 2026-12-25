@@ -1,4 +1,4 @@
-using Compiere.Process;
+﻿using Compiere.Process;
 
 namespace org.adempiere.webui.process;
 
@@ -13,3 +13,4 @@ public class CacheReset : SvrProcess
     /// <inheritdoc />
     protected override string? DoIt() => null;
 }
+

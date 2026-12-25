@@ -10541,3 +10541,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   sendDeferLayoutEvent, setIdGenerator, setTypedPassword, showURL, start (35 names).
 - call sites fixed: ZkContextProvider `?.Invoke` restored for the delegate (not renamed), ToolBarButton `LayoutUtils.addSclass`.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - method rename: process, acct, grid, exception, install, report)
+
+- `Webui/Acct/*` (WAcctViewer, WAcctViewerData, WBPartner, ApplicationException, WTranslationDialog, HTMLExtension) methods -> Java
+  camelCase: getC_BPartner_ID, getClassPrefix, getComponentId, getForm, getScriptURL, getStyleURL, isLookup, loadBPartner, onEvent,
+  stateChanged, valueChange.
+- `Webui/Process/*`: WProcessInfo methods camelCased; CacheReset/InvoicePrint keep `Prepare()` and `DoIt()` because they override the
+  Core ported SvrProcess (PascalCase C# base) - cannot rename without changing Core.
+- build 0/0, 154 checks, web gate GREEN.

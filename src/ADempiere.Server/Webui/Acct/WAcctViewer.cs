@@ -33,15 +33,15 @@ public class WAcctViewer : Component.Window
     }
 
     /// <summary>Java <c>isLookup()</c>.</summary>
-    public bool IsLookup() => Lookup;
+    public bool isLookup() => Lookup;
 
     /// <summary>Java <c>stateChanged()</c>.</summary>
-    public void StateChanged()
+    public void stateChanged()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }
