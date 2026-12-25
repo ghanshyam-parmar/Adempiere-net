@@ -10942,3 +10942,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Behaviour: ~20 classes filled from Java so far (editors, dashboard panels, AEnv.canAccessInfo, ToolBarButton, SessionManager);
   the rest remain structural/partial ports (ZK rendering/event plumbing is substituted, so not everything can be expressed).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: org.eevolution.grid.WBrowserTable from Java)
+
+- `WBrowserTable`: filled from the Java 1180-line source - fields autoResize/model(ListModelTable<object?>)/m_readWriteColumn;
+  `isAutoResize`/`setAutoResize`; `isCellEditable(row, col)` = column 0 or (row selected && RW column) using getValueAt(row,0) bool;
+  `getValueAt` = getModel()?.getDataAt(row, convertColumnIndexToModel(column)); `getModel()`; `getRowCount()` = model.getRowCount();
+  `setValueAt` = model.setValueAt(value, row, convertColumnIndexToModel(column)); `setColumnReadOnly` maintains m_readWriteColumn;
+  `setModel` assigns the ListModelTable.
+- build 0/0, 154 checks, web gate GREEN.
