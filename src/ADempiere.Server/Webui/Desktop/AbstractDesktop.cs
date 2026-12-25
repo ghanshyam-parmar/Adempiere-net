@@ -1,4 +1,4 @@
-﻿using org.adempiere.webui.part;
+using org.adempiere.webui.part;
 using org.adempiere.webui.util;
 
 namespace org.adempiere.webui.desktop;
@@ -16,18 +16,18 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     }
 
     /// <inheritdoc />
-    public virtual void OnMenuSelected(int menuId)
+    public virtual void onMenuSelected(int menuId)
     {
     }
 
     /// <inheritdoc />
-    public ClientInfo? GetClientInfo() => clientInfo;
+    public ClientInfo? getClientInfo() => clientInfo;
 
     /// <summary>Java <c>setClientInfo(ClientInfo)</c>.</summary>
-    public void SetClientInfo(ClientInfo? info) => clientInfo = info;
+    public void setClientInfo(ClientInfo? info) => clientInfo = info;
 
     /// <inheritdoc />
-    public int RegisterWindow(object? win)
+    public int registerWindow(object? win)
     {
         var windowNo = nextWindowNo++;
         windows[windowNo] = win;
@@ -35,33 +35,33 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     }
 
     /// <summary>Java <c>unregisterWindow(int)</c>.</summary>
-    public void UnregisterWindow(int windowNo) => windows.Remove(windowNo);
+    public void unregisterWindow(int windowNo) => windows.Remove(windowNo);
 
     /// <inheritdoc />
-    public object? FindWindow(int windowNo) => windows.TryGetValue(windowNo, out var win) ? win : null;
+    public object? findWindow(int windowNo) => windows.TryGetValue(windowNo, out var win) ? win : null;
 
     /// <summary>Java <c>showWindow(Window)</c>.</summary>
-    public void ShowWindow(object? win)
+    public void showWindow(object? win)
     {
     }
 
     /// <summary>Java <c>showWindow(Window, String)</c>.</summary>
-    public void ShowWindow(object? win, string? position)
+    public void showWindow(object? win, string? position)
     {
     }
 
     /// <inheritdoc />
-    public virtual bool CloseActiveWindow() => false;
+    public virtual bool closeActiveWindow() => false;
 
     /// <inheritdoc />
-    public virtual bool CloseWindow(int windowNo)
+    public virtual bool closeWindow(int windowNo)
     {
         windows.Remove(windowNo);
         return true;
     }
 
     /// <inheritdoc />
-    public virtual void ShowURL(string? url, string? title, bool closeable)
+    public virtual void showURL(string? url, string? title, bool closeable)
     {
     }
 }

@@ -1,4 +1,4 @@
-﻿using org.adempiere.webui.part;
+using org.adempiere.webui.part;
 using org.adempiere.webui.util;
 
 namespace org.adempiere.webui.desktop;
@@ -13,24 +13,24 @@ public interface IDesktop : UIPart
     public const string CLASS_NAME_KEY = "ZK_DESKTOP_CLASS";
 
     /// <summary>Java <c>getClientInfo()</c>.</summary>
-    ClientInfo? GetClientInfo();
+    ClientInfo? getClientInfo();
 
     /// <summary>Java <c>onMenuSelected(int nodeId)</c>.</summary>
-    void OnMenuSelected(int nodeId);
+    void onMenuSelected(int nodeId);
 
     /// <summary>Java <c>registerWindow(Object window)</c>.</summary>
-    int RegisterWindow(object? window);
+    int registerWindow(object? window);
 
     /// <summary>Java <c>findWindow(int WindowNo)</c>.</summary>
-    object? FindWindow(int windowNo);
+    object? findWindow(int windowNo);
 
     /// <summary>Java <c>closeActiveWindow()</c>.</summary>
-    bool CloseActiveWindow();
+    bool closeActiveWindow();
 
     /// <summary>Java <c>closeWindow(int windowNo)</c>.</summary>
-    bool CloseWindow(int windowNo);
+    bool closeWindow(int windowNo);
 
     /// <summary>Java <c>showURL(String, String, boolean)</c>.</summary>
-    void ShowURL(string? url, string? title, bool closeable);
+    void showURL(string? url, string? title, bool closeable);
 }
 

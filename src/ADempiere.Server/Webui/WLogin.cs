@@ -16,7 +16,7 @@ public class WLogin : AbstractUIPart
     }
 
     /// <inheritdoc />
-    protected override object? DoCreatePart(object? parent) => this;
+    protected override object? doCreatePart(object? parent) => this;
 
     /// <inheritdoc />
     public override object? getComponent() => this;
@@ -42,4 +42,5 @@ public class WLogin : AbstractUIPart
     {
     }
 }
+
 

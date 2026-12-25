@@ -1,4 +1,4 @@
-namespace org.adempiere.webui.part;
+﻿namespace org.adempiere.webui.part;
 
 /// <summary>Port of <c>org.adempiere.webui.part.MultiTabPart</c> (94 J, partial): the multi-tab part.</summary>
 public class MultiTabPart : AbstractUIPart
@@ -11,7 +11,7 @@ public class MultiTabPart : AbstractUIPart
     }
 
     /// <inheritdoc />
-    protected override object? DoCreatePart(object? parent) => this;
+    protected override object? doCreatePart(object? parent) => this;
 
     /// <summary>Java <c>addTab(Component, String, boolean)</c>.</summary>
     public void addTab(object? comp, string? title, bool closeable) => tabs.Add((comp, title, closeable, true));
@@ -37,3 +37,4 @@ public class MultiTabPart : AbstractUIPart
     /// <summary>Java <c>getComponent()</c> (a Tabbox in Java).</summary>
     public override object? getComponent() => this;
 }
+

@@ -1,4 +1,4 @@
-﻿using org.adempiere.webui.part;
+using org.adempiere.webui.part;
 using org.adempiere.webui.util;
 
 namespace org.adempiere.webui.desktop;
@@ -12,28 +12,28 @@ public class DefaultDesktop : TabbedDesktop
     }
 
     /// <summary>Java <c>doCreatePart(Component)</c>.</summary>
-    protected override object? DoCreatePart(object? parent) => this;
+    protected override object? doCreatePart(object? parent) => this;
 
     /// <inheritdoc />
     public override object? getComponent() => this;
 
     /// <inheritdoc />
-    public override void OnMenuSelected(int menuId)
+    public override void onMenuSelected(int menuId)
     {
     }
 
     /// <summary>Java <c>onServerPush(ServerPushTemplate)</c>.</summary>
-    public void OnServerPush(ServerPushTemplate template)
+    public void onServerPush(ServerPushTemplate template)
     {
     }
 
     /// <summary>Java <c>logout()</c>.</summary>
-    public void Logout()
+    public void logout()
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

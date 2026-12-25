@@ -10512,3 +10512,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `IServerPushCallback.UpdateUI` -> `updateUI` (WebuiUtil.cs interface, ServerPushTemplate.cs callback.updateUI (method group included)),
   implementers in Apps (WDocumentStatusIndicator/WDocumentStatusPanel) and Desktop (NavBarDesktop/NavBar2Desktop) updated.
 - build 0/0, 154 checks, web gate GREEN. (Still PascalCase: component/editor/window/panel/apps/root/session/desktop/process/acct...)
+
+### 2026-12-25 (strict Java alignment - method rename: desktop package + AbstractUIPart.doCreatePart)
+
+- `Webui/Desktop/*` methods -> Java camelCase: closeActiveWindow, closeWindow, findWindow, getClientInfo, setClientInfo, logout, onEvent,
+  onMenuSelected, onServerPush, openBrowse, openForm, openProcessDialog, openTask, openWindow, openWorkflow, registerWindow, showURL,
+  showWindow, unregisterWindow, doCreatePart (20 names across IDesktop, AbstractDesktop, TabbedDesktop, DefaultDesktop, NavBarDesktop,
+  NavBar2Desktop).
+- `AbstractUIPart.DoCreatePart` -> `doCreatePart` + overrides in Part/Desktop/WLogin updated.
+- build 0/0, 154 checks, web gate GREEN.

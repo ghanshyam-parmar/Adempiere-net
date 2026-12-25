@@ -1,4 +1,4 @@
-﻿using org.adempiere.webui.part;
+using org.adempiere.webui.part;
 using org.adempiere.webui.util;
 
 namespace org.adempiere.webui.desktop;
@@ -12,18 +12,18 @@ public class NavBar2Desktop : TabbedDesktop
     }
 
     /// <summary>Java <c>doCreatePart(Component)</c>.</summary>
-    protected override object? DoCreatePart(object? parent) => this;
+    protected override object? doCreatePart(object? parent) => this;
 
     /// <inheritdoc />
     public override object? getComponent() => this;
 
     /// <summary>Java <c>onServerPush(ServerPushTemplate)</c>.</summary>
-    public void OnServerPush(ServerPushTemplate template)
+    public void onServerPush(ServerPushTemplate template)
     {
     }
 
     /// <summary>Java <c>logout()</c>.</summary>
-    public void Logout()
+    public void logout()
     {
     }
 

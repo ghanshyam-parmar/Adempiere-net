@@ -1,4 +1,4 @@
-namespace org.adempiere.webui.part;
+﻿namespace org.adempiere.webui.part;
 
 /// <summary>Port of <c>org.adempiere.webui.part.WindowContainer</c> (304 J, partial): the window tab container.</summary>
 public class WindowContainer : AbstractUIPart
@@ -11,7 +11,7 @@ public class WindowContainer : AbstractUIPart
     }
 
     /// <inheritdoc />
-    protected override object? DoCreatePart(object? parent) => this;
+    protected override object? doCreatePart(object? parent) => this;
 
     /// <summary>Java <c>createFrom(Tabbox)</c>.</summary>
     public static WindowContainer createFrom(object? tabbox) => new();
@@ -31,3 +31,4 @@ public class WindowContainer : AbstractUIPart
     {
     }
 }
+
