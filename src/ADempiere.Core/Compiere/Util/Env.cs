@@ -628,4 +628,23 @@ public static class Env
     /// <summary>Whether the current client is multi-lingual (Java's <c>Env.isMultiLingualDocument</c>).</summary>
     public static bool IsMultiLingualDocument(IDictionary<string, object?>? ctx)
         => Compiere.Model.MClient.Get(ctx ?? GetCtx()).Get_ValueAsString("IsMultiLingualDocument") == "Y";
+
+    /// <summary>Java <c>setAutoCommit(Properties ctx, boolean)</c>: context "AutoCommit" = Y/N.</summary>
+    public static void SetAutoCommit(IDictionary<string, object?>? ctx, bool autoCommit)
+        => SetContext(ctx, "AutoCommit", Convert(autoCommit));
+
+    /// <summary>Java <c>setAutoNew(Properties ctx, boolean)</c>: context "AutoNew" = Y/N.</summary>
+    public static void SetAutoNew(IDictionary<string, object?>? ctx, bool autoNew)
+        => SetContext(ctx, "AutoNew", Convert(autoNew));
+
+    /// <summary>Java <c>isAutoCommit(Properties ctx)</c>.</summary>
+    public static bool IsAutoCommit(IDictionary<string, object?>? ctx)
+        => GetContext(ctx, "AutoCommit") == "Y";
+
+    /// <summary>Java <c>isAutoNew(Properties ctx)</c>.</summary>
+    public static bool IsAutoNew(IDictionary<string, object?>? ctx)
+        => GetContext(ctx, "AutoNew") == "Y";
+
+    /// <summary>Java <c>convert(boolean)</c>.</summary>
+    private static string Convert(bool value) => value ? "Y" : "N";
 }

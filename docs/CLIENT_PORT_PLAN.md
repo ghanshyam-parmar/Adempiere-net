@@ -11287,3 +11287,20 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   statusLabel.setText(statusCount).
 - `WDocumentStatusPanel`: indicatorList, private ctor from indicators, `refresh()`/`updateUI()` iterate the indicators (Java).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (web UI wiring - ported Java behaviour now VISIBLE in the Razor web client)
+
+- Reason for "no visible change" so far documented: rounds 54-92 only touched the ported class library; the Razor components are a
+  separate UI implementation that referenced org.adempiere.webui.* in just 14 lines (Login.razor dashboard + preferences).
+- WIRED (visible):
+  * `Login.razor` Preferences dialog now renders the Java `WPreference` widgets instead of plain text inputs: the three Y/N
+    preferences (AutoCommit, AutoNew, WindowTabCollapsible, MenuCollapsed) are checkboxes (Java WYesNoEditor), WindowTabPlacement is a
+    Left/Right dropdown (Java Listbox tabPlacement); SavePrefs also runs Java `WPreference.onSave`'s context update via the newly ported
+    `Env.SetAutoCommit/SetAutoNew/IsAutoCommit/IsAutoNew` and reports the resulting state.
+  * `ADTabpanel.razor` grid/editor now follows the Java editor display + widget mapping: grid cells use the Java editor display
+    (Y/N via Msg.Translate, lookups via lookup.GetDisplay), and the record editor renders Y/N fields as checkboxes (WYesNoEditor),
+    date fields as date inputs (WDateEditor), numeric fields as number inputs (WNumberEditor), lookup fields as selects
+    (WTableDirEditor) and text fields as text inputs (WStringEditor).
+- CDP verification (pid 31764, republished): login menu 662; Preferences dialog = 4 checkboxes + 1 select + 1 text, Save ->
+  "Preferences saved (AutoCommit off, AutoNew on)"; Menu window 100 rows; editor 18 rows / 5 checkboxes / 11 selects.
+- build 0/0, 154 checks, web gate GREEN.

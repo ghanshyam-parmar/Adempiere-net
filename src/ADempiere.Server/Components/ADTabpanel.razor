@@ -65,6 +65,24 @@
                             <small>@FilteredOptions(editFields[fieldIndex]).Count / @editFields[fieldIndex].Options!.Count</small>
                             <button @onclick="() => OpenInfo(fieldIndex)">Info</button>
                         }
+                        else if (editFields[fieldIndex].Kind == "bool")
+                        {
+                            @* Java WYesNoEditor: checkbox + the translated Y/N display *@
+                            <input type="checkbox" @bind="editFields[fieldIndex].Checked" />
+                            <small>@(editFields[fieldIndex].Checked ? Msg.Translate(Env.GetCtx(), "Y") : Msg.Translate(Env.GetCtx(), "N"))</small>
+                        }
+                        else if (editFields[fieldIndex].Kind == "date")
+                        {
+                            @* Java WDateEditor: a date box (manual string binding: the port keeps text values) *@
+                            <input type="date" value="@DateInputValue(editFields[fieldIndex].Text)"
+                                   @onchange="e => editFields[fieldIndex].Text = e.Value?.ToString()" />
+                        }
+                        else if (editFields[fieldIndex].Kind == "number")
+                        {
+                            @* Java WNumberEditor: a number box *@
+                            <input type="number" step="any" value="@editFields[fieldIndex].Text"
+                                   @onchange="e => editFields[fieldIndex].Text = e.Value?.ToString()" />
+                        }
                         else
                         {
                             <input @bind="editFields[fieldIndex].Text" />
@@ -155,6 +173,17 @@
         public string? LookupTable;
         public string? LookupKeyColumn;
         public string? LookupDisplayColumn;
+
+        /// <summary>The Java editor widget kind: "bool" (WYesNoEditor checkbox), "date" (WDateEditor), "number"
+        /// (WNumberEditor), "lookup" (WTableDirEditor select) or "text" (WStringEditor).</summary>
+        public string Kind = "text";
+
+        /// <summary>The checkbox state of a "bool" field (Java WYesNoEditor.isChecked: Y/N).</summary>
+        public bool Checked
+        {
+            get => string.Equals(Text, "Y", StringComparison.OrdinalIgnoreCase);
+            set => Text = value ? "Y" : "N";
+        }
     }
 
     private sealed class LookupOption
@@ -397,7 +426,7 @@
                     }
                     else
                     {
-                        text = Convert.ToString(value, CultureInfo.InvariantCulture);
+                        text = DisplayCell(column.Field, value);
                     }
 
                     row.Add(text);
@@ -411,6 +440,40 @@
             message = exception.Message;
         }
     }
+
+    /// <summary>The Java editor display of a grid cell value (WYesNoEditor: translated Y/N; WDateEditor: date format;
+    /// WNumberEditor: number format; otherwise the value text).</summary>
+    private static string? DisplayCell(GridField? field, object? value)
+    {
+        if (value is null)
+        {
+            return null;
+        }
+
+        if (field is not null)
+        {
+            var displayType = field.GetDisplayType();
+            if (displayType == DisplayType.YesNo)
+            {
+                var isYes = value is bool flag ? flag : string.Equals(value.ToString(), "Y", StringComparison.OrdinalIgnoreCase);
+                var key = isYes ? "Y" : "N";
+                return Msg.Translate(Env.GetCtx(), key);
+            }
+
+            if (DisplayType.IsDate(displayType) || DisplayType.IsNumeric(displayType))
+            {
+                return Convert.ToString(value, CultureInfo.InvariantCulture);
+            }
+        }
+
+        return Convert.ToString(value, CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>The yyyy-MM-dd value of a date field text (Java WDateEditor's date box format).</summary>
+    private static string? DateInputValue(string? text)
+        => DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+            : null;
 
     private Task Prev()
     {
@@ -480,6 +543,14 @@
                     lookupDisplayColumn = lookupInfo.DisplayColumn;
                 }
 
+                var displayType = field.GetDisplayType();
+                var kind = options is not null
+                    ? "lookup"
+                    : displayType == DisplayType.YesNo
+                        ? "bool"
+                        : DisplayType.IsDate(displayType)
+                            ? "date"
+                            : DisplayType.IsNumeric(displayType) ? "number" : "text";
                 editFields.Add(new EditField
                 {
                     Field = field,
@@ -490,6 +561,7 @@
                     LookupTable = lookupTable,
                     LookupKeyColumn = lookupKeyColumn,
                     LookupDisplayColumn = lookupDisplayColumn,
+                    Kind = kind,
                 });
             }
         }

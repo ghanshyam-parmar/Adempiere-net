@@ -72,7 +72,23 @@
                     var pi = i;
                     <div class="erow">
                         <label>@prefValues[pi].Label</label>
-                        <input @bind="prefValues[pi].Value" />
+                        @if (prefValues[pi].Kind == "bool")
+                        {
+                            @* Java WYesNoEditor: a checkbox whose value is Y/N *@
+                            <input type="checkbox" @bind="prefValues[pi].Checked" />
+                        }
+                        else if (prefValues[pi].Kind == "placement")
+                        {
+                            @* Java WPreference tabPlacement Listbox: Left / Right *@
+                            <select @bind="prefValues[pi].Value">
+                                <option value="Left">Left</option>
+                                <option value="Right">Right</option>
+                            </select>
+                        }
+                        else
+                        {
+                            <input @bind="prefValues[pi].Value" />
+                        }
                     </div>
                 }
                 <button @onclick="SavePrefs"><i class="fa-solid fa-floppy-disk"></i> Save</button>
@@ -215,6 +231,16 @@ else
         public string Key = string.Empty;
         public string Label = string.Empty;
         public string Value = string.Empty;
+
+        /// <summary>Java WPreference widget done: "bool" (WYesNoEditor checkbox), "placement" (Left/Right Listbox), else text.</summary>
+        public string Kind = "text";
+
+        /// <summary>The checkbox state of a "bool" preference (Java WYesNoEditor.isChecked).</summary>
+        public bool Checked
+        {
+            get => string.Equals(Value, "Y", StringComparison.OrdinalIgnoreCase);
+            set => Value = value ? "Y" : "N";
+        }
     }
 
     protected override void OnInitialized()
@@ -457,12 +483,25 @@ else
                 prefValues.Add(new PrefValue { Key = key, Label = label, Value = prefs.getProperty(key) });
             }
 
-            Add(org.adempiere.webui.util.UserPreference.P_AUTO_COMMIT, "AutoCommit (Y/N)");
-            Add(org.adempiere.webui.util.UserPreference.P_AUTO_NEW, "AutoNew (Y/N)");
+            Add(org.adempiere.webui.util.UserPreference.P_AUTO_COMMIT, "AutoCommit");
+            Add(org.adempiere.webui.util.UserPreference.P_AUTO_NEW, "AutoNew");
             Add(org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_PLACEMENT, "WindowTabPlacement");
-            Add(org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_COLLAPSIBLE, "WindowTabCollapsible (Y/N)");
-            Add(org.adempiere.webui.util.UserPreference.P_MENU_COLLAPSED, "MenuCollapsed (Y/N)");
+            Add(org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_COLLAPSIBLE, "WindowTabCollapsible");
+            Add(org.adempiere.webui.util.UserPreference.P_MENU_COLLAPSED, "MenuCollapsed");
             Add(org.adempiere.webui.util.UserPreference.P_LANGUAGE, "Language");
+            //	Java WPreference widgets: the three Y/N preferences are WYesNoEditor checkboxes, the placement a Left/Right Listbox
+            foreach (var pref in prefValues)
+            {
+                pref.Kind = pref.Key switch
+                {
+                    org.adempiere.webui.util.UserPreference.P_AUTO_COMMIT => "bool",
+                    org.adempiere.webui.util.UserPreference.P_AUTO_NEW => "bool",
+                    org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_COLLAPSIBLE => "bool",
+                    org.adempiere.webui.util.UserPreference.P_MENU_COLLAPSED => "bool",
+                    org.adempiere.webui.util.UserPreference.P_WINDOW_TAB_PLACEMENT => "placement",
+                    _ => "text",
+                };
+            }
             prefMessage = null;
             showPrefs = true;
         }
@@ -493,7 +532,12 @@ else
             }
 
             prefs.savePreference();
-            prefMessage = "Preferences saved";
+
+            //	Java WPreference.onSave: update the context (Env.setAutoCommit / Env.setAutoNew)
+            Env.SetAutoCommit(Session.Ctx, prefs.isPropertyBool(org.adempiere.webui.util.UserPreference.P_AUTO_COMMIT));
+            Env.SetAutoNew(Session.Ctx, prefs.isPropertyBool(org.adempiere.webui.util.UserPreference.P_AUTO_NEW));
+            prefMessage = "Preferences saved (AutoCommit " + (Env.IsAutoCommit(Session.Ctx) ? "on" : "off")
+                + ", AutoNew " + (Env.IsAutoNew(Session.Ctx) ? "on" : "off") + ")";
         }
         catch (Exception exception)
         {
