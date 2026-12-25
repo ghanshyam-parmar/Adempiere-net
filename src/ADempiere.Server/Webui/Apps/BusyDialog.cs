@@ -9,6 +9,6 @@ public class BusyDialog : Component.Window
     /// <summary>Java <c>BusyDialog()</c>.</summary>
     public BusyDialog()
     {
-        Shadow = false;
+        shadow = false;
     }
 }

@@ -13,10 +13,10 @@ public class Listbox
     public string? Height { get; set; }
 
     /// <summary>Fixed layout (Java setFixedLayout).</summary>
-    public bool FixedLayout { get; set; }
+    public bool fixedLayout { get; set; }
 
-    /// <summary>Vflex (Java setVflex).</summary>
-    public bool Vflex { get; set; }
+    /// <summary>vflex (Java setVflex).</summary>
+    public bool vflex { get; set; }
 
     /// <summary>The items (Java getItems).</summary>
     public List<ListItem> Items { get; } = [];
@@ -25,13 +25,13 @@ public class Listbox
     public bool Enabled { get; private set; } = true;
 
     /// <summary>The selected index (Java getSelectedIndex).</summary>
-    public int SelectedIndex { get; set; } = -1;
+    public int selectedIndex { get; set; } = -1;
 
     /// <summary>The value (Java getValue/setValue).</summary>
     public object? Value { get; set; }
 
     /// <summary>Item draggable (Java isItemDraggable/setItemDraggable).</summary>
-    public bool ItemDraggable { get; set; }
+    public bool itemDraggable { get; set; }
 
     /// <summary>Java <c>Listbox()</c>.</summary>
     public Listbox()
@@ -65,7 +65,7 @@ public class Listbox
     public ListItem? getItemAtIndex(int index) => index >= 0 && index < Items.Count ? Items[index] : null;
 
     /// <summary>Java <c>getSelectedItem</c>.</summary>
-    public ListItem? getSelectedItem() => getItemAtIndex(SelectedIndex);
+    public ListItem? getSelectedItem() => getItemAtIndex(selectedIndex);
 
     /// <summary>Java <c>getItems</c>.</summary>
     public List<ListItem> getItems() => Items;

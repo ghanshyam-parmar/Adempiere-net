@@ -10,10 +10,10 @@ public class Textbox
     public bool Enabled { get; set; } = true;
 
     /// <summary>The obscure type (Java setObscureType).</summary>
-    public string? ObscureType { get; set; }
+    public string? obscureType { get; set; }
 
     /// <summary>The focus flag.</summary>
-    public bool Infocus { get; set; }
+    public bool infocus { get; set; }
 
     private object? m_oldValue;
 
@@ -32,7 +32,7 @@ public class Textbox
     public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>setObscureType</c>.</summary>
-    public void setObscureType(string? obscureType) => ObscureType = string.IsNullOrEmpty(obscureType) ? null : obscureType;
+    public void setObscureType(string? obscureType) => obscureType = string.IsNullOrEmpty(obscureType) ? null : obscureType;
 
     /// <summary>Java <c>set_oldValue</c>.</summary>
     public void set_oldValue() => m_oldValue = Value;

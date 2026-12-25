@@ -6,8 +6,8 @@ public class NumberBox
 {
     private object? oldValue;
 
-    /// <summary>Integral (Java isIntegral/setIntegral).</summary>
-    public bool Integral { get; private set; }
+    /// <summary>integral (Java isIntegral/setIntegral).</summary>
+    public bool integral { get; private set; }
 
     /// <summary>The format (Java setFormat).</summary>
     public string? Format { get; private set; }
@@ -21,14 +21,14 @@ public class NumberBox
     /// <summary>Enabled (Java isEnabled/setEnabled).</summary>
     public bool Enabled { get; private set; } = true;
 
-    /// <summary>Readonly (Java isReadonly).</summary>
-    public bool Readonly { get; private set; }
+    /// <summary>readonly (Java isReadonly).</summary>
+    public bool readOnly { get; private set; }
 
     /// <summary>Calculator enabled (Java isCalculatorEnabled/setCalculatorEnabled).</summary>
-    public bool CalculatorEnabled { get; private set; }
+    public bool calculatorEnabled { get; private set; }
 
     /// <summary>Java <c>NumberBox(boolean integral)</c>.</summary>
-    public NumberBox(bool integral) => Integral = integral;
+    public NumberBox(bool integral) => this.integral = integral;
 
     /// <summary>Java <c>setFormat(NumberFormat)</c>.</summary>
     public void SetFormat(string? format) => Format = format;
@@ -61,10 +61,10 @@ public class NumberBox
     public string? getText() => Text;
 
     /// <summary>Java <c>isIntegral</c>.</summary>
-    public bool isIntegral() => Integral;
+    public bool isIntegral() => integral;
 
     /// <summary>Java <c>setIntegral</c>.</summary>
-    public void setIntegral(bool integral) => Integral = integral;
+    public void setIntegral(bool integral) => this.integral = integral;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
     public void setEnabled(bool enabled) => Enabled = enabled;
@@ -73,13 +73,13 @@ public class NumberBox
     public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>isReadonly</c>.</summary>
-    public bool isReadonly() => Readonly;
+    public bool isReadonly() => readOnly;
 
     /// <summary>Java <c>setCalculatorEnabled</c>.</summary>
-    public void setCalculatorEnabled(bool enabled) => CalculatorEnabled = enabled;
+    public void setCalculatorEnabled(bool enabled) => calculatorEnabled = enabled;
 
     /// <summary>Java <c>isCalculatorEnabled</c>.</summary>
-    public bool isCalculatorEnabled() => CalculatorEnabled;
+    public bool isCalculatorEnabled() => calculatorEnabled;
 
     /// <summary>Java <c>set_oldValue</c>.</summary>
     public void set_oldValue() => oldValue = Value;

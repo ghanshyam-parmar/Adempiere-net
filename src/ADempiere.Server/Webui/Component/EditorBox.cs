@@ -7,19 +7,19 @@ public abstract class EditorBox
     public string? Text { get; set; }
 
     /// <summary>The text box (Java protected Textbox txt).</summary>
-    public Textbox? TextBox { get; set; }
+    public Textbox? textBox { get; set; }
 
     /// <summary>The button (Java protected Button btn).</summary>
     public Button? Button { get; set; }
 
     /// <summary>The button image source (Java setButtonImage).</summary>
-    public string? ButtonImage { get; private set; }
+    public string? buttonImage { get; private set; }
 
     /// <summary>Enabled (Java setEnabled/isEnabled).</summary>
     public bool Enabled { get; private set; } = true;
 
     /// <summary>The tooltip (Java setToolTipText).</summary>
-    public string? ToolTipText { get; set; }
+    public string? toolTipText { get; set; }
 
     /// <summary>Java <c>EditorBox()</c>.</summary>
     protected EditorBox()
@@ -36,10 +36,10 @@ public abstract class EditorBox
     public string? getText() => Text;
 
     /// <summary>Java <c>setButtonImage</c>.</summary>
-    public void setButtonImage(string? imageSrc) => ButtonImage = imageSrc;
+    public void setButtonImage(string? imageSrc) => buttonImage = imageSrc;
 
     /// <summary>Java <c>getTextbox</c>.</summary>
-    public Textbox? getTextbox() => TextBox;
+    public Textbox? getTextbox() => textBox;
 
     /// <summary>Java <c>getButton</c>.</summary>
     public Button? getButton() => Button;
@@ -54,5 +54,5 @@ public abstract class EditorBox
     public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>setToolTipText</c>.</summary>
-    public void setToolTipText(string? tooltipText) => ToolTipText = tooltipText;
+    public void setToolTipText(string? tooltipText) => toolTipText = tooltipText;
 }

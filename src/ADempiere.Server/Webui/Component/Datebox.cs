@@ -8,8 +8,8 @@ public class Datebox
     /// <summary>The value (Java getValue).</summary>
     public object? Value { get; set; }
 
-    /// <summary>Readonly (Java isReadonly).</summary>
-    public bool Readonly { get; set; }
+    /// <summary>readonly (Java isReadonly).</summary>
+    public bool readOnly { get; set; }
 
     /// <summary>The display format (Java setFormat).</summary>
     public string? Format { get; set; }
@@ -17,10 +17,10 @@ public class Datebox
     private object? m_oldValue;
 
     /// <summary>Java <c>setEnabled</c>: setReadonly(!enabled).</summary>
-    public void setEnabled(bool enabled) => Readonly = !enabled;
+    public void setEnabled(bool enabled) => readOnly = !enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool isEnabled() => !Readonly;
+    public bool isEnabled() => ! readOnly;
 
     /// <summary>Java <c>set_oldValue</c>.</summary>
     public void set_oldValue() => m_oldValue = Value;

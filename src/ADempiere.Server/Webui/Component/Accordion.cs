@@ -8,7 +8,7 @@ public class Accordion : Borderlayout
     private readonly List<string?> tooltips = [];
 
     /// <summary>The selected index.</summary>
-    public int SelectedIndex { get; private set; } = -1;
+    public int selectedIndex { get; private set; } = -1;
 
     /// <summary>Java <c>add(Component, String label)</c>.</summary>
     public void add(object? component, string? label)
@@ -28,7 +28,7 @@ public class Accordion : Borderlayout
     }
 
     /// <summary>Java <c>setSelectedIndex</c>.</summary>
-    public void setSelectedIndex(int index) => SelectedIndex = index;
+    public void setSelectedIndex(int index) => selectedIndex = index;
 
     /// <summary>Java <c>setTooltiptext(int, String)</c>.</summary>
     public void setTooltiptext(int index, string? tooltiptext)

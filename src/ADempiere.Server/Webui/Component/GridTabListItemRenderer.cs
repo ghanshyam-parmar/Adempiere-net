@@ -12,13 +12,13 @@ public class GridTabListItemRenderer
     public GridTab? GridTab { get; }
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>The editors (Java getEditors).</summary>
     public List<object?> Editors { get; } = [];
 
     /// <summary>The paging (Java setPaging).</summary>
-    public object? Paging { get; private set; }
+    public object? paging { get; private set; }
 
     /// <summary>Initialized flag (Java isInitialize).</summary>
     public bool Initialize { get; private set; }
@@ -30,7 +30,7 @@ public class GridTabListItemRenderer
     public GridTabListItemRenderer(GridTab gridTab, int windowNo)
     {
         GridTab = gridTab;
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
     }
 
     /// <summary>Java <c>stopEditing(boolean)</c>.</summary>
@@ -53,8 +53,8 @@ public class GridTabListItemRenderer
     /// <summary>Java <c>getEditors()</c>.</summary>
     public List<object?> getEditors() => Editors;
 
-    /// <summary>Java <c>setPaging(Paging)</c>.</summary>
-    public void setPaging(object? paging) => Paging = paging;
+    /// <summary>Java <c>setPaging(paging)</c>.</summary>
+    public void setPaging(object? paging) => this.paging = paging;
 
     /// <summary>Java <c>doCatch(Throwable)</c>.</summary>
     public void doCatch(Exception exception)

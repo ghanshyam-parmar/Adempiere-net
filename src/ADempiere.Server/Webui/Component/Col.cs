@@ -10,20 +10,20 @@ public class Col
     public bool IsReadOnly { get; set; }
 
     /// <summary>The text-align style prefix (Java textAlign = "text-align:").</summary>
-    public string TextAlignPrefix { get; private set; } = "text-align:";
+    public string textAlignPrefix { get; private set; } = "text-align:";
 
     /// <summary>The aligned value (Java setTextAlign).</summary>
-    public string? TextAlign { get; private set; }
+    public string? textAlign { get; private set; }
 
     /// <summary>The focus flag.</summary>
-    public bool HasFocus { get; private set; }
+    public bool hasFocus { get; private set; }
 
     /// <summary>Java <c>setFocus(boolean)</c>.</summary>
-    public void setFocus(bool focus) => HasFocus = focus;
+    public void setFocus(bool focus) => hasFocus = focus;
 
     /// <summary>Java <c>hasFocus()</c>.</summary>
-    public bool hasFocusMethod() => HasFocus;
+    public bool hasFocusMethod() => hasFocus;
 
     /// <summary>Java <c>setTextAlign(String align)</c>.</summary>
-    public void setTextAlign(string? align) => TextAlign = align;
+    public void setTextAlign(string? align) => textAlign = align;
 }

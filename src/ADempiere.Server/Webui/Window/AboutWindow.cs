@@ -10,7 +10,7 @@ public class AboutWindow : Component.Window
     /// <summary>Java <c>AboutWindow()</c>.</summary>
     public AboutWindow()
     {
-        Shadow = false;
+        shadow = false;
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>

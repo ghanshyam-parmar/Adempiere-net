@@ -14,7 +14,7 @@ public class WListbox : Listbox
     protected int m_keyColumnIndex = -1;
 
     /// <summary>Auto resize (Java isAutoResize/setAutoResize).</summary>
-    public bool AutoResize { get; private set; }
+    public bool autoResize { get; private set; }
 
     /// <summary>The data model (Java getModel).</summary>
     public object? Model { get; private set; }
@@ -25,10 +25,10 @@ public class WListbox : Listbox
     }
 
     /// <summary>Java <c>setAutoResize</c>.</summary>
-    public void setAutoResize(bool autoResize) => AutoResize = autoResize;
+    public void setAutoResize(bool autoResize) => this.autoResize = autoResize;
 
     /// <summary>Java <c>isAutoResize</c>.</summary>
-    public bool isAutoResize() => AutoResize;
+    public bool isAutoResize() => autoResize;
 
     /// <summary>Java <c>setData(ListModelTable, List&lt;String&gt;)</c>.</summary>
     public void setData(object model, IEnumerable<string> columnNames)
@@ -55,5 +55,5 @@ public class WListbox : Listbox
     public void clear() => Items.Clear();
 
     /// <summary>Java <c>getSelectedRow()</c>.</summary>
-    public int getSelectedRow() => SelectedIndex;
+    public int getSelectedRow() => selectedIndex;
 }

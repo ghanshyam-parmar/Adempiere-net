@@ -7,10 +7,10 @@ public class Tabpanel
     public bool Enabled { get; private set; }
 
     /// <summary>Tab level.</summary>
-    public int TabLevel { get; private set; }
+    public int tabLevel { get; private set; }
 
     /// <summary>The on-close handler action (Java ITabOnCloseHandler).</summary>
-    public Action? OnCloseHandler { get; set; }
+    public Action? onCloseHandler { get; set; }
 
     /// <summary>Java <c>isEnabled</c>.</summary>
     public bool isEnabled() => Enabled;
@@ -19,14 +19,14 @@ public class Tabpanel
     public void setEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>getTabLevel</c>.</summary>
-    public int getTabLevel() => TabLevel;
+    public int getTabLevel() => tabLevel;
 
     /// <summary>Java <c>setTabLevel</c>.</summary>
-    public void setTabLevel(int l) => TabLevel = l;
+    public void setTabLevel(int l) => tabLevel = l;
 
     /// <summary>Java <c>onClose()</c>: calls the handler.</summary>
-    public void onClose() => OnCloseHandler?.Invoke();
+    public void onClose() => onCloseHandler?.Invoke();
 
     /// <summary>Java <c>setOnCloseHandler(ITabOnCloseHandler)</c>.</summary>
-    public void setOnCloseHandler(Action handler) => OnCloseHandler = handler;
+    public void setOnCloseHandler(Action handler) => onCloseHandler = handler;
 }

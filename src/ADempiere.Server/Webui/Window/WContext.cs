@@ -9,6 +9,6 @@ public class WContext : Component.Window
     /// <summary>Java <c>WContext()</c>.</summary>
     public WContext()
     {
-        Shadow = false;
+        shadow = false;
     }
 }

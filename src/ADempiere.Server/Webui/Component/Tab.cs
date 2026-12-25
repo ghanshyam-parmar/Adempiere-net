@@ -7,7 +7,7 @@ public class Tab
     public string? Label { get; set; }
 
     /// <summary>The linked panel close action (Java getLinkedPanel().onClose()).</summary>
-    public Action? CloseAction { get; set; }
+    public Action? closeAction { get; set; }
 
     /// <summary>Java <c>Tab(String str)</c>.</summary>
     public Tab(string str) => Label = str;
@@ -18,5 +18,5 @@ public class Tab
     }
 
     /// <summary>Java <c>onClose()</c> - closes the linked panel.</summary>
-    public void onClose() => CloseAction?.Invoke();
+    public void onClose() => closeAction?.Invoke();
 }

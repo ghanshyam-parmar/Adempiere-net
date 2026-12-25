@@ -3,10 +3,10 @@ using Compiere.Model;
 namespace org.adempiere.webui.component;
 
 /// <summary>
-/// Port of <c>org.adempiere.webui.component.GridPanel</c> (1184 J, partial): the grid panel over a GridTab
+/// Port of <c>org.adempiere.webui.component.gridPanel</c> (1184 J, partial): the grid panel over a GridTab
 /// (init/activate/refresh/clear, page size, grid/edit-mode keys, ADTabPanel reference). ZK rendering/event plumbing not ported yet.
 /// </summary>
-public class GridPanel : Borderlayout
+public class gridPanel : Borderlayout
 {
     /// <summary>#f5#del^d^s.</summary>
     public const string CNTRL_KEYS = "#f5#del^d^s";
@@ -23,21 +23,21 @@ public class GridPanel : Borderlayout
     public object? ADTabPanel { get; private set; }
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; private set; }
+    public int windowNo { get; private set; }
 
     /// <summary>The page size.</summary>
-    public int PageSize { get; private set; } = 100;
+    public int pageSize { get; private set; } = 100;
 
     /// <summary>Whether Init ran.</summary>
-    public bool InitDone { get; private set; }
+    public bool initDone { get; private set; }
 
-    /// <summary>Java <c>GridPanel()</c>.</summary>
-    public GridPanel()
+    /// <summary>Java <c>gridPanel()</c>.</summary>
+    public gridPanel()
     {
     }
 
-    /// <summary>Java <c>GridPanel(int windowNo)</c>.</summary>
-    public GridPanel(int windowNo) => WindowNo = windowNo;
+    /// <summary>Java <c>gridPanel(int windowNo)</c>.</summary>
+    public gridPanel(int windowNo) => this.windowNo = windowNo;
 
     /// <summary>Java <c>setADTabPanel</c>.</summary>
     public void setADTabPanel(object? panel) => ADTabPanel = panel;
@@ -49,11 +49,11 @@ public class GridPanel : Borderlayout
     public void init(GridTab gridTab)
     {
         this.gridTab = gridTab;
-        InitDone = true;
+        initDone = true;
     }
 
     /// <summary>Java <c>isInit()</c>.</summary>
-    public bool IsInit() => InitDone;
+    public bool IsInit() => initDone;
 
     /// <summary>Java <c>activate(GridTab)</c>.</summary>
     public void activate(GridTab gridTab) => this.gridTab = gridTab;
@@ -62,7 +62,7 @@ public class GridPanel : Borderlayout
     public void refresh(GridTab gridTab) => this.gridTab = gridTab;
 
     /// <summary>Java <c>setPageSize</c>.</summary>
-    public void setPageSize(int pageSize) => PageSize = pageSize;
+    public void setPageSize(int pageSize) => this.pageSize = pageSize;
 
     /// <summary>Java <c>clear()</c>.</summary>
     public void clear()
@@ -88,7 +88,7 @@ public class GridPanel : Borderlayout
     }
 
     /// <summary>Java <c>setWindowNo</c>.</summary>
-    public void setWindowNo(int windowNo) => WindowNo = windowNo;
+    public void setWindowNo(int windowNo) => this.windowNo = windowNo;
 
     /// <summary>Java <c>focus()</c>.</summary>
     public void focus()

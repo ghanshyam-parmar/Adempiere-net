@@ -11,8 +11,8 @@ public class ListboxFactory
     {
         Width = "100%",
         Height = "100%",
-        FixedLayout = true,
-        Vflex = true,
+        fixedLayout = true,
+        vflex = true,
     };
 
     /// <summary>Java <c>newDropdownListbox(String[] items)</c>: the dropdown plus a ListItem per item.</summary>

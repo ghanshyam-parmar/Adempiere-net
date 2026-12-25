@@ -10,7 +10,7 @@ public class SimpleTreeNode
     public string? Name { get; set; }
 
     /// <summary>The record id (Java MTreeNode ... record id).</summary>
-    public int RecordId { get; set; }
+    public int recordId { get; set; }
 
     /// <summary>The children.</summary>
     public List<SimpleTreeNode> Children { get; } = [];
@@ -20,6 +20,6 @@ public class SimpleTreeNode
     {
         Data = data;
         Name = name;
-        RecordId = recordId;
+        this.recordId = recordId;
     }
 }

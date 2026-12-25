@@ -4,7 +4,7 @@ namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.ADTreeFavoriteOnDropListener</c> (709 J, partial): the favorites-tree drop/menu listener.
-/// The ZK EventListener/DropEvent handling and the MTreeFavorite persistence are not ported - constants, factory and nested
+/// The ZK EventListener/DropEvent handling and the mTreeFavorite persistence are not ported - constants, factory and nested
 /// AddFolderListener skeleton only.
 /// </summary>
 public class ADTreeFavoriteOnDropListener
@@ -28,19 +28,19 @@ public class ADTreeFavoriteOnDropListener
     public object? Tree { get; private set; }
 
     /// <summary>The favorites tree model.</summary>
-    public SimpleFavoriteTreeModel? TreeModel { get; private set; }
+    public SimpleFavoriteTreeModel? treeModel { get; private set; }
 
-    /// <summary>The MTreeFavorite (Core type, not ported yet - object).</summary>
-    public object? MTreeFavorite { get; private set; }
+    /// <summary>The mTreeFavorite (Core type, not ported yet - object).</summary>
+    public object? mTreeFavorite { get; private set; }
 
-    /// <summary>Creates the listener (Java static <c>create(Tree, SimpleFavoriteTreeModel, MTreeFavorite, ...)</c>).</summary>
+    /// <summary>Creates the listener (Java static <c>create(Tree, SimpleFavoriteTreeModel, mTreeFavorite, ...)</c>).</summary>
     public static ADTreeFavoriteOnDropListener create(object? tree, SimpleFavoriteTreeModel treeModel, object? mTreeFavorite)
     {
         return new ADTreeFavoriteOnDropListener
         {
             Tree = tree,
-            TreeModel = treeModel,
-            MTreeFavorite = mTreeFavorite,
+            treeModel = treeModel,
+            mTreeFavorite = mTreeFavorite,
         };
     }
 

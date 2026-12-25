@@ -6,10 +6,10 @@ namespace org.adempiere.webui.component;
 public class CompositeADTab : AbstractADTab
 {
     /// <summary>The tab list (Java ADButtonTabList tabList).</summary>
-    public ADButtonTabList TabList { get; } = new();
+    public ADButtonTabList tabList { get; } = new();
 
     /// <inheritdoc />
-    protected override void doAddTab(object? tab, object? tabPanel) => TabList.setItems([]);
+    protected override void doAddTab(object? tab, object? tabPanel) => tabList.setItems([]);
 
     /// <inheritdoc />
     protected override void doTabSelectionChanged(int oldIndex, int newIndex)
@@ -22,7 +22,7 @@ public class CompositeADTab : AbstractADTab
     }
 
     /// <summary>Java <c>setTabplacement</c>.</summary>
-    public void setTabplacement(int tabPlacement) => TabList.setTabplacement(tabPlacement);
+    public void setTabplacement(int tabPlacement) => tabList.setTabplacement(tabPlacement);
 
     /// <summary>Java <c>getComponent</c>.</summary>
     public object? getComponent() => this;

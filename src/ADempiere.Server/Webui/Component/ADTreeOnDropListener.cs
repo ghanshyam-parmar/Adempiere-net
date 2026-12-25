@@ -22,7 +22,7 @@ public class ADTreeOnDropListener
     public MTree? MTree { get; }
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>Java ctor.</summary>
     public ADTreeOnDropListener(object? tree, SimpleTreeModel model, MTree mTree, int windowNo)
@@ -30,7 +30,7 @@ public class ADTreeOnDropListener
         Tree = tree;
         Model = model;
         MTree = mTree;
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>

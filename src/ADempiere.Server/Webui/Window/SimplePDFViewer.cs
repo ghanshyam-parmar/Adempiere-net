@@ -14,6 +14,6 @@ public class SimplePDFViewer : Component.Window
     {
         Title = title;
         this.pdfInput = pdfInput;
-        Shadow = false;
+        shadow = false;
     }
 }

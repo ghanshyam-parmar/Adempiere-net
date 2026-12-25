@@ -4,14 +4,14 @@ namespace org.adempiere.webui.component;
 public class Tabbox
 {
     /// <summary>The tab panels (Java getTabpanels().getChildren()).</summary>
-    public System.Collections.IList Panels { get; set; } = new System.Collections.ArrayList();
+    public System.Collections.IList panels { get; set; } = new System.Collections.ArrayList();
 
     /// <summary>Java <c>getTabpanel(int index)</c>: index out of bounds throws.</summary>
     public object? getTabpanel(int index)
     {
         try
         {
-            return Panels[index];
+            return panels[index];
         }
         catch (Exception exception)
         {

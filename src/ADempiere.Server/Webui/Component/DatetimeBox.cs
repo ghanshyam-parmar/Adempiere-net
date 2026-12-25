@@ -13,13 +13,13 @@ public class DatetimeBox : Panel
     public bool Enabled { get; private set; } = true;
 
     /// <summary>The date format (Java setDateFormat).</summary>
-    public string? DateFormat { get; private set; }
+    public string? dateFormat { get; private set; }
 
     /// <summary>The date part (Java getDatebox).</summary>
-    public Datebox? DateBox { get; set; }
+    public Datebox? dateBox { get; set; }
 
     /// <summary>The time part (Java getTimebox).</summary>
-    public object? TimeBox { get; set; }
+    public object? timeBox { get; set; }
 
     /// <summary>Java <c>setValue(Date)</c>.</summary>
     public void setValue(object? date) => Value = date;
@@ -40,11 +40,11 @@ public class DatetimeBox : Panel
     public void setEnabled(bool readWrite) => Enabled = readWrite;
 
     /// <summary>Java <c>setDateFormat</c>.</summary>
-    public void setDateFormat(string? dateFormat) => DateFormat = dateFormat;
+    public void setDateFormat(string? dateFormat) => this.dateFormat = dateFormat;
 
     /// <summary>Java <c>getDatebox</c>.</summary>
-    public Datebox? getDatebox() => DateBox;
+    public Datebox? getDatebox() => dateBox;
 
     /// <summary>Java <c>getTimebox</c>.</summary>
-    public object? getTimebox() => TimeBox;
+    public object? getTimebox() => timeBox;
 }

@@ -126,7 +126,7 @@ public class SimpleTreeModel
 
 
 
-        if (start.RecordId == recordId)
+        if (start.recordId == recordId)
 
         {
 
@@ -162,19 +162,19 @@ public class SimpleTreeModel
 
     /// <summary>Java <c>setItemDraggable(boolean)</c>.</summary>
 
-    public virtual void setItemDraggable(bool b) => ItemDraggable = b;
+    public virtual void setItemDraggable(bool b) => itemDraggable = b;
 
 
 
     /// <summary>Java <c>isItemDraggable()</c>.</summary>
 
-    public virtual bool isItemDraggable() => ItemDraggable;
+    public virtual bool isItemDraggable() => itemDraggable;
 
 
 
     /// <summary>The draggable flag.</summary>
 
-    public bool ItemDraggable { get; private set; }
+    public bool itemDraggable { get; private set; }
 
 
 

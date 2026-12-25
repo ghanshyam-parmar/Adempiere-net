@@ -14,13 +14,13 @@ public class ListPanel : Borderlayout
     private GridTab? gridTab;
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; private set; }
+    public int windowNo { get; private set; }
 
     /// <summary>The page size.</summary>
-    public int PageSize { get; private set; } = 100;
+    public int pageSize { get; private set; } = 100;
 
     /// <summary>Whether Init ran.</summary>
-    public bool InitDone { get; private set; }
+    public bool initDone { get; private set; }
 
     /// <summary>Java <c>ListPanel()</c>.</summary>
     public ListPanel()
@@ -28,17 +28,17 @@ public class ListPanel : Borderlayout
     }
 
     /// <summary>Java <c>ListPanel(int windowNo)</c>.</summary>
-    public ListPanel(int windowNo) => WindowNo = windowNo;
+    public ListPanel(int windowNo) => this.windowNo = windowNo;
 
     /// <summary>Java <c>init(GridTab)</c>.</summary>
     public void init(GridTab gridTab)
     {
         this.gridTab = gridTab;
-        InitDone = true;
+        initDone = true;
     }
 
     /// <summary>Java <c>isInit()</c>.</summary>
-    public bool IsInit() => InitDone;
+    public bool IsInit() => initDone;
 
     /// <summary>Java <c>activate(GridTab)</c>.</summary>
     public void activate(GridTab gridTab) => this.gridTab = gridTab;
@@ -47,7 +47,7 @@ public class ListPanel : Borderlayout
     public void refresh(GridTab gridTab) => this.gridTab = gridTab;
 
     /// <summary>Java <c>setPageSize(int)</c>.</summary>
-    public void setPageSize(int pageSize) => PageSize = pageSize;
+    public void setPageSize(int pageSize) => this.pageSize = pageSize;
 
     /// <summary>Java <c>clear()</c>.</summary>
     public void clear()
@@ -68,5 +68,5 @@ public class ListPanel : Borderlayout
     public Listbox? getListbox() => null;
 
     /// <summary>Java <c>setWindowNo(int)</c>.</summary>
-    public void setWindowNo(int windowNo) => WindowNo = windowNo;
+    public void setWindowNo(int windowNo) => this.windowNo = windowNo;
 }

@@ -12,22 +12,22 @@ public class GridTabRowRenderer
     public GridTab? GridTab { get; }
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>The editors (Java getEditors).</summary>
     public List<object?> Editors { get; } = [];
 
     /// <summary>The paging (Java setPaging).</summary>
-    public object? Paging { get; private set; }
+    public object? paging { get; private set; }
 
     /// <summary>The current row (Java getCurrentRow/setCurrentRow).</summary>
-    public Row? CurrentRow { get; private set; }
+    public Row? currentRow { get; private set; }
 
     /// <summary>The current row index.</summary>
-    public int CurrentRowIndex { get; private set; } = -1;
+    public int currentRowIndex { get; private set; } = -1;
 
     /// <summary>The grid panel (Java setGridPanel).</summary>
-    public object? GridPanel { get; private set; }
+    public object? gridPanel { get; private set; }
 
     /// <summary>The grid (Java setGrid).</summary>
     public Grid? Grid { get; private set; }
@@ -36,7 +36,7 @@ public class GridTabRowRenderer
     public GridTabRowRenderer(GridTab gridTab, int windowNo)
     {
         GridTab = gridTab;
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
     }
 
     /// <summary>Java <c>getRowIndexAcrossAllPages(int indexInThisPage)</c>.</summary>
@@ -48,8 +48,8 @@ public class GridTabRowRenderer
     /// <summary>Java <c>getEditors()</c>.</summary>
     public List<object?> getEditors() => Editors;
 
-    /// <summary>Java <c>setPaging(Paging)</c>.</summary>
-    public void setPaging(object? paging) => Paging = paging;
+    /// <summary>Java <c>setPaging(paging)</c>.</summary>
+    public void setPaging(object? paging) => this.paging = paging;
 
     /// <summary>Java <c>stopColEditing(boolean)</c>.</summary>
     public void stopColEditing(bool updateCellLabel)
@@ -57,19 +57,19 @@ public class GridTabRowRenderer
     }
 
     /// <summary>Java <c>setCurrentRow(Row)</c>.</summary>
-    public void setCurrentRow(Row? row) => CurrentRow = row;
+    public void setCurrentRow(Row? row) => currentRow = row;
 
     /// <summary>Java <c>getCurrentRow()</c>.</summary>
-    public Row? getCurrentRow() => CurrentRow;
+    public Row? getCurrentRow() => currentRow;
 
     /// <summary>Java <c>getCurrentRowIndex()</c>.</summary>
-    public int getCurrentRowIndex() => CurrentRowIndex;
+    public int getCurrentRowIndex() => currentRowIndex;
 
     /// <summary>Java <c>getControls()</c>.</summary>
     public int GetControls() => 0;
 
-    /// <summary>Java <c>setGridPanel(GridPanel)</c>.</summary>
-    public void setGridPanel(object? gridPanel) => GridPanel = gridPanel;
+    /// <summary>Java <c>setGridPanel(gridPanel)</c>.</summary>
+    public void setGridPanel(object? gridPanel) => this.gridPanel = gridPanel;
 
     /// <summary>Java <c>setGrid(Grid)</c>.</summary>
     public void SetGrid(Grid? grid) => Grid = grid;

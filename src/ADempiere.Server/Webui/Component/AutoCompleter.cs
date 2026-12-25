@@ -16,34 +16,34 @@ public abstract class AutoCompleter
     protected int m_maxItems = DEFAULT_MaxItems;
 
     /// <summary>The popup minimum chars.</summary>
-    public int PopupMinimumChars { get; private set; } = DEFAULT_PopupMinimumChars;
+    public int popupMinimumChars { get; private set; } = DEFAULT_PopupMinimumChars;
 
     /// <summary>The search text.</summary>
-    public string? SearchText { get; private set; }
+    public string? searchText { get; private set; }
 
     /// <summary>The user object.</summary>
-    public object? UserObject { get; private set; }
+    public object? userObject { get; private set; }
 
     /// <summary>The default style.</summary>
     protected string? defaultStyle;
 
     /// <summary>Java <c>setPopupMinimumChars</c>.</summary>
-    public void setPopupMinimumChars(int popupMinimumChars) => PopupMinimumChars = popupMinimumChars;
+    public void setPopupMinimumChars(int popupMinimumChars) => this.popupMinimumChars = popupMinimumChars;
 
     /// <summary>Java <c>getPopupMinimumChars</c>.</summary>
-    public int getPopupMinimumChars() => PopupMinimumChars;
+    public int getPopupMinimumChars() => popupMinimumChars;
 
     /// <summary>Java <c>setUserObject</c>.</summary>
-    public void setUserObject(object? userObject) => UserObject = userObject;
+    public void setUserObject(object? userObject) => this.userObject = userObject;
 
     /// <summary>Java <c>getUserOject</c> (the Java typo is kept).</summary>
-    public object? getUserOject() => UserObject;
+    public object? getUserOject() => userObject;
 
     /// <summary>Java <c>getSearchText</c>.</summary>
-    public string? getSearchText() => SearchText;
+    public string? getSearchText() => searchText;
 
     /// <summary>Java <c>setSearchText</c>.</summary>
-    public void setSearchText(string? txt) => SearchText = txt;
+    public void setSearchText(string? txt) => searchText = txt;
 
     /// <summary>Java <c>getComponent</c>.</summary>
     public object? getComponent() => null;

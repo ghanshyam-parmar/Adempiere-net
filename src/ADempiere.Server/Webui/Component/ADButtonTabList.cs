@@ -6,19 +6,19 @@ public class ADButtonTabList : IADTabList
     private List<ADTabListModel.ADTabLabel> items = [];
 
     /// <summary>The tab placement (Java setTabplacement).</summary>
-    public int TabPlacement { get; private set; }
+    public int tabPlacement { get; private set; }
 
     /// <summary>The selected index.</summary>
-    public int SelectedIndex { get; private set; } = -1;
+    public int selectedIndex { get; private set; } = -1;
 
     /// <summary>Java <c>setTabplacement</c>.</summary>
-    public void setTabplacement(int tabPlacement) => TabPlacement = tabPlacement;
+    public void setTabplacement(int tabPlacement) => this.tabPlacement = tabPlacement;
 
     /// <summary>Java <c>getSelectedIndex</c>.</summary>
-    public int getSelectedIndex() => SelectedIndex;
+    public int getSelectedIndex() => selectedIndex;
 
     /// <summary>Java <c>setSelectedIndex</c>.</summary>
-    public void setSelectedIndex(int index) => SelectedIndex = index;
+    public void setSelectedIndex(int index) => selectedIndex = index;
 
     /// <summary>Java <c>setItems</c>.</summary>
     public void setItems(List<ADTabListModel.ADTabLabel> listItems) => items = listItems;

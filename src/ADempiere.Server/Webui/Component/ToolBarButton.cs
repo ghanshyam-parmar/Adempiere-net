@@ -10,11 +10,11 @@ public class ToolBarButton : ISclassComponent
     /// <summary>The label.</summary>
     public string? Label { get; set; }
 
-    /// <summary>Disabled (Java setDisabled).</summary>
-    public bool Disabled { get; set; }
+    /// <summary>disabled (Java setDisabled).</summary>
+    public bool disabled { get; set; }
 
-    /// <summary>Pressed (Java setPressed).</summary>
-    public bool Pressed { get; set; }
+    /// <summary>pressed (Java setPressed).</summary>
+    public bool pressed { get; set; }
 
     private string? sclass;
 
@@ -27,7 +27,7 @@ public class ToolBarButton : ISclassComponent
     /// <summary>Java <c>setDisabled</c>: adds/removes the disableFilter class.</summary>
     public void setDisabled(bool disabled)
     {
-        Disabled = disabled;
+        this.disabled = disabled;
         if (disabled)
         {
             LayoutUtils.addSclass("disableFilter", this);
@@ -39,12 +39,12 @@ public class ToolBarButton : ISclassComponent
     }
 
     /// <summary>Java <c>isDisabled</c>.</summary>
-    public bool IsDisabled() => Disabled;
+    public bool IsDisabled() => disabled;
 
     /// <summary>Java <c>setPressed</c>: adds/removes the depressed class when not disabled.</summary>
     public void setPressed(bool pressed)
     {
-        Pressed = pressed;
+        this.pressed = pressed;
         if (!IsDisabled())
         {
             if (pressed)

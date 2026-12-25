@@ -10,10 +10,10 @@ public class SMJReportViewer : Window
     public int? AD_PInstance_ID { get; }
 
     /// <summary>The transaction name.</summary>
-    public string? NameTrx { get; }
+    public string? nameTrx { get; }
 
     /// <summary>The report id.</summary>
-    public int? IdReport { get; }
+    public int? idReport { get; }
 
     /// <summary>C_Period_ID.</summary>
     public int? C_Period_ID { get; }
@@ -22,8 +22,8 @@ public class SMJReportViewer : Window
     public SMJReportViewer(int? adPInstanceId, string? nameTrx, int? idReport, int? cPeriodId)
     {
         AD_PInstance_ID = adPInstanceId;
-        NameTrx = nameTrx;
-        IdReport = idReport;
+        this.nameTrx = nameTrx;
+        this.idReport = idReport;
         C_Period_ID = cPeriodId;
     }
 

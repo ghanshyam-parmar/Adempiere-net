@@ -12,7 +12,7 @@ public class WAppsAction
     public string? Accelerator { get; }
 
     /// <summary>The tooltip.</summary>
-    public string? ToolTipText { get; }
+    public string? toolTipText { get; }
 
     /// <summary>The button (Java getButton).</summary>
     public Button? Button { get; private set; }
@@ -27,7 +27,7 @@ public class WAppsAction
     {
         Name = action;
         Accelerator = accelerator;
-        ToolTipText = toolTipText;
+        this.toolTipText = toolTipText;
         Button = new Button();
     }
 

@@ -36,13 +36,13 @@ public class Window
     /// <summary>The id (Java getId).</summary>
     public string? Id { get; set; }
 
-    /// <summary>Shadow (Java setShadow(false) in the ctor).</summary>
-    public bool Shadow { get; set; }
+    /// <summary>shadow (Java setShadow(false) in the ctor).</summary>
+    public bool shadow { get; set; }
 
     /// <summary>Java <c>Window()</c>: setShadow(false).</summary>
     public Window()
     {
-        Shadow = false;
+        shadow = false;
     }
 
     /// <summary>Java <c>dispose()</c>: detaches the window.</summary>

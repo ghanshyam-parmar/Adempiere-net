@@ -10725,3 +10725,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Kept (type/generic collisions / Java caps): Action, AD_Table_ID, AD_WF_Node_ID, AD_Workflow_ID, Busy, C_PaySelection_ID, Goal, Node,
   Query, Tree, Trx, Workflow, Zoom.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - field/property rename: component package, batch 1)
+
+- `Webui/Component/*`: 56 distinctive properties -> Java field style: autoResize, buttonImage, calculatorEnabled, closeAction,
+  currentPanel, currentRow, currentRowIndex, dateBox, dateFormat, disabled, errorMessage, fixedLayout, gridPanel, hasFocus,
+  historyRecordsEnabled, idReport, infocus, initDone, integral, itemDraggable, mandatory, mTreeFavorite, nameTrx, navigationEnabled,
+  noStrip, obscureType, oddRowSclass, onCloseHandler, pageSize, paging, panels, path, popupMinimumChars, pressed, previousPanel,
+  readOnly (Readonly -> readOnly to avoid the C# keyword), recordId, routeUrlButton, searchText, selectedIndex, shadow, showDirOnly,
+  tabLevel, tabList, tabNavigationEnabled, tabPlacement, textAlign, textAlignPrefix, textBox, timeBox, toolTipText, treeModel,
+  urlButton, userObject, vflex, windowNo.
+- Fixes: ctor/expression-body self-assignments -> this.X = X; inherited Shadow references in Apps/Window -> shadow (BusyDialog,
+  WContext, SimplePDFViewer, AboutWindow).
+- Remaining component properties (generic/type-colliding): Name, Value, Text, Title, Data, Items, Model, Label, Button, Buttons,
+  Center/West/East/North/South/Left/Right, Width, Height, Style, Page, Format, Flags, Id, Grid, Rows, Tree, TreeModel?, ...
+- build 0/0, 154 checks, web gate GREEN.

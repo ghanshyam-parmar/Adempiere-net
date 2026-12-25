@@ -92,19 +92,19 @@ public class CWindowToolbar
     public bool Embedded { get; }
 
     /// <summary>The current tab panel (Java getCurrentPanel/setCurrentPanel).</summary>
-    public object? CurrentPanel { get; private set; }
+    public object? currentPanel { get; private set; }
 
     /// <summary>The previous tab panel (Java getPreviousPanel/setPreviousPanel).</summary>
-    public object? PreviousPanel { get; private set; }
+    public object? previousPanel { get; private set; }
 
     /// <summary>History records enabled.</summary>
-    public bool HistoryRecordsEnabled { get; private set; }
+    public bool historyRecordsEnabled { get; private set; }
 
     /// <summary>Navigation enabled.</summary>
-    public bool NavigationEnabled { get; private set; }
+    public bool navigationEnabled { get; private set; }
 
     /// <summary>Tab navigation enabled.</summary>
-    public bool TabNavigationEnabled { get; private set; }
+    public bool tabNavigationEnabled { get; private set; }
 
     /// <summary>Java <c>CWindowToolbar()</c>.</summary>
     public CWindowToolbar()
@@ -115,16 +115,16 @@ public class CWindowToolbar
     public CWindowToolbar(bool embedded) => Embedded = embedded;
 
     /// <summary>Java <c>setPreviousPanel</c>.</summary>
-    public void setPreviousPanel(object? previousTab) => PreviousPanel = previousTab;
+    public void setPreviousPanel(object? previousTab) => previousPanel = previousTab;
 
     /// <summary>Java <c>getPreviousPanel</c>.</summary>
-    public object? getPreviousPanel() => PreviousPanel;
+    public object? getPreviousPanel() => previousPanel;
 
     /// <summary>Java <c>getCurrentPanel</c>.</summary>
-    public object? getCurrentPanel() => CurrentPanel;
+    public object? getCurrentPanel() => currentPanel;
 
     /// <summary>Java <c>setCurrentPanel</c>.</summary>
-    public void setCurrentPanel(object? tabPanel) => CurrentPanel = tabPanel;
+    public void setCurrentPanel(object? tabPanel) => currentPanel = tabPanel;
 
     /// <summary>Java <c>getButton(String name)</c>.</summary>
     public ToolBarButton? getButton(string name) => buttons.TryGetValue(name, out var button) ? button : null;
@@ -144,12 +144,12 @@ public class CWindowToolbar
     public void RemoveListener(ToolbarListener toolbarListener) => listeners.Remove(toolbarListener);
 
     /// <summary>Java <c>enableHistoryRecords</c>.</summary>
-    public void enableHistoryRecords(bool enabled) => HistoryRecordsEnabled = enabled;
+    public void enableHistoryRecords(bool enabled) => historyRecordsEnabled = enabled;
 
     /// <summary>Java <c>enableNavigation</c>.</summary>
-    public void enableNavigation(bool enabled) => NavigationEnabled = enabled;
+    public void enableNavigation(bool enabled) => navigationEnabled = enabled;
 
     /// <summary>Java <c>enableTabNavigation</c>.</summary>
-    public void enableTabNavigation(bool enabled) => TabNavigationEnabled = enabled;
+    public void enableTabNavigation(bool enabled) => tabNavigationEnabled = enabled;
 }
 
