@@ -9,7 +9,7 @@ public class WAccountDialog : Component.Window
     /// <summary>The value (Java getValue).</summary>
     public int? Value { get; private set; }
 
-    /// <summary>Changed (Java m_changed).</summary>
+    /// <summary>changed (Java m_changed).</summary>
     protected bool m_changed;
 
     /// <summary>Java ctor.</summary>

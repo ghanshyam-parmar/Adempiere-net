@@ -8,16 +8,16 @@ namespace org.adempiere.webui.window;
 public class InfoSchedule : Component.Window
 {
     /// <summary>The resource assignment (Java getMResourceAssignment).</summary>
-    public MResourceAssignment? MResourceAssignment { get; private set; }
+    public MResourceAssignment? mResourceAssignment { get; private set; }
 
     /// <summary>Create new (Java isCreateNew).</summary>
-    public bool CreateNew { get; }
+    public bool createNew { get; }
 
     /// <summary>Java ctor (assignment, createNew).</summary>
     public InfoSchedule(MResourceAssignment? assignment, bool createNew)
     {
-        MResourceAssignment = assignment;
-        CreateNew = createNew;
+        mResourceAssignment = assignment;
+        this.createNew = createNew;
     }
 
     /// <summary>Java ctor.</summary>
@@ -26,13 +26,13 @@ public class InfoSchedule : Component.Window
     }
 
     /// <summary>Java <c>getMResourceAssignment()</c>.</summary>
-    public MResourceAssignment? getMResourceAssignment() => MResourceAssignment;
+    public MResourceAssignment? getMResourceAssignment() => mResourceAssignment;
 
     /// <summary>Java <c>isCreateNew()</c>.</summary>
-    public bool isCreateNew() => CreateNew;
+    public bool isCreateNew() => createNew;
 
     /// <summary>Java <c>mAssignmentCallback(MResourceAssignment)</c>.</summary>
-    public void mAssignmentCallback(MResourceAssignment? assignment) => MResourceAssignment = assignment;
+    public void mAssignmentCallback(MResourceAssignment? assignment) => mResourceAssignment = assignment;
 
     /// <summary>Java <c>dateCallback(Date)</c>.</summary>
     public void dateCallback(object? date)

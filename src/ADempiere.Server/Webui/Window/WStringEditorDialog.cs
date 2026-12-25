@@ -7,26 +7,26 @@ public class WStringEditorDialog : Component.Window
     /// <summary>The text.</summary>
     public string? Text { get; private set; }
 
-    /// <summary>Editable.</summary>
-    public bool Editable { get; }
+    /// <summary>editable.</summary>
+    public bool editable { get; }
 
     /// <summary>Max size.</summary>
-    public int MaxSize { get; }
+    public int maxSize { get; }
 
-    /// <summary>Cancelled flag (Java isCancelled).</summary>
-    public bool Cancelled { get; private set; }
+    /// <summary>cancelled flag (Java isCancelled).</summary>
+    public bool cancelled { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public WStringEditorDialog(string? title, string? text, bool editable, int maxSize)
     {
         Title = title;
         Text = text;
-        Editable = editable;
-        MaxSize = maxSize;
+        this.editable = editable;
+        this.maxSize = maxSize;
     }
 
     /// <summary>Java <c>isCancelled()</c>.</summary>
-    public bool isCancelled() => Cancelled;
+    public bool isCancelled() => cancelled;
 
     /// <summary>Java <c>getText()</c>.</summary>
     public string? getText() => Text;

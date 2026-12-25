@@ -37,12 +37,12 @@ public class FindWindow : Component.Window
     public const int INDEX_RIGHTBRACKET = 6;
 
     /// <summary>The target window number.</summary>
-    public int TargetWindowNo { get; }
+    public int targetWindowNo { get; }
 
     /// <summary>Java ctor.</summary>
     public FindWindow(int targetWindowNo, string? title)
     {
-        TargetWindowNo = targetWindowNo;
+        this.targetWindowNo = targetWindowNo;
         Title = title;
     }
 

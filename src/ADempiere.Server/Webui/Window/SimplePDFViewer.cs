@@ -7,13 +7,13 @@ namespace org.adempiere.webui.window;
 public class SimplePDFViewer : Component.Window
 {
     /// <summary>The PDF input (Java InputStream -> Stream).</summary>
-    public Stream? PdfInput { get; }
+    public Stream? pdfInput { get; }
 
     /// <summary>Java ctor: title + pdf input.</summary>
     public SimplePDFViewer(string? title, Stream? pdfInput)
     {
         Title = title;
-        PdfInput = pdfInput;
+        this.pdfInput = pdfInput;
         Shadow = false;
     }
 }

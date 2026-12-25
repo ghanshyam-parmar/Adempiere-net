@@ -7,15 +7,15 @@ namespace org.adempiere.webui.window;
 public class WChat : Component.Window
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>CM_Chat_ID.</summary>
     public int CM_Chat_ID { get; }
 
-    /// <summary>Java ctor (WindowNo, CM_Chat_ID, ...).</summary>
+    /// <summary>Java ctor (windowNo, CM_Chat_ID, ...).</summary>
     public WChat(int windowNo, int cmChatId)
     {
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
         CM_Chat_ID = cmChatId;
     }
 

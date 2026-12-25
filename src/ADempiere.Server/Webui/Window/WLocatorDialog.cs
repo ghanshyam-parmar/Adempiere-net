@@ -10,8 +10,8 @@ public class WLocatorDialog : Component.Window
     /// <summary>The value (Java getValue).</summary>
     public int? Value { get; private set; }
 
-    /// <summary>Changed (Java isChanged).</summary>
-    public bool Changed { get; private set; }
+    /// <summary>changed (Java isChanged).</summary>
+    public bool changed { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public WLocatorDialog(string? title, object? locatorLookup)
@@ -23,7 +23,7 @@ public class WLocatorDialog : Component.Window
     public int? getValue() => Value;
 
     /// <summary>Java <c>isChanged()</c>.</summary>
-    public bool isChanged() => Changed;
+    public bool isChanged() => changed;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
     public void onEvent(object? e)

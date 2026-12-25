@@ -9,8 +9,8 @@ public class WLocationDialog : Component.Window
     /// <summary>The location (Java getValue).</summary>
     public MLocation? Value { get; private set; }
 
-    /// <summary>Changed (Java isChanged).</summary>
-    public bool Changed { get; private set; }
+    /// <summary>changed (Java isChanged).</summary>
+    public bool changed { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public WLocationDialog(string? title, MLocation? location)
@@ -20,7 +20,7 @@ public class WLocationDialog : Component.Window
     }
 
     /// <summary>Java <c>isChanged()</c>.</summary>
-    public bool isChanged() => Changed;
+    public bool isChanged() => changed;
 
     /// <summary>Java <c>getValue()</c>.</summary>
     public MLocation? getValue() => Value;

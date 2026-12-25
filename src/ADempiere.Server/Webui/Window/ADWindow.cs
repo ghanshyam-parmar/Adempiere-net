@@ -10,10 +10,10 @@ namespace org.adempiere.webui.window;
 public class ADWindow
 {
     /// <summary>AD_Window_ID.</summary>
-    public int AdWindowId { get; }
+    public int adWindowId { get; }
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; set; }
+    public int windowNo { get; set; }
 
     /// <summary>The title.</summary>
     public string? Title { get; set; }
@@ -22,7 +22,7 @@ public class ADWindow
     public MQuery? Query { get; set; }
 
     /// <summary>The window panel (ADWindowPanel).</summary>
-    public object? WindowPanel { get; private set; }
+    public object? windowPanel { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public ADWindow(IDictionary<string, object?> ctx, int adWindowId) : this(ctx, adWindowId, null)
@@ -32,7 +32,7 @@ public class ADWindow
     /// <summary>Java ctor.</summary>
     public ADWindow(IDictionary<string, object?> ctx, int adWindowId, MQuery? query)
     {
-        AdWindowId = adWindowId;
+        this.adWindowId = adWindowId;
         Query = query;
     }
 }

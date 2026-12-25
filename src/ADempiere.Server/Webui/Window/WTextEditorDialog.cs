@@ -10,26 +10,26 @@ public class WTextEditorDialog : Component.Window
     /// <summary>The text.</summary>
     public string? Text { get; private set; }
 
-    /// <summary>Editable.</summary>
-    public bool Editable { get; }
+    /// <summary>editable.</summary>
+    public bool editable { get; }
 
     /// <summary>Max size.</summary>
-    public int MaxSize { get; }
+    public int maxSize { get; }
 
     /// <summary>Whether the HTML tab is shown.</summary>
-    public bool ShowHtmlTab { get; }
+    public bool showHtmlTab { get; }
 
-    /// <summary>Cancelled flag.</summary>
-    public bool Cancelled { get; private set; }
+    /// <summary>cancelled flag.</summary>
+    public bool cancelled { get; private set; }
 
     /// <summary>Java ctor (with the HTML tab flag).</summary>
     public WTextEditorDialog(string? title, string? text, bool editable, int maxSize, bool isShowHtmlTab)
     {
         Title = title;
         Text = text;
-        Editable = editable;
-        MaxSize = maxSize;
-        ShowHtmlTab = isShowHtmlTab;
+        this.editable = editable;
+        this.maxSize = maxSize;
+        showHtmlTab = isShowHtmlTab;
     }
 
     /// <summary>Java ctor (without the HTML tab flag).</summary>
@@ -39,7 +39,7 @@ public class WTextEditorDialog : Component.Window
     }
 
     /// <summary>Java <c>isCancelled()</c>.</summary>
-    public bool isCancelled() => Cancelled;
+    public bool isCancelled() => cancelled;
 
     /// <summary>Java <c>getText()</c>.</summary>
     public string? getText() => Text;

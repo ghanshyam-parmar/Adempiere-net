@@ -8,7 +8,7 @@ namespace org.adempiere.webui.window;
 public class LoginWindow : Component.FWindow
 {
     /// <summary>The typed password.</summary>
-    public string? TypedPassword { get; set; }
+    public string? typedPassword { get; set; }
 
     /// <summary>Java <c>LoginWindow()</c>.</summary>
     public LoginWindow()
@@ -18,7 +18,7 @@ public class LoginWindow : Component.FWindow
     /// <summary>Java <c>loginOk(String, String)</c>.</summary>
     public void loginOk(string? userName, string? password)
     {
-        TypedPassword = password;
+        typedPassword = password;
     }
 
     /// <summary>Java <c>loginOk(MUser)</c>.</summary>
@@ -47,7 +47,7 @@ public class LoginWindow : Component.FWindow
     }
 
     /// <summary>Java <c>getTypedPassword()</c>.</summary>
-    public string? getTypedPassword() => TypedPassword;
+    public string? getTypedPassword() => typedPassword;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
     public void onEvent(object? e)

@@ -14,20 +14,20 @@ public class WImageDialog : Component.Window
     public bool Cancel { get; private set; }
 
     /// <summary>The AD_Image_ID (Java getAD_Image_ID).</summary>
-    public int ImageId { get; private set; }
+    public int imageId { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public WImageDialog(MImage? mImage)
     {
         Image = mImage;
-        ImageId = mImage?.AD_Image_ID ?? 0;
+        imageId = mImage?.AD_Image_ID ?? 0;
     }
 
     /// <summary>Java <c>isCancel()</c>.</summary>
     public bool isCancel() => Cancel;
 
     /// <summary>Java <c>getAD_Image_ID()</c>.</summary>
-    public int getAD_Image_ID() => ImageId;
+    public int getAD_Image_ID() => imageId;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
     public void onEvent(object? e)

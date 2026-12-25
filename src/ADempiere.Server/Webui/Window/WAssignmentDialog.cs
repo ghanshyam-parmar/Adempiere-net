@@ -7,22 +7,22 @@ namespace org.adempiere.webui.window;
 public class WAssignmentDialog : Component.Window
 {
     /// <summary>The resource assignment (Java getMResourceAssignment).</summary>
-    public MResourceAssignment? MResourceAssignment { get; private set; }
+    public MResourceAssignment? mResourceAssignment { get; private set; }
 
     /// <summary>Cancel flag (Java isCancelled).</summary>
-    public bool Cancelled { get; private set; }
+    public bool cancelled { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public WAssignmentDialog(MResourceAssignment? assignment)
     {
-        MResourceAssignment = assignment;
+        mResourceAssignment = assignment;
     }
 
     /// <summary>Java <c>getMResourceAssignment()</c>.</summary>
-    public MResourceAssignment? getMResourceAssignment() => MResourceAssignment;
+    public MResourceAssignment? getMResourceAssignment() => mResourceAssignment;
 
     /// <summary>Java <c>isCancelled()</c>.</summary>
-    public bool isCancelled() => Cancelled;
+    public bool isCancelled() => cancelled;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
     public void onEvent(object? e)

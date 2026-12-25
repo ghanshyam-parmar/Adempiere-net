@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 using Compiere.Model.Core;
 
@@ -8,10 +8,10 @@ namespace org.adempiere.webui.window;
 public class WAutoCompleterCity : Component.AutoComplete
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>Java ctor.</summary>
-    public WAutoCompleterCity(int windowNo) => WindowNo = windowNo;
+    public WAutoCompleterCity(int windowNo) => this.windowNo = windowNo;
 
     /// <summary>Java <c>getC_City_ID()</c>.</summary>
     public int getC_City_ID() => 0;
@@ -40,3 +40,4 @@ public class WAutoCompleterCity : Component.AutoComplete
     {
     }
 }
+

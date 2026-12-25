@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 namespace org.adempiere.webui.window;
 
 /// <summary>Port of <c>org.adempiere.webui.window.WMediaDialog</c> (375 J, partial): the media dialog.</summary>

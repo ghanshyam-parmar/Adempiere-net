@@ -10697,3 +10697,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Kept (type-name collisions / Java caps): Label, Date, Panel, Query, PO, AD_Table_ID, Record_ID.
 - Ctor self-assignments fixed with this.X = X.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - field/property rename: window package; round 30/30 cap)
+
+- `Webui/Window/*` properties -> Java field style: adWindowId, targetWindowNo, mResourceAssignment, m_AttributeSetInstanceName,
+  typedPassword, windowPanel, showHtmlTab, maxSize, imageId, jasperPrint, pdfInput, createNew, editable, cancelled, changed, windowNo.
+  Kept (type-name collisions / Java caps): AD_Table_ID, CM_Chat_ID, GridField, M_AttributeSetInstance_ID, M_Locator_ID, Record_ID,
+  plus generic Data/From/To/Cc/Subject/Text/Title/Value/Message/Image/Tab/Task/Report/Query/Cancel/Change.
+- Fixes: MResourceAssignment type positions restored, WAutoCompleterCity ctor this.windowNo = windowNo.
+- build 0/0, 154 checks, web gate GREEN.
+- STILL REMAINING at cap: property names in panel (42), apps, component (~300); behaviour bodies (ports are structural/partial);
+  DB-backed lookup search (e1093dd); CDP re-verification after renames.

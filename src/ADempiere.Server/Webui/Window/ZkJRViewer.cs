@@ -11,12 +11,12 @@ public class ZkJRViewer
     /// <summary>Java ctor.</summary>
     public ZkJRViewer(object? jasperPrint, string? title)
     {
-        JasperPrint = jasperPrint;
+        this.jasperPrint = jasperPrint;
         Title = title;
     }
 
-    /// <summary>The JasperPrint.</summary>
-    public object? JasperPrint { get; }
+    /// <summary>The jasperPrint.</summary>
+    public object? jasperPrint { get; }
 
     /// <summary>The title.</summary>
     public string? Title { get; }
