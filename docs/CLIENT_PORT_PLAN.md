@@ -10927,3 +10927,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Edge CDP smoke: login -> menu a.mitem=662; Dashboard -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 2";
   Menu window -> 100 rows.
 - build 0/0, 154 checks, web gate GREEN; no code changes this round.
+
+### 2026-12-25 (strict Java alignment - final audit of the tree)
+
+- Audit of `src/ADempiere.Server/Webui/**`:
+  * **323 .cs files** = the 323 Java classes of org.adempiere.webui (one file per class, no `*BaseN.cs` / `*Wrappers*` bundles left).
+  * **315 files** declare `namespace org.adempiere.webui...`; the other 8 are the external ports: org.eevolution.form
+    (WBrowser, WBrowserSearch, WPrintDocument, WScanBarUI), org.eevolution.grid (WBrowserListItemRenderer, WBrowserTable),
+    org.spin.apps.form (WBankStatementMatch), org.zkoss.zkmax.zul.render (Combobox2Default).
+  * **0 files** declare the old `Adempiere.Server.Webui.*` namespaces.
+  * Only **9 PascalCase method declarations** remain and all are C#-mandated overrides: IComparer.Compare (WListItemRenderer,
+    SortComparator), SvrProcess.Prepare (CacheReset, InvoicePrint), AbstractDocumentSearch.OpenWindow (DocumentSearch),
+    Stream.ReadByte/Read/Dispose/Flush (ReaderInputStream).
+- Behaviour: ~20 classes filled from Java so far (editors, dashboard panels, AEnv.canAccessInfo, ToolBarButton, SessionManager);
+  the rest remain structural/partial ports (ZK rendering/event plumbing is substituted, so not everything can be expressed).
+- build 0/0, 154 checks, web gate GREEN.
