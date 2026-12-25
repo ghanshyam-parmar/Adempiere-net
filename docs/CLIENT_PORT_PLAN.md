@@ -11646,3 +11646,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   fProduct_ID) and ported `getSQLWhere()` (A_Asset_ID / Value / Name LIKE, C_BPartner_ID, M_Product_ID appended as Java does),
   `zoom(int record_id)` (MQuery A_Asset + AEnv.zoom with getAD_Window_ID("A_Asset", true)), `hasZoom()` true.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (republish pid 24868 + full Edge CDP verification + audit refresh)
+
+- build 0/0, 154 checks, WEB GATE GREEN; republished C:\ADempiereNetServer -> pid 24868; /health 200, /webclient/ 200.
+- Full Edge CDP pass: menu 662; home dashboard 3 columns / 5 panels; accordion 4 sections; header "GardenAdmin@GardenWorld.*" with
+  6 uibar buttons (Dashboard, Context, Preference, GardenWorld Admin, Change Role, Log Out); About tabs About:Credit:Info:Errors;
+  Preferences 4 checkboxes + 1 select; Menu window 100 rows, tabs "Menu | Menu", nav=1, status=1; toolbar clean
+  New,Delete,Ignore(off),Save(off),Refresh,Find,Attachment,Print; editor 18 rows (5 checkboxes, 11 selects); after editing a field
+  Delete(off),Ignore,Save,Refresh(off); Find Name LIKE Import% -> 33 rows and "Find applied (1 restriction(s)) - 33 record(s)";
+  no page errors.
+- docs/CLIENT_PORT_AUDIT.md refreshed: status after round 118, method-parity gap now ~944 Java public/protected methods absent across
+  178 of 323 files (was ~982), added the Info*Panel fills and this verification pass.
