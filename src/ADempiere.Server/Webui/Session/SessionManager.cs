@@ -7,23 +7,23 @@ public static class SessionManager
     private static readonly Dictionary<string, object?> Contexts = [];
 
     /// <summary>Java <c>isUserLoggedIn(Properties ctx)</c>.</summary>
-    public static bool IsUserLoggedIn(IDictionary<string, object?>? ctx) => ctx is not null && ctx.Count > 0;
+    public static bool isUserLoggedIn(IDictionary<string, object?>? ctx) => ctx is not null && ctx.Count > 0;
 
     /// <summary>Java <c>changeRole(MUser)</c>.</summary>
-    public static void ChangeRole(Compiere.Model.Core.MUser? user)
+    public static void changeRole(Compiere.Model.Core.MUser? user)
     {
     }
 
     /// <summary>Java <c>activateDesktop(Desktop)</c>.</summary>
-    public static bool ActivateDesktop(object? desktop) => true;
+    public static bool activateDesktop(object? desktop) => true;
 
     /// <summary>Java <c>releaseDesktop(Desktop)</c>.</summary>
-    public static void ReleaseDesktop(object? desktop)
+    public static void releaseDesktop(object? desktop)
     {
     }
 
     /// <summary>Java <c>createSession(HttpSession)</c>.</summary>
-    public static void CreateSession(string? sessionId)
+    public static void createSession(string? sessionId)
     {
         if (sessionId is not null)
         {
@@ -32,25 +32,25 @@ public static class SessionManager
     }
 
     /// <summary>Java <c>getSession(String sessionId)</c>.</summary>
-    public static object? GetSession(string sessionId) => Sessions.TryGetValue(sessionId, out var s) ? s : null;
+    public static object? getSession(string sessionId) => Sessions.TryGetValue(sessionId, out var s) ? s : null;
 
     /// <summary>Java <c>existsSession(String sessionId)</c>.</summary>
-    public static bool ExistsSession(string sessionId) => Sessions.ContainsKey(sessionId);
+    public static bool existsSession(string sessionId) => Sessions.ContainsKey(sessionId);
 
     /// <summary>Java <c>getSessionCache()</c>.</summary>
-    public static Dictionary<string, object?> GetSessionCache() => Sessions;
+    public static Dictionary<string, object?> getSessionCache() => Sessions;
 
     /// <summary>Java <c>clearSession(String sessionId)</c>.</summary>
-    public static void ClearSession(string sessionId)
+    public static void clearSession(string sessionId)
     {
         Sessions.Remove(sessionId);
         Contexts.Remove(sessionId);
     }
 
     /// <summary>Java <c>getSessionContext(String sessionId)</c> (the ServerContext of a session).</summary>
-    public static IDictionary<string, object?>? GetSessionContext(string sessionId)
+    public static IDictionary<string, object?>? getSessionContext(string sessionId)
         => Contexts.TryGetValue(sessionId, out var ctx) ? ctx as IDictionary<string, object?> : null;
 
     /// <summary>Java <c>getAppDesktop()</c>.</summary>
-    public static object? GetAppDesktop() => null;
+    public static object? getAppDesktop() => null;
 }

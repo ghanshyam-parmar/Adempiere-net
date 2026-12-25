@@ -7,12 +7,12 @@ public class SessionContextListener
     public const string SERVLET_SESSION_ID = "servlet.sessionId";
 
     /// <summary>Java <c>init(Execution, Execution)</c>.</summary>
-    public void Init(object? executionCleanup, object? parentCleanup)
+    public void init(object? executionCleanup, object? parentCleanup)
     {
     }
 
     /// <summary>Java <c>cleanup(Execution, Execution, List)</c>.</summary>
-    public void Cleanup(object? executionCleanup, object? parentCleanup, System.Collections.IList? errors)
+    public void cleanup(object? executionCleanup, object? parentCleanup, System.Collections.IList? errors)
     {
     }
 }

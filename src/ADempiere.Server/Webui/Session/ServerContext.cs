@@ -6,11 +6,11 @@ public static class ServerContext
     private static readonly ThreadLocal<IDictionary<string, object?>?> Current = new();
 
     /// <summary>Java <c>getCurrentInstance()</c>.</summary>
-    public static IDictionary<string, object?>? GetCurrentInstance() => Current.Value;
+    public static IDictionary<string, object?>? getCurrentInstance() => Current.Value;
 
     /// <summary>Java <c>dispose()</c>.</summary>
-    public static void Dispose() => Current.Value = null;
+    public static void dispose() => Current.Value = null;
 
     /// <summary>Java <c>setCurrentInstance(Properties ctx)</c>.</summary>
-    public static void SetCurrentInstance(IDictionary<string, object?>? ctx) => Current.Value = ctx;
+    public static void setCurrentInstance(IDictionary<string, object?>? ctx) => Current.Value = ctx;
 }

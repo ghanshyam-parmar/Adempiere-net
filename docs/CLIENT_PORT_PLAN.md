@@ -10521,3 +10521,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   NavBar2Desktop).
 - `AbstractUIPart.DoCreatePart` -> `doCreatePart` + overrides in Part/Desktop/WLogin updated.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - method rename: session package)
+
+- `Webui/Session/*` (6 classes: ServerContext, SessionManager, SessionContextListener, SessionManagerListener, SessionTimeoutFilter,
+  WebUIServlet) methods -> Java camelCase: activateDesktop, releaseDesktop, changeRole, cleanup, clearSession, createSession, destroy,
+  dispose, doFilter, existsSession, getAppDesktop, getCurrentInstance, setCurrentInstance, getSession, getSessionCache, getSessionContext,
+  init, isShuttingDown, setShuttingDown, isUserLoggedIn, service, sessionCreated, sessionDestroyed (23 names).
+- build 0/0, 154 checks, web gate GREEN.

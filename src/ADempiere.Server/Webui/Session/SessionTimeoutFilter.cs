@@ -4,17 +4,17 @@ namespace org.adempiere.webui.session;
 public class SessionTimeoutFilter
 {
     /// <summary>Java <c>init(FilterConfig)</c>.</summary>
-    public void Init(object? filterConfig)
+    public void init(object? filterConfig)
     {
     }
 
     /// <summary>Java <c>doFilter(ServletRequest, ServletResponse, FilterChain)</c>.</summary>
-    public void DoFilter(object? request, object? response, Action? chain)
+    public void doFilter(object? request, object? response, Action? chain)
     {
     }
 
     /// <summary>Java <c>destroy()</c>.</summary>
-    public void Destroy()
+    public void destroy()
     {
     }
 }

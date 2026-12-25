@@ -4,14 +4,14 @@ namespace org.adempiere.webui.session;
 public class SessionManagerListener
 {
     /// <summary>Java <c>sessionCreated(HttpSessionEvent)</c>.</summary>
-    public void SessionCreated(string? sessionId) => SessionManager.CreateSession(sessionId);
+    public void sessionCreated(string? sessionId) => SessionManager.createSession(sessionId);
 
     /// <summary>Java <c>sessionDestroyed(HttpSessionEvent)</c>.</summary>
-    public void SessionDestroyed(string? sessionId)
+    public void sessionDestroyed(string? sessionId)
     {
         if (sessionId is not null)
         {
-            SessionManager.ClearSession(sessionId);
+            SessionManager.clearSession(sessionId);
         }
     }
 }

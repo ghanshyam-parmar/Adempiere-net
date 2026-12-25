@@ -4,26 +4,26 @@ namespace org.adempiere.webui.session;
 public class WebUIServlet
 {
     /// <summary>Java <c>init(ServletConfig)</c>.</summary>
-    public void Init(object? servletConfig)
+    public void init(object? servletConfig)
     {
     }
 
     /// <summary>Java <c>service(HttpServletRequest, HttpServletResponse)</c>.</summary>
-    public void Service(object? request, object? response)
+    public void service(object? request, object? response)
     {
     }
 
     /// <summary>Java <c>destroy()</c>.</summary>
-    public void Destroy()
+    public void destroy()
     {
     }
 
     /// <summary>Java <c>isShuttingDown()</c>.</summary>
-    public bool IsShuttingDown() => ShuttingDown;
+    public bool isShuttingDown() => ShuttingDown;
 
     /// <summary>The shutting-down flag (Java setShuttingDown).</summary>
     public bool ShuttingDown { get; private set; }
 
     /// <summary>Java <c>setShuttingDown(boolean)</c>.</summary>
-    public void SetShuttingDown(bool flag) => ShuttingDown = flag;
+    public void setShuttingDown(bool flag) => ShuttingDown = flag;
 }
