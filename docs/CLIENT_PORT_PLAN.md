@@ -11269,3 +11269,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Only C#-mandated overrides remain PascalCase: IComparer.Compare (x3), Stream members in ReaderInputStream (Read/ReadByte/Flush/Seek/
   SetLength/Write), SvrProcess.Prepare, AbstractDocumentSearch.OpenWindow.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - AEnv simple Java statics)
+
+- `AEnv`: actionRefresh(Lookup, Object, mandatory) = lookup.Refresh + FillComboBox(mandatory, IsValidated ? false : true, false, false);
+  isBrowserSupported() = true (Blazor runs in Edge/Chrome); getLocale(ctx) parses "#Locale" (language_COUNTRY) else
+  Env.GetLanguage(ctx).GetLocale(); getLanguage(ctx); getDialogHeader(ctx, windowNo) / getWindowHeader(ctx, windowNo) build
+  "WindowName  DocumentNo  Value  Name  " then trim, falling back to ThemeManager.getBrowserTitle(); getDesktop().
+- build 0/0, 154 checks, web gate GREEN.

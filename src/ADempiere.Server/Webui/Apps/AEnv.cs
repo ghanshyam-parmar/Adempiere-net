@@ -111,4 +111,93 @@ namespace org.adempiere.webui.apps;
                 desktop.showWindow(win);
             }
         }
+
+        /// <summary>Java <c>actionRefresh(Lookup, Object, boolean)</c>: refresh + fill the lookup combo box.</summary>
+        public static void actionRefresh(Compiere.Model.Lookup.Lookup? lookup, object? value, bool mandatory)
+        {
+            if (lookup is null)
+            {
+                return;
+            }
+
+            lookup.Refresh();
+            if (lookup.IsValidated())
+            {
+                lookup.FillComboBox(mandatory, false, false, false);
+            }
+            else
+            {
+                lookup.FillComboBox(mandatory, true, false, false);
+            }
+        }
+
+        /// <summary>Java <c>isBrowserSupported()</c>: the Blazor web client runs in a supported browser (Edge/Chrome).</summary>
+        public static bool isBrowserSupported() => true;
+
+        /// <summary>Java <c>getLocale(Properties ctx)</c>: "#Locale" (language_COUNTRY) or the login language locale.</summary>
+        public static System.Globalization.CultureInfo getLocale(IDictionary<string, object?>? ctx)
+        {
+            var value = Env.GetContext(ctx, AEnv.LOCALE);
+            if (!string.IsNullOrEmpty(value))
+            {
+                var components = value.Split('_');
+                var language = components.Length > 0 ? components[0] : "";
+                var country = components.Length > 1 ? components[1] : "";
+                var name = string.IsNullOrEmpty(country) ? language : language + "-" + country;
+                try
+                {
+                    return System.Globalization.CultureInfo.GetCultureInfo(name);
+                }
+                catch (System.Globalization.CultureNotFoundException)
+                {
+                }
+            }
+
+            return Env.GetLanguage(ctx).GetLocale();
+        }
+
+        /// <summary>Java <c>getLanguage(Properties ctx)</c>.</summary>
+        public static Compiere.Util.Language getLanguage(IDictionary<string, object?>? ctx) => Env.GetLanguage(ctx);
+
+        /// <summary>Java <c>getDialogHeader(Properties ctx, int windowNo)</c>: window name + document no/value/name.</summary>
+        public static string getDialogHeader(IDictionary<string, object?>? ctx, int windowNo)
+            => getWindowHeader(ctx, windowNo);
+
+        /// <summary>Java <c>getWindowHeader(Properties ctx, int WindowNo)</c>.</summary>
+        public static string getWindowHeader(IDictionary<string, object?>? ctx, int windowNo)
+        {
+            var sb = new System.Text.StringBuilder();
+            if (windowNo > 0)
+            {
+                sb.Append(Env.GetContext(ctx, windowNo, "WindowName", false)).Append("  ");
+                var documentNo = Env.GetContext(ctx, windowNo, "DocumentNo", false);
+                var value = Env.GetContext(ctx, windowNo, "Value", false);
+                var name = Env.GetContext(ctx, windowNo, "Name", false);
+                if (!string.IsNullOrEmpty(documentNo))
+                {
+                    sb.Append(documentNo).Append("  ");
+                }
+
+                if (!string.IsNullOrEmpty(value))
+                {
+                    sb.Append(value).Append("  ");
+                }
+
+                if (!string.IsNullOrEmpty(name))
+                {
+                    sb.Append(name).Append("  ");
+                }
+            }
+
+            var header = sb.ToString().Trim();
+            if (header.Length == 0)
+            {
+                header = org.adempiere.webui.theme.ThemeManager.getBrowserTitle();
+            }
+
+            return header;
+        }
+
+        /// <summary>Java <c>getDesktop()</c>.</summary>
+        public static object? getDesktop() => SessionManager.getAppDesktop();
 }
