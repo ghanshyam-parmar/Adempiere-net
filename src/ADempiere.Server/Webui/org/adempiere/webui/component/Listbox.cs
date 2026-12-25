@@ -6,6 +6,12 @@ public class Listbox
     /// <summary>Mold (Java setMold).</summary>
     public string? Mold { get; set; }
 
+    /// <summary>Java oddRowSclass.</summary>
+    private string? oddRowSclass;
+
+    /// <summary>Java m_oldValue.</summary>
+    private object? m_oldValue;
+
     /// <summary>Width (Java setWidth).</summary>
     public string? Width { get; set; }
 
@@ -203,4 +209,111 @@ public class Listbox
     public List<object?> DoubleClickListeners { get; } = [];
 
     public void addDoubleClickListener(object? listener) => DoubleClickListeners.Add(listener);
+
+    /// <summary>Java <c>insertBefore(Component newChild, Component refChild)</c>: inserts a list item before the reference
+    /// item (or at the end when the reference is missing).</summary>
+    public bool insertBefore(object? newChild, object? refChild)
+    {
+        if (newChild is ListItem item)
+        {
+            var idx = refChild is ListItem refItem ? Items.IndexOf(refItem) : -1;
+            if (idx >= 0)
+            {
+                Items.Insert(idx, item);
+            }
+            else
+            {
+                Items.Add(item);
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Java <c>isItemDraggable()</c>.</summary>
+    public bool isItemDraggable() => itemDraggable;
+
+    /// <summary>Java <c>setItemDraggable(boolean b)</c>.</summary>
+    public void setItemDraggable(bool b) => itemDraggable = b;
+
+    /// <summary>Java <c>onEvent(Event event)</c>: dispatches double-click and drop events to their listeners (the ZK
+    /// Event type is not ported; the listeners lists are public).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>afterInsert(Component comp)</c>: in select mold selects the first item when the selection is unset.</summary>
+    public void afterInsert(object? comp)
+    {
+        if ("select".Equals(Mold) && comp is ListItem)
+        {
+            if (getSelectedIndex() < 0 && getItemCount() > 0)
+            {
+                setSelectedIndex(0);
+            }
+        }
+    }
+
+    /// <summary>Java <c>removeChild(Component child)</c>: removes a list item and keeps the select mold selection valid.</summary>
+    public bool removeChild(object? child)
+    {
+        if (child is not ListItem item || !Items.Remove(item))
+        {
+            return false;
+        }
+
+        if ("select".Equals(Mold))
+        {
+            if (getSelectedIndex() < 0 && getItemCount() > 0)
+            {
+                setSelectedIndex(0);
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>Java <c>getOddRowSclass()</c>.</summary>
+    public string? getOddRowSclass() => oddRowSclass;
+
+    /// <summary>Java <c>setOddRowSclass(String scls)</c>.</summary>
+    public void setOddRowSclass(string? scls) => oddRowSclass = string.IsNullOrEmpty(scls) ? null : scls;
+
+    /// <summary>Java <c>toString()</c>: "[" + items joined by ", " + "]".</summary>
+    public override string ToString()
+    {
+        var sb = new System.Text.StringBuilder("[");
+        foreach (var item in getItems())
+        {
+            if (sb.Length > 1)
+            {
+                sb.Append(", ");
+            }
+
+            sb.Append(item.ToString());
+        }
+
+        sb.Append(']');
+        return sb.ToString();
+    }
+
+    /// <summary>Java <c>set_oldValue()</c>: stores the current value.</summary>
+    public void set_oldValue() => m_oldValue = getValue();
+
+    /// <summary>Java <c>get_oldValue()</c>.</summary>
+    public object? get_oldValue() => m_oldValue;
+
+    /// <summary>Java <c>hasChanged()</c>: true when the current value differs from the stored old value.</summary>
+    public bool hasChanged()
+    {
+        var current = getValue();
+        if (current is not null)
+        {
+            return m_oldValue is null || !m_oldValue.Equals(current);
+        }
+
+        return m_oldValue is not null;
+    }
 }

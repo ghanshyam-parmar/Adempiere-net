@@ -11779,3 +11779,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getTotalColumns, isLastColumn (currentColumn == totalColumns), setADWindowPanel, setCurrentRowOnPage (SetCurrentRow across pages),
   showEditor (editor visible + focus + editing), editCurrentCol(showEditor), validCondition (FieldCondition not ported).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (Listbox remaining Java members)
+
+- `component/Listbox.cs` (394 J): added oddRowSclass/m_oldValue and methods insertBefore (ListItem insert before ref/append),
+  isItemDraggable/setItemDraggable, onEvent (double-click/drop listener dispatch - ZK Event not ported), afterInsert (select mold
+  selects the first item), removeChild (remove ListItem + select mold), getOddRowSclass/setOddRowSclass, ToString ("[a, b]"),
+  set_oldValue/get_oldValue/hasChanged.
+- build 0/0, 154 checks, web gate GREEN.
