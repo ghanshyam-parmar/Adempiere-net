@@ -10913,3 +10913,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Set_ValueOfColumn + Save() -> AD_Tree_Favorite_ID (Java "Could not create Tree." exception); `reInitTree()` = initTree().
   ZK Tree / SimpleFavoriteTreeModel.initADTree part not ported (no ZK).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WLocationEditor value/display from Java)
+
+- `WLocationEditor`: added `location` (MLocation) field; `getValue()` = location.C_Location_ID or null; `setValue(Object)` = null clears
+  location and component text, else new MLocation(ctx, Convert.ToInt32(value), null) -> component.Text = location.ToString();
+  `getDisplay()` = component.Text; `getC_Location_ID()` = location?.C_Location_ID ?? 0 (was 0).
+- build 0/0, 154 checks, web gate GREEN.

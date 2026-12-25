@@ -7,6 +7,7 @@ namespace org.adempiere.webui.editor;
 public class WLocationEditor : WEditor
 {
     private object? value;
+    private MLocation? location;
 
     /// <summary>The location box component (Java getComponent).</summary>
     public Component.Locationbox? component { get; private set; }
@@ -17,20 +18,40 @@ public class WLocationEditor : WEditor
         component = new Component.Locationbox();
     }
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
+    public string getDisplay() => getComponent()?.Text ?? string.Empty;
 
-    /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    /// <summary>Java <c>getValue()</c>: the C_Location_ID of the loaded MLocation, null when none.</summary>
+    public object? getValue() => location is null ? null : location.C_Location_ID;
 
-    /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+    /// <summary>Java <c>setValue(Object)</c>: loads the MLocation and shows its display text.</summary>
+    public void setValue(object? newValue)
+    {
+        value = newValue;
+        if (newValue == null)
+        {
+            location = null;
+            if (getComponent() is not null)
+            {
+                getComponent()!.Text = null;
+            }
+        }
+        else
+        {
+            var locationId = Convert.ToInt32(newValue);
+            location = new MLocation(Compiere.Util.Env.GetCtx(), locationId, null);
+            if (getComponent() is not null)
+            {
+                getComponent()!.Text = location.ToString();
+            }
+        }
+    }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
     public Component.Locationbox? getComponent() => component;
 
-    /// <summary>Java <c>getC_Location_ID()</c>.</summary>
-    public int getC_Location_ID() => 0;
+    /// <summary>Java <c>getC_Location_ID()</c>: 0 when no location is loaded.</summary>
+    public int getC_Location_ID() => location is null ? 0 : location.C_Location_ID;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onClick"];
