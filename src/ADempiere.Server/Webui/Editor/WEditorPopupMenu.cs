@@ -53,4 +53,42 @@ public class WEditorPopupMenu
 
     /// <summary>_TabInfo_PopupMenuDisable.</summary>
     public const string CTX_PopupMenuitemDisable = "_TabInfo_PopupMenuDisable";
+
+    /// <summary>Zoom menu enabled (Java zoomEnabled).</summary>
+    public bool zoomEnabled { get; private set; }
+
+    /// <summary>Requery menu enabled (Java requeryEnabled).</summary>
+    public bool requeryEnabled { get; private set; }
+
+    /// <summary>Preferences menu enabled (Java preferencesEnabled).</summary>
+    public bool preferencesEnabled { get; private set; }
+
+    /// <summary>New record menu enabled (Java newEnabled).</summary>
+    public bool newEnabled { get; private set; }
+
+    /// <summary>Update record menu enabled (Java updateEnabled).</summary>
+    public bool updateEnabled { get; private set; }
+
+    /// <summary>Java <c>WEditorPopupMenu(boolean zoom, boolean requery, boolean preferences)</c>.</summary>
+    public WEditorPopupMenu(bool zoom, bool requery, bool preferences) : this(zoom, requery, preferences, false, false)
+    {
+    }
+
+    /// <summary>Java <c>WEditorPopupMenu(boolean, boolean, boolean, boolean newRecord)</c>.</summary>
+    public WEditorPopupMenu(bool zoom, bool requery, bool preferences, bool newRecord) : this(zoom, requery, preferences, newRecord, false)
+    {
+    }
+
+    /// <summary>Java <c>WEditorPopupMenu(boolean, boolean, boolean, boolean, boolean updateRecord)</c>.</summary>
+    public WEditorPopupMenu(bool zoom, bool requery, bool preferences, bool newRecord, bool updateRecord)
+    {
+        zoomEnabled = zoom;
+        requeryEnabled = requery;
+        preferencesEnabled = preferences;
+        newEnabled = newRecord;
+        updateEnabled = updateRecord;
+    }
+
+    /// <summary>Java <c>isZoomEnabled()</c>.</summary>
+    public bool isZoomEnabled() => zoomEnabled;
 }

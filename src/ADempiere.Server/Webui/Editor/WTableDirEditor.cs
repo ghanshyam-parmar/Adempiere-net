@@ -17,10 +17,17 @@ public class WTableDirEditor : WEditor
     /// <summary>Java <c>WTableDirEditor(GridField)</c>.</summary>
     public WTableDirEditor(GridField GridField) : base(GridField)
     {
+        popupMenu = new WEditorPopupMenu(true, true, false);
     }
 
     /// <summary>The previous value (Java oldValue).</summary>
     private object? oldValue;
+
+    /// <summary>The "old value" of the field (Java m_oldValue).</summary>
+    private object? m_oldValue;
+
+    /// <summary>The popup menu (Java popupMenu).</summary>
+    private WEditorPopupMenu? popupMenu;
 
     /// <summary>The lookup of the grid field (Java lookup).</summary>
     private Compiere.Model.Lookup.Lookup? lookup => gridField?.GetLookup();
@@ -56,7 +63,7 @@ public class WTableDirEditor : WEditor
 
                 var curValue = oldValue;
                 oldValue = newValue;
-                dynamicDisplay();
+                refreshList();
 
                 //	still not in list, reset to zero
                 if (!getComponent().isSelected(newValue) && gridField is not null)
@@ -86,28 +93,141 @@ public class WTableDirEditor : WEditor
     /// <summary>Java <c>getEvents()</c>.</summary>
     public string[] getEvents() => LISTENER_EVENTS;
 
-    /// <summary>Java <c>dynamicDisplay()</c>: rebuild the combobox items from the lookup's data.</summary>
+    /// <summary>Java <c>dynamicDisplay()</c>: refresh when the lookup is not validated or not loaded.</summary>
     public override void dynamicDisplay()
     {
-        getComponent().removeAllItems();
+        if (lookup is not null && (!lookup.IsValidated() || !lookup.IsLoaded()))
+        {
+            actionRefresh();
+        }
+    }
+
+    /// <summary>Java <c>refreshList()</c>: rebuild the combobox items from the lookup (KeyNamePair / ValueNamePair).</summary>
+    private void refreshList()
+    {
+        if (getComponent().getItemCount() > 0)
+        {
+            getComponent().removeAllItems();
+        }
+
         var lookup = this.lookup;
         if (lookup is null)
         {
             return;
         }
 
-        foreach (var pair in lookup.GetData(true, false, true, false))
+        if (isReadWrite())
         {
-            if (pair is Compiere.Util.NamePair namePair)
+            var size = lookup.GetSize();
+            var found = false;
+            for (var i = 0; i < size; i++)
             {
-                getComponent().appendItem(namePair.Name, namePair.GetID());
+                var obj = lookup.GetElementAt(i);
+                if (obj is Compiere.Util.KeyNamePair keyPair)
+                {
+                    getComponent().appendItem(keyPair.Name, keyPair.Key);
+                    if (!found && oldValue is int oldInt && keyPair.Key == oldInt)
+                    {
+                        found = true;
+                    }
+                }
+                else if (obj is Compiere.Util.ValueNamePair valuePair)
+                {
+                    getComponent().appendItem(valuePair.Name, valuePair.Value);
+                    if (!found && oldValue is not null && valuePair.Value == oldValue.ToString())
+                    {
+                        found = true;
+                    }
+                }
+            }
+
+            if (!found && oldValue is not null)
+            {
+                var pair = lookup.GetDirect(oldValue, false, false);
+                if (pair is Compiere.Util.KeyNamePair keyPair2)
+                {
+                    getComponent().appendItem(keyPair2.Name, keyPair2.Key);
+                }
+                else if (pair is Compiere.Util.ValueNamePair valuePair2)
+                {
+                    getComponent().appendItem(valuePair2.Name, valuePair2.Value);
+                }
             }
         }
-
-        if (value is not null)
+        else
         {
-            getComponent().setValue(value);
+            var pair = lookup.GetDirect(oldValue, false, false);
+            if (pair is Compiere.Util.KeyNamePair keyPair)
+            {
+                getComponent().appendItem(keyPair.Name, keyPair.Key);
+            }
+            else if (pair is Compiere.Util.ValueNamePair valuePair)
+            {
+                getComponent().appendItem(valuePair.Name, valuePair.Value);
+            }
         }
+    }
+
+    /// <summary>Java <c>actionRefresh()</c>: refresh the lookup, the list, and re-select the current value.</summary>
+    public void actionRefresh()
+    {
+        var lookup = this.lookup;
+        if (lookup is null)
+        {
+            return;
+        }
+
+        var curValue = getValue();
+        if (isReadWrite())
+        {
+            lookup.Refresh();
+        }
+
+        refreshList();
+        if (curValue is not null)
+        {
+            setValue(curValue);
+        }
+    }
+
+    /// <summary>Java <c>contentsChanged(ListDataEvent)</c>.</summary>
+    public void contentsChanged(object? e) => refreshList();
+
+    /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
+    public override bool isReadWrite() => getComponent().isEnabled();
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
+    public void setReadWrite(bool readWrite) => getComponent().setEnabled(readWrite);
+
+    /// <summary>Java <c>getPopupMenu()</c>.</summary>
+    public override WEditorPopupMenu? getPopupMenu() => popupMenu;
+
+    /// <summary>Java <c>set_oldValue()</c>.</summary>
+    public void set_oldValue() => m_oldValue = getValue();
+
+    /// <summary>Java <c>get_oldValue()</c>.</summary>
+    public object? get_oldValue() => m_oldValue;
+
+    /// <summary>Java <c>hasChanged()</c>: null and " " are equivalent (as in Java).</summary>
+    public bool hasChanged()
+    {
+        var current = getValue();
+        if (current is not null)
+        {
+            if (m_oldValue is not null)
+            {
+                return !m_oldValue.Equals(current);
+            }
+
+            return current.ToString() != " ";
+        }
+
+        if (m_oldValue is not null)
+        {
+            return m_oldValue.ToString() != " ";
+        }
+
+        return false;
     }
 
     /// <summary>Java <c>actionZoom()</c>: AEnv.actionZoom(lookup, getValue()).</summary>

@@ -33,6 +33,36 @@ public class Checkbox
     /// <summary>Java <c>isSelected</c>.</summary>
     public bool isSelected() => Selected;
 
-    /// <summary>Java <c>setSelected</c>.</summary>
-    public void SetSelected(bool selected) => Selected = selected;
+    /// <summary>Java <c>setSelected(boolean)</c>: alias for setChecked.</summary>
+    public void setSelected(bool selected) => setChecked(selected);
+
+    /// <summary>The old value (Java m_oldValue).</summary>
+    private object? m_oldValue;
+
+    /// <summary>Java <c>addActionListener(EventListener)</c>: the ON_CHECK listener list.</summary>
+    public void addActionListener(object? listener) => ActionListeners.Add(listener);
+
+    /// <summary>Action listeners (Java addEventListener(Events.ON_CHECK, listener)).</summary>
+    public List<object?> ActionListeners { get; } = [];
+
+    /// <summary>Java <c>getValue()</c>: Boolean.valueOf(isSelected()).</summary>
+    public object getValue() => isSelected();
+
+    /// <summary>Java <c>set_oldValue()</c>.</summary>
+    public void set_oldValue() => m_oldValue = getValue();
+
+    /// <summary>Java <c>get_oldValue()</c>.</summary>
+    public object? get_oldValue() => m_oldValue;
+
+    /// <summary>Java <c>hasChanged()</c>.</summary>
+    public bool hasChanged()
+    {
+        var current = getValue();
+        if (m_oldValue is null)
+        {
+            return current is not null;
+        }
+
+        return !m_oldValue.Equals(current);
+    }
 }

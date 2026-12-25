@@ -11178,3 +11178,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Menu window 100 rows; Find Name LIKE Import% -> 33 of 33; editor 18 fields; Info (Client) Search DB "Garden" -> 1 row ("1 row(s) from
   AD_Client").
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - WTableDirEditor refreshList/actionRefresh + Checkbox + WEditorPopupMenu Java ctors)
+
+- `WTableDirEditor`: replaced the placeholder dynamicDisplay with the Java semantics (refresh only when lookup not validated/loaded) and
+  filled `refreshList()` (KeyNamePair/ValueNamePair iteration, getDirect fallback, found-tracking against oldValue),
+  `actionRefresh()` (lookup.Refresh when RW, refreshList, restore curValue), `contentsChanged`, `isReadWrite`/`setReadWrite` via component,
+  `getPopupMenu` (popupMenu created `new WEditorPopupMenu(true, true, false)` in the ctor, Java), `set_oldValue`/`get_oldValue`,
+  `hasChanged()` (null/" " equivalence as Java).
+- `WEditorPopupMenu`: added the Java constructors `(zoom, requery, preferences[, newRecord[, updateRecord]])` + the
+  zoomEnabled/requeryEnabled/preferencesEnabled/newEnabled/updateEnabled flags + `isZoomEnabled()`.
+- `Checkbox`: `setSelected` (renamed from SetSelected, alias of setChecked), `addActionListener`, `getValue`, `set_oldValue/get_oldValue`,
+  `hasChanged`.
+- build 0/0, 154 checks, web gate GREEN.
