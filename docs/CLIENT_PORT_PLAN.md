@@ -11581,3 +11581,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   AD_Table WHERE TableName=?, cached in m_SO_Window_ID/m_PO_Window_ID); the overridable hooks (hasHistory/showHistory/customize/
   hasCustomize/hasZoom/saveSelectionDetail) made virtual.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (republish + Edge CDP verification after the GridPanel/ProcessDialog/WBankStatementMatch/InfoPanel fills)
+
+- Republished C:\ADempiereNetServer -> pid 3512, health 200, webclient 200; build 0/0, 154 checks, web gate GREEN.
+- Edge CDP after the publish: menu 662, home dashboard 5 panels / 4 accordion sections, header "GardenAdmin@GardenWorld.*",
+  Menu window 100 rows, tabs "Menu | Menu" (Home + window), nav=1, adwindow-status=1, editor 18 rows (5 checkboxes, 11 selects),
+  Find Name LIKE Import% -> 33 rows and "Find applied (1 restriction(s)) - 33 record(s)", no page errors.
