@@ -35,5 +35,8 @@ public interface IDesktop : UIPart
 
     /// <summary>Java <c>onServerPush(ServerPushTemplate)</c>.</summary>
     void onServerPush(ServerPushTemplate template);
+
+    /// <summary>Java <c>showWindow(Object window, String position)</c>.</summary>
+    void showWindow(object? window, string? position);
 }
 

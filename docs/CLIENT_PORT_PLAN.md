@@ -10974,3 +10974,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (Java MSort, `Language.GetLoginLanguage()`), `compare(o1, o2)` = the columnIndex value of both row lists via sort.compare,
   `getColumnIndex()`. (C# `Compare` kept as the IComparer<object?> implementation calling the same logic.)
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: org.eevolution.form.WPrintDocument from Java)
+
+- `WPrintDocument`: ported Java `print(PO, printFormatId, windowNo, askPrint)` (ask via FDialog.ask "PrintDocument" with the record text),
+  `loopAndPrint` (print then FDialog.ask "PrintAgain" loop), `printDocument` (MPrintFormat.Get -> JasperProcess_ID != 0 ? ProcessBuilder
+  (Adempiere.Eevolution.Services.Dsl) withRecordId/withoutPrintPreview/execute : MQuery EQUAL restriction + PrintInfo + ReportEngine
+  -> CreatePDFData -> SimplePDFViewer + desktop.showWindow(viewer, "center")). `print(List<PO>, ...)` keeps the Java label list + loop.
+- Contract additions: `IDesktop.showWindow(object?, string?)` (Java), AbstractDesktop.showWindow made virtual.
+- build 0/0, 154 checks, web gate GREEN.

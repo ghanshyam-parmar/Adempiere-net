@@ -25,6 +25,7 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     {
     }
 
+
     /// <inheritdoc />
     public ClientInfo? getClientInfo() => clientInfo;
 
@@ -51,7 +52,7 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     }
 
     /// <summary>Java <c>showWindow(Window, String)</c>.</summary>
-    public void showWindow(object? win, string? position)
+    public virtual void showWindow(object? win, string? position)
     {
     }
 
