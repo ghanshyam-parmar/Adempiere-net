@@ -1,3 +1,5 @@
+using Compiere.MiniGrid;
+
 namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.WListbox</c> (1456 J, partial): the grid/listbox model wrapper (key column,
@@ -13,8 +15,21 @@ public class WListbox : Listbox
     /// <summary>The key column index (Java m_keyColumnIndex).</summary>
     protected int m_keyColumnIndex = -1;
 
-    /// <summary>Auto resize (Java isAutoResize/setAutoResize).</summary>
-    public bool autoResize { get; private set; }
+    /// <summary>Auto resize (Java isAutoResize/setAutoResize; Java default true).</summary>
+    public bool autoResize { get; private set; } = true;
+
+    /// <summary>Java ColumnInfo[] m_layout.</summary>
+    protected ColumnInfo[]? m_layout;
+
+    /// <summary>Java int m_colorColumnIndex = -1.</summary>
+    protected int m_colorColumnIndex = -1;
+
+    /// <summary>Java Object m_colorDataCompare.</summary>
+    protected object? m_colorDataCompare;
+
+    /// <summary>Java boolean p_isDefaultSelected (MSysConfig INFO_DEFAULTSELECTED).</summary>
+    protected bool p_isDefaultSelected
+        => Compiere.Model.MSysConfig.GetBooleanValue(SYSCONFIG_INFO_DEFAULTSELECTED, true);
 
     /// <summary>The data model (Java getModel).</summary>
     public object? Model { get; private set; }
@@ -186,5 +201,240 @@ public class WListbox : Listbox
         }
 
         setValueAt(setValue, row, convertColumnIndexToView(getKeyColumnIndex()));
+    }
+
+    /// <summary>Java <c>setColorColumn(int modelIndex)</c>.</summary>
+    public void setColorColumn(int modelIndex) => m_colorColumnIndex = modelIndex;
+
+    /// <summary>Java <c>setColorCompare(Object dataCompare)</c>.</summary>
+    public void setColorCompare(object? dataCompare) => m_colorDataCompare = dataCompare;
+
+    /// <summary>Java <c>getColorCode(int row)</c>: -1 when the compare value is greater, 1 when less, 0 otherwise
+    /// (only a number column; Timestamp and BigDecimal comparison as in Java).</summary>
+    public int getColorCode(int row)
+    {
+        const int valPositive = 1;
+        const int valNegative = -1;
+        const int valOtherwise = 0;
+        if (m_colorColumnIndex == -1)
+        {
+            return valOtherwise;
+        }
+
+        var data = (Model as ListModelTable<object?>)?.getDataAt(row, m_colorColumnIndex);
+        if (data is null)
+        {
+            return valOtherwise;
+        }
+
+        try
+        {
+            int cmp;
+            if (data is DateTime)
+            {
+                if (m_colorDataCompare is not DateTime)
+                {
+                    m_colorDataCompare = DateTime.Now;
+                }
+
+                cmp = ((DateTime)m_colorDataCompare).CompareTo((DateTime)data);
+            }
+            else
+            {
+                if (m_colorDataCompare is not decimal)
+                {
+                    m_colorDataCompare = 0m;
+                }
+
+                var dataValue = data is decimal d ? d : Convert.ToDecimal(data.ToString());
+                cmp = ((decimal)m_colorDataCompare).CompareTo(dataValue);
+            }
+
+            if (cmp > 0)
+            {
+                return valNegative;
+            }
+
+            if (cmp < 0)
+            {
+                return valPositive;
+            }
+
+            return valOtherwise;
+        }
+        catch (Exception)
+        {
+            return valOtherwise;
+        }
+    }
+
+    /// <summary>Java <c>getLayout()</c>.</summary>
+    public ColumnInfo[]? getLayout() => m_layout;
+
+    /// <summary>Java <c>getLayoutInfo()</c>.</summary>
+    public ColumnInfo[]? getLayoutInfo() => getLayout();
+
+    /// <summary>Java <c>setColumnClass(int index, Class classType, boolean readOnly, String header)</c>.</summary>
+    public void setColumnClass(int index, Type? classType, bool readOnly, string? header)
+    {
+        setColumnReadOnly(index, readOnly);
+        if (classType is not null)
+        {
+            m_modelHeaderClass.Add(classType);
+        }
+
+        _ = header;
+    }
+
+    /// <summary>Java <c>setColumnClass(int index, Class classType, boolean readOnly)</c>.</summary>
+    public void setColumnClass(int index, Type? classType, bool readOnly)
+    {
+        setColumnReadOnly(index, readOnly);
+        if (classType is not null)
+        {
+            m_modelHeaderClass.Add(classType);
+        }
+    }
+
+    /// <summary>Java m_modelHeaderClass.</summary>
+    protected readonly List<Type> m_modelHeaderClass = [];
+
+    /// <summary>Java <c>clearTable()</c>: clears the model and the renderer selection.</summary>
+    public void clearTable()
+    {
+        if (Model is ListModelTable<object?> model)
+        {
+            model.setNoRows(0);
+        }
+
+        Items.Clear();
+    }
+
+    /// <summary>Java <c>getRowKey(int row)</c>: the record id of the IDColumn in the key column (0 when not an IDColumn).</summary>
+    public int getRowKey(int row)
+    {
+        if (getKeyColumnIndex() < 0)
+        {
+            throw new InvalidOperationException("Key Column is not defined");
+        }
+
+        var rows = getRowCount();
+        if (getShowTotals())
+        {
+            rows -= 1;
+        }
+
+        if (row >= 0 && row < rows)
+        {
+            var data = getValueAt(row, convertColumnIndexToView(getKeyColumnIndex()));
+            if (data is Compiere.Util.IDColumn id && id.GetRecord_ID() is int recordId)
+            {
+                return recordId;
+            }
+        }
+
+        return 0;
+    }
+
+    /// <summary>Java <c>getSelectedKeys()</c>: the record ids of the selected IDColumn rows in the key column.</summary>
+    public List<int> getSelectedKeys()
+    {
+        if (Model is null)
+        {
+            throw new InvalidOperationException("Layout not defined");
+        }
+
+        if (getKeyColumnIndex() < 0)
+        {
+            throw new InvalidOperationException("Key Column is not defined");
+        }
+
+        var list = new List<int>();
+        for (var row = 0; row < getRowCount(); row++)
+        {
+            var data = getValueAt(row, getKeyColumnIndex());
+            if (data is Compiere.Util.IDColumn record && record.IsSelected() && record.GetRecord_ID() is int id)
+            {
+                list.Add(id);
+            }
+        }
+
+        return list;
+    }
+
+    /// <summary>Java <c>isDefaultSelected()</c>: MSysConfig INFO_DEFAULTSELECTED.</summary>
+    public bool isDefaultSelected() => p_isDefaultSelected;
+
+    /// <summary>Java <c>autoSize()</c>: when autoResize is off returns immediately (the ZK column measuring is not ported).</summary>
+    public void autoSize()
+    {
+        if (!autoResize)
+        {
+            return;
+        }
+    }
+
+    /// <summary>Java <c>repaint()</c>: re-sets the model so the list re-renders.</summary>
+    public void repaint() => setModel(getModel());
+
+    /// <summary>Java <c>recreateListHead()</c>: clears and re-renders the list head (the ZK list head is not ported).</summary>
+    public void recreateListHead()
+    {
+    }
+
+    /// <summary>Java <c>addTotals(ColumnInfo[] layout)</c>: sums the BigDecimal/Double columns and appends a total row
+    /// (the label cell gets the sum marker).</summary>
+    public void addTotals(ColumnInfo[] layout)
+    {
+        if (getRowCount() == 0 || layout.Length == 0)
+        {
+            return;
+        }
+
+        var total = new object?[layout.Length];
+        var model = Model as ListModelTable<object?>;
+        if (model is null)
+        {
+            return;
+        }
+
+        for (var row = 0; row < getRowCount(); row++)
+        {
+            for (var col = 0; col < layout.Length; col++)
+            {
+                var data = model.getValueAt(row, col);
+                var c = layout[col].GetColClass();
+                if (c == typeof(decimal))
+                {
+                    var subtotal = total[col] is decimal s ? s : 0m;
+                    var amt = data is decimal a ? a : 0m;
+                    total[col] = subtotal + amt;
+                }
+                else if (c == typeof(double))
+                {
+                    var subtotal = total[col] is double s ? s : 0d;
+                    var amt = data is double a ? a : 0d;
+                    total[col] = subtotal + amt;
+                }
+            }
+        }
+
+        var newRow = getRowCount() + 1;
+        var markerSet = false;
+        setRowCount(newRow);
+        for (var col = 0; col < layout.Length; col++)
+        {
+            var modelCol = convertColumnIndexToModel(col);
+            var c = layout[modelCol].GetColClass();
+            if (c == typeof(decimal) || c == typeof(double))
+            {
+                setValueAt(total[col], newRow - 1, col);
+            }
+            else if (c == typeof(string) && !markerSet)
+            {
+                setValueAt(" Σ  ", newRow - 1, col);
+                markerSet = true;
+            }
+        }
     }
 }

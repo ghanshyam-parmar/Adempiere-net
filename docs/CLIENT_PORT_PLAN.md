@@ -11753,3 +11753,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getRowPageIndexToMakeSpacingVisible, createListbox (new Grid), fields isNewRecord/windowPanel/keyListener/listbox.
 - `component/CWindowToolbar`: Java enablePrint(boolean) added.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (WListbox Java members from Java)
+
+- `component/WListbox.cs` (1456 J): added fields m_layout/m_colorColumnIndex/m_colorDataCompare/p_isDefaultSelected
+  (MSysConfig INFO_DEFAULTSELECTED)/m_modelHeaderClass and autoResize default true; methods setColorColumn, setColorCompare,
+  getColorCode (Timestamp/BigDecimal compare -> -1/1/0), getLayout/getLayoutInfo, setColumnClass (both overloads: setColumnReadOnly
+  + header/class), clearTable, getRowKey (IDColumn record id in the key column), getSelectedKeys (selected IDColumn rows),
+  isDefaultSelected, autoSize, repaint, recreateListHead, addTotals (BigDecimal/Double totals + total row with the sum marker).
+- build 0/0, 154 checks, web gate GREEN.
