@@ -11127,3 +11127,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Contract additions: `ConfirmPanel.getId()` (+ Id), `ADForm.getProcessInfo()/setProcessInfo()/dispose()` (new virtual, hides Window.dispose),
   `using Component` in WScanBarUI.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (republish + Edge CDP end-to-end verification after the behaviour-fill phase)
+
+- Republished C:\ADempiereNetServer (pid 30108), health 200 / webclient 200; AD_Session total 1782 / active 4.
+- Edge headless restarted with CDP on 9224 (the previous browser session had exited).
+- CDP end-to-end again green:
+  1. login -> menu a.mitem=662
+  2. Dashboard -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 1"
+  3. Menu window -> 100 rows
+  4. Find Name LIKE Import% -> rows 1-33 of 33
+  5. Editor -> 18 fields
+  6. Info (Client) -> Garden -> Search DB -> rows=1, "1 row(s) from AD_Client"
+- build 0/0, 154 checks, web gate GREEN.
