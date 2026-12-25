@@ -4,11 +4,11 @@ namespace org.adempiere.webui;
 public interface IContextProvider
 {
     /// <summary>Java <c>getContext()</c>.</summary>
-    IDictionary<string, string> GetContext();
+    IDictionary<string, string> getContext();
 
     /// <summary>Java <c>showURL(String)</c>.</summary>
-    void ShowURL(string url);
+    void showURL(string url);
 
     /// <summary>Java <c>showURL(String, String)</c>.</summary>
-    void ShowURL(string url, string title);
+    void showURL(string url, string title);
 }

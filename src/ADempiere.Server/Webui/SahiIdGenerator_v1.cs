@@ -9,7 +9,7 @@ namespace org.adempiere.webui;
 public class SahiIdGenerator_v1 : IIdGenerator
 {
     /// <inheritdoc />
-    public string? NextComponentUuid(IDesktopAttributes desktop, object? comp)
+    public string? nextComponentUuid(IDesktopAttributes desktop, object? comp)
     {
         var i = int.Parse((desktop.GetAttribute("Id_Num") ?? "0").ToString()!, System.Globalization.CultureInfo.InvariantCulture);
         i++; // Start from 1
@@ -38,8 +38,8 @@ public class SahiIdGenerator_v1 : IIdGenerator
     }
 
     /// <inheritdoc />
-    public string? NextDesktopId(IDesktopAttributes desktop) => new SahiIdGenerator().NextDesktopId(desktop);
+    public string? nextDesktopId(IDesktopAttributes desktop) => new SahiIdGenerator().nextDesktopId(desktop);
 
     /// <inheritdoc />
-    public string? NextPageUuid(object? page) => null;
+    public string? nextPageUuid(object? page) => null;
 }

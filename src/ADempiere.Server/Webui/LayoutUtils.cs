@@ -9,16 +9,16 @@ namespace org.adempiere.webui;
 public static class LayoutUtils
 {
     /// <summary>Builds the deferRenderBorderLayout script (Java <c>sendDeferLayoutEvent</c>).</summary>
-    public static string SendDeferLayoutEvent(object? layout, int timeout)
+    public static string sendDeferLayoutEvent(object? layout, int timeout)
     {
         var uuid = (layout as ILayoutComponent)?.Uuid ?? string.Empty;
         return "ad_deferRenderBorderLayout('" + uuid + "'," + timeout.ToString(System.Globalization.CultureInfo.InvariantCulture) + ");";
     }
 
     /// <summary>Adds a CSS class (Java <c>addSclass</c>).</summary>
-    public static void AddSclass(string? cls, ISclassComponent target)
+    public static void addSclass(string? cls, ISclassComponent target)
     {
-        if (!HasSclass(cls, target))
+        if (!hasSclass(cls, target))
         {
             var sclass = target.GetSclass();
             target.SetSclass(sclass is null ? cls : sclass + " " + cls);
@@ -26,12 +26,12 @@ public static class LayoutUtils
     }
 
     /// <summary>Whether the class is present (Java <c>hasSclass</c>).</summary>
-    public static bool HasSclass(string? cls, ISclassComponent target)
+    public static bool hasSclass(string? cls, ISclassComponent target)
     {
         var sclass = target.GetSclass() ?? string.Empty;
         return cls is null || (" " + sclass + " ").Contains(" " + cls + " ", StringComparison.Ordinal);
     }
 
     /// <summary>Wraps a Label in a right-aligned Div descriptor (Java <c>makeRightAlign</c>).</summary>
-    public static RightAlignedDiv MakeRightAlign(object? label) => new(label);
+    public static RightAlignedDiv makeRightAlign(object? label) => new(label);
 }

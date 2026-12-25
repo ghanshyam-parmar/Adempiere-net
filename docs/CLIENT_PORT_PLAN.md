@@ -10529,3 +10529,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   dispose, doFilter, existsSession, getAppDesktop, getCurrentInstance, setCurrentInstance, getSession, getSessionCache, getSessionContext,
   init, isShuttingDown, setShuttingDown, isUserLoggedIn, service, sessionCreated, sessionDestroyed (23 names).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - method rename: root package org.adempiere.webui)
+
+- `Webui/*.cs` (23 root classes: ClientInfo, IWebClient, IDesktopAttributes, IIdGenerator, IComponentAttributes, AdempiereIdGenerator,
+  SahiIdGenerator, SahiIdGenerator_v1, IContextProvider, ServerContextCallback, ZkContextProvider, ILayoutComponent, ISclassComponent,
+  LayoutUtils, RightAlignedDiv, WArchive, WLogin, WRequest, WSearch, WZoomAcross, TimelineEventFeed, AdempiereWebUI, ValuePreference)
+  methods -> Java camelCase: addSclass, hasSclass, changeRole, cleanup, clearDesktop, create, delete, detach, doGet, externalAuthentication,
+  getApplicationDesktop, getCallback, getChildren, getContext, getIdGenerator, getKeylistener, getPage, getTypedPassword, insert, invoke,
+  loginCompleted, logout, makeRightAlign, nextComponentUuid, nextDesktopId, nextPageUuid, onCancel, onCreate, onEvent, onOk,
+  sendDeferLayoutEvent, setIdGenerator, setTypedPassword, showURL, start (35 names).
+- call sites fixed: ZkContextProvider `?.Invoke` restored for the delegate (not renamed), ToolBarButton `LayoutUtils.addSclass`.
+- build 0/0, 154 checks, web gate GREEN.

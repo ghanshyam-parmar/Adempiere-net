@@ -12,7 +12,7 @@ namespace org.adempiere.webui;
 public class ServerContextCallback
 {
     /// <summary>The Java <c>invoke(proxy, method, args)</c>.</summary>
-    public object? Invoke(IDictionary<string, string> context, string methodName, object?[]? args)
+    public object? invoke(IDictionary<string, string> context, string methodName, object?[]? args)
     {
         if (methodName == "getProperty")
         {

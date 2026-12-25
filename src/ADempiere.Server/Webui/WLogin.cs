@@ -1,4 +1,4 @@
-﻿using Component = org.adempiere.webui.component;
+using Component = org.adempiere.webui.component;
 using org.adempiere.webui.part;
 using Compiere.Model.Core;
 
@@ -22,23 +22,23 @@ public class WLogin : AbstractUIPart
     public override object? getComponent() => this;
 
     /// <summary>Java <c>changeRole(Locale, Properties)</c>.</summary>
-    public void ChangeRole(object? locale, IDictionary<string, object?>? properties)
+    public void changeRole(object? locale, IDictionary<string, object?>? properties)
     {
     }
 
     /// <summary>Java <c>externalAuthentication(Locale, Properties, MUser)</c>.</summary>
-    public void ExternalAuthentication(object? locale, IDictionary<string, object?>? properties, MUser? user)
+    public void externalAuthentication(object? locale, IDictionary<string, object?>? properties, MUser? user)
     {
     }
 
     /// <summary>Java <c>getTypedPassword()</c>.</summary>
-    public string? GetTypedPassword() => TypedPassword;
+    public string? getTypedPassword() => TypedPassword;
 
     /// <summary>Java <c>setTypedPassword(String)</c>.</summary>
-    public void SetTypedPassword(string? password) => TypedPassword = password;
+    public void setTypedPassword(string? password) => TypedPassword = password;
 
     /// <summary>Java <c>cleanup()</c>.</summary>
-    public void Cleanup()
+    public void cleanup()
     {
     }
 }

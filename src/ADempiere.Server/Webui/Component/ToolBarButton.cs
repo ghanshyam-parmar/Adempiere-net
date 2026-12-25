@@ -30,7 +30,7 @@ public class ToolBarButton : ISclassComponent
         Disabled = disabled;
         if (disabled)
         {
-            LayoutUtils.AddSclass("disableFilter", this);
+            LayoutUtils.addSclass("disableFilter", this);
         }
         else if (sclass is not null && sclass.Contains("disableFilter", StringComparison.Ordinal))
         {
@@ -49,7 +49,7 @@ public class ToolBarButton : ISclassComponent
         {
             if (pressed)
             {
-                LayoutUtils.AddSclass("depressed", this);
+                LayoutUtils.addSclass("depressed", this);
             }
             else if (sclass is not null)
             {
@@ -58,6 +58,7 @@ public class ToolBarButton : ISclassComponent
         }
     }
 }
+
 
 
 

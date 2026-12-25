@@ -22,7 +22,7 @@ public class TimelineEventFeed
     public DateTime? Date { get; private set; }
 
     /// <summary>Java <c>doGet(HttpServletRequest, HttpServletResponse)</c> - parameter handling.</summary>
-    public void DoGet(int resourceId, DateTime? date)
+    public void doGet(int resourceId, DateTime? date)
     {
         ResourceId = resourceId;
         Date = date;

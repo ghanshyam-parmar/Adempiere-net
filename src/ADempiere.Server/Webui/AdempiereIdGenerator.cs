@@ -22,10 +22,10 @@ public class AdempiereIdGenerator : IIdGenerator
     private static IIdGenerator? idGenerator;
 
     /// <summary>Sets the generator (Java <c>setIdGenerator</c>).</summary>
-    public static void SetIdGenerator(IIdGenerator? generator) => idGenerator = generator;
+    public static void setIdGenerator(IIdGenerator? generator) => idGenerator = generator;
 
     /// <summary>Gets (and lazily creates from MSysConfig) the generator (Java <c>getIdGenerator</c>).</summary>
-    public static IIdGenerator GetIdGenerator()
+    public static IIdGenerator getIdGenerator()
     {
         if (idGenerator is null)
         {
@@ -33,7 +33,7 @@ public class AdempiereIdGenerator : IIdGenerator
             try
             {
                 //	Java: Thread.currentThread().getContextClassLoader().loadClass(classname).newInstance().
-                idGenerator = Create(classname);
+                idGenerator = create(classname);
             }
             catch (Exception exception)
             {
@@ -44,7 +44,7 @@ public class AdempiereIdGenerator : IIdGenerator
         return idGenerator;
     }
 
-    private static IIdGenerator Create(string classname)
+    private static IIdGenerator create(string classname)
     {
         if (classname.EndsWith("SahiIdGenerator_v1", StringComparison.Ordinal))
         {
@@ -72,11 +72,11 @@ public class AdempiereIdGenerator : IIdGenerator
     }
 
     /// <inheritdoc />
-    public string? NextComponentUuid(IDesktopAttributes desktop, object? comp) => GetIdGenerator().NextComponentUuid(desktop, comp);
+    public string? nextComponentUuid(IDesktopAttributes desktop, object? comp) => getIdGenerator().nextComponentUuid(desktop, comp);
 
     /// <inheritdoc />
-    public string? NextDesktopId(IDesktopAttributes desktop) => GetIdGenerator().NextDesktopId(desktop);
+    public string? nextDesktopId(IDesktopAttributes desktop) => getIdGenerator().nextDesktopId(desktop);
 
     /// <inheritdoc />
-    public string? NextPageUuid(object? page) => GetIdGenerator().NextPageUuid(page);
+    public string? nextPageUuid(object? page) => getIdGenerator().nextPageUuid(page);
 }

@@ -20,21 +20,21 @@ public class ValuePreference : Component.Window
     }
 
     /// <summary>Java static <c>start(GridField, Object)</c>.</summary>
-    public static ValuePreference Start(Compiere.Model.GridField? mField, object? aValue) => new(0);
+    public static ValuePreference start(Compiere.Model.GridField? mField, object? aValue) => new(0);
 
     /// <summary>Java static <c>start(GridField, Object, String)</c>.</summary>
-    public static ValuePreference Start(Compiere.Model.GridField? mField, object? aValue, string? displayValue) => new(0);
+    public static ValuePreference start(Compiere.Model.GridField? mField, object? aValue, string? displayValue) => new(0);
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 
     /// <summary>Java <c>delete()</c>.</summary>
-    public int Delete() => 0;
+    public int delete() => 0;
 
     /// <summary>Java <c>insert()</c>.</summary>
-    public void Insert()
+    public void insert()
     {
     }
 }

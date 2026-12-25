@@ -9,11 +9,11 @@ namespace org.adempiere.webui;
 public interface IIdGenerator
 {
     /// <summary>Java <c>nextComponentUuid(Desktop, Component)</c>.</summary>
-    string? NextComponentUuid(IDesktopAttributes desktop, object? comp);
+    string? nextComponentUuid(IDesktopAttributes desktop, object? comp);
 
     /// <summary>Java <c>nextDesktopId(Desktop)</c>.</summary>
-    string? NextDesktopId(IDesktopAttributes desktop);
+    string? nextDesktopId(IDesktopAttributes desktop);
 
     /// <summary>Java <c>nextPageUuid(Page)</c>.</summary>
-    string? NextPageUuid(object? page);
+    string? nextPageUuid(object? page);
 }

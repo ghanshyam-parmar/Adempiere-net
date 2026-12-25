@@ -12,29 +12,29 @@ namespace org.adempiere.webui;
 public interface IWebClient
 {
     /// <summary>Java <c>loginCompleted</c>.</summary>
-    void LoginCompleted();
+    void loginCompleted();
 
     /// <summary>Java <c>logout</c>.</summary>
-    void Logout();
+    void logout();
 
     /// <summary>Java <c>getApplicationDesktop</c>.</summary>
-    object? GetApplicationDesktop();
+    object? getApplicationDesktop();
 
     /// <summary>Java <c>changeRole(MUser)</c>.</summary>
-    void ChangeRole(MUser user);
+    void changeRole(MUser user);
 
     /// <summary>Java <c>getPage</c>.</summary>
-    object? GetPage();
+    object? getPage();
 
     /// <summary>Java <c>getChildren</c>.</summary>
-    System.Collections.IList GetChildren();
+    System.Collections.IList getChildren();
 
     /// <summary>Java <c>detach</c>.</summary>
-    void Detach();
+    void detach();
 
     /// <summary>Java <c>clearDesktop</c>.</summary>
-    void ClearDesktop();
+    void clearDesktop();
 
     /// <summary>Java <c>getKeylistener</c>.</summary>
-    object? GetKeylistener();
+    object? getKeylistener();
 }

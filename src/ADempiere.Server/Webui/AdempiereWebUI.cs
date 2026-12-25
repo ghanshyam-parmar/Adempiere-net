@@ -21,54 +21,54 @@ public class AdempiereWebUI : Component.Window, IWebClient
     }
 
     /// <summary>Java <c>onCreate()</c>.</summary>
-    public void OnCreate()
+    public void onCreate()
     {
     }
 
     /// <summary>Java <c>onOk()</c>.</summary>
-    public void OnOk()
+    public void onOk()
     {
     }
 
     /// <summary>Java <c>onCancel()</c>.</summary>
-    public void OnCancel()
+    public void onCancel()
     {
     }
 
     /// <inheritdoc />
-    public void LoginCompleted()
+    public void loginCompleted()
     {
     }
 
     /// <inheritdoc />
-    public void Logout()
+    public void logout()
     {
     }
 
     /// <inheritdoc />
-    public object? GetApplicationDesktop() => null;
+    public object? getApplicationDesktop() => null;
 
     /// <inheritdoc />
-    public void ChangeRole(MUser user)
+    public void changeRole(MUser user)
     {
     }
 
     /// <inheritdoc />
-    public object? GetPage() => null;
+    public object? getPage() => null;
 
     /// <inheritdoc />
-    public System.Collections.IList GetChildren() => new System.Collections.ArrayList();
+    public System.Collections.IList getChildren() => new System.Collections.ArrayList();
 
     /// <inheritdoc />
-    public void Detach()
+    public void detach()
     {
     }
 
     /// <inheritdoc />
-    public void ClearDesktop()
+    public void clearDesktop()
     {
     }
 
     /// <inheritdoc />
-    public object? GetKeylistener() => null;
+    public object? getKeylistener() => null;
 }
