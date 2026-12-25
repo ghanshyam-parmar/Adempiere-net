@@ -3,10 +3,10 @@ using Compiere.Model;
 namespace org.adempiere.webui.component;
 
 /// <summary>
-/// Port of <c>org.adempiere.webui.component.gridPanel</c> (1184 J, partial): the grid panel over a GridTab
+/// Port of <c>org.adempiere.webui.component.GridPanel</c> (1184 J, partial): the grid panel over a GridTab
 /// (init/activate/refresh/clear, page size, grid/edit-mode keys, ADTabPanel reference). ZK rendering/event plumbing not ported yet.
 /// </summary>
-public class gridPanel : Borderlayout
+public class GridPanel : Borderlayout
 {
     /// <summary>#f5#del^d^s.</summary>
     public const string CNTRL_KEYS = "#f5#del^d^s";
@@ -31,13 +31,13 @@ public class gridPanel : Borderlayout
     /// <summary>Whether Init ran.</summary>
     public bool initDone { get; private set; }
 
-    /// <summary>Java <c>gridPanel()</c>.</summary>
-    public gridPanel()
+    /// <summary>Java <c>GridPanel()</c>.</summary>
+    public GridPanel()
     {
     }
 
-    /// <summary>Java <c>gridPanel(int windowNo)</c>.</summary>
-    public gridPanel(int windowNo) => this.windowNo = windowNo;
+    /// <summary>Java <c>GridPanel(int windowNo)</c>.</summary>
+    public GridPanel(int windowNo) => this.windowNo = windowNo;
 
     /// <summary>Java <c>setADTabPanel</c>.</summary>
     public void setADTabPanel(object? panel) => ADTabPanel = panel;

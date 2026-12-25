@@ -11510,3 +11510,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   M page errors: none
 - Previously verified in this phase: WindowTabPlacement Right moves the tab nav East; WindowTabCollapsible Y shows the tab title +
   collapse toggle; ZK_PAGING_SIZE 25/100 changes the page size; About/Credits/Info/Errors tabs; grid tabs/selection.
+
+### 2026-12-25 (class-name / namespace strictness fixes: GridPanel, WViewPI, TreeUtils/GridTabDataBinder helper split)
+
+- Verified every Webui file's first public type == its file name (was 3 mismatches):
+  * `component/GridPanel.cs` declared `class gridPanel` -> renamed to `GridPanel` (Java class name), ctors updated.
+  * `component/../apps/graph/WViewPI.cs` had namespace `org.adempiere.webui.apps` -> `org.adempiere.webui.apps.graph` (Java package).
+  * `util/TreeUtils.cs` bundled the ZK tree substitute interfaces (ITree, ITreechildren, ITreeitem, ITreeModel, ISimpleTreeNode)
+    before the Java class -> moved to `WebuiSupport/Util/TreeZkInterfaces.cs`; the file now declares TreeUtils first.
+  * `util/GridTabDataBinder.cs` bundled the port helper `IWEditor` -> moved to `WebuiSupport/Util/IWEditor.cs`.
+  * `Combobox2Default.cs` bundled the port helper `ICombobox` -> moved to `WebuiSupport/Zk/ICombobox.cs`.
+- Namespace scan: all files match their Java path namespace (the event package uses `org.adempiere.webui.@event` because `event` is
+  a C# keyword); remaining companion types are Java-inner-class equivalents (ADTabLabel, AddFolderListener, ColumnComparator).
+- Republished C:\ADempiereNetServer -> pid 2848; CDP smoke: menu 662, header "GardenAdmin@GardenWorld.*", window rows 100.
+- build 0/0, 154 checks, web gate GREEN.
