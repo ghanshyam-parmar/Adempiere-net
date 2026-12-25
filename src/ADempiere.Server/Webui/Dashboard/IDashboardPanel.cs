@@ -7,5 +7,5 @@ namespace org.adempiere.webui.dashboard;
 public interface IDashboardPanel : IServerPushCallback
 {
     /// <summary>Java <c>refresh(ServerPushTemplate)</c>.</summary>
-    void Refresh(ServerPushTemplate template);
+    void refresh(ServerPushTemplate template);
 }

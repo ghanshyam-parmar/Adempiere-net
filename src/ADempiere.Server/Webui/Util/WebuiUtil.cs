@@ -1,4 +1,4 @@
-using Compiere.Model;
+﻿using Compiere.Model;
 
 namespace org.adempiere.webui.util;
 
@@ -23,7 +23,7 @@ public static class ADClassNameMap
 public interface IServerPushCallback
 {
     /// <summary>Updates the UI (Java <c>updateUI</c>).</summary>
-    void UpdateUI();
+    void updateUI();
 }
 
 /// <summary>
@@ -56,3 +56,4 @@ public class MUserPreference : MPreference
         SetClientOrg(0, 0);
     }
 }
+

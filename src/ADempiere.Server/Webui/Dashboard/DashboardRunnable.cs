@@ -26,25 +26,25 @@ public class DashboardRunnable
     }
 
     /// <summary>Java <c>start()</c>.</summary>
-    public void Start()
+    public void start()
     {
         Running = true;
         Stopped = false;
     }
 
     /// <summary>Java <c>stop()</c>.</summary>
-    public void Stop()
+    public void stop()
     {
         Running = false;
         Stopped = true;
     }
 
     /// <summary>Java <c>interrupt()</c>.</summary>
-    public void Interrupt() => Running = false;
+    public void interrupt() => Running = false;
 
     /// <summary>Java <c>isRunning()</c>.</summary>
-    public bool IsRunning() => Running;
+    public bool isRunning() => Running;
 
     /// <summary>Java <c>isStopped()</c>.</summary>
-    public bool IsStopped() => Stopped;
+    public bool isStopped() => Stopped;
 }

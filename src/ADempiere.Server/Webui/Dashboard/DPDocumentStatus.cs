@@ -12,7 +12,7 @@ public class DPDocumentStatus : DashboardPanel
     }
 
     /// <inheritdoc />
-    public override void Refresh(ServerPushTemplate template)
+    public override void refresh(ServerPushTemplate template)
     {
     }
 }

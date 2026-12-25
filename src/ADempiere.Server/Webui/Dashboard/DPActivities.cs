@@ -11,16 +11,16 @@ public class DPActivities : DashboardPanel
     }
 
     /// <summary>Java static <c>getNoticeCount()</c>.</summary>
-    public static int GetNoticeCount() => 0;
+    public static int getNoticeCount() => 0;
 
     /// <summary>Java static <c>getRequestCount()</c>.</summary>
-    public static int GetRequestCount() => 0;
+    public static int getRequestCount() => 0;
 
     /// <summary>Java static <c>getWorkflowCount()</c>.</summary>
-    public static int GetWorkflowCount() => 0;
+    public static int getWorkflowCount() => 0;
 
     /// <inheritdoc />
-    public override void Refresh(ServerPushTemplate template)
+    public override void refresh(ServerPushTemplate template)
     {
     }
 }

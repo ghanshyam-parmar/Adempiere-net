@@ -1,4 +1,4 @@
-using Component = org.adempiere.webui.component;
+﻿using Component = org.adempiere.webui.component;
 using Compiere.Model;
 
 namespace org.adempiere.webui.apps.graph;
@@ -21,7 +21,8 @@ namespace org.adempiere.webui.apps.graph;
         }
 
         /// <summary>Java <c>updateUI()</c>.</summary>
-        public void UpdateUI()
+        public void updateUI()
         {
         }
     }
+

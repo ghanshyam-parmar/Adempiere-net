@@ -17,17 +17,17 @@ public class DPRecentItems : DashboardPanel
     }
 
     /// <summary>Java <c>refresh()</c>.</summary>
-    public void Refresh()
+    public void refresh()
     {
     }
 
     /// <inheritdoc />
-    public override void Refresh(ServerPushTemplate template)
+    public override void refresh(ServerPushTemplate template)
     {
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 }

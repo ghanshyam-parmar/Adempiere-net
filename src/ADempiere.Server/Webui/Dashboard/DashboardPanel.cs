@@ -7,12 +7,12 @@ namespace org.adempiere.webui.dashboard;
 public abstract class DashboardPanel : Component.Window, IDashboardPanel
 {
     /// <inheritdoc />
-    public virtual void Refresh(ServerPushTemplate template)
+    public virtual void refresh(ServerPushTemplate template)
     {
     }
 
     /// <inheritdoc />
-    public void UpdateUI()
+    public void updateUI()
     {
     }
 }

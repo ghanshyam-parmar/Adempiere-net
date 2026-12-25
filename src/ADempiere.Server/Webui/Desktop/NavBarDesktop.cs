@@ -28,9 +28,10 @@ public class NavBarDesktop : TabbedDesktop
     }
 
     /// <summary>Java <c>updateUI()</c>.</summary>
-    public void UpdateUI()
+    public void updateUI()
     {
     }
 }
+
 
 

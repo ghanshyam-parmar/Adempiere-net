@@ -10504,3 +10504,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   insertBefore, onEvent (UIPart/AbstractUIPart/ITabOnSelectHandler/MultiTabPart/WindowContainer).
 - overriding/calling `GetComponent(` -> `getComponent(` across Webui (WLogin, DefaultDesktop, NavBarDesktop, NavBar2Desktop, ...).
 - build 0/0, 154 checks, web gate GREEN. (Methods of component/editor/window/panel/apps/... remain PascalCase - the big rename pass is next.)
+
+### 2026-12-25 (strict Java alignment - method rename: dashboard package + IServerPushCallback.updateUI)
+
+- `Webui/Dashboard/*` methods -> Java camelCase: refresh, updateUI, start, stop, interrupt, isRunning, isStopped, getNoticeCount,
+  getRequestCount, getWorkflowCount, addItem, onEvent, ... (IDashboardPanel/DashboardPanel/DPActivities/DPViews/DynamicDashBoard/...).
+- `IServerPushCallback.UpdateUI` -> `updateUI` (WebuiUtil.cs interface, ServerPushTemplate.cs callback.updateUI (method group included)),
+  implementers in Apps (WDocumentStatusIndicator/WDocumentStatusPanel) and Desktop (NavBarDesktop/NavBar2Desktop) updated.
+- build 0/0, 154 checks, web gate GREEN. (Still PascalCase: component/editor/window/panel/apps/root/session/desktop/process/acct...)
