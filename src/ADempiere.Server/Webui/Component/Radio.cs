@@ -12,7 +12,16 @@ public class Radio
     /// <summary>The value.</summary>
     public string? Value { get; set; }
 
+    /// <summary>Checked state (Java ZK Radio isChecked/setChecked).</summary>
+    public bool Checked { get; set; }
+
     private object? oldValue;
+
+    /// <summary>Java ZK <c>isChecked()</c>.</summary>
+    public bool isChecked() => Checked;
+
+    /// <summary>Java ZK <c>setChecked(boolean)</c>.</summary>
+    public void setChecked(bool value) => Checked = value;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
     public void setEnabled(bool enabled) => Enabled = enabled;

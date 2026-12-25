@@ -11075,3 +11075,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `getValue()` = m_mAccount.C_ValidCombination_ID (or -1 when the lookup is null); `setValue(Object)` = component text from
   m_mAccount.GetDisplay(value) and tooltip from GetDescription (Java).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WRadioEditor + Radio checked state)
+
+- `Component/Radio`: added the ZK members the editor calls - Checked + `isChecked()` / `setChecked(boolean)`.
+- `WRadioEditor`: `getDisplay()` = Msg.Translate(ctx, checked ? "Y" : "N"); `getValue()` = checked state; `setValue(Object)` = null/bool ->
+  setChecked, "Y"/"N" String -> setChecked(value == "Y"), other types log "New field value of unknown type" and uncheck (all Java);
+  `isReadWrite()` / `setReadWrite(bool)` via the component's enabled state.
+- build 0/0, 154 checks, web gate GREEN.
