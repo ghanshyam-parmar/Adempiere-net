@@ -34,7 +34,7 @@ public class ADTreeFavoriteOnDropListener
     public object? MTreeFavorite { get; private set; }
 
     /// <summary>Creates the listener (Java static <c>create(Tree, SimpleFavoriteTreeModel, MTreeFavorite, ...)</c>).</summary>
-    public static ADTreeFavoriteOnDropListener Create(object? tree, SimpleFavoriteTreeModel treeModel, object? mTreeFavorite)
+    public static ADTreeFavoriteOnDropListener create(object? tree, SimpleFavoriteTreeModel treeModel, object? mTreeFavorite)
     {
         return new ADTreeFavoriteOnDropListener
         {
@@ -45,7 +45,7 @@ public class ADTreeFavoriteOnDropListener
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void OnEvent(object? e)
+    public void onEvent(object? e)
     {
     }
 
@@ -74,7 +74,7 @@ public class ADTreeFavoriteOnDropListener
         public SimpleTreeNode? ToNode => toNode;
 
         /// <summary>Java <c>onEvent(Event)</c>.</summary>
-        public void OnEvent(object? e)
+        public void onEvent(object? e)
         {
         }
     }

@@ -46,7 +46,7 @@ public class Window
     }
 
     /// <summary>Java <c>dispose()</c>: detaches the window.</summary>
-    public void Dispose()
+    public void dispose()
     {
         Disposed = true;
     }

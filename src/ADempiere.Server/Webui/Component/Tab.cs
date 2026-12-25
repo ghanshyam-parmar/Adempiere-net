@@ -18,5 +18,5 @@ public class Tab
     }
 
     /// <summary>Java <c>onClose()</c> - closes the linked panel.</summary>
-    public void OnClose() => CloseAction?.Invoke();
+    public void onClose() => CloseAction?.Invoke();
 }

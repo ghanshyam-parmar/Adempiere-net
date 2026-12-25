@@ -21,7 +21,7 @@ public class WMediaDialog : Component.Window
     }
 
     /// <summary>Java <c>dispose()</c>.</summary>
-    public void dispose()
+    public new void dispose()
     {
     }
 
@@ -39,4 +39,5 @@ public class WMediaDialog : Component.Window
     {
     }
 }
+
 

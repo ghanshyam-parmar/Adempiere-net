@@ -32,7 +32,7 @@ public class SimpleTreeModel
 
     /// <summary>The root (Java getRoot).</summary>
 
-    public virtual SimpleTreeNode? GetRoot() => root;
+    public virtual SimpleTreeNode? getRoot() => root;
 
 
 
@@ -82,7 +82,7 @@ public class SimpleTreeModel
 
     /// <summary>Java <c>getParent(SimpleTreeNode)</c>.</summary>
 
-    public virtual SimpleTreeNode? GetParent(SimpleTreeNode treeNode)
+    public virtual SimpleTreeNode? getParent(SimpleTreeNode treeNode)
 
     {
 
@@ -110,7 +110,7 @@ public class SimpleTreeModel
 
     /// <summary>Java <c>find(SimpleTreeNode fromNode, int recordId)</c>.</summary>
 
-    public virtual SimpleTreeNode? Find(SimpleTreeNode? fromNode, int recordId)
+    public virtual SimpleTreeNode? find(SimpleTreeNode? fromNode, int recordId)
 
     {
 
@@ -140,7 +140,7 @@ public class SimpleTreeModel
 
         {
 
-            var found = Find(child, recordId);
+            var found = find(child, recordId);
 
             if (found is not null)
 

@@ -19,7 +19,7 @@ public class Col
     public bool HasFocus { get; private set; }
 
     /// <summary>Java <c>setFocus(boolean)</c>.</summary>
-    public void SetFocus(bool focus) => HasFocus = focus;
+    public void setFocus(bool focus) => HasFocus = focus;
 
     /// <summary>Java <c>hasFocus()</c>.</summary>
     public bool hasFocusMethod() => HasFocus;

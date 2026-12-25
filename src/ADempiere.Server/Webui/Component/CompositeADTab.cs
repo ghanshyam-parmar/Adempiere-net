@@ -9,7 +9,7 @@ public class CompositeADTab : AbstractADTab
     public ADButtonTabList TabList { get; } = new();
 
     /// <inheritdoc />
-    protected override void doAddTab(object? tab, object? tabPanel) => TabList.SetItems([]);
+    protected override void doAddTab(object? tab, object? tabPanel) => TabList.setItems([]);
 
     /// <inheritdoc />
     protected override void doTabSelectionChanged(int oldIndex, int newIndex)

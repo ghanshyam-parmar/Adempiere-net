@@ -30,10 +30,10 @@ public abstract class EditorBox
     protected EditorBox(string text) => Text = text;
 
     /// <summary>Java <c>setText(String)</c>.</summary>
-    public void SetText(string? text) => Text = text;
+    public void setText(string? text) => Text = text;
 
     /// <summary>Java <c>getText</c>.</summary>
-    public string? GetText() => Text;
+    public string? getText() => Text;
 
     /// <summary>Java <c>setButtonImage</c>.</summary>
     public void setButtonImage(string? imageSrc) => ButtonImage = imageSrc;
@@ -45,13 +45,13 @@ public abstract class EditorBox
     public Button? getButton() => Button;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool enabled) => Enabled = enabled;
+    public void setEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>setEnabled(boolean, boolean keepButton)</c>.</summary>
-    public void SetEnabled(bool enabled, bool keepButton) => Enabled = enabled;
+    public void setEnabled(bool enabled, bool keepButton) => Enabled = enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => Enabled;
+    public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>setToolTipText</c>.</summary>
     public void setToolTipText(string? tooltipText) => ToolTipText = tooltipText;

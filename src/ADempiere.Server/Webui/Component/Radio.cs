@@ -15,16 +15,16 @@ public class Radio
     private object? oldValue;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool enabled) => Enabled = enabled;
+    public void setEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => Enabled;
+    public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>setText(String label)</c>.</summary>
-    public void SetText(string? label) => Text = label;
+    public void setText(string? label) => Text = label;
 
     /// <summary>Java <c>getValue()</c>.</summary>
-    public string? GetValue() => Value;
+    public string? getValue() => Value;
 
     /// <summary>Java <c>set_oldValue()</c>.</summary>
     public void set_oldValue() => oldValue = Value;

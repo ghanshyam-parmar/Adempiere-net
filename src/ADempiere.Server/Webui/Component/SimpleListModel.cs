@@ -22,7 +22,7 @@ public class SimpleListModel
     public object? getElementAt(int index) => index >= 0 && index < list.Count ? list[index] : null;
 
     /// <summary>Java <c>getSize</c>.</summary>
-    public int GetSize() => list.Count;
+    public int getSize() => list.Count;
 
     /// <summary>Java <c>truncate(String, int)</c>: trims trailing whitespace and appends "...".</summary>
     public string truncate(string src, int maxLength)

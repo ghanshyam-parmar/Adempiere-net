@@ -48,10 +48,10 @@ public class Listbox
     }
 
     /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool enabled) => Enabled = enabled;
+    public void setEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => Enabled;
+    public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>appendItem(String label, Object value)</c>.</summary>
     public ListItem appendItem(string? label, object? value)
@@ -68,7 +68,7 @@ public class Listbox
     public ListItem? getSelectedItem() => getItemAtIndex(SelectedIndex);
 
     /// <summary>Java <c>getItems</c>.</summary>
-    public List<ListItem> GetItems() => Items;
+    public List<ListItem> getItems() => Items;
 
     /// <summary>Java <c>removeAllItems</c>.</summary>
     public void removeAllItems() => Items.Clear();

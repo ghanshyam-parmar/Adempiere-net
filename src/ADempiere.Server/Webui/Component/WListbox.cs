@@ -31,7 +31,7 @@ public class WListbox : Listbox
     public bool isAutoResize() => AutoResize;
 
     /// <summary>Java <c>setData(ListModelTable, List&lt;String&gt;)</c>.</summary>
-    public void SetData(object model, IEnumerable<string> columnNames)
+    public void setData(object model, IEnumerable<string> columnNames)
     {
         Model = model;
         foreach (var name in columnNames)
@@ -41,10 +41,10 @@ public class WListbox : Listbox
     }
 
     /// <summary>Java <c>setModel(ListModel)</c>.</summary>
-    public void SetModel(object? model) => Model = model;
+    public void setModel(object? model) => Model = model;
 
     /// <summary>Java <c>getModel()</c>.</summary>
-    public object? GetModel() => Model;
+    public object? getModel() => Model;
 
     /// <summary>Java <c>addColumn(String)</c>.</summary>
     public void addColumn(string header)
@@ -52,7 +52,7 @@ public class WListbox : Listbox
     }
 
     /// <summary>Java <c>clear()</c>.</summary>
-    public void Clear() => Items.Clear();
+    public void clear() => Items.Clear();
 
     /// <summary>Java <c>getSelectedRow()</c>.</summary>
     public int getSelectedRow() => SelectedIndex;

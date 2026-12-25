@@ -114,7 +114,7 @@ public class ListModelTable<T>
     public void setValueAt(object? value, int row, int col) => setDataAt(value, row, col);
 
     /// <summary>Java <c>getRowCount()</c>.</summary>
-    public int GetRowCount() => rows.Count;
+    public int getRowCount() => rows.Count;
 
     /// <summary>Java <c>updateComponent(int row)</c>.</summary>
     public void updateComponent(int row)

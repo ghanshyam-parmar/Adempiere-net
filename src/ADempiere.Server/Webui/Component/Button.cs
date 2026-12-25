@@ -21,14 +21,14 @@ public class Button
     public Button(string label) => Label = label;
 
     /// <summary>Java <c>setName</c>.</summary>
-    public void SetName(string? name) => Name = name;
+    public void setName(string? name) => Name = name;
 
     /// <summary>Java <c>getName</c>.</summary>
-    public string? GetName() => Name;
+    public string? getName() => Name;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool enabled) => Enabled = enabled;
+    public void setEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => Enabled;
+    public bool isEnabled() => Enabled;
 }

@@ -1,4 +1,4 @@
-using Compiere.Model;
+﻿using Compiere.Model;
 
 namespace org.adempiere.webui.component;
 
@@ -40,7 +40,7 @@ public class GridTableListModel
     public int getPageSize() => PageSize;
 
     /// <summary>Java <c>getSize</c>: the GridTable row count.</summary>
-    public int GetSize() => tableModel.GetRowCount();
+    public int getSize() => tableModel.GetRowCount();
 
     /// <summary>Java <c>updateComponent(int row)</c>.</summary>
     public void updateComponent(int row)
@@ -58,3 +58,4 @@ public class GridTableListModel
     /// <summary>The editing flag.</summary>
     public bool Editing { get; private set; }
 }
+

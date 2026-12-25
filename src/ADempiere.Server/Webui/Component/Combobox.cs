@@ -12,10 +12,10 @@ public class Combobox
     public IReadOnlyList<ComboItem> Items => items;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool enabled) => Enabled = enabled;
+    public void setEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => Enabled;
+    public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>appendItem(String label)</c>: a ComboItem with the label, parent this.</summary>
     public ComboItem appendItem(string label)

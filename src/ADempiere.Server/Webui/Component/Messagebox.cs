@@ -68,7 +68,7 @@ public class Messagebox : Window
     }
 
     /// <summary>Java <c>show(String message, String title, int buttons, String icon)</c>.</summary>
-    public int Show(string message, string title, int buttons, string? icon)
+    public int show(string message, string title, int buttons, string? icon)
     {
         LastMessage = message;
         LastTitle = title;
@@ -78,7 +78,7 @@ public class Messagebox : Window
     }
 
     /// <summary>Java static <c>showDialog(String message, String title, int buttons, String icon)</c>.</summary>
-    public static int ShowDialog(string message, string title, int buttons, string? icon)
+    public static int showDialog(string message, string title, int buttons, string? icon)
     {
         LastMessage = message;
         LastTitle = title;

@@ -11,7 +11,7 @@ public class Accordion : Borderlayout
     public int SelectedIndex { get; private set; } = -1;
 
     /// <summary>Java <c>add(Component, String label)</c>.</summary>
-    public void Add(object? component, string? label)
+    public void add(object? component, string? label)
     {
         components.Add(component);
         labels.Add(label);
@@ -40,5 +40,5 @@ public class Accordion : Borderlayout
     }
 
     /// <summary>Java <c>getHeader(int)</c>.</summary>
-    public object? GetHeader(int index) => index >= 0 && index < labels.Count ? labels[index] : null;
+    public object? getHeader(int index) => index >= 0 && index < labels.Count ? labels[index] : null;
 }

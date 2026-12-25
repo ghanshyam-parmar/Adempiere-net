@@ -32,7 +32,7 @@ public class WAppsAction
     }
 
     /// <summary>Java <c>getName</c>.</summary>
-    public string GetName() => Name;
+    public string getName() => Name;
 
     /// <summary>Java <c>getButton</c>.</summary>
     public Button? getButton() => Button;

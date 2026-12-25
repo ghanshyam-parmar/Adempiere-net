@@ -46,7 +46,7 @@ public class GridPanel : Borderlayout
     public object? getADTabPanel() => ADTabPanel;
 
     /// <summary>Java <c>init(GridTab)</c>.</summary>
-    public void Init(GridTab gridTab)
+    public void init(GridTab gridTab)
     {
         this.gridTab = gridTab;
         InitDone = true;
@@ -56,16 +56,16 @@ public class GridPanel : Borderlayout
     public bool IsInit() => InitDone;
 
     /// <summary>Java <c>activate(GridTab)</c>.</summary>
-    public void Activate(GridTab gridTab) => this.gridTab = gridTab;
+    public void activate(GridTab gridTab) => this.gridTab = gridTab;
 
     /// <summary>Java <c>refresh(GridTab)</c>.</summary>
-    public void Refresh(GridTab gridTab) => this.gridTab = gridTab;
+    public void refresh(GridTab gridTab) => this.gridTab = gridTab;
 
     /// <summary>Java <c>setPageSize</c>.</summary>
     public void setPageSize(int pageSize) => PageSize = pageSize;
 
     /// <summary>Java <c>clear()</c>.</summary>
-    public void Clear()
+    public void clear()
     {
     }
 
@@ -75,7 +75,7 @@ public class GridPanel : Borderlayout
     }
 
     /// <summary>Java <c>deactivate()</c>.</summary>
-    public void Deactivate()
+    public void deactivate()
     {
     }
 
@@ -91,7 +91,7 @@ public class GridPanel : Borderlayout
     public void setWindowNo(int windowNo) => WindowNo = windowNo;
 
     /// <summary>Java <c>focus()</c>.</summary>
-    public void Focus()
+    public void focus()
     {
     }
 

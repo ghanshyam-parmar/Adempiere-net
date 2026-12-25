@@ -7,5 +7,5 @@ public class FToolbar
     public string? Id { get; set; }
 
     /// <summary>Java <c>getName()</c> - the id.</summary>
-    public string? GetName() => Id;
+    public string? getName() => Id;
 }

@@ -28,8 +28,8 @@ public class SMJReportViewer : Window
     }
 
     /// <summary>Java <c>onClose()</c>.</summary>
-    public void OnClose()
+    public void onClose()
     {
-        Dispose();
+        dispose();
     }
 }

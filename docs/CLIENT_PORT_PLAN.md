@@ -10643,3 +10643,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Refresh, Save, Show, ShowDialog, Title, Validate, OnEvent, OnClose, Activate, Deactivate, DataStatusChanged, ValueChange, ...
   (they need per-class call-site work).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - component package: remaining generic methods)
+
+- Second curated batch of component methods -> Java camelCase: getValue, setValue, getName, setName, getText, setText, setEnabled,
+  isEnabled, setVisible, getWidth, setWidth, getSize, getModel, setModel, init, refresh, process, find, focus, create, load, save,
+  validate, show, showDialog, activate, deactivate, clear, count, get, set, add, compare, dispose, onEvent, onClose, valueChange,
+  dataStatusChanged, setFocus, setDescription, setData, setItems, getItems, getColumn, getHeader, getHeaders, getChild, getParent,
+  getRoot, getRowCount, getHeight ...
+- Call-site fixes: WListItemRenderer.ColumnComparator.Compare restored (IComparer<object?>), WMediaDialog.dispose -> `new dispose`,
+  List.Add/List.Clear restored in component files, GridTableListCore GetRowCount call restored in GridTableListModel.
+- build 0/0, 154 checks, web gate GREEN. (Component method names now Java camelCase; a few BCL/interface-mandated names remain:
+  e.g. IComparer.Compare, IDisposable.Dispose if present.)

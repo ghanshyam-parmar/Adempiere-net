@@ -19,5 +19,5 @@ public abstract class Command
     }
 
     /// <summary>Java <c>process(AuRequest)</c> - the ZK AU request is not ported; the port takes the request data.</summary>
-    protected abstract void Process(object? request);
+    protected abstract void process(object? request);
 }

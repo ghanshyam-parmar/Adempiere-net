@@ -21,10 +21,10 @@ public class ADButtonTabList : IADTabList
     public void setSelectedIndex(int index) => SelectedIndex = index;
 
     /// <summary>Java <c>setItems</c>.</summary>
-    public void SetItems(List<ADTabListModel.ADTabLabel> listItems) => items = listItems;
+    public void setItems(List<ADTabListModel.ADTabLabel> listItems) => items = listItems;
 
     /// <summary>Java <c>refresh</c>.</summary>
-    public void Refresh()
+    public void refresh()
     {
         //	re-render hook (the list model is read by the view on Refresh).
     }

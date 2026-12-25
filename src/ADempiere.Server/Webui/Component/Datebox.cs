@@ -17,10 +17,10 @@ public class Datebox
     private object? m_oldValue;
 
     /// <summary>Java <c>setEnabled</c>: setReadonly(!enabled).</summary>
-    public void SetEnabled(bool enabled) => Readonly = !enabled;
+    public void setEnabled(bool enabled) => Readonly = !enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => !Readonly;
+    public bool isEnabled() => !Readonly;
 
     /// <summary>Java <c>set_oldValue</c>.</summary>
     public void set_oldValue() => m_oldValue = Value;

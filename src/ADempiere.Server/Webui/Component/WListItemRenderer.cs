@@ -43,7 +43,7 @@ public class WListItemRenderer
     }
 
     /// <summary>Java <c>getColumn(int)</c>.</summary>
-    public WTableColumn? GetColumn(int columnIndex) => columnIndex >= 0 && columnIndex < columns.Count ? columns[columnIndex] : null;
+    public WTableColumn? getColumn(int columnIndex) => columnIndex >= 0 && columnIndex < columns.Count ? columns[columnIndex] : null;
 
     /// <summary>Java <c>updateColumn(int index, String header)</c>.</summary>
     public void updateColumn(int index, string header)
@@ -90,7 +90,7 @@ public class WListItemRenderer
     }
 
     /// <summary>Java <c>getHeaders()</c>.</summary>
-    public List<ListHeader> GetHeaders() => headers;
+    public List<ListHeader> getHeaders() => headers;
 
     /// <summary>Java <c>getColumnComparator(boolean, int)</c> (returns a comparator).</summary>
     public IComparer<object?> getColumnComparator(bool ascending, int columnIndex) => new ColumnComparator(ascending, columnIndex);
@@ -119,4 +119,5 @@ public class WListItemRenderer
         }
     }
 }
+
 

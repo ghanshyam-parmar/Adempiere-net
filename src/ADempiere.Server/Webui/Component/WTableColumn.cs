@@ -39,10 +39,10 @@ public class WTableColumn
     public object? getHeaderValue() => headerValue;
 
     /// <summary>Java <c>setWidth</c>.</summary>
-    public void SetWidth(int value) => width = value;
+    public void setWidth(int value) => width = value;
 
     /// <summary>Java <c>getWidth</c>.</summary>
-    public int GetWidth() => width;
+    public int getWidth() => width;
 
     /// <summary>Java <c>setPreferredWidth</c>.</summary>
     public void setPreferredWidth(int preferredWidth) => width = preferredWidth;

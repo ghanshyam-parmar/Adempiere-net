@@ -11,7 +11,7 @@ public class DrillCommand : Command
     }
 
     /// <inheritdoc />
-    protected override void Process(object? request)
+    protected override void process(object? request)
     {
     }
 }

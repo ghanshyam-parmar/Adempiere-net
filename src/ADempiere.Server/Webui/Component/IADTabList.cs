@@ -10,5 +10,5 @@ public interface IADTabList
     void setSelectedIndex(int curTabIndex);
 
     /// <summary>Java <c>refresh()</c>.</summary>
-    void Refresh();
+    void refresh();
 }

@@ -22,16 +22,16 @@ public class StringBox
     public string? ErrorMessage { get; set; }
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? value) => Value = value?.ToString();
+    public void setValue(object? value) => Value = value?.ToString();
 
     /// <summary>Java <c>getValue</c>.</summary>
-    public string? GetValue() => Value;
+    public string? getValue() => Value;
 
     /// <summary>Java <c>isReadonly</c>.</summary>
     public bool isReadonly() => Readonly;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => !Disabled;
+    public bool isEnabled() => !Disabled;
 
     /// <summary>Java <c>setDisabled</c>.</summary>
     public void setDisabled(bool disabled) => Disabled = disabled;
@@ -40,10 +40,10 @@ public class StringBox
     public void setReadonly(bool @readonly) => Readonly = @readonly;
 
     /// <summary>Java <c>getName</c>.</summary>
-    public string? GetName() => Name;
+    public string? getName() => Name;
 
     /// <summary>Java <c>setName</c>.</summary>
-    public void SetName(string? name) => Name = name;
+    public void setName(string? name) => Name = name;
 
     /// <summary>Java <c>getErrorMessage</c>.</summary>
     public string? getErrorMessage() => ErrorMessage;

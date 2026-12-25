@@ -13,13 +13,13 @@ public class Checkbox
     public bool Selected { get; set; }
 
     /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool enabled) => Enabled = enabled;
+    public void setEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => Enabled;
+    public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>setText</c>: '&amp;' removed.</summary>
-    public void SetText(string? label) => Text = label?.Replace("&", string.Empty);
+    public void setText(string? label) => Text = label?.Replace("&", string.Empty);
 
     /// <summary>Java <c>isSelected</c>.</summary>
     public bool isSelected() => Selected;

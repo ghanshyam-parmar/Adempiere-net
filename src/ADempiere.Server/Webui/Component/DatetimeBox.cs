@@ -22,22 +22,22 @@ public class DatetimeBox : Panel
     public object? TimeBox { get; set; }
 
     /// <summary>Java <c>setValue(Date)</c>.</summary>
-    public void SetValue(object? date) => Value = date;
+    public void setValue(object? date) => Value = date;
 
     /// <summary>Java <c>setText</c>.</summary>
-    public void SetText(string? text) => Text = text;
+    public void setText(string? text) => Text = text;
 
     /// <summary>Java <c>getText</c>.</summary>
-    public string? GetText() => Text;
+    public string? getText() => Text;
 
     /// <summary>Java <c>getValue</c>.</summary>
-    public object? GetValue() => Value;
+    public object? getValue() => Value;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => Enabled;
+    public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool readWrite) => Enabled = readWrite;
+    public void setEnabled(bool readWrite) => Enabled = readWrite;
 
     /// <summary>Java <c>setDateFormat</c>.</summary>
     public void setDateFormat(string? dateFormat) => DateFormat = dateFormat;

@@ -34,21 +34,21 @@ public class NumberBox
     public void SetFormat(string? format) => Format = format;
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void SetValue(object? value)
+    public void setValue(object? value)
     {
         Value = value;
         Text = value?.ToString();
     }
 
     /// <summary>Java <c>setValue(String)</c>.</summary>
-    public void SetValue(string value)
+    public void setValue(string value)
     {
         Text = value;
         Value = value;
     }
 
     /// <summary>Java <c>getValue</c> (BigDecimal -> decimal?).</summary>
-    public decimal? GetValue() => Value switch
+    public decimal? getValue() => Value switch
     {
         null => null,
         decimal d => d,
@@ -58,7 +58,7 @@ public class NumberBox
     };
 
     /// <summary>Java <c>getText</c>.</summary>
-    public string? GetText() => Text;
+    public string? getText() => Text;
 
     /// <summary>Java <c>isIntegral</c>.</summary>
     public bool isIntegral() => Integral;
@@ -67,10 +67,10 @@ public class NumberBox
     public void setIntegral(bool integral) => Integral = integral;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
-    public void SetEnabled(bool enabled) => Enabled = enabled;
+    public void setEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
-    public bool IsEnabled() => Enabled;
+    public bool isEnabled() => Enabled;
 
     /// <summary>Java <c>isReadonly</c>.</summary>
     public bool isReadonly() => Readonly;
