@@ -8,30 +8,68 @@ public class WTimeEditor : WEditor
 {
     private object? value;
 
-    /// <summary>The component (Java Timebox; the component package has no Timebox type yet - object).</summary>
-    public object? component { get; private set; }
+    /// <summary>The time box component (Java getComponent: the ZK Timebox substitute).</summary>
+    public Component.Timebox? component { get; private set; }
+
+    /// <summary>The old value (Java oldValue).</summary>
+    private DateTime? oldValue;
 
     /// <summary>Java <c>WTimeEditor()</c>.</summary>
     public WTimeEditor() : base(null)
     {
+        component = new Component.Timebox();
     }
 
     /// <summary>Java <c>WTimeEditor(GridField)</c>.</summary>
     public WTimeEditor(GridField GridField) : base(GridField)
     {
+        component = new Component.Timebox();
     }
 
-    /// <summary>Java <c>getDisplay()</c>.</summary>
-    public string getDisplay() => getValue()?.ToString() ?? string.Empty;
+    /// <summary>Java <c>getDisplay()</c>: the time box text.</summary>
+    public string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
-    /// <summary>Java <c>getValue()</c>.</summary>
-    public object? getValue() => value;
+    /// <summary>Java <c>getValue()</c>: the component value as DateTime (null when none).</summary>
+    public object? getValue()
+    {
+        var componentValue = getComponent()?.getValue();
+        if (componentValue is null)
+        {
+            return null;
+        }
 
-    /// <summary>Java <c>setValue(Object)</c>.</summary>
-    public void setValue(object? newValue) => value = newValue;
+        return componentValue is DateTime dateTime ? dateTime : Convert.ToDateTime(componentValue);
+    }
+
+    /// <summary>Java <c>setValue(Object)</c>: null clears; DateTime sets the value; anything else is logged and ignored.</summary>
+    public void setValue(object? newValue)
+    {
+        value = newValue;
+        if (newValue is null)
+        {
+            oldValue = null;
+            getComponent()?.setValue(null);
+        }
+        else if (newValue is DateTime dateTime)
+        {
+            getComponent()?.setValue(dateTime);
+            oldValue = dateTime;
+        }
+        else
+        {
+            //	Java: logger.log(Level.SEVERE, "New field value is not of type timestamp");
+            Console.Error.WriteLine("[WTimeEditor] New field value is not of type timestamp");
+        }
+    }
+
+    /// <summary>Java <c>isReadWrite()</c>: !isReadonly().</summary>
+    public override bool isReadWrite() => !(getComponent()?.isReadonly() ?? false);
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>: setReadonly(!readWrite).</summary>
+    public void setReadWrite(bool readWrite) => getComponent()?.setReadonly(!readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public object? getComponent() => component;
+    public Component.Timebox? getComponent() => component;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];

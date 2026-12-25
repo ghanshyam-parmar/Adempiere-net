@@ -11059,3 +11059,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `setValue(Object)` = null/empty clears, DateTime -> component.setValue (new copy per ADEMPIERE-30) + oldValue, else setText and read back;
   `isReadWrite()` / `setReadWrite(bool)` via the component's enabled state.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WTimeEditor from Java + ZK Timebox substitute)
+
+- New `Component/Timebox.cs`: substitute for the ZK `org.zkoss.zul.Timebox` (ZK widget, not a zkwebui class) with Value/Text/readOnly,
+  getValue/setValue/getText/setText (invariant-culture parse), isReadonly/setReadonly.
+- `WTimeEditor`: component is now Timebox; `getDisplay()` = component.getText(); `getValue()` = component value as DateTime (null when none);
+  `setValue(Object)` = null clears, DateTime -> component.setValue + oldValue, anything else logs "New field value is not of type timestamp"
+  (Java); `isReadWrite()` = !isReadonly(); `setReadWrite(bool)` = setReadonly(!readWrite).
+- build 0/0, 154 checks, web gate GREEN.
