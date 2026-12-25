@@ -11018,3 +11018,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Java logic (select, refresh lookup when not shown, dynamicDisplay, reset to null for non-ID display types); `dynamicDisplay()` rebuilds
   the items from lookup.GetData (NamePair name/id); `actionZoom()` = AEnv.actionZoom(lookup, getValue()).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - component.Listbox Java API from Java)
+
+- `Component/Listbox.cs`: filled the Java API that was missing - `setSelectedItem(ListItem)`, `setSelectedIndex/ getSelectedIndices /
+  setSelectedIndices`, `getItemCount`, `setValue(Object)` (select by value; string comparison when classes differ, exactly Java),
+  `getValue()` (selected item value), `setSelectedValueNamePair(ValueNamePair)` / `setSelectedKeyNamePair(KeyNamePair)` (select by value /
+  Integer key), `addItem(KeyNamePair)` / `addItem(ValueNamePair)`, `appendItem(String, String)` overload, action/drop/double-click
+  listener lists (`addActionListener`, `removeActionListener`, `addOnDropListener`, `addDoubleClickListener`).
+- build 0/0, 154 checks, web gate GREEN.

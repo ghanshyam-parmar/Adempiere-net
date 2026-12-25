@@ -75,4 +75,129 @@ public class Listbox
 
     /// <summary>Java <c>getListHead</c>.</summary>
     public ListHead? getListHead() => null;
+
+    /// <summary>Java <c>setSelectedItem(ListItem)</c>: select by identity, -1 when null.</summary>
+    public void setSelectedItem(ListItem? item) => selectedIndex = item is null ? -1 : Items.IndexOf(item);
+
+    /// <summary>Java <c>setSelectedIndex(int)</c>.</summary>
+    public void setSelectedIndex(int index) => selectedIndex = index;
+
+    /// <summary>Java <c>getItemCount()</c>.</summary>
+    public int getItemCount() => Items.Count;
+
+    /// <summary>Java <c>setValue(Object)</c>: select the item whose value equals the argument (string compare when classes differ).</summary>
+    public void setValue(object? newValue)
+    {
+        setSelectedItem(null);
+        if (newValue is null)
+        {
+            return;
+        }
+
+        foreach (var item in getItems())
+        {
+            var itemValue = item.Value;
+            if (itemValue is null)
+            {
+                continue;
+            }
+
+            if (newValue.GetType() != itemValue.GetType())
+            {
+                if (string.Equals(newValue.ToString(), itemValue.ToString(), StringComparison.Ordinal))
+                {
+                    setSelectedItem(item);
+                    break;
+                }
+            }
+            else if (newValue.Equals(itemValue))
+            {
+                setSelectedItem(item);
+                break;
+            }
+        }
+    }
+
+    /// <summary>Java <c>getValue()</c>: the selected item value.</summary>
+    public object? getValue() => getSelectedItem()?.Value;
+
+    /// <summary>Java <c>getSelectedIndices()</c>.</summary>
+    public int[] getSelectedIndices() => selectedIndex >= 0 ? [selectedIndex] : [];
+
+    /// <summary>Java <c>setSelectedIndices(int[])</c>.</summary>
+    public void setSelectedIndices(int[]? selected) => selectedIndex = selected is { Length: > 0 } ? selected[0] : -1;
+
+    /// <summary>Java <c>setSelectedValueNamePair(ValueNamePair)</c>: select by value.</summary>
+    public void setSelectedValueNamePair(Compiere.Util.ValueNamePair? vp)
+    {
+        if (vp is null)
+        {
+            return;
+        }
+
+        for (var i = 0; i < getItemCount(); i++)
+        {
+            if (Equals(vp.GetID() ?? vp.Value, getItemAtIndex(i)?.Value))
+            {
+                setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+
+    /// <summary>Java <c>setSelectedKeyNamePair(KeyNamePair)</c>: select the Integer item with the pair key.</summary>
+    public void setSelectedKeyNamePair(Compiere.Util.KeyNamePair? kp)
+    {
+        if (kp is null)
+        {
+            return;
+        }
+
+        for (var i = 0; i < getItemCount(); i++)
+        {
+            if (getItemAtIndex(i)?.Value is int value && value == kp.Key)
+            {
+                setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+
+    /// <summary>Java <c>addItem(KeyNamePair)</c>.</summary>
+    public void addItem(Compiere.Util.KeyNamePair? pp)
+    {
+        if (pp is not null)
+        {
+            _ = appendItem(pp.Name, pp.Key);
+        }
+    }
+
+    /// <summary>Java <c>addItem(ValueNamePair)</c>.</summary>
+    public void addItem(Compiere.Util.ValueNamePair? pp)
+    {
+        if (pp is not null)
+        {
+            _ = appendItem(pp.Name, pp.GetID() ?? pp.Value);
+        }
+    }
+
+    /// <summary>Java <c>appendItem(String label, String value)</c>.</summary>
+    public ListItem appendItem(string? label, string? stringValue) => appendItem(label, (object?)stringValue);
+
+    /// <summary>Java <c>addActionListener(EventListener)</c> - ZK listeners are not ported (kept as a list).</summary>
+    public List<object?> ActionListeners { get; } = [];
+
+    public void addActionListener(object? listener) => ActionListeners.Add(listener);
+
+    public void removeActionListener(object? listener) => ActionListeners.Remove(listener);
+
+    /// <summary>Java <c>addOnDropListener(EventListener)</c>.</summary>
+    public List<object?> OnDropListeners { get; } = [];
+
+    public void addOnDropListener(object? listener) => OnDropListeners.Add(listener);
+
+    /// <summary>Java <c>addDoubleClickListener(EventListener)</c>.</summary>
+    public List<object?> DoubleClickListeners { get; } = [];
+
+    public void addDoubleClickListener(object? listener) => DoubleClickListeners.Add(listener);
 }
