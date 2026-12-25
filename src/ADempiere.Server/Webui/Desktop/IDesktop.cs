@@ -44,5 +44,8 @@ public interface IDesktop : UIPart
 
     /// <summary>Java <c>showZoomWindow(int AD_Window_ID, MQuery query)</c>.</summary>
     void showZoomWindow(int windowId, Compiere.Model.MQuery? query);
+
+    /// <summary>Java <c>logout()</c>.</summary>
+    void logout();
 }
 

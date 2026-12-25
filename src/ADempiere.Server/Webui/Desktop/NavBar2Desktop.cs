@@ -23,7 +23,7 @@ public class NavBar2Desktop : TabbedDesktop
     }
 
     /// <summary>Java <c>logout()</c>.</summary>
-    public void logout()
+    public override void logout()
     {
     }
 

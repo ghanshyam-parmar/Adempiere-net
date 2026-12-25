@@ -75,5 +75,10 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     public virtual void showURL(string? url, string? title, bool closeable)
     {
     }
+
+    /// <inheritdoc />
+    public virtual void logout()
+    {
+    }
 }
 

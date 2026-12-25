@@ -11191,3 +11191,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Checkbox`: `setSelected` (renamed from SetSelected, alias of setChecked), `addActionListener`, `getValue`, `set_oldValue/get_oldValue`,
   `hasChanged`.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - session.SessionManager caches/session context/preferences/authentication from Java)
+
+- `SessionManager`: added the Java caches + methods - SessionContextCache (createSessionContext/containsKeySessionContext/
+  removeSessionContext/getSessionContextCache, getSessionContext reads it), ApplicationCache (setApplication/getApplication(sessionId)/
+  getApplication()/removeApplication/getAppicationCache), getDesktopCache/removeDestop, ExecutionCarryOverCache
+  (setExecutionCarryOverCache/getExecutionCarryOver/existsExecutionCarryOver/getExecutionCarryOverCache/removeExecutionCarryOver),
+  SessionUserPreferenceCache (loadUserPreference/getUserPreference()/getUserPreference(sessionId)/removeSessionUserPreference/
+  getSessionUserPreferenceCache), UserAuthenticationCache (setUserAuthentication/getUserAuthentication/removeUserAuthentication/
+  getUserAuthenticationCache), removeSession, removeSessionCache (all six removes), cleanSessionBackground (IDesktop.logout, children
+  clear, detach, clearDesktop, then remove execution carry over/desktop/application).
+- `IDesktop` gained Java `logout()`; AbstractDesktop virtual; DefaultDesktop/NavBarDesktop/NavBar2Desktop logout became override.
+- build 0/0, 154 checks, web gate GREEN.
