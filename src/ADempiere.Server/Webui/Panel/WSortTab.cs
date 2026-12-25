@@ -5,7 +5,7 @@ namespace org.adempiere.webui.panel;
 public class WSortTab : Component.Panel, IADTabPanel
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>The grid tab.</summary>
     public Compiere.Model.GridTab? GridTab { get; }
@@ -13,7 +13,7 @@ public class WSortTab : Component.Panel, IADTabPanel
     /// <summary>Java ctor.</summary>
     public WSortTab(int windowNo, Compiere.Model.GridTab gridTab)
     {
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
         GridTab = gridTab;
     }
 

@@ -8,7 +8,7 @@ public class InfoPAttributeInstancePanel : Component.Window
     public int M_AttributeSetInstance_ID { get; private set; }
 
     /// <summary>The attribute set instance name.</summary>
-    public string? M_AttributeSetInstanceName { get; private set; }
+    public string? m_AttributeSetInstanceName { get; private set; }
 
     /// <summary>M_Locator_ID.</summary>
     public int M_Locator_ID { get; private set; }
@@ -26,7 +26,7 @@ public class InfoPAttributeInstancePanel : Component.Window
     public int getM_AttributeSetInstance_ID() => M_AttributeSetInstance_ID;
 
     /// <summary>Java <c>getM_AttributeSetInstanceName()</c>.</summary>
-    public string? getM_AttributeSetInstanceName() => M_AttributeSetInstanceName;
+    public string? getM_AttributeSetInstanceName() => m_AttributeSetInstanceName;
 
     /// <summary>Java <c>getM_Locator_ID()</c>.</summary>
     public int getM_Locator_ID() => M_Locator_ID;

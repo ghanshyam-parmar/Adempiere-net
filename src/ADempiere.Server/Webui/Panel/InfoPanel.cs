@@ -15,7 +15,7 @@ public abstract class InfoPanel : Component.Window
     {
     }
 
-    /// <summary>Java static <c>create(int WindowNo, ...)</c>.</summary>
+    /// <summary>Java static <c>create(int windowNo, ...)</c>.</summary>
     public static InfoPanel? create(int windowNo, bool modal, string? tableName, string? keyColumn, int recordId,
         string? value, bool multipleSelection, bool saveResults, string? whereClause) => null;
 

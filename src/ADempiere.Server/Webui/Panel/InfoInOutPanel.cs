@@ -5,10 +5,10 @@ namespace org.adempiere.webui.panel;
 public class InfoInOutPanel : InfoPanel
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>Java ctor.</summary>
-    public InfoInOutPanel(int windowNo, int recordId, string? value) => WindowNo = windowNo;
+    public InfoInOutPanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
     /// <summary>Java <c>zoom()</c>.</summary>
     public void zoom()

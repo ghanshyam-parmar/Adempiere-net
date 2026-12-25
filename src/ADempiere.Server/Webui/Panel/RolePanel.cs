@@ -5,12 +5,12 @@ namespace org.adempiere.webui.panel;
 public class RolePanel : Component.Window
 {
     /// <summary>The user name.</summary>
-    public string? UserName { get; }
+    public string? userName { get; }
 
     /// <summary>Java ctor (ctx, loginWindow, userName, password).</summary>
     public RolePanel(IDictionary<string, object?> ctx, object? loginWindow, string? userName, string? password)
     {
-        UserName = userName;
+        this.userName = userName;
     }
 
     /// <summary>Java <c>validateRoles()</c>.</summary>

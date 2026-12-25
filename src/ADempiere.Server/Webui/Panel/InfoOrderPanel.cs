@@ -5,10 +5,10 @@ namespace org.adempiere.webui.panel;
 public class InfoOrderPanel : InfoPanel
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>Java ctor.</summary>
-    public InfoOrderPanel(int windowNo, int recordId, string? value) => WindowNo = windowNo;
+    public InfoOrderPanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
     /// <summary>Java <c>initComponents()</c>.</summary>
     public void initComponents()

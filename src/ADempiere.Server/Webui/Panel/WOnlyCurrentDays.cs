@@ -5,7 +5,7 @@ namespace org.adempiere.webui.panel;
 public class WOnlyCurrentDays : Component.Window
 {
     /// <summary>The current days (Java getCurrentDays).</summary>
-    public int CurrentDays { get; private set; }
+    public int currentDays { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public WOnlyCurrentDays()
@@ -13,7 +13,7 @@ public class WOnlyCurrentDays : Component.Window
     }
 
     /// <summary>Java <c>getCurrentDays()</c>.</summary>
-    public int getCurrentDays() => CurrentDays;
+    public int getCurrentDays() => currentDays;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
     public void onEvent(object? e)

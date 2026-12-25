@@ -13,7 +13,7 @@ public class ADWindowPanel : AbstractADWindowPanel
     public ADWindowPanel(IDictionary<string, object?> ctx, int windowNo)
     {
         Ctx = ctx;
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
     }
 
     /// <summary>Java ctor (with grid window).</summary>

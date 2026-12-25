@@ -10,7 +10,7 @@ namespace org.adempiere.webui.panel;
 public abstract class AbstractADWindowPanel
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; protected set; }
+    public int windowNo { get; protected set; }
 
     /// <summary>The context (Java Properties ctx).</summary>
     public IDictionary<string, object?>? Ctx { get; protected set; }
@@ -34,7 +34,7 @@ public abstract class AbstractADWindowPanel
     protected AbstractADWindowPanel(IDictionary<string, object?> ctx, int windowNo)
     {
         Ctx = ctx;
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
     }
 
     /// <summary>Parameterless ctor (the port's subclasses use it before the context is set).</summary>

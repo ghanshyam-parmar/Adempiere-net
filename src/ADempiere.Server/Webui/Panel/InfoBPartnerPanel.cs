@@ -5,10 +5,10 @@ namespace org.adempiere.webui.panel;
 public class InfoBPartnerPanel : InfoPanel
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>Java ctor.</summary>
-    public InfoBPartnerPanel(int recordId, string? value, int windowNo) => WindowNo = windowNo;
+    public InfoBPartnerPanel(int recordId, string? value, int windowNo) => this.windowNo = windowNo;
 
     /// <summary>Java <c>initInfo()</c>.</summary>
     public void initInfo()

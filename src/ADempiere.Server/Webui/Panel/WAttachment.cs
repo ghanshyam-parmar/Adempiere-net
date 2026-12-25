@@ -5,7 +5,7 @@ namespace org.adempiere.webui.panel;
 public class WAttachment : Component.Window
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>AD_Attachment_ID.</summary>
     public int AD_Attachment_ID { get; }
@@ -13,7 +13,7 @@ public class WAttachment : Component.Window
     /// <summary>Java ctor.</summary>
     public WAttachment(int windowNo, int adAttachmentId)
     {
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
         AD_Attachment_ID = adAttachmentId;
     }
 

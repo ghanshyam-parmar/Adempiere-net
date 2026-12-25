@@ -10708,3 +10708,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - build 0/0, 154 checks, web gate GREEN.
 - STILL REMAINING at cap: property names in panel (42), apps, component (~300); behaviour bodies (ports are structural/partial);
   DB-backed lookup search (e1093dd); CDP re-verification after renames.
+
+### 2026-12-25 (strict Java alignment - field/property rename: panel package)
+
+- `Webui/Panel/*` distinctive properties -> Java field style: currentDays, m_AttributeSetInstanceName, queryValue, selectedIndex,
+  startProcess, statusLine, tableName, treeId, typedPassword, userName, windowNo, statusDB.
+  Kept (type/generic collisions / Java caps): AD_Attachment_ID, M_AttributeSet_ID, M_AttributeSetInstance_ID, M_Locator_ID,
+  M_Product_Category_ID, Button, Cancelled, Editable, Error, GridTab, GridWindow, MenuPanel, Parent, Title, Tree.
+- Fixes: Info*Panel ctor expression-bodies -> this.windowNo = windowNo.
+- build 0/0, 154 checks, web gate GREEN.

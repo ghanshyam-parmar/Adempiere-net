@@ -5,20 +5,20 @@ namespace org.adempiere.webui.panel;
 public class InfoGeneralPanel : InfoPanel
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>The query value.</summary>
-    public string? QueryValue { get; }
+    public string? queryValue { get; }
 
     /// <summary>The table name.</summary>
-    public string? TableName { get; }
+    public string? tableName { get; }
 
     /// <summary>Java ctor.</summary>
     public InfoGeneralPanel(string? queryValue, int windowNo, string? tableName)
     {
-        QueryValue = queryValue;
-        WindowNo = windowNo;
-        TableName = tableName;
+        this.queryValue = queryValue;
+        this.windowNo = windowNo;
+        this.tableName = tableName;
     }
 
     /// <summary>Java <c>initInfo()</c>.</summary>

@@ -8,19 +8,19 @@ public class WDocActionPanel : Component.Window
     public Compiere.Model.GridTab? GridTab { get; }
 
     /// <summary>Start process (Java isStartProcess).</summary>
-    public bool StartProcess { get; private set; }
+    public bool startProcess { get; private set; }
 
     /// <summary>The selected index (Java getSelectedIndex).</summary>
-    public int SelectedIndex { get; private set; }
+    public int selectedIndex { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public WDocActionPanel(Compiere.Model.GridTab mgridTab) => GridTab = mgridTab;
 
     /// <summary>Java <c>isStartProcess()</c>.</summary>
-    public bool isStartProcess() => StartProcess;
+    public bool isStartProcess() => startProcess;
 
     /// <summary>Java <c>getSelectedIndex()</c>.</summary>
-    public int getSelectedIndex() => SelectedIndex;
+    public int getSelectedIndex() => selectedIndex;
 
     /// <summary>Java <c>getNumberOfOptions()</c>.</summary>
     public int getNumberOfOptions() => 0;

@@ -5,7 +5,7 @@ namespace org.adempiere.webui.panel;
 public class LoginPanel : Component.Window
 {
     /// <summary>The typed password (Java getTypedPassword/setTypedPassword).</summary>
-    public string? TypedPassword { get; private set; }
+    public string? typedPassword { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public LoginPanel(IDictionary<string, object?> ctx, object? loginWindow)
@@ -18,10 +18,10 @@ public class LoginPanel : Component.Window
     }
 
     /// <summary>Java <c>getTypedPassword()</c>.</summary>
-    public string? getTypedPassword() => TypedPassword;
+    public string? getTypedPassword() => typedPassword;
 
     /// <summary>Java <c>setTypedPassword(String)</c>.</summary>
-    public void setTypedPassword(string? password) => TypedPassword = password;
+    public void setTypedPassword(string? password) => typedPassword = password;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
     public void onEvent(object? e)

@@ -10,13 +10,13 @@ public class TreeSearchPanel : Component.Panel
     public object? Tree { get; }
 
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>Java ctor.</summary>
     public TreeSearchPanel(object? tree, string? @event = null, int windowNo = 0)
     {
         Tree = tree;
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
     }
 
     /// <summary>Java <c>initialise()</c>.</summary>

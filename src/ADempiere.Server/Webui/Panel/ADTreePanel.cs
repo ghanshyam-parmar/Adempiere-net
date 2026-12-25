@@ -5,23 +5,23 @@ namespace org.adempiere.webui.panel;
 public class ADTreePanel : Component.Panel
 {
     /// <summary>The window number.</summary>
-    public int WindowNo { get; }
+    public int windowNo { get; }
 
     /// <summary>Editable.</summary>
     public bool Editable { get; }
 
     /// <summary>The tree id (Java getTreeId).</summary>
-    public int TreeId { get; private set; }
+    public int treeId { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public ADTreePanel(int windowNo, bool editable)
     {
-        WindowNo = windowNo;
+        this.windowNo = windowNo;
         Editable = editable;
     }
 
     /// <summary>Java <c>initTree(int AD_Tree_ID, String whereClause)</c>.</summary>
-    public void initTree(int adTreeId, string? whereClause) => TreeId = adTreeId;
+    public void initTree(int adTreeId, string? whereClause) => treeId = adTreeId;
 
     /// <summary>Java <c>expandAll()</c>.</summary>
     public void expandAll()
@@ -37,7 +37,7 @@ public class ADTreePanel : Component.Panel
     public object? getTree() => null;
 
     /// <summary>Java <c>getTreeId()</c>.</summary>
-    public int getTreeId() => TreeId;
+    public int getTreeId() => treeId;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
     public void onEvent(object? e)
