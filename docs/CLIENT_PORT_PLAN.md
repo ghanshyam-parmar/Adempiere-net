@@ -10895,3 +10895,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Remaining 9 are the legitimate C# overrides: IComparer.Compare (WListItemRenderer/SortComparator), SvrProcess.Prepare (CacheReset/InvoicePrint),
   AbstractDocumentSearch.OpenWindow (DocumentSearch), Stream.ReadByte/Read/Dispose/Flush (ReaderInputStream).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (republish + end-to-end CDP verification after the behaviour fills)
+
+- Republished C:\ADempiereNetServer (pid 32656), health 200 / webclient 200. Edge CDP end-to-end:
+  1. login -> menu a.mitem=662
+  2. Dashboard (DPActivities Java SQL) -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 1"
+  3. Menu window -> 100 rows
+  4. Find Name LIKE Import% -> rows 1-33 of 33
+  5. Edit -> Info (Client) -> search Garden -> Search DB -> rows=1, "1 row(s) from AD_Client"
+- build 0/0, 154 checks, web gate GREEN; no code changes this round.
