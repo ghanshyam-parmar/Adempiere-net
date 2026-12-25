@@ -4,10 +4,10 @@ namespace org.adempiere.webui.component;
 public class ListboxFactory
 {
     /// <summary>Java <c>newDropdownListbox()</c>: a Listbox with mold "select".</summary>
-    public static Listbox NewDropdownListbox() => new() { Mold = "select" };
+    public static Listbox newDropdownListbox() => new() { Mold = "select" };
 
     /// <summary>Java <c>newDataTable()</c>: a WListbox 100%x100%, fixed layout, vflex.</summary>
-    public static WListbox NewDataTable() => new()
+    public static WListbox newDataTable() => new()
     {
         Width = "100%",
         Height = "100%",
@@ -16,9 +16,9 @@ public class ListboxFactory
     };
 
     /// <summary>Java <c>newDropdownListbox(String[] items)</c>: the dropdown plus a ListItem per item.</summary>
-    public static Listbox NewDropdownListbox(string?[]? items)
+    public static Listbox newDropdownListbox(string?[]? items)
     {
-        var listbox = NewDropdownListbox();
+        var listbox = newDropdownListbox();
         if (items is { Length: > 0 })
         {
             foreach (var item in items)

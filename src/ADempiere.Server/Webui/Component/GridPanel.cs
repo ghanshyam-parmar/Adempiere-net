@@ -40,10 +40,10 @@ public class GridPanel : Borderlayout
     public GridPanel(int windowNo) => WindowNo = windowNo;
 
     /// <summary>Java <c>setADTabPanel</c>.</summary>
-    public void SetADTabPanel(object? panel) => ADTabPanel = panel;
+    public void setADTabPanel(object? panel) => ADTabPanel = panel;
 
     /// <summary>Java <c>getADTabPanel</c>.</summary>
-    public object? GetADTabPanel() => ADTabPanel;
+    public object? getADTabPanel() => ADTabPanel;
 
     /// <summary>Java <c>init(GridTab)</c>.</summary>
     public void Init(GridTab gridTab)
@@ -62,7 +62,7 @@ public class GridPanel : Borderlayout
     public void Refresh(GridTab gridTab) => this.gridTab = gridTab;
 
     /// <summary>Java <c>setPageSize</c>.</summary>
-    public void SetPageSize(int pageSize) => PageSize = pageSize;
+    public void setPageSize(int pageSize) => PageSize = pageSize;
 
     /// <summary>Java <c>clear()</c>.</summary>
     public void Clear()
@@ -70,7 +70,7 @@ public class GridPanel : Borderlayout
     }
 
     /// <summary>Java <c>showGrid(boolean)</c>.</summary>
-    public void ShowGrid(bool show)
+    public void showGrid(bool show)
     {
     }
 
@@ -80,15 +80,15 @@ public class GridPanel : Borderlayout
     }
 
     /// <summary>Java <c>getListbox()</c>.</summary>
-    public Grid? GetListbox() => null;
+    public Grid? getListbox() => null;
 
     /// <summary>Java <c>repaintComponents()</c>.</summary>
-    public void RepaintComponents()
+    public void repaintComponents()
     {
     }
 
     /// <summary>Java <c>setWindowNo</c>.</summary>
-    public void SetWindowNo(int windowNo) => WindowNo = windowNo;
+    public void setWindowNo(int windowNo) => WindowNo = windowNo;
 
     /// <summary>Java <c>focus()</c>.</summary>
     public void Focus()

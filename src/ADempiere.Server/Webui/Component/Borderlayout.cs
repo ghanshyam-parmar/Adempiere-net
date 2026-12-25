@@ -21,35 +21,35 @@ public class Borderlayout
     public object? Center { get; private set; }
 
     /// <summary>Java <c>appendNorth(Component)</c>.</summary>
-    public Borderlayout AppendNorth(object? c)
+    public Borderlayout appendNorth(object? c)
     {
         North = c;
         return this;
     }
 
     /// <summary>Java <c>appendWest(Component)</c>.</summary>
-    public Borderlayout AppendWest(object? c)
+    public Borderlayout appendWest(object? c)
     {
         West = c;
         return this;
     }
 
     /// <summary>Java <c>appendSouth(Component)</c>.</summary>
-    public Borderlayout AppendSouth(object? c)
+    public Borderlayout appendSouth(object? c)
     {
         South = c;
         return this;
     }
 
     /// <summary>Java <c>appendEast(Component)</c>.</summary>
-    public Borderlayout AppendEast(object? c)
+    public Borderlayout appendEast(object? c)
     {
         East = c;
         return this;
     }
 
     /// <summary>Java <c>appendCenter(Component)</c>.</summary>
-    public Borderlayout AppendCenter(object? c)
+    public Borderlayout appendCenter(object? c)
     {
         Center = c;
         return this;

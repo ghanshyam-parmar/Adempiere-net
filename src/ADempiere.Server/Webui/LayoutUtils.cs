@@ -20,15 +20,15 @@ public static class LayoutUtils
     {
         if (!hasSclass(cls, target))
         {
-            var sclass = target.GetSclass();
-            target.SetSclass(sclass is null ? cls : sclass + " " + cls);
+            var sclass = target.getSclass();
+            target.setSclass(sclass is null ? cls : sclass + " " + cls);
         }
     }
 
     /// <summary>Whether the class is present (Java <c>hasSclass</c>).</summary>
     public static bool hasSclass(string? cls, ISclassComponent target)
     {
-        var sclass = target.GetSclass() ?? string.Empty;
+        var sclass = target.getSclass() ?? string.Empty;
         return cls is null || (" " + sclass + " ").Contains(" " + cls + " ", StringComparison.Ordinal);
     }
 

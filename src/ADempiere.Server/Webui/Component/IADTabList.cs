@@ -4,10 +4,10 @@ namespace org.adempiere.webui.component;
 public interface IADTabList
 {
     /// <summary>Java <c>getSelectedIndex()</c>.</summary>
-    int GetSelectedIndex();
+    int getSelectedIndex();
 
     /// <summary>Java <c>setSelectedIndex(int)</c>.</summary>
-    void SetSelectedIndex(int curTabIndex);
+    void setSelectedIndex(int curTabIndex);
 
     /// <summary>Java <c>refresh()</c>.</summary>
     void Refresh();

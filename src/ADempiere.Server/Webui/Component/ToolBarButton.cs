@@ -1,4 +1,4 @@
-﻿using org.adempiere.webui;
+using org.adempiere.webui;
 namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.ToolBarButton</c> (84 J): the toolbar button with the disableFilter/depressed sclass logic.</summary>
@@ -19,13 +19,13 @@ public class ToolBarButton : ISclassComponent
     private string? sclass;
 
     /// <inheritdoc />
-    public string? GetSclass() => sclass;
+    public string? getSclass() => sclass;
 
     /// <inheritdoc />
-    public void SetSclass(string? value) => sclass = value;
+    public void setSclass(string? value) => sclass = value;
 
     /// <summary>Java <c>setDisabled</c>: adds/removes the disableFilter class.</summary>
-    public void SetDisabled(bool disabled)
+    public void setDisabled(bool disabled)
     {
         Disabled = disabled;
         if (disabled)
@@ -42,7 +42,7 @@ public class ToolBarButton : ISclassComponent
     public bool IsDisabled() => Disabled;
 
     /// <summary>Java <c>setPressed</c>: adds/removes the depressed class when not disabled.</summary>
-    public void SetPressed(bool pressed)
+    public void setPressed(bool pressed)
     {
         Pressed = pressed;
         if (!IsDisabled())

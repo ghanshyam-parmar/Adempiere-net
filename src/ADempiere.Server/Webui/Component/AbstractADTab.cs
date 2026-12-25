@@ -20,17 +20,17 @@ public abstract class AbstractADTab
     public void AddTab(object? gTab, object? tabPanel)
     {
         tabPanelList.Add(tabPanel);
-        DoAddTab(gTab, tabPanel);
+        doAddTab(gTab, tabPanel);
     }
 
     /// <summary>Java abstract <c>doAddTab</c>.</summary>
-    protected abstract void DoAddTab(object? tab, object? tabPanel);
+    protected abstract void doAddTab(object? tab, object? tabPanel);
 
     /// <summary>Java <c>isEnabledAt(int index)</c>.</summary>
-    public bool IsEnabledAt(int index) => index >= 0 && index < tabPanelList.Count;
+    public bool isEnabledAt(int index) => index >= 0 && index < tabPanelList.Count;
 
     /// <summary>Java <c>updateSelectedIndex(int oldIndex, int newIndex)</c>.</summary>
-    public bool UpdateSelectedIndex(int oldIndex, int newIndex)
+    public bool updateSelectedIndex(int oldIndex, int newIndex)
     {
         if (newIndex < 0 || newIndex >= tabPanelList.Count)
         {
@@ -38,12 +38,12 @@ public abstract class AbstractADTab
         }
 
         SelectedIndexValue = newIndex;
-        DoTabSelectionChanged(oldIndex, newIndex);
+        doTabSelectionChanged(oldIndex, newIndex);
         return true;
     }
 
     /// <summary>Java abstract <c>doTabSelectionChanged</c>.</summary>
-    protected abstract void DoTabSelectionChanged(int oldIndex, int newIndex);
+    protected abstract void doTabSelectionChanged(int oldIndex, int newIndex);
 
     /// <summary>Java <c>isReadOnly(int index)</c>.</summary>
     public virtual bool IsReadOnly(int index) => false;
@@ -52,7 +52,7 @@ public abstract class AbstractADTab
     public virtual bool IsDisplay(int index) => index >= 0 && index < tabPanelList.Count;
 
     /// <summary>Java <c>canNavigateTo(int fromIndex, int toIndex)</c>.</summary>
-    public virtual bool CanNavigateTo(int fromIndex, int toIndex) => toIndex >= 0 && toIndex < tabPanelList.Count;
+    public virtual bool canNavigateTo(int fromIndex, int toIndex) => toIndex >= 0 && toIndex < tabPanelList.Count;
 
     /// <summary>Java <c>getPath()</c>.</summary>
     public virtual string GetPath() => string.Empty;
@@ -63,17 +63,17 @@ public abstract class AbstractADTab
     }
 
     /// <summary>Java abstract <c>updateTabState()</c>.</summary>
-    protected abstract void UpdateTabState();
+    protected abstract void updateTabState();
 
     /// <summary>Java <c>getTabCount()</c>.</summary>
-    public int GetTabCount() => tabPanelList.Count;
+    public int getTabCount() => tabPanelList.Count;
 
     /// <summary>Java <c>getADTabpanel(int index)</c>.</summary>
-    public object? GetADTabpanel(int index) => index >= 0 && index < tabPanelList.Count ? tabPanelList[index] : null;
+    public object? getADTabpanel(int index) => index >= 0 && index < tabPanelList.Count ? tabPanelList[index] : null;
 
     /// <summary>Java <c>setSelectedIndex(int newIndex)</c>.</summary>
-    public void SetSelectedIndex(int newIndex) => SelectedIndexValue = newIndex;
+    public void setSelectedIndex(int newIndex) => SelectedIndexValue = newIndex;
 
     /// <summary>Java <c>setADWindowPanel</c>.</summary>
-    public void SetADWindowPanel(object? abstractADWindowPanel) => adWindowPanel = abstractADWindowPanel;
+    public void setADWindowPanel(object? abstractADWindowPanel) => adWindowPanel = abstractADWindowPanel;
 }

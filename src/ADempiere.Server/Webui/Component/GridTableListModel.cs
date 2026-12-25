@@ -25,7 +25,7 @@ public class GridTableListModel
     }
 
     /// <summary>Java <c>getElementAt(int rowIndex)</c>: the row index for a valid row, null otherwise.</summary>
-    public object? GetElementAt(int rowIndex) => rowIndex >= 0 && rowIndex < tableModel.GetRowCount() ? rowIndex : null;
+    public object? getElementAt(int rowIndex) => rowIndex >= 0 && rowIndex < tableModel.GetRowCount() ? rowIndex : null;
 
     /// <summary>Java <c>setPage</c>.</summary>
     public void SetPage(int pg) => Page = pg;
@@ -34,26 +34,26 @@ public class GridTableListModel
     public int GetPage() => Page;
 
     /// <summary>Java <c>setPageSize</c>.</summary>
-    public void SetPageSize(int pgSize) => PageSize = pgSize;
+    public void setPageSize(int pgSize) => PageSize = pgSize;
 
     /// <summary>Java <c>getPageSize</c>.</summary>
-    public int GetPageSize() => PageSize;
+    public int getPageSize() => PageSize;
 
     /// <summary>Java <c>getSize</c>: the GridTable row count.</summary>
     public int GetSize() => tableModel.GetRowCount();
 
     /// <summary>Java <c>updateComponent(int row)</c>.</summary>
-    public void UpdateComponent(int row)
+    public void updateComponent(int row)
     {
     }
 
     /// <summary>Java <c>updateComponent(int fromRow, int toRow)</c>.</summary>
-    public void UpdateComponent(int fromRow, int toRow)
+    public void updateComponent(int fromRow, int toRow)
     {
     }
 
     /// <summary>Java <c>setEditing(boolean)</c>.</summary>
-    public void SetEditing(bool b) => Editing = b;
+    public void setEditing(bool b) => Editing = b;
 
     /// <summary>The editing flag.</summary>
     public bool Editing { get; private set; }

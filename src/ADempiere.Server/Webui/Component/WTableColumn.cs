@@ -33,10 +33,10 @@ public class WTableColumn
     public WTableColumn(int width) => this.width = width;
 
     /// <summary>Java <c>setHeaderValue</c>.</summary>
-    public void SetHeaderValue(object? value) => headerValue = value;
+    public void setHeaderValue(object? value) => headerValue = value;
 
     /// <summary>Java <c>getHeaderValue</c>.</summary>
-    public object? GetHeaderValue() => headerValue;
+    public object? getHeaderValue() => headerValue;
 
     /// <summary>Java <c>setWidth</c>.</summary>
     public void SetWidth(int value) => width = value;
@@ -45,32 +45,32 @@ public class WTableColumn
     public int GetWidth() => width;
 
     /// <summary>Java <c>setPreferredWidth</c>.</summary>
-    public void SetPreferredWidth(int preferredWidth) => width = preferredWidth;
+    public void setPreferredWidth(int preferredWidth) => width = preferredWidth;
 
     /// <summary>Java <c>getPreferredWidth</c>.</summary>
-    public int GetPreferredWidth() => width;
+    public int getPreferredWidth() => width;
 
     /// <summary>Java <c>setMinWidth</c>.</summary>
-    public void SetMinWidth(int value) => minWidth = value;
+    public void setMinWidth(int value) => minWidth = value;
 
     /// <summary>Java <c>getMinWidth</c>.</summary>
-    public int GetMinWidth() => minWidth;
+    public int getMinWidth() => minWidth;
 
     /// <summary>Java <c>setMaxWidth</c>.</summary>
-    public void SetMaxWidth(int value) => maxWidth = value;
+    public void setMaxWidth(int value) => maxWidth = value;
 
     /// <summary>Java <c>getMaxWidth</c>.</summary>
-    public int GetMaxWidth() => maxWidth;
+    public int getMaxWidth() => maxWidth;
 
     /// <summary>Java <c>setResizable</c>.</summary>
-    public void SetResizable(bool value) => isResizable = value;
+    public void setResizable(bool value) => isResizable = value;
 
     /// <summary>Java <c>getResizable</c>.</summary>
-    public bool GetResizable() => isResizable;
+    public bool getResizable() => isResizable;
 
     /// <summary>Java <c>getColumnClass</c>.</summary>
-    public Type? GetColumnClass() => columnClass;
+    public Type? getColumnClass() => columnClass;
 
     /// <summary>Java <c>setColumnClass</c>.</summary>
-    public void SetColumnClass(Type? value) => columnClass = value;
+    public void setColumnClass(Type? value) => columnClass = value;
 }

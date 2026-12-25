@@ -34,7 +34,7 @@ public class GridTabListItemRenderer
     }
 
     /// <summary>Java <c>stopEditing(boolean)</c>.</summary>
-    public void StopEditing(bool updateCellLabel)
+    public void stopEditing(bool updateCellLabel)
     {
     }
 
@@ -42,32 +42,32 @@ public class GridTabListItemRenderer
     public int GetControls() => Controls;
 
     /// <summary>Java <c>newListcell(Listitem)</c>.</summary>
-    public object? NewListcell(object? item) => new ListCell();
+    public object? newListcell(object? item) => new ListCell();
 
     /// <summary>Java <c>newListitem(Listbox)</c>.</summary>
-    public object? NewListitem(object? listbox) => new ListItem(null, null);
+    public object? newListitem(object? listbox) => new ListItem(null, null);
 
     /// <summary>Java <c>isInitialize()</c>.</summary>
-    public bool IsInitialize() => Initialize;
+    public bool isInitialize() => Initialize;
 
     /// <summary>Java <c>getEditors()</c>.</summary>
-    public List<object?> GetEditors() => Editors;
+    public List<object?> getEditors() => Editors;
 
     /// <summary>Java <c>setPaging(Paging)</c>.</summary>
-    public void SetPaging(object? paging) => Paging = paging;
+    public void setPaging(object? paging) => Paging = paging;
 
     /// <summary>Java <c>doCatch(Throwable)</c>.</summary>
-    public void DoCatch(Exception exception)
+    public void doCatch(Exception exception)
     {
     }
 
     /// <summary>Java <c>doFinally()</c>.</summary>
-    public void DoFinally()
+    public void doFinally()
     {
     }
 
     /// <summary>Java <c>doTry()</c>.</summary>
-    public void DoTry()
+    public void doTry()
     {
     }
 }

@@ -18,7 +18,7 @@ public class Combobox
     public bool IsEnabled() => Enabled;
 
     /// <summary>Java <c>appendItem(String label)</c>: a ComboItem with the label, parent this.</summary>
-    public ComboItem AppendItem(string label)
+    public ComboItem appendItem(string label)
     {
         var item = new ComboItem(label);
         items.Add(item);
@@ -26,7 +26,7 @@ public class Combobox
     }
 
     /// <summary>Java <c>removeAllItems</c>.</summary>
-    public void RemoveAllItems()
+    public void removeAllItems()
     {
         for (var i = items.Count - 1; i >= 0; i--)
         {
@@ -35,5 +35,5 @@ public class Combobox
     }
 
     /// <summary>Java <c>getItemCount</c>.</summary>
-    public int GetItemCount() => items.Count;
+    public int getItemCount() => items.Count;
 }

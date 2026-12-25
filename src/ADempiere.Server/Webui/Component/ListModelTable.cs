@@ -30,10 +30,10 @@ public class ListModelTable<T>
     }
 
     /// <summary>The number of columns (Java getNoColumns).</summary>
-    public int GetNoColumns() => noColumns;
+    public int getNoColumns() => noColumns;
 
     /// <summary>Java <c>addColumn()</c>.</summary>
-    public void AddColumn()
+    public void addColumn()
     {
         noColumns++;
         for (var i = 0; i < rows.Count; i++)
@@ -45,13 +45,13 @@ public class ListModelTable<T>
     }
 
     /// <summary>Java <c>setNoColumns(int columns)</c>.</summary>
-    public void SetNoColumns(int columns) => noColumns = columns;
+    public void setNoColumns(int columns) => noColumns = columns;
 
     /// <summary>The number of rows (Java getNoRows).</summary>
-    public int GetNoRows() => rows.Count;
+    public int getNoRows() => rows.Count;
 
     /// <summary>Java <c>getDataAt(int rowIndex, int columnIndex)</c>.</summary>
-    public object? GetDataAt(int rowIndex, int columnIndex)
+    public object? getDataAt(int rowIndex, int columnIndex)
     {
         if (rowIndex < 0 || rowIndex >= rows.Count || columnIndex < 0 || columnIndex >= rows[rowIndex].Length)
         {
@@ -62,7 +62,7 @@ public class ListModelTable<T>
     }
 
     /// <summary>Java <c>setDataAt(Object aValue, int row, int col)</c>.</summary>
-    public void SetDataAt(object? aValue, int row, int col)
+    public void setDataAt(object? aValue, int row, int col)
     {
         if (row < 0 || row >= rows.Count)
         {
@@ -80,7 +80,7 @@ public class ListModelTable<T>
     }
 
     /// <summary>Java <c>setNoRows(int rowCount)</c>.</summary>
-    public void SetNoRows(int rowCount)
+    public void setNoRows(int rowCount)
     {
         while (rows.Count < rowCount)
         {
@@ -105,24 +105,24 @@ public class ListModelTable<T>
     public void AddTableModelListener(WTableModelListener listener) => m_listeners.Add(listener);
 
     /// <summary>Java <c>removeTableModelListener</c>.</summary>
-    public void RemoveTableModelListener(WTableModelListener listener) => m_listeners.Remove(listener);
+    public void removeTableModelListener(WTableModelListener listener) => m_listeners.Remove(listener);
 
     /// <summary>Java <c>getValueAt(int rowIndex, int columnIndex)</c>.</summary>
-    public object? GetValueAt(int rowIndex, int columnIndex) => GetDataAt(rowIndex, columnIndex);
+    public object? getValueAt(int rowIndex, int columnIndex) => getDataAt(rowIndex, columnIndex);
 
     /// <summary>Java <c>setValueAt(Object value, int row, int col)</c>.</summary>
-    public void SetValueAt(object? value, int row, int col) => SetDataAt(value, row, col);
+    public void setValueAt(object? value, int row, int col) => setDataAt(value, row, col);
 
     /// <summary>Java <c>getRowCount()</c>.</summary>
     public int GetRowCount() => rows.Count;
 
     /// <summary>Java <c>updateComponent(int row)</c>.</summary>
-    public void UpdateComponent(int row)
+    public void updateComponent(int row)
     {
     }
 
     /// <summary>Java <c>updateComponent(int fromRow, int toRow)</c>.</summary>
-    public void UpdateComponent(int fromRow, int toRow)
+    public void updateComponent(int fromRow, int toRow)
     {
     }
 }

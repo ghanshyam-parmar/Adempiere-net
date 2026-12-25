@@ -12,13 +12,13 @@ public class ADButtonTabList : IADTabList
     public int SelectedIndex { get; private set; } = -1;
 
     /// <summary>Java <c>setTabplacement</c>.</summary>
-    public void SetTabplacement(int tabPlacement) => TabPlacement = tabPlacement;
+    public void setTabplacement(int tabPlacement) => TabPlacement = tabPlacement;
 
     /// <summary>Java <c>getSelectedIndex</c>.</summary>
-    public int GetSelectedIndex() => SelectedIndex;
+    public int getSelectedIndex() => SelectedIndex;
 
     /// <summary>Java <c>setSelectedIndex</c>.</summary>
-    public void SetSelectedIndex(int index) => SelectedIndex = index;
+    public void setSelectedIndex(int index) => SelectedIndex = index;
 
     /// <summary>Java <c>setItems</c>.</summary>
     public void SetItems(List<ADTabListModel.ADTabLabel> listItems) => items = listItems;

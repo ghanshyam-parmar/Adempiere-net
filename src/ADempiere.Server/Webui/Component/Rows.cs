@@ -9,7 +9,7 @@ public class Rows
     public System.Collections.IList Children { get; } = new System.Collections.ArrayList();
 
     /// <summary>Java <c>newRow()</c>: a new Row appended to the children.</summary>
-    public Row NewRow()
+    public Row newRow()
     {
         var row = new Row();
         Children.Add(row);
@@ -17,7 +17,7 @@ public class Rows
     }
 
     /// <summary>Java <c>setNoStrip(boolean)</c>: sets the style "border: none" on the rows when noStrip.</summary>
-    public void SetNoStrip(bool b)
+    public void setNoStrip(bool b)
     {
         noStrip = b;
         var style = noStrip ? "border: none" : null;

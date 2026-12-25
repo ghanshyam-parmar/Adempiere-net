@@ -1,4 +1,4 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 
 namespace org.adempiere.webui.component;
 
@@ -9,20 +9,20 @@ public class CompositeADTab : AbstractADTab
     public ADButtonTabList TabList { get; } = new();
 
     /// <inheritdoc />
-    protected override void DoAddTab(object? tab, object? tabPanel) => TabList.SetItems([]);
+    protected override void doAddTab(object? tab, object? tabPanel) => TabList.SetItems([]);
 
     /// <inheritdoc />
-    protected override void DoTabSelectionChanged(int oldIndex, int newIndex)
+    protected override void doTabSelectionChanged(int oldIndex, int newIndex)
     {
     }
 
     /// <inheritdoc />
-    protected override void UpdateTabState()
+    protected override void updateTabState()
     {
     }
 
     /// <summary>Java <c>setTabplacement</c>.</summary>
-    public void SetTabplacement(int tabPlacement) => TabList.SetTabplacement(tabPlacement);
+    public void setTabplacement(int tabPlacement) => TabList.setTabplacement(tabPlacement);
 
     /// <summary>Java <c>getComponent</c>.</summary>
     public object? getComponent() => this;

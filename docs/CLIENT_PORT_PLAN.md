@@ -10616,3 +10616,30 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Component methods rename attempt was reverted (generic names like Add/Clear/Get/Set collide with BCL: List.Add etc.; needs curated
   call-site-driven approach) - component methods remain PascalCase.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - component package: curated method rename)
+
+- Re-attempted the component rename with a curated list of 153 component-specific PascalCase method names -> Java camelCase:
+  addColumn, addComponentsCenter/Left/Right, addOnDropEventListener, appendCenter/East/Item/North/South/West, appendStyle*,
+  canNavigateTo, createADTab, createButton, doAddTab, doCatch, doFinally, doTabSelectionChanged, doTry, enableHistoryRecords,
+  enableNavigation, enableTabNavigation, getADTabPanel, getButton, getChild, getColumnClass, getColumnComparator, getCtrlKeys,
+  getCurrentPanel, getCurrentRow, getCurrentRowIndex, getDataAt, getDatebox, getEditors, getElementAt, getErrorMessage, getHeaderValue,
+  getItemAtIndex, getItemCount, getListHead, getListbox, getMaxWidth, getMinWidth, getNoColumns, getNoRows, getPageSize,
+  getPopupMinimumChars, getPreferredWidth, getPreviousPanel, getResizable, getRowIndexAcrossAllPages, getRowIndexInPage, getSclass,
+  getSearchText, getSelectedFolderID, getSelectedIndex, getSelectedItem, getSelectedRow, getTabCount, getTabLevel, getTabpanel,
+  getTextbox, getTimebox, getUserOject, getValueAt, get_oldValue, hasFocusMethod, insertNodeMenu, isAutoResize, isCalculatorEnabled,
+  isEnabledAt, isInitialize, isIntegral, isItemDraggable, isReadonly, isSelected, makeNoStrip, newDataTable, newDropdownListbox,
+  newGridLayout, newListcell, newListitem, newRow, newRows, removeAllItems, removeTableModelListener, renameNode, repaintComponents,
+  setADTabPanel, setADWindowPanel, setAutoResize, setButtonImage, setButtonUrlImage, setCalculatorEnabled, setColumnClass,
+  setCurrentPanel, setCurrentRow, setDataAt, setDateFormat, setDict, setDisabled, setEditing, setFocusToEditor, setGridPanel,
+  setHeaderValue, setIntegral, setItemDraggable, setListHeader, setMaxWidth, setMinWidth, setNoColumns, setNoRows, setNoStrip,
+  setObscureType, setOnCloseHandler, setPageSize, setPaging, setPath, setPopupMinimumChars, setPreferredWidth, setPressed,
+  setPreviousPanel, setRO, setReadonly, setResizable, setSclass, setSearchText, setSelectedFolderID, setSelectedIndex,
+  setStyleBackgroundColor, setStyleColor, setTabLevel, setTabplacement, setTextAlign, setToolTipText, setTooltiptext, setUserObject,
+  setValueAt, setWindowNo, set_oldValue, showGrid, stopColEditing, stopEditing, truncate, updateColumn, updateComponent,
+  updateSelectedIndex, updateTabState. ISclassComponent.getSclass/setSclass + LayoutUtils updated.
+- STILL PascalCase in component (deliberately not blindly renamed): generic names colliding with BCL/other types - Add, Clear, Count,
+  Compare, Create, Dispose, Find, Focus, Get, GetValue, SetValue, GetName, GetText, SetText, GetValueAt(root), Init, Load, Process,
+  Refresh, Save, Show, ShowDialog, Title, Validate, OnEvent, OnClose, Activate, Deactivate, DataStatusChanged, ValueChange, ...
+  (they need per-class call-site work).
+- build 0/0, 154 checks, web gate GREEN.

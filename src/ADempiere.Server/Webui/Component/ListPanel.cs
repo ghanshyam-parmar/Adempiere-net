@@ -47,7 +47,7 @@ public class ListPanel : Borderlayout
     public void Refresh(GridTab gridTab) => this.gridTab = gridTab;
 
     /// <summary>Java <c>setPageSize(int)</c>.</summary>
-    public void SetPageSize(int pageSize) => PageSize = pageSize;
+    public void setPageSize(int pageSize) => PageSize = pageSize;
 
     /// <summary>Java <c>clear()</c>.</summary>
     public void Clear()
@@ -55,7 +55,7 @@ public class ListPanel : Borderlayout
     }
 
     /// <summary>Java <c>showGrid(boolean)</c>.</summary>
-    public void ShowGrid(bool show)
+    public void showGrid(bool show)
     {
     }
 
@@ -65,8 +65,8 @@ public class ListPanel : Borderlayout
     }
 
     /// <summary>Java <c>getListbox()</c>.</summary>
-    public Listbox? GetListbox() => null;
+    public Listbox? getListbox() => null;
 
     /// <summary>Java <c>setWindowNo(int)</c>.</summary>
-    public void SetWindowNo(int windowNo) => WindowNo = windowNo;
+    public void setWindowNo(int windowNo) => WindowNo = windowNo;
 }

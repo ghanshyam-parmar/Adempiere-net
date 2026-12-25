@@ -40,57 +40,57 @@ public class GridTabRowRenderer
     }
 
     /// <summary>Java <c>getRowIndexAcrossAllPages(int indexInThisPage)</c>.</summary>
-    protected int GetRowIndexAcrossAllPages(int indexInThisPage) => indexInThisPage;
+    protected int getRowIndexAcrossAllPages(int indexInThisPage) => indexInThisPage;
 
     /// <summary>Java <c>getRowIndexInPage(int rowIndexAcrossAllPages)</c>.</summary>
-    protected int GetRowIndexInPage(int rowIndexAcrossAllPages) => rowIndexAcrossAllPages;
+    protected int getRowIndexInPage(int rowIndexAcrossAllPages) => rowIndexAcrossAllPages;
 
     /// <summary>Java <c>getEditors()</c>.</summary>
-    public List<object?> GetEditors() => Editors;
+    public List<object?> getEditors() => Editors;
 
     /// <summary>Java <c>setPaging(Paging)</c>.</summary>
-    public void SetPaging(object? paging) => Paging = paging;
+    public void setPaging(object? paging) => Paging = paging;
 
     /// <summary>Java <c>stopColEditing(boolean)</c>.</summary>
-    public void StopColEditing(bool updateCellLabel)
+    public void stopColEditing(bool updateCellLabel)
     {
     }
 
     /// <summary>Java <c>setCurrentRow(Row)</c>.</summary>
-    public void SetCurrentRow(Row? row) => CurrentRow = row;
+    public void setCurrentRow(Row? row) => CurrentRow = row;
 
     /// <summary>Java <c>getCurrentRow()</c>.</summary>
-    public Row? GetCurrentRow() => CurrentRow;
+    public Row? getCurrentRow() => CurrentRow;
 
     /// <summary>Java <c>getCurrentRowIndex()</c>.</summary>
-    public int GetCurrentRowIndex() => CurrentRowIndex;
+    public int getCurrentRowIndex() => CurrentRowIndex;
 
     /// <summary>Java <c>getControls()</c>.</summary>
     public int GetControls() => 0;
 
     /// <summary>Java <c>setGridPanel(GridPanel)</c>.</summary>
-    public void SetGridPanel(object? gridPanel) => GridPanel = gridPanel;
+    public void setGridPanel(object? gridPanel) => GridPanel = gridPanel;
 
     /// <summary>Java <c>setGrid(Grid)</c>.</summary>
     public void SetGrid(Grid? grid) => Grid = grid;
 
     /// <summary>Java <c>setFocusToEditor()</c>.</summary>
-    public void SetFocusToEditor()
+    public void setFocusToEditor()
     {
     }
 
     /// <summary>Java <c>doCatch(Throwable)</c>.</summary>
-    public void DoCatch(Exception exception)
+    public void doCatch(Exception exception)
     {
     }
 
     /// <summary>Java <c>doFinally()</c>.</summary>
-    public void DoFinally()
+    public void doFinally()
     {
     }
 
     /// <summary>Java <c>doTry()</c>.</summary>
-    public void DoTry()
+    public void doTry()
     {
     }
 }

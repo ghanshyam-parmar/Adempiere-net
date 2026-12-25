@@ -72,10 +72,10 @@ public class ConfirmPanel
     /// <summary>Java <c>ConfirmPanel(boolean withCancel)</c>.</summary>
     public ConfirmPanel(bool withCancel)
     {
-        _ = CreateButton(A_OK);
+        _ = createButton(A_OK);
         if (withCancel)
         {
-            _ = CreateButton(A_CANCEL);
+            _ = createButton(A_CANCEL);
         }
     }
 
@@ -85,7 +85,7 @@ public class ConfirmPanel
     }
 
     /// <summary>Java <c>createButton(String name)</c>.</summary>
-    public Button CreateButton(string name)
+    public Button createButton(string name)
     {
         var button = new Button(name) { Name = name };
         Buttons.Add(button);
@@ -93,11 +93,11 @@ public class ConfirmPanel
     }
 
     /// <summary>Java <c>addComponentsLeft</c>.</summary>
-    public void AddComponentsLeft(Button button) => Left.Add(button);
+    public void addComponentsLeft(Button button) => Left.Add(button);
 
     /// <summary>Java <c>addComponentsRight</c>.</summary>
-    public void AddComponentsRight(Button button) => Right.Add(button);
+    public void addComponentsRight(Button button) => Right.Add(button);
 
     /// <summary>Java <c>addComponentsCenter</c>.</summary>
-    public void AddComponentsCenter(Button button) => Center.Add(button);
+    public void addComponentsCenter(Button button) => Center.Add(button);
 }

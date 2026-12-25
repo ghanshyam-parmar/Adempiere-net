@@ -19,14 +19,14 @@ public class Tabpanel
     public void SetEnabled(bool enabled) => Enabled = enabled;
 
     /// <summary>Java <c>getTabLevel</c>.</summary>
-    public int GetTabLevel() => TabLevel;
+    public int getTabLevel() => TabLevel;
 
     /// <summary>Java <c>setTabLevel</c>.</summary>
-    public void SetTabLevel(int l) => TabLevel = l;
+    public void setTabLevel(int l) => TabLevel = l;
 
     /// <summary>Java <c>onClose()</c>: calls the handler.</summary>
     public void OnClose() => OnCloseHandler?.Invoke();
 
     /// <summary>Java <c>setOnCloseHandler(ITabOnCloseHandler)</c>.</summary>
-    public void SetOnCloseHandler(Action handler) => OnCloseHandler = handler;
+    public void setOnCloseHandler(Action handler) => OnCloseHandler = handler;
 }

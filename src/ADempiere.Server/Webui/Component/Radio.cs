@@ -27,10 +27,10 @@ public class Radio
     public string? GetValue() => Value;
 
     /// <summary>Java <c>set_oldValue()</c>.</summary>
-    public void Set_oldValue() => oldValue = Value;
+    public void set_oldValue() => oldValue = Value;
 
     /// <summary>Java <c>get_oldValue()</c>.</summary>
-    public object? Get_oldValue() => oldValue;
+    public object? get_oldValue() => oldValue;
 
     /// <summary>Java <c>hasChanged()</c>.</summary>
     public bool HasChanged() => !Equals(oldValue, Value);

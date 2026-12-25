@@ -43,7 +43,7 @@ public class Listbox
     {
         foreach (var pair in pairs)
         {
-            _ = AppendItem(pair.Key, pair.Value);
+            _ = appendItem(pair.Key, pair.Value);
         }
     }
 
@@ -54,7 +54,7 @@ public class Listbox
     public bool IsEnabled() => Enabled;
 
     /// <summary>Java <c>appendItem(String label, Object value)</c>.</summary>
-    public ListItem AppendItem(string? label, object? value)
+    public ListItem appendItem(string? label, object? value)
     {
         var item = new ListItem(label, value);
         Items.Add(item);
@@ -62,17 +62,17 @@ public class Listbox
     }
 
     /// <summary>Java <c>getItemAtIndex</c>.</summary>
-    public ListItem? GetItemAtIndex(int index) => index >= 0 && index < Items.Count ? Items[index] : null;
+    public ListItem? getItemAtIndex(int index) => index >= 0 && index < Items.Count ? Items[index] : null;
 
     /// <summary>Java <c>getSelectedItem</c>.</summary>
-    public ListItem? GetSelectedItem() => GetItemAtIndex(SelectedIndex);
+    public ListItem? getSelectedItem() => getItemAtIndex(SelectedIndex);
 
     /// <summary>Java <c>getItems</c>.</summary>
     public List<ListItem> GetItems() => Items;
 
     /// <summary>Java <c>removeAllItems</c>.</summary>
-    public void RemoveAllItems() => Items.Clear();
+    public void removeAllItems() => Items.Clear();
 
     /// <summary>Java <c>getListHead</c>.</summary>
-    public ListHead? GetListHead() => null;
+    public ListHead? getListHead() => null;
 }

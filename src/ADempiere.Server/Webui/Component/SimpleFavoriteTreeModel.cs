@@ -22,13 +22,13 @@ public class SimpleFavoriteTreeModel : SimpleTreeModel
     }
 
     /// <summary>Java <c>getSelectedFolderID()</c>.</summary>
-    public static int GetSelectedFolderID() => SelectedFolderID;
+    public static int getSelectedFolderID() => SelectedFolderID;
 
     /// <summary>Java <c>setSelectedFolderID(int)</c>.</summary>
-    public static void SetSelectedFolderID(int mtnID) => SelectedFolderID = mtnID;
+    public static void setSelectedFolderID(int mtnID) => SelectedFolderID = mtnID;
 
     /// <summary>Java <c>renameNode(SimpleTreeNode, String)</c>.</summary>
-    public void RenameNode(SimpleTreeNode simpleTreeNode, string newName) => simpleTreeNode.Name = newName;
+    public void renameNode(SimpleTreeNode simpleTreeNode, string newName) => simpleTreeNode.Name = newName;
 
     /// <inheritdoc />
     public override void RemoveNode(SimpleTreeNode treeNode) => base.RemoveNode(treeNode);
@@ -48,5 +48,5 @@ public class SimpleFavoriteTreeModel : SimpleTreeModel
     }
 
     /// <summary>Java <c>addOnDropEventListener(EventListener)</c>.</summary>
-    public void AddOnDropEventListener(object? listener) => Listener = listener;
+    public void addOnDropEventListener(object? listener) => Listener = listener;
 }

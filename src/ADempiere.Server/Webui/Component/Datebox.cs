@@ -23,10 +23,10 @@ public class Datebox
     public bool IsEnabled() => !Readonly;
 
     /// <summary>Java <c>set_oldValue</c>.</summary>
-    public void Set_oldValue() => m_oldValue = Value;
+    public void set_oldValue() => m_oldValue = Value;
 
     /// <summary>Java <c>get_oldValue</c>.</summary>
-    public object? Get_oldValue() => m_oldValue;
+    public object? get_oldValue() => m_oldValue;
 
     /// <summary>Java <c>hasChanged</c>.</summary>
     public bool HasChanged()

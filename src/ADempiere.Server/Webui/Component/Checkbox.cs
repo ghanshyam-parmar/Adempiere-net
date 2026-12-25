@@ -22,7 +22,7 @@ public class Checkbox
     public void SetText(string? label) => Text = label?.Replace("&", string.Empty);
 
     /// <summary>Java <c>isSelected</c>.</summary>
-    public bool IsSelected() => Selected;
+    public bool isSelected() => Selected;
 
     /// <summary>Java <c>setSelected</c>.</summary>
     public void SetSelected(bool selected) => Selected = selected;

@@ -28,5 +28,5 @@ public class FolderBrowser : Window
     public string? GetPath() => Path;
 
     /// <summary>Sets the selected path (the Java path field).</summary>
-    public void SetPath(string? path) => Path = path;
+    public void setPath(string? path) => Path = path;
 }

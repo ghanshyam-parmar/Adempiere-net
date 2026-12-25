@@ -13,10 +13,10 @@ public class Grid
     public string? OddRowSclass { get; set; }
 
     /// <summary>Java <c>makeNoStrip()</c>.</summary>
-    public void MakeNoStrip() => NoStrip = true;
+    public void makeNoStrip() => NoStrip = true;
 
     /// <summary>Java <c>newRows()</c>.</summary>
-    public Rows NewRows()
+    public Rows newRows()
     {
         Rows = new Rows();
         return Rows;

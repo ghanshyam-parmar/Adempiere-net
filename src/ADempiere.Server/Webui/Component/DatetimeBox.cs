@@ -40,11 +40,11 @@ public class DatetimeBox : Panel
     public void SetEnabled(bool readWrite) => Enabled = readWrite;
 
     /// <summary>Java <c>setDateFormat</c>.</summary>
-    public void SetDateFormat(string? dateFormat) => DateFormat = dateFormat;
+    public void setDateFormat(string? dateFormat) => DateFormat = dateFormat;
 
     /// <summary>Java <c>getDatebox</c>.</summary>
-    public Datebox? GetDatebox() => DateBox;
+    public Datebox? getDatebox() => DateBox;
 
     /// <summary>Java <c>getTimebox</c>.</summary>
-    public object? GetTimebox() => TimeBox;
+    public object? getTimebox() => TimeBox;
 }

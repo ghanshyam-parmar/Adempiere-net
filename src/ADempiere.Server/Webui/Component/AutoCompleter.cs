@@ -1,4 +1,4 @@
-﻿namespace org.adempiere.webui.component;
+namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.AutoCompleter</c> (156 J, partial): the autocomplete constants/state.</summary>
 public abstract class AutoCompleter
@@ -28,22 +28,22 @@ public abstract class AutoCompleter
     protected string? defaultStyle;
 
     /// <summary>Java <c>setPopupMinimumChars</c>.</summary>
-    public void SetPopupMinimumChars(int popupMinimumChars) => PopupMinimumChars = popupMinimumChars;
+    public void setPopupMinimumChars(int popupMinimumChars) => PopupMinimumChars = popupMinimumChars;
 
     /// <summary>Java <c>getPopupMinimumChars</c>.</summary>
-    public int GetPopupMinimumChars() => PopupMinimumChars;
+    public int getPopupMinimumChars() => PopupMinimumChars;
 
     /// <summary>Java <c>setUserObject</c>.</summary>
-    public void SetUserObject(object? userObject) => UserObject = userObject;
+    public void setUserObject(object? userObject) => UserObject = userObject;
 
     /// <summary>Java <c>getUserOject</c> (the Java typo is kept).</summary>
-    public object? GetUserOject() => UserObject;
+    public object? getUserOject() => UserObject;
 
     /// <summary>Java <c>getSearchText</c>.</summary>
-    public string? GetSearchText() => SearchText;
+    public string? getSearchText() => SearchText;
 
     /// <summary>Java <c>setSearchText</c>.</summary>
-    public void SetSearchText(string? txt) => SearchText = txt;
+    public void setSearchText(string? txt) => SearchText = txt;
 
     /// <summary>Java <c>getComponent</c>.</summary>
     public object? getComponent() => null;

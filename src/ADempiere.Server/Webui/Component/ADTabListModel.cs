@@ -12,7 +12,7 @@ public class ADTabListModel
     }
 
     /// <summary>Java <c>getElementAt</c>: null when index is out of range.</summary>
-    public ADTabLabel? GetElementAt(int index) => index >= 0 && index < listItems.Count ? listItems[index] : null;
+    public ADTabLabel? getElementAt(int index) => index >= 0 && index < listItems.Count ? listItems[index] : null;
 
     /// <summary>Java <c>getSize</c>.</summary>
     public int GetSize() => listItems.Count;

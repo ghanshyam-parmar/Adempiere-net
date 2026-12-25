@@ -7,7 +7,7 @@ public class Tabbox
     public System.Collections.IList Panels { get; set; } = new System.Collections.ArrayList();
 
     /// <summary>Java <c>getTabpanel(int index)</c>: index out of bounds throws.</summary>
-    public object? GetTabpanel(int index)
+    public object? getTabpanel(int index)
     {
         try
         {

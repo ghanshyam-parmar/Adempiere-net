@@ -1,4 +1,4 @@
-﻿using org.adempiere.webui;
+using org.adempiere.webui;
 namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.Label</c> (122 J): value (strips '&amp;'), mandatory flag, mandatory-field-label class.</summary>
@@ -16,10 +16,10 @@ public class Label : ISclassComponent
     private string? sclass;
 
     /// <inheritdoc />
-    public string? GetSclass() => sclass;
+    public string? getSclass() => sclass;
 
     /// <inheritdoc />
-    public void SetSclass(string? value) => sclass = value;
+    public void setSclass(string? value) => sclass = value;
 
     /// <summary>Java <c>Label()</c>.</summary>
     public Label()

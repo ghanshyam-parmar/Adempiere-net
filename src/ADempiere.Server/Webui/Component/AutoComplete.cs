@@ -21,7 +21,7 @@ public class AutoComplete : Combobox
     public AutoComplete(string value) => Value = value;
 
     /// <summary>Java <c>setDict</c>.</summary>
-    public void SetDict(string[] vals) => Dict = vals;
+    public void setDict(string[] vals) => Dict = vals;
 
     /// <summary>Java <c>setDescription</c>.</summary>
     public void SetDescription(string[] vals) => Description = vals;

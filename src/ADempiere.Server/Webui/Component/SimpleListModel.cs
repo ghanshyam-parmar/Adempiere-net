@@ -19,13 +19,13 @@ public class SimpleListModel
     }
 
     /// <summary>Java <c>getElementAt</c>: null when out of range.</summary>
-    public object? GetElementAt(int index) => index >= 0 && index < list.Count ? list[index] : null;
+    public object? getElementAt(int index) => index >= 0 && index < list.Count ? list[index] : null;
 
     /// <summary>Java <c>getSize</c>.</summary>
     public int GetSize() => list.Count;
 
     /// <summary>Java <c>truncate(String, int)</c>: trims trailing whitespace and appends "...".</summary>
-    public string Truncate(string src, int maxLength)
+    public string truncate(string src, int maxLength)
     {
         var j = maxLength;
         while (j > 0 && char.IsWhiteSpace(src[j - 1]))

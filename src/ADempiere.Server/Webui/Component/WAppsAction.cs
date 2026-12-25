@@ -35,8 +35,8 @@ public class WAppsAction
     public string GetName() => Name;
 
     /// <summary>Java <c>getButton</c>.</summary>
-    public Button? GetButton() => Button;
+    public Button? getButton() => Button;
 
     /// <summary>Java <c>getCtrlKeys</c>.</summary>
-    public string? GetCtrlKeys() => Accelerator;
+    public string? getCtrlKeys() => Accelerator;
 }

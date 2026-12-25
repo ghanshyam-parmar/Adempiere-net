@@ -22,8 +22,8 @@ public class Col
     public void SetFocus(bool focus) => HasFocus = focus;
 
     /// <summary>Java <c>hasFocus()</c>.</summary>
-    public bool HasFocusMethod() => HasFocus;
+    public bool hasFocusMethod() => HasFocus;
 
     /// <summary>Java <c>setTextAlign(String align)</c>.</summary>
-    public void SetTextAlign(string? align) => TextAlign = align;
+    public void setTextAlign(string? align) => TextAlign = align;
 }

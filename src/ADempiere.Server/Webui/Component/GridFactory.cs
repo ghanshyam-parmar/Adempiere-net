@@ -4,10 +4,10 @@ namespace org.adempiere.webui.component;
 public class GridFactory
 {
     /// <summary>Java <c>newGridLayout()</c>.</summary>
-    public static Grid NewGridLayout()
+    public static Grid newGridLayout()
     {
         var grid = new Grid();
-        grid.MakeNoStrip();
+        grid.makeNoStrip();
         return grid;
     }
 }

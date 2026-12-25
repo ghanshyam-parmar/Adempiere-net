@@ -61,10 +61,10 @@ public class NumberBox
     public string? GetText() => Text;
 
     /// <summary>Java <c>isIntegral</c>.</summary>
-    public bool IsIntegral() => Integral;
+    public bool isIntegral() => Integral;
 
     /// <summary>Java <c>setIntegral</c>.</summary>
-    public void SetIntegral(bool integral) => Integral = integral;
+    public void setIntegral(bool integral) => Integral = integral;
 
     /// <summary>Java <c>setEnabled</c>.</summary>
     public void SetEnabled(bool enabled) => Enabled = enabled;
@@ -73,19 +73,19 @@ public class NumberBox
     public bool IsEnabled() => Enabled;
 
     /// <summary>Java <c>isReadonly</c>.</summary>
-    public bool IsReadonly() => Readonly;
+    public bool isReadonly() => Readonly;
 
     /// <summary>Java <c>setCalculatorEnabled</c>.</summary>
-    public void SetCalculatorEnabled(bool enabled) => CalculatorEnabled = enabled;
+    public void setCalculatorEnabled(bool enabled) => CalculatorEnabled = enabled;
 
     /// <summary>Java <c>isCalculatorEnabled</c>.</summary>
-    public bool IsCalculatorEnabled() => CalculatorEnabled;
+    public bool isCalculatorEnabled() => CalculatorEnabled;
 
     /// <summary>Java <c>set_oldValue</c>.</summary>
-    public void Set_oldValue() => oldValue = Value;
+    public void set_oldValue() => oldValue = Value;
 
     /// <summary>Java <c>get_oldValue</c>.</summary>
-    public object? Get_oldValue() => oldValue;
+    public object? get_oldValue() => oldValue;
 
     /// <summary>Java <c>hasChanged</c>.</summary>
     public bool HasChanged() => !Equals(oldValue, Value);

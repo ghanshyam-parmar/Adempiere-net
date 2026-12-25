@@ -38,7 +38,7 @@ public class WListItemRenderer
     {
         foreach (var name in columnNames)
         {
-            AddColumn(name);
+            addColumn(name);
         }
     }
 
@@ -46,33 +46,33 @@ public class WListItemRenderer
     public WTableColumn? GetColumn(int columnIndex) => columnIndex >= 0 && columnIndex < columns.Count ? columns[columnIndex] : null;
 
     /// <summary>Java <c>updateColumn(int index, String header)</c>.</summary>
-    public void UpdateColumn(int index, string header)
+    public void updateColumn(int index, string header)
     {
         if (index >= 0 && index < headers.Count)
         {
             headers[index] = new ListHeader();
             if (index < columns.Count)
             {
-                columns[index].SetHeaderValue(header);
+                columns[index].setHeaderValue(header);
             }
         }
     }
 
     /// <summary>Java <c>addColumn(String header)</c>.</summary>
-    public void AddColumn(string header)
+    public void addColumn(string header)
     {
         var column = new WTableColumn();
-        column.SetHeaderValue(header);
+        column.setHeaderValue(header);
         columns.Add(column);
         headers.Add(new ListHeader());
         readOnly.Add(false);
     }
 
     /// <summary>Java <c>getNoColumns()</c>.</summary>
-    public int GetNoColumns() => columns.Count;
+    public int getNoColumns() => columns.Count;
 
     /// <summary>Java <c>setRO(int colIndex, Boolean readOnly)</c>.</summary>
-    public void SetRO(int colIndex, bool readOnlyValue)
+    public void setRO(int colIndex, bool readOnlyValue)
     {
         if (colIndex >= 0 && colIndex < readOnly.Count)
         {
@@ -81,7 +81,7 @@ public class WListItemRenderer
     }
 
     /// <summary>Java <c>setListHeader(int, ListHeader)</c>.</summary>
-    public void SetListHeader(int index, ListHeader header)
+    public void setListHeader(int index, ListHeader header)
     {
         if (index >= 0 && index < headers.Count)
         {
@@ -93,7 +93,7 @@ public class WListItemRenderer
     public List<ListHeader> GetHeaders() => headers;
 
     /// <summary>Java <c>getColumnComparator(boolean, int)</c> (returns a comparator).</summary>
-    public IComparer<object?> GetColumnComparator(bool ascending, int columnIndex) => new ColumnComparator(ascending, columnIndex);
+    public IComparer<object?> getColumnComparator(bool ascending, int columnIndex) => new ColumnComparator(ascending, columnIndex);
 
     /// <summary>Java static <c>ColumnComparator</c>.</summary>
     public sealed class ColumnComparator : IComparer<object?>

@@ -4,8 +4,8 @@ namespace org.adempiere.webui;
 public interface ISclassComponent
 {
     /// <summary>Java <c>getSclass()</c>.</summary>
-    string? GetSclass();
+    string? getSclass();
 
     /// <summary>Java <c>setSclass(String)</c>.</summary>
-    void SetSclass(string? sclass);
+    void setSclass(string? sclass);
 }

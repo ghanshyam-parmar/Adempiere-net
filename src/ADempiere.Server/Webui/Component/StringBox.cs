@@ -28,16 +28,16 @@ public class StringBox
     public string? GetValue() => Value;
 
     /// <summary>Java <c>isReadonly</c>.</summary>
-    public bool IsReadonly() => Readonly;
+    public bool isReadonly() => Readonly;
 
     /// <summary>Java <c>isEnabled</c>.</summary>
     public bool IsEnabled() => !Disabled;
 
     /// <summary>Java <c>setDisabled</c>.</summary>
-    public void SetDisabled(bool disabled) => Disabled = disabled;
+    public void setDisabled(bool disabled) => Disabled = disabled;
 
     /// <summary>Java <c>setReadonly</c>.</summary>
-    public void SetReadonly(bool @readonly) => Readonly = @readonly;
+    public void setReadonly(bool @readonly) => Readonly = @readonly;
 
     /// <summary>Java <c>getName</c>.</summary>
     public string? GetName() => Name;
@@ -46,5 +46,5 @@ public class StringBox
     public void SetName(string? name) => Name = name;
 
     /// <summary>Java <c>getErrorMessage</c>.</summary>
-    public string? GetErrorMessage() => ErrorMessage;
+    public string? getErrorMessage() => ErrorMessage;
 }

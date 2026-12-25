@@ -50,7 +50,7 @@ public class ADTreeFavoriteOnDropListener
     }
 
     /// <summary>Java static <c>insertNodeMenu(int menuID, int parentNodeID, SimpleTreeNode stn, int index)</c>.</summary>
-    public static void InsertNodeMenu(int menuID, int parentNodeID, SimpleTreeNode stn, int index)
+    public static void insertNodeMenu(int menuID, int parentNodeID, SimpleTreeNode stn, int index)
     {
     }
 

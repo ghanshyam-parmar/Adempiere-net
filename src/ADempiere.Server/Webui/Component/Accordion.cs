@@ -28,10 +28,10 @@ public class Accordion : Borderlayout
     }
 
     /// <summary>Java <c>setSelectedIndex</c>.</summary>
-    public void SetSelectedIndex(int index) => SelectedIndex = index;
+    public void setSelectedIndex(int index) => SelectedIndex = index;
 
     /// <summary>Java <c>setTooltiptext(int, String)</c>.</summary>
-    public void SetTooltiptext(int index, string? tooltiptext)
+    public void setTooltiptext(int index, string? tooltiptext)
     {
         if (index >= 0 && index < tooltips.Count)
         {

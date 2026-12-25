@@ -32,13 +32,13 @@ public class Textbox
     public bool IsEnabled() => Enabled;
 
     /// <summary>Java <c>setObscureType</c>.</summary>
-    public void SetObscureType(string? obscureType) => ObscureType = string.IsNullOrEmpty(obscureType) ? null : obscureType;
+    public void setObscureType(string? obscureType) => ObscureType = string.IsNullOrEmpty(obscureType) ? null : obscureType;
 
     /// <summary>Java <c>set_oldValue</c>.</summary>
-    public void Set_oldValue() => m_oldValue = Value;
+    public void set_oldValue() => m_oldValue = Value;
 
     /// <summary>Java <c>get_oldValue</c>.</summary>
-    public object? Get_oldValue() => m_oldValue;
+    public object? get_oldValue() => m_oldValue;
 
     /// <summary>Java <c>hasChanged</c>.</summary>
     public bool HasChanged() => !Equals(m_oldValue, Value);

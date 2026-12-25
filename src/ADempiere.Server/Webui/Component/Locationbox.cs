@@ -18,5 +18,5 @@ public class Locationbox : EditorBox
     public Locationbox(string text) => Text = text;
 
     /// <summary>Java <c>setButtonUrlImage(String imageSrc)</c>.</summary>
-    public void SetButtonUrlImage(string? imageSrc) => UrlButton = new Button { Label = imageSrc };
+    public void setButtonUrlImage(string? imageSrc) => UrlButton = new Button { Label = imageSrc };
 }

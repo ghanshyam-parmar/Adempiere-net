@@ -115,22 +115,22 @@ public class CWindowToolbar
     public CWindowToolbar(bool embedded) => Embedded = embedded;
 
     /// <summary>Java <c>setPreviousPanel</c>.</summary>
-    public void SetPreviousPanel(object? previousTab) => PreviousPanel = previousTab;
+    public void setPreviousPanel(object? previousTab) => PreviousPanel = previousTab;
 
     /// <summary>Java <c>getPreviousPanel</c>.</summary>
-    public object? GetPreviousPanel() => PreviousPanel;
+    public object? getPreviousPanel() => PreviousPanel;
 
     /// <summary>Java <c>getCurrentPanel</c>.</summary>
-    public object? GetCurrentPanel() => CurrentPanel;
+    public object? getCurrentPanel() => CurrentPanel;
 
     /// <summary>Java <c>setCurrentPanel</c>.</summary>
-    public void SetCurrentPanel(object? tabPanel) => CurrentPanel = tabPanel;
+    public void setCurrentPanel(object? tabPanel) => CurrentPanel = tabPanel;
 
     /// <summary>Java <c>getButton(String name)</c>.</summary>
-    public ToolBarButton? GetButton(string name) => buttons.TryGetValue(name, out var button) ? button : null;
+    public ToolBarButton? getButton(string name) => buttons.TryGetValue(name, out var button) ? button : null;
 
     /// <summary>Registers a toolbar button (Java's createButton).</summary>
-    public ToolBarButton CreateButton(string name, string? label)
+    public ToolBarButton createButton(string name, string? label)
     {
         var button = new ToolBarButton { Name = name, Label = label };
         buttons[name] = button;
@@ -144,12 +144,12 @@ public class CWindowToolbar
     public void RemoveListener(ToolbarListener toolbarListener) => listeners.Remove(toolbarListener);
 
     /// <summary>Java <c>enableHistoryRecords</c>.</summary>
-    public void EnableHistoryRecords(bool enabled) => HistoryRecordsEnabled = enabled;
+    public void enableHistoryRecords(bool enabled) => HistoryRecordsEnabled = enabled;
 
     /// <summary>Java <c>enableNavigation</c>.</summary>
-    public void EnableNavigation(bool enabled) => NavigationEnabled = enabled;
+    public void enableNavigation(bool enabled) => NavigationEnabled = enabled;
 
     /// <summary>Java <c>enableTabNavigation</c>.</summary>
-    public void EnableTabNavigation(bool enabled) => TabNavigationEnabled = enabled;
+    public void enableTabNavigation(bool enabled) => TabNavigationEnabled = enabled;
 }
 

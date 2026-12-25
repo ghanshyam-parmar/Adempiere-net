@@ -6,19 +6,19 @@ namespace org.adempiere.webui.component;
 public interface IADTab
 {
     /// <summary>Java <c>getSelectedIndex</c>.</summary>
-    int GetSelectedIndex();
+    int getSelectedIndex();
 
     /// <summary>Java <c>setSelectedIndex</c>.</summary>
-    void SetSelectedIndex(int i);
+    void setSelectedIndex(int i);
 
     /// <summary>Java <c>updateSelectedIndex</c>.</summary>
-    bool UpdateSelectedIndex(int oldTabIndex, int newTabIndex);
+    bool updateSelectedIndex(int oldTabIndex, int newTabIndex);
 
     /// <summary>Java <c>getSelectedTabpanel</c>.</summary>
     object? GetSelectedTabpanel();
 
     /// <summary>Java <c>canNavigateTo</c>.</summary>
-    bool CanNavigateTo(int fromIndex, int toIndex);
+    bool canNavigateTo(int fromIndex, int toIndex);
 
     /// <summary>Java <c>isDisplay</c>.</summary>
     bool IsDisplay(int index);
@@ -27,7 +27,7 @@ public interface IADTab
     void AddTab(GridTab tab, object? tabPanel);
 
     /// <summary>Java <c>getTabCount</c>.</summary>
-    int GetTabCount();
+    int getTabCount();
 
     /// <summary>Java <c>evaluate(DataStatusEvent)</c>.</summary>
     void Evaluate(object? e);
@@ -45,5 +45,5 @@ public interface IADTab
     bool IsUseExternalSelection();
 
     /// <summary>Java <c>getADTabpanel(int)</c>.</summary>
-    object? GetADTabpanel(int index);
+    object? getADTabpanel(int index);
 }
