@@ -11895,3 +11895,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   the HorizontalEmbeddedPanel overload, embed(ctx, windowNo, gridWindow, adTabId, tabIndex, tabPanel) (registers the vertical
   EmbeddedPanel + ADWindowPanel, listPanel.setPageSize(-1)), HorizontalEmbedded(...) (horizontal equivalent).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (InfoInvoicePanel and InfoBPartnerPanel Java hooks)
+
+- `panel/InfoInvoicePanel.cs` (628 J): m_C_Invoice_ID + scheduleTbl; recordSelected(key) (refresh on change), noRecordSelected
+  (id=0), refresh (lead row key), saveSelectionDetail (Env TAB_INFO context C_Invoice_ID + C_InvoicePaySchedule_ID).
+- `panel/InfoBPartnerPanel.cs` (817 J): m_C_BPartner_ID / m_AD_User_ID / m_C_BPartner_Location_ID, contactTbl/addressTbl;
+  recordSelected/noRecordSelected/refresh, saveSelectionDetail (Env TAB_INFO C_BPartner_ID/AD_User_ID/C_BPartner_Location_ID),
+  hasOutstandingChanges (textbox hasChanged), setFieldOldValues (textbox set_oldValue).
+- `panel/InfoPanel.cs`: setFieldOldValues made virtual; saveSelectionDetail made public virtual (matches the Java visibility of
+  the overrides).
+- build 0/0, 154 checks, web gate GREEN.

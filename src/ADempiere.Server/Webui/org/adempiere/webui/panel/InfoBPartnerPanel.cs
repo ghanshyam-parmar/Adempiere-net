@@ -169,5 +169,81 @@ public class InfoBPartnerPanel : InfoPanel
     protected override bool hasZoom() => true;
 
     /// <summary>Java <c>hasOutstandingChanges()</c>: true when any filter field differs (Java compares old values).</summary>
-    protected bool hasOutstandingChanges() => false;
+    protected bool hasOutstandingChanges()
+        => fieldValue.hasChanged() || fieldName.hasChanged() || fieldContact.hasChanged()
+            || fieldEMail.hasChanged() || fieldPhone.hasChanged() || fieldPostal.hasChanged();
+
+    /// <summary>Java m_C_BPartner_ID.</summary>
+    private int m_C_BPartner_ID;
+
+    /// <summary>Java m_AD_User_ID.</summary>
+    private int m_AD_User_ID = -1;
+
+    /// <summary>Java m_C_BPartner_Location_ID.</summary>
+    private int m_C_BPartner_Location_ID = -1;
+
+    /// <summary>Java contactTbl (WListbox of the contacts tab).</summary>
+    public Component.WListbox contactTbl { get; } = new();
+
+    /// <summary>Java addressTbl (WListbox of the locations tab).</summary>
+    public Component.WListbox addressTbl { get; } = new();
+
+    /// <summary>Java <c>recordSelected(int key)</c>: stores the partner id and refreshes the detail tables.</summary>
+    protected override void recordSelected(int key)
+    {
+        m_C_BPartner_ID = key;
+        refresh();
+    }
+
+    /// <summary>Java <c>noRecordSelected()</c>: nothing selected - clears the partner id.</summary>
+    protected override void noRecordSelected()
+    {
+        m_C_BPartner_ID = 0;
+    }
+
+    /// <summary>Java <c>refresh()</c>: adopts the lead row key of the main table as the partner id (the contact/address
+    /// queries are not ported).</summary>
+    protected override void refresh()
+    {
+        var leadRowKey = p_table.getLeadRowKey();
+        if (m_C_BPartner_ID != leadRowKey)
+        {
+            m_C_BPartner_ID = leadRowKey;
+        }
+    }
+
+    /// <summary>Java <c>saveSelectionDetail()</c>: publishes C_BPartner_ID / AD_User_ID / C_BPartner_Location_ID into the
+    /// info tab context for callouts.</summary>
+    /// <summary>Java <c>setFieldOldValues()</c>: stores the current filter textbox values for the change detection.</summary>
+    protected override void setFieldOldValues()
+    {
+        fieldValue.set_oldValue();
+        fieldName.set_oldValue();
+        fieldContact.set_oldValue();
+        fieldEMail.set_oldValue();
+        fieldPhone.set_oldValue();
+        fieldPostal.set_oldValue();
+    }
+
+    public override void saveSelectionDetail()
+    {
+        if (p_table.getSelectedRow() == -1)
+        {
+            return;
+        }
+
+        if (m_AD_User_ID == -1)
+        {
+            m_AD_User_ID = contactTbl.getRowCount() > 0 ? contactTbl.getLeadRowKey() : -1;
+        }
+
+        if (m_C_BPartner_Location_ID == -1)
+        {
+            m_C_BPartner_Location_ID = addressTbl.getRowCount() > 0 ? addressTbl.getLeadRowKey() : -1;
+        }
+
+        Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), p_WindowNo, Compiere.Util.Env.TAB_INFO, "C_BPartner_ID", m_C_BPartner_ID.ToString());
+        Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), p_WindowNo, Compiere.Util.Env.TAB_INFO, "AD_User_ID", m_AD_User_ID.ToString());
+        Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), p_WindowNo, Compiere.Util.Env.TAB_INFO, "C_BPartner_Location_ID", m_C_BPartner_Location_ID.ToString());
+    }
 }

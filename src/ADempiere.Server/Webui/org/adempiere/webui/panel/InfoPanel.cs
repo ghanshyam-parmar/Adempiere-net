@@ -283,7 +283,7 @@ public abstract class InfoPanel : Component.Window
     protected virtual bool hasZoom() => false;
 
     /// <summary>Java <c>saveSelectionDetail()</c> - no-op.</summary>
-    protected virtual void saveSelectionDetail()
+    public virtual void saveSelectionDetail()
     {
     }
 
@@ -513,7 +513,7 @@ public abstract class InfoPanel : Component.Window
     protected bool columnIsDynamic(object? o) => false;
 
     /// <summary>Java <c>setFieldOldValues()</c> - no-op.</summary>
-    protected void setFieldOldValues()
+    protected virtual void setFieldOldValues()
     {
     }
 

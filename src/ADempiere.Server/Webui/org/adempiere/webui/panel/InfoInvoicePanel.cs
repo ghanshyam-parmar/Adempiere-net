@@ -136,4 +136,48 @@ public class InfoInvoicePanel : InfoPanel
 
     /// <summary>Java <c>hasZoom()</c> - true.</summary>
     protected override bool hasZoom() => true;
+
+    /// <summary>Java m_C_Invoice_ID (the selected invoice of the detail panel).</summary>
+    private int m_C_Invoice_ID;
+
+    /// <summary>Java scheduleTbl (WListbox of the payment schedule).</summary>
+    public Component.WListbox scheduleTbl { get; } = new();
+
+    /// <summary>Java <c>recordSelected(int key)</c>: refreshes the detail when the selected invoice changed.</summary>
+    protected override void recordSelected(int key)
+    {
+        if (m_C_Invoice_ID != key)
+        {
+            refresh();
+        }
+    }
+
+    /// <summary>Java <c>noRecordSelected()</c>: nothing selected - clears the invoice id.</summary>
+    protected override void noRecordSelected()
+    {
+        m_C_Invoice_ID = 0;
+    }
+
+    /// <summary>Java <c>refresh()</c>: tracks the lead row key of the main table as m_C_Invoice_ID (the payment schedule
+    /// query is not ported).</summary>
+    protected override void refresh()
+    {
+        var leadRowKey = p_table.getLeadRowKey();
+        if (m_C_Invoice_ID != leadRowKey)
+        {
+            m_C_Invoice_ID = leadRowKey;
+        }
+    }
+
+    /// <summary>Java <c>saveSelectionDetail()</c>: publishes C_Invoice_ID and C_InvoicePaySchedule_ID into the info tab
+    /// context for callouts.</summary>
+    public override void saveSelectionDetail()
+    {
+        var ID = getSelectedRowKey();
+        Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), p_WindowNo, Compiere.Util.Env.TAB_INFO, "C_Invoice_ID",
+            ID is null ? "0" : ID.Value.ToString());
+        var C_InvoicePaySchedule_ID = scheduleTbl.getSelectedRowKey();
+        Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), p_WindowNo, Compiere.Util.Env.TAB_INFO, "C_InvoicePaySchedule_ID",
+            C_InvoicePaySchedule_ID is null || C_InvoicePaySchedule_ID.Value <= 0 ? "0" : C_InvoicePaySchedule_ID.Value.ToString());
+    }
 }
