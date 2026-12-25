@@ -10967,3 +10967,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   div "<uuid>!pp" zclass-pp and cave table with writeChildren. Added the `ICombobox` model interface (uuid/zclass/width/isButtonVisible/
   inner+outer attrs/writeChildren) and `InternetExplorer` flag for the Java AEnv.isInternetExplorer() table style.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: WBrowserListItemRenderer.ColumnComparator from Java)
+
+- `ColumnComparator` now matches Java: ctor `(bool ascending, int columnIndex)` creating the port's SortComparator with the login language
+  (Java MSort, `Language.GetLoginLanguage()`), `compare(o1, o2)` = the columnIndex value of both row lists via sort.compare,
+  `getColumnIndex()`. (C# `Compare` kept as the IComparer<object?> implementation calling the same logic.)
+- build 0/0, 154 checks, web gate GREEN.

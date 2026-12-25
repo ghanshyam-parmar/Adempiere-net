@@ -1,4 +1,4 @@
-using org.adempiere.webui.component;
+﻿using org.adempiere.webui.component;
 
 namespace org.eevolution.grid;
 
@@ -72,10 +72,28 @@ public class WBrowserListItemRenderer
         /// <summary>The column index.</summary>
         public int columnIndex;
 
-        /// <summary>Java <c>compare(Object o1, Object o2)</c> (C# IComparer.Compare kept for the interface).</summary>
-        public int Compare(object? o1, object? o2) => 0;
+        /// <summary>The sort (Java MSort - the port's SortComparator).</summary>
+        private readonly org.adempiere.webui.util.SortComparator sort;
+
+        /// <summary>Java <c>ColumnComparator(boolean ascending, int columnIndex)</c>.</summary>
+        public ColumnComparator(bool ascending, int columnIndex)
+        {
+            this.columnIndex = columnIndex;
+            sort = new org.adempiere.webui.util.SortComparator(columnIndex, ascending,
+                Compiere.Util.Language.GetLoginLanguage());
+            sort.setSortAsc(ascending);
+        }
+
+        /// <summary>Java <c>compare(Object o1, Object o2)</c>: the column value of both rows, via the sort.</summary>
+        public int Compare(object? o1, object? o2)
+        {
+            var item1 = o1 is System.Collections.IList list1 && columnIndex < list1.Count ? list1[columnIndex] : null;
+            var item2 = o2 is System.Collections.IList list2 && columnIndex < list2.Count ? list2[columnIndex] : null;
+            return sort.Compare(item1, item2);
+        }
 
         /// <summary>Java <c>getColumnIndex()</c>.</summary>
         public int getColumnIndex() => columnIndex;
     }
 }
+
