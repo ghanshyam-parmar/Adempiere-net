@@ -38,5 +38,8 @@ public interface IDesktop : UIPart
 
     /// <summary>Java <c>showWindow(Object window, String position)</c>.</summary>
     void showWindow(object? window, string? position);
+
+    /// <summary>Java <c>showZoomWindow(int AD_Window_ID, MQuery query)</c>.</summary>
+    void showZoomWindow(int windowId, Compiere.Model.MQuery? query);
 }
 

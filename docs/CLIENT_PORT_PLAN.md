@@ -10995,3 +10995,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   5. Editor -> 18 fields
   6. Info (Client) -> search Garden -> Search DB -> rows=1, "1 row(s) from AD_Client"
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - WSearchEditor behaviour + 3 real bugs fixed)
+
+- **Bug fixes** found while filling:
+  * `WEditor` ctor did `gridField = gridField` (self-assignment) -> every editor's GridField was null; now `this.gridField = gridField`.
+  * `Searchbox` was an empty class -> now `Searchbox : EditorBox` with the Java ctors `Searchbox()` / `Searchbox(String)`.
+  * `IDesktop` now declares Java `showZoomWindow(int, MQuery)`; `AbstractDesktop.showWindow(object?)` made virtual.
+- `AEnv`: ported Java `actionZoom(Lookup, Object)` (zoom query build incl. "." qualified column stripping and _ID table derivation,
+  SetZoomValue/AddRestriction/SetRecordCount, lookup.GetZoom(query)) and `zoom(int AD_Window_ID, MQuery)` via
+  IDesktop.showZoomWindow.
+- `WSearchEditor`: `setValue` = store + lookup GetDisplay text with leading "_" stripped (or "" when empty); `getDisplay` = component text;
+  `actionZoom` = AEnv.actionZoom(gridField.GetLookup(), getValue()).
+- build 0/0, 154 checks, web gate GREEN.

@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Util;
+using org.adempiere.webui.session;
 
 namespace org.adempiere.webui.apps;
 
@@ -55,6 +56,50 @@ namespace org.adempiere.webui.apps;
             {
                 Console.Error.WriteLine("[AEnv] canAccessInfo: " + exception.Message);
                 return false;
+            }
+        }
+
+        /// <summary>Java <c>actionZoom(Lookup, Object)</c>: build the zoom query and zoom to the lookup's window.</summary>
+        public static void actionZoom(Compiere.Model.Lookup.Lookup? lookup, object? value)
+        {
+            if (lookup is null)
+            {
+                return;
+            }
+
+            var zoomQuery = lookup.GetZoomQuery();
+            if (zoomQuery is null || value is not null)
+            {
+                zoomQuery = new Compiere.Model.MQuery();
+                var column = lookup.GetColumnName();
+                if (column is not null && column.Contains('.'))
+                {
+                    var position = column.IndexOf('.');
+                    zoomQuery.SetZoomTableName(column[..position]);
+                    zoomQuery.SetZoomColumnName(column[(position + 1)..]);
+                }
+                else if (column is not null)
+                {
+                    zoomQuery.SetZoomColumnName(column);
+                    //	remove _ID to get the table name
+                    zoomQuery.SetZoomTableName(column.Length > 3 ? column[..^3] : column);
+                }
+
+                zoomQuery.SetZoomValue(value);
+                zoomQuery.AddRestriction(column ?? string.Empty, Compiere.Model.MQuery.EQUAL, value);
+                zoomQuery.SetRecordCount(1); //	guess
+            }
+
+            var windowId = lookup.GetZoom(zoomQuery);
+            zoom(windowId, zoomQuery);
+        }
+
+        /// <summary>Java <c>zoom(int AD_Window_ID, MQuery query)</c>.</summary>
+        public static void zoom(int adWindowId, Compiere.Model.MQuery? query)
+        {
+            if (SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+            {
+                desktop.showZoomWindow(adWindowId, query);
             }
         }
 }

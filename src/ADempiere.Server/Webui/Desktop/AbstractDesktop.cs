@@ -47,7 +47,12 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     public object? findWindow(int windowNo) => windows.TryGetValue(windowNo, out var win) ? win : null;
 
     /// <summary>Java <c>showWindow(Window)</c>.</summary>
-    public void showWindow(object? win)
+    public virtual void showWindow(object? win)
+    {
+    }
+
+    /// <inheritdoc />
+    public virtual void showZoomWindow(int windowId, Compiere.Model.MQuery? query)
     {
     }
 

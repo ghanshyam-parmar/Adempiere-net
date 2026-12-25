@@ -12,7 +12,7 @@ public abstract class WEditor
     public GridField? gridField { get; }
 
     /// <summary>Java ctor.</summary>
-    protected WEditor(GridField? GridField) => gridField = gridField;
+    protected WEditor(GridField? gridField) => this.gridField = gridField;
 
     /// <summary>Java <c>getGridField()</c>.</summary>
     public GridField? getGridField() => gridField;
