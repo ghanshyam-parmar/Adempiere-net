@@ -430,9 +430,10 @@ else
             }
 
             dashboardMessage = null;
-            dashNotices = DB.GetSQLValue(null, "SELECT COUNT(*) FROM AD_Note");
-            dashRequests = DB.GetSQLValue(null, "SELECT COUNT(*) FROM R_Request");
-            dashWorkflows = DB.GetSQLValue(null, "SELECT COUNT(*) FROM AD_WF_Activity");
+            //	The ported org.adempiere.webui.dashboard.DPActivities (Java SQL: AD_Note client/user, R_Request with AddAccessSQL, AD_WF_Activity).
+            dashNotices = org.adempiere.webui.dashboard.DPActivities.getNoticeCount();
+            dashRequests = org.adempiere.webui.dashboard.DPActivities.getRequestCount();
+            dashWorkflows = org.adempiere.webui.dashboard.DPActivities.getWorkflowCount();
             dashSessions = DB.GetSQLValue(null, "SELECT COUNT(*) FROM AD_Session WHERE IsActive='Y'");
         }
         catch (Exception exception)

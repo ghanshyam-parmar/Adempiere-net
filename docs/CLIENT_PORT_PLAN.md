@@ -10792,3 +10792,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WImageEditor [onClick], WStringEditor [onChange,onOK], WTimeEditor [onChange,onOK], WUrlEditor [onClick,onChange,onOK].
   (WLocatorEditor, WPAttributeEditor, WNumberEditor, WRadioEditor, WTableDirEditor, WYesNoEditor already had them.)
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (strict Java alignment - behaviour bodies: DPActivities dashboard counts from Java)
+
+- `Webui/Dashboard/DPActivities.cs`: filled the three Java static methods with the Java SQL:
+  * `getNoticeCount()`: `SELECT COUNT(1) FROM AD_Note WHERE AD_Client_ID=? AND AD_User_ID IN (0,?) AND Processed='N'`
+  * `getRequestCount()`: Java R_Request query (SalesRep_ID/AD_Role_ID, Processed='N', DateNextAction due, open R_Status) wrapped in
+    `MRole.GetDefault().AddAccessSQL(sql, "R_Request", false, true)`
+  * `getWorkflowCount()`: Java AD_WF_Activity query (Processed='N', WFState='OS', owner / responsible user / responsible role), 4x user id
+- Blazor dashboard (`Login.razor`) now uses the ported `DPActivities.getNoticeCount/getRequestCount/getWorkflowCount` instead of its own
+  inline counts -> the dashboard shows the Java (stricter) semantics.
+- **Browser-verified (Edge CDP)**: login -> Dashboard -> "Notices: 0 | Requests: 1 | Workflow activities: 0 | Active sessions: 5";
+  DB cross-check: notices 0 (AD_Note client 11, user 0/101, Processed='N'), workflows 0, requests 1.
+- build 0/0, 154 checks, web gate GREEN; republished + restarted hidden (pid 7372).
