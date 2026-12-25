@@ -11906,3 +11906,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `panel/InfoPanel.cs`: setFieldOldValues made virtual; saveSelectionDetail made public virtual (matches the Java visibility of
   the overrides).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-25 (AbstractADWindowPanel toolbar callbacks: help, find callback, zoom across, requests, archive)
+
+- `panel/AbstractADWindowPanel.cs` (2551 J): onHelp (GridWindow.GetHelp -> desktop.showURL "Help"), onFindCallback(MQuery) (m_onlyCurrentRows
+  false, SetQuery, selected tab panel query(maxRows), DataRefresh(false), onRefresh, focus), onZoomAcross (key/link column MQuery
+  from context -> WZoomAcross), onRequests (C_BPartner_ID from tab value -> WRequest), onArchive (-> WArchive).
+- build 0/0, 154 checks, web gate GREEN.

@@ -614,4 +614,119 @@ public abstract class AbstractADWindowPanel
             }
         }
     }
+
+    /// <summary>Java <c>onHelp()</c>: shows the window help (Java WebDoc; the port shows the GridWindow help text).</summary>
+    public void onHelp()
+    {
+        var help = gridWindow?.GetHelp();
+        if (help is not null && org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+        {
+            desktop.showURL(help, "Help", true);
+        }
+    }
+
+    /// <summary>Java <c>onFindCallback(MQuery query)</c>: applies the confirmed find query, re-queries the tab, refreshes.</summary>
+    public void onFindCallback(MQuery? query)
+    {
+        if (query is null)
+        {
+            return;
+        }
+
+        var tab = getActiveGridTab();
+        if (tab is null)
+        {
+            return;
+        }
+
+        m_onlyCurrentRows = false;
+        tab.SetQuery(query);
+        var maxRows = Compiere.Model.Core.MRole.GetDefault().MaxQueryRecords;
+        if (adTab is org.adempiere.webui.component.IADTab tabs && tabs.getSelectedTabpanel() is IADTabPanel panel)
+        {
+            panel.query(m_onlyCurrentRows, m_onlyCurrentDays, maxRows);
+        }
+
+        tab.DataRefresh(false);
+        onRefresh();
+        focusToActivePanel();
+    }
+
+    /// <summary>Java <c>onZoomAcross()</c>: opens the zoom-across window for the current record.</summary>
+    public void onZoomAcross()
+    {
+        if (toolbar is not org.adempiere.webui.component.CWindowToolbar tb || tb.getEvent() is null)
+        {
+            return;
+        }
+
+        var tab = getActiveGridTab();
+        if (tab is null || tab.GetRecord_ID() <= 0)
+        {
+            return;
+        }
+
+        var query = new MQuery();
+        var link = tab.GetKeyColumnName();
+        if (link.Length == 0)
+        {
+            link = tab.GetLinkColumnName();
+        }
+
+        if (link.Length != 0)
+        {
+            if (link.EndsWith("_ID", StringComparison.Ordinal))
+            {
+                query.AddRestriction(link, MQuery.EQUAL, Compiere.Util.Env.GetContextAsInt(Ctx ?? Compiere.Util.Env.GetCtx(), windowNo, link));
+            }
+            else
+            {
+                query.AddRestriction(link, MQuery.EQUAL, Compiere.Util.Env.GetContext(Ctx ?? Compiere.Util.Env.GetCtx(), windowNo, link));
+            }
+        }
+
+        _ = new WZoomAcross(tb.getEvent(), tab.GetTableName(), tab.GetAD_Window_ID(), query);
+    }
+
+    /// <summary>Java <c>onActiveWorkflows()</c> is defined earlier; <c>onRequests()</c> opens the request window for the
+    /// current record.</summary>
+    public void onRequests()
+    {
+        if (toolbar is not org.adempiere.webui.component.CWindowToolbar tb || tb.getEvent() is null)
+        {
+            return;
+        }
+
+        var tab = getActiveGridTab();
+        if (tab is null || tab.GetRecord_ID() <= 0)
+        {
+            return;
+        }
+
+        var C_BPartner_ID = 0;
+        var bpartner = tab.GetValue("C_BPartner_ID");
+        if (bpartner is not null)
+        {
+            C_BPartner_ID = Convert.ToInt32(bpartner);
+        }
+
+        _ = new WRequest(tb.getEvent(), tab.GetAD_Table_ID(), tab.GetRecord_ID(), C_BPartner_ID);
+    }
+
+    /// <summary>Java <c>onArchive()</c>: opens the archive window for the current record.</summary>
+    public void onArchive()
+    {
+        if (toolbar is not org.adempiere.webui.component.CWindowToolbar tb || tb.getEvent() is null)
+        {
+            return;
+        }
+
+        var tab = getActiveGridTab();
+        if (tab is null || tab.GetRecord_ID() <= 0)
+        {
+            return;
+        }
+
+        _ = new WArchive(tb.getEvent(), tab.GetAD_Table_ID(), tab.GetRecord_ID());
+    }
 }
