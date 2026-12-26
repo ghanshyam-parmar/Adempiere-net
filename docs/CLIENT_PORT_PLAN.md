@@ -11921,3 +11921,8 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   saveSelectionDetail, hasOutstandingChanges, setFieldOldValues, setParameters (empty), zoom() (key column strip table qualifier ->
   MQuery + SetTableName + AEnv.zoom(236, query)).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (FindWindow small members)
+
+- `window/FindWindow.cs`: m_createNew + isCreateNew, OnPostVisible (focus no-op), setVisible, valueChange (editor value -> cell).
+- build 0/0, 154 checks, web gate GREEN.

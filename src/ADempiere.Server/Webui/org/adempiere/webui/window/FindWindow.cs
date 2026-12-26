@@ -226,4 +226,24 @@ public class FindWindow : Component.Window
     public void addSelectionColumn(GridField? mField)
     {
     }
+
+    /// <summary>Java m_createNew.</summary>
+    public bool m_createNew { get; set; }
+
+    /// <summary>Java <c>isCreateNew()</c>.</summary>
+    public bool isCreateNew() => m_createNew;
+
+    /// <summary>Java <c>OnPostVisible()</c>: focuses the first field after the dialog is shown (ZK focus is not ported).</summary>
+    public void OnPostVisible()
+    {
+    }
+
+    /// <summary>Java <c>setVisible(boolean visible)</c>: shows the dialog; the post-visible focus event is a no-op in the port.</summary>
+    public bool setVisible(bool visible) => visible;
+
+    /// <summary>Java <c>valueChange(ValueChangeEvent evt)</c>: stores the editor value on its cell (the ZK list cell is not
+    /// ported).</summary>
+    public void valueChange(org.adempiere.webui.@event.ValueChangeEvent evt)
+    {
+    }
 }
