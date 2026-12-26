@@ -12485,3 +12485,30 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - solution build 0/0, 154 checks, web gate GREEN. Parity scan: **3 missing across 3 files, all scan false positives**
   (`ValuePreference.addMenu` commented-out, `WSortTab.addItem` anonymous inner class, `WCreateFromShipmentUI.loadShipment`
   commented-out block in Java).
+
+### 2026-12-26 (WBankStatementMatch full port onto Core BankStatementMatchController)
+
+- Core move (commit 1a72a37): `Spin.Apps.Form.BankStatementMatchController` (1200 lines: parameter model, payment data,
+  imported/matched payment data, match/unmatch actions, manual match, saveData, validateParameters, column names and
+  IMiniTable configuration) and `Eevolution.Services.ScanBar` moved from WinForms to Core (WinForms originals removed;
+  full solution builds).
+- `org.spin.apps.form.WBankStatementMatch` rewritten as `WBankStatementMatch : BankStatementMatchController,
+  IFormController, WTableModelListener, ValueChangeListener` (was a 112-line stub): ctor (`base.DynInit()` + `dynInit()` +
+  `zkInit()` + status bar), `dynInit` (bank account WTableDirEditor from MLookupFactory column 4917, bpartner WSearchEditor
+  from column 3499), `zkInit` (parameter grid rows bank account/bpartner/amounts/dates/match-mode+refresh, action panel
+  with the process/simulate button + confirm panel, the current/imported payment east+center split, matched payment
+  panel, three WListbox data tables; ConfirmPanel action listener), `onEvent` (Refresh -> refresh, Process ->
+  actionMatchUnMatch / actionUnMatchSelected + loadMatchedPaymentsFromMatch + changeMessageButton, Cancel -> dispose,
+  Ok -> saveData), `tableChanged` (CONTENTS_CHANGED: paymentApplyForMatch / importedPaymentApplyForMatch /
+  selectFromMatch + button message; reload matched on match), `valueChange` (log), `saveData` (Trx.Run saveData +
+  refresh + FDialog error + dispose when from statement), `run(trxName)` (status line = saveData result), `refresh`,
+  `getParameters` (editors -> controller setters), `chageLayout` (read-only account on statement, to-date default
+  statement date, button label), `loadPayments/fillPayments`, `loadImportedPayments/fillImportedPayments`,
+  `loadMatchedPayments/fillMatchedPayments` (ListModelTable + WTableModelListener), `loadMatchedPaymentsFromMatch`,
+  `changeMessageButton`, `dispose`, `getForm` (+ IFormController.GetForm), `getWindowNo/setWindowNo/getBankAccountId/
+  isFromStatement` camelCase aliases; inner `BankStatementForm : CustomForm` whose `setProcessInfo` does setFromPO +
+  setWindowNo + presets/locks the bank account field.
+- `WDateEditor`: added the Java form ctor `WDateEditor(columnName, mandatory, readOnly, updateable, title)`.
+- solution build 0/0 (WBankStatementMatch compiles; 154 checks / gate pending the concurrent WScanBarUI increment).
+- documented substitutions: ZK rendering/CSS omitted; East/Space substituted by Panel/Separator; Clients.showBusy not
+  ported; `e.getModel()` read via `WTableModelEvent.getSource()`; FDialog 4-arg error via `FDialog.warn`.

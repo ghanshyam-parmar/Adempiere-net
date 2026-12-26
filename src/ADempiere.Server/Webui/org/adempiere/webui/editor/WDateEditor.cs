@@ -24,6 +24,14 @@ public class WDateEditor : WEditor
         component = new Component.Datebox();
     }
 
+    /// <summary>Java <c>WDateEditor(String columnName, boolean mandatory, boolean readOnly, boolean updateable,
+    /// String title)</c>: the form-field constructor (no grid field).</summary>
+    public WDateEditor(string columnName, bool mandatory, bool readOnly, bool updateable, string? title)
+        : base(new Component.Datebox(), columnName, title, null, mandatory, readOnly, updateable)
+    {
+        component = (Component.Datebox?)m_component ?? new Component.Datebox();
+    }
+
     /// <summary>The old value (Java oldValue).</summary>
     private DateTime? oldValue;
 
@@ -128,4 +136,3 @@ public class WDateEditor : WEditor
         }
     }
 }
-
