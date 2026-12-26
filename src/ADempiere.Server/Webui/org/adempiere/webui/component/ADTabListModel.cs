@@ -42,4 +42,18 @@ public class ADTabListModel
             this.description = description;
         }
     }
+
+    /// <summary>Java <c>getControls()</c> - 0.</summary>
+    public int getControls() => 0;
+
+    /// <summary>Java <c>newListcell(Listitem item)</c>.</summary>
+    public object? newListcell(object? item) => null;
+
+    /// <summary>Java <c>newListitem(Listbox listbox)</c>.</summary>
+    public object? newListitem(object? listbox) => null;
+
+    /// <summary>Java <c>render(Listitem item, Object data)</c>: renders the tab label (the ZK list render is not ported).</summary>
+    public void render(object? item, object? data)
+    {
+    }
 }

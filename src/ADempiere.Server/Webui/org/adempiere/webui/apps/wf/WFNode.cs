@@ -26,4 +26,12 @@ namespace org.adempiere.webui.apps.wf;
 
         /// <summary>Java <c>setBounds(int, int, int, int)</c>.</summary>
         public void setBounds(int x, int y, int width, int height) => Bounds = (x, y, width, height);
+    
+    /// <summary>Java <c>getBounds()</c>: the node rectangle.</summary>
+    public (int X, int Y, int Width, int Height) getBounds() => Bounds;
+
+    /// <summary>Java <c>paint(Graphics)</c>: draws the node (the Java2D paint is not ported).</summary>
+    public void paint(object? g)
+    {
     }
+}

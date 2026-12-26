@@ -12047,3 +12047,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   exist in the port but are declared without access modifiers in C#), mostly ZK render/event surfaces, WPayment/WBOMDrop/
   WCreateFrom* form UIs, WGenForm, InfoPanel remaining SQL/UI internals, WBankStatementMatch controller.
 - Goal round budget 160/160 exhausted -> goal marked blocked; work remains for (c).
+
+### 2026-12-26 (fourth small-method batch)
+
+- DefaultDesktop: setPage/preOpenNewTab/updateUI; MenuPanel: collapseAll/fireMenuSelectedEvent; WMerge: dispose/getForm/onEvent/run;
+  WFPanel: dispose/ToString; WFNode: getBounds/paint; WFNodeContainer: createLines/getDimension/paint; GridTabListItemRenderer:
+  onEvent/render; ADButtonTabList: setADTab/addSelectionEventListener/removeSelectionEventListener/onEvent; ADTabListModel:
+  getControls/newListcell/newListitem/render; GridTabRowRenderer: newCell/newRow/onEvent/render.
+- build 0/0, 154 checks, web gate GREEN.

@@ -203,4 +203,20 @@ public class GridTabRowRenderer
     public void validCondition()
     {
     }
+
+    /// <summary>Java <c>newCell()</c>: creates the cell container (the ZK cell is not ported).</summary>
+    public object? newCell(object? row) => null;
+
+    /// <summary>Java <c>newRow()</c>: creates the row container (the ZK row is not ported).</summary>
+    public object? newRow() => null;
+
+    /// <summary>Java <c>onEvent(Event event)</c>: row click/double-click/key events (the ZK Event type is not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>render(Row row, Object data)</c>: renders the row cells (the ZK grid render is not ported).</summary>
+    public void render(object? row, object? data)
+    {
+    }
 }

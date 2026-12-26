@@ -27,4 +27,13 @@ namespace org.adempiere.webui.apps.wf;
         public void onEvent(object? e)
         {
         }
+    
+    /// <summary>Java <c>dispose()</c>: releases the workflow panel resources.</summary>
+    public void dispose()
+    {
+        Workflow = null;
     }
+
+    /// <summary>Java <c>toString()</c>: the panel description (the AD_Workflow_ID by default).</summary>
+    public override string ToString() => "WFPanel[" + AD_Workflow_ID + "]";
+}

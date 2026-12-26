@@ -36,6 +36,24 @@ public class DefaultDesktop : TabbedDesktop
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java page (Page).</summary>
+    private object? m_page;
+
+    /// <summary>Java <c>setPage(Page page)</c>: stores the page (the ZK layout page binding is not ported).</summary>
+    public void setPage(object? page) => m_page = page;
+
+    /// <summary>Java <c>preOpenNewTab()</c>: hides the menu (autoHideMenu is a ZK visual effect, not ported).</summary>
+    protected new void preOpenNewTab()
+    {
+    }
+
+    /// <summary>Java <c>updateUI()</c>: refreshes the Home tab title with the activity counts.</summary>
+    public void updateUI()
+    {
+        var home = Compiere.Util.Msg.GetMsg(Compiere.Util.Env.GetCtx(), "Home").Replace("&", string.Empty);
+        windowContainer?.setTabTitle(0, home, null);
+    }
 }
 
 

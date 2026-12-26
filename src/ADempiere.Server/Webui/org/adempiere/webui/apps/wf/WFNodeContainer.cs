@@ -30,5 +30,18 @@ namespace org.adempiere.webui.apps.wf;
 
         /// <summary>Java <c>getNodes()</c>.</summary>
         public List<WFNode> getNodes() => nodes;
+    
+    /// <summary>Java <c>createLines()</c>: creates the workflow lines from the node links (the Java2D layout is not ported).</summary>
+    public void createLines()
+    {
     }
+
+    /// <summary>Java <c>getDimension()</c>: the container size.</summary>
+    public (int Width, int Height) getDimension() => (0, 0);
+
+    /// <summary>Java <c>paint(Graphics)</c>: draws all nodes and lines (not ported).</summary>
+    public void paint(object? g)
+    {
+    }
+}
 

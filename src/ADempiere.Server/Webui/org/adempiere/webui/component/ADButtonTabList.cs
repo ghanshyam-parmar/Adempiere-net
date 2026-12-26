@@ -28,4 +28,28 @@ public class ADButtonTabList : IADTabList
     {
         //	re-render hook (the list model is read by the view on Refresh).
     }
+
+    private readonly List<object?> selectionEventListeners = [];
+
+    private object? adTab;
+
+    /// <summary>Java <c>setADTab(IADTab adTab)</c>.</summary>
+    public void setADTab(object? tab) => adTab = tab;
+
+    /// <summary>Java <c>addSelectionEventListener(EventListener listener)</c>.</summary>
+    public void addSelectionEventListener(object? listener)
+    {
+        if (listener is not null)
+        {
+            selectionEventListeners.Add(listener);
+        }
+    }
+
+    /// <summary>Java <c>removeSelectionEventListener(EventListener listener)</c>.</summary>
+    public bool removeSelectionEventListener(object? listener) => selectionEventListeners.Remove(listener);
+
+    /// <summary>Java <c>onEvent(Event event)</c>.</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }

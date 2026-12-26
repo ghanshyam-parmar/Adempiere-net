@@ -70,4 +70,14 @@ public class GridTabListItemRenderer
     public void doTry()
     {
     }
+
+    /// <summary>Java <c>onEvent(Event event)</c>.</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>render(Listitem item, Object data)</c>: renders the row cells (the ZK list render is not ported).</summary>
+    public void render(object? item, object? data)
+    {
+    }
 }

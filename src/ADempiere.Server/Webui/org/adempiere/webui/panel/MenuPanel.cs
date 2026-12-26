@@ -34,4 +34,23 @@ public class MenuPanel : Component.Panel
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>collapseAll()</c>: collapses all menu tree nodes (the ZK tree is not ported).</summary>
+    public void collapseAll()
+    {
+    }
+
+    /// <summary>Java <c>fireMenuSelectedEvent(Treeitem selectedItem)</c>: notifies the desktop about the selected menu id.</summary>
+    protected void fireMenuSelectedEvent(object? selectedItem)
+    {
+        if (selectedItem is string text)
+        {
+            var parts = text.Split(':');
+            if (int.TryParse(parts[^1], out var nodeId)
+                && org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+            {
+                desktop.onMenuSelected(nodeId);
+            }
+        }
+    }
 }
