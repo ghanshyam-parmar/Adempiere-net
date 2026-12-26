@@ -11913,3 +11913,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   false, SetQuery, selected tab panel query(maxRows), DataRefresh(false), onRefresh, focus), onZoomAcross (key/link column MQuery
   from context -> WZoomAcross), onRequests (C_BPartner_ID from tab value -> WRequest), onArchive (-> WArchive).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (InfoAssignmentPanel hooks + zoom from Java)
+
+- `panel/InfoAssignmentPanel.cs` (414 J): fieldID/fieldResourceType/fieldResource/fieldFrom/fieldTo; getSQLWhere (ra.S_ResourceAssignment_ID,
+  rt.S_ResourceType_ID, r.S_Resource_ID, TRUNC AssignDateFrom >=, AssignDateTo <= via DB.To_Date), hasZoom true,
+  saveSelectionDetail, hasOutstandingChanges, setFieldOldValues, setParameters (empty), zoom() (key column strip table qualifier ->
+  MQuery + SetTableName + AEnv.zoom(236, query)).
+- build 0/0, 154 checks, web gate GREEN.
