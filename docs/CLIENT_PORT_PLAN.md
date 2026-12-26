@@ -1,4 +1,4 @@
-﻿# Client port plan (Java client -> WinForms, exact ports)
+# Client port plan (Java client -> WinForms, exact ports)
 
 Generated from `docs/client-remaining-classes.csv`. Every class is ported **completely** â€” no stubs, no partial
 classes â€” with the Java package mapped to a C# namespace (`org.compiere.apps` -> `Compiere.Apps`,
@@ -12186,4 +12186,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   prepareAndExecuteQuery (busy + busy dialog), sort (ColumnComparator sorts the row data when not DB paging).
 - Derived Info*Panels: initInfo/hasOutstandingChanges are overrides (9 panels); base initInfo public virtual to match the public
   derived declarations.
+- build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (SimpleFavoriteTreeModel: Java overrides over SimpleTreeModel)
+
+- `component/SimpleFavoriteTreeModel.cs`: overrides getRoot/getChild/getParent/find/setItemDraggable/isItemDraggable,
+  render/onEvent/addOnDropEventListener over a now-virtual SimpleTreeModel base (same delegation behaviour).
 - build 0/0, 154 checks, web gate GREEN.

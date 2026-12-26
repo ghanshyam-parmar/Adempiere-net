@@ -271,7 +271,7 @@ public class SimpleTreeModel
     }
 
     /// <summary>Java <c>addOnDropEventListener(EventListener listener)</c>.</summary>
-    public void addOnDropEventListener(object? listener)
+    public virtual void addOnDropEventListener(object? listener)
     {
         if (listener is not null)
         {
@@ -280,12 +280,12 @@ public class SimpleTreeModel
     }
 
     /// <summary>Java <c>render(Treeitem ti, Object node)</c>: renders a tree row (the ZK Treeitem/Treecell is not ported).</summary>
-    public void render(object? ti, object? node)
+    public virtual void render(object? ti, object? node)
     {
     }
 
     /// <summary>Java <c>onEvent(Event event)</c>: fires the drop listeners on the onDrop event.</summary>
-    public void onEvent(object? eventArg)
+    public virtual void onEvent(object? eventArg)
     {
         if (eventArg is string name && name == "onDrop")
         {
@@ -310,4 +310,3 @@ public class SimpleTreeModel
         }
     }
 }
-

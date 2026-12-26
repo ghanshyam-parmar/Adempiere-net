@@ -48,7 +48,25 @@ public class SimpleFavoriteTreeModel : SimpleTreeModel
     }
 
     /// <summary>Java <c>addOnDropEventListener(EventListener)</c>.</summary>
-    public new void addOnDropEventListener(object? listener) => Listener = listener;
+    public override void addOnDropEventListener(object? listener) => Listener = listener;
+
+    /// <summary>Java <c>SimpleFavoriteTreeModel.getRoot()</c>: narrows the base root to SimpleTreeNode.</summary>
+    public override SimpleTreeNode? getRoot() => base.getRoot();
+
+    /// <summary>Java <c>SimpleFavoriteTreeModel.getChild(Object, int)</c>: narrows the base child.</summary>
+    public override SimpleTreeNode? getChild(object? parent, int index) => base.getChild(parent, index);
+
+    /// <summary>Java <c>SimpleFavoriteTreeModel.getParent(SimpleTreeNode)</c>: the parent folder of the node (null for root).</summary>
+    public override SimpleTreeNode? getParent(SimpleTreeNode treeNode) => base.getParent(treeNode);
+
+    /// <summary>Java <c>SimpleFavoriteTreeModel.find(SimpleTreeNode, int)</c>: depth-first search by MTreeNode node id.</summary>
+    public override SimpleTreeNode? find(SimpleTreeNode? fromNode, int recordId) => base.find(fromNode, recordId);
+
+    /// <summary>Java <c>SimpleFavoriteTreeModel.setItemDraggable(boolean)</c>.</summary>
+    public override void setItemDraggable(bool b) => base.setItemDraggable(b);
+
+    /// <summary>Java <c>SimpleFavoriteTreeModel.isItemDraggable()</c>.</summary>
+    public override bool isItemDraggable() => base.isItemDraggable();
 
     /// <summary>Java <c>createFrom(MTreeNode root)</c>: builds the favourite tree model from the MTreeNode tree.
     /// The ROOT node keeps the MTreeNode as data; the children are created recursively (populate).</summary>
@@ -103,14 +121,14 @@ public class SimpleFavoriteTreeModel : SimpleTreeModel
 
     /// <summary>Java <c>render(Treeitem ti, Object node)</c>: renders the node (tree cell label + icon, draggable/droppable
     /// attributes). The ZK Treeitem/Treecell are not ported.</summary>
-    public new void render(object? ti, object? node)
+    public override void render(object? ti, object? node)
     {
     }
 
     /// <summary>Java <c>onEvent(Event event)</c>: drop/right-click are forwarded to the drop listeners; click/select selects
     /// the folder or opens the menu; double-click renames. The ZK Event type is not ported; the drop listeners can be invoked
     /// directly through <see cref="Listener"/>.</summary>
-    public new void onEvent(object? evt)
+    public override void onEvent(object? evt)
     {
     }
 }
