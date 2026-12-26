@@ -1,6 +1,6 @@
 # CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (final status, 2026-12-26)
 
-Date: 2026-12-26 (latest: parity scan clean except 3 Java-comment false positives; build 0/0; gate GREEN; republish pid 27640)
+Date: 2026-12-26 (latest: parity scan clean except 3 Java-comment false positives; build 0/0; gate GREEN; republish pid 15628)
 
 ## 1. Structure & naming (verified by script against `zkwebui/WEB-INF/src`)
 
@@ -120,11 +120,28 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
   `Label` tooltip; `Textbox` id; `Button` image; `AutoComplete` combobox surface; `Tabbox/Tab/Tabpanel/Tabpanels/Tabs`
   children; `FDialog` error/warn overloads; `WAccountEditor` uses the Java 3-arg WAccountDialog ctor; `ADForm` /
   `AdempiereWebUI` `new` modifiers for the inherited Window members.
-- Size after this batch: 34,149 C# lines in the 331 in-scope files (was 29,610) vs 94,260 Java lines (~36% overall;
-  small/stub-heavy classes dominate the remainder). Largest remaining stubs by size gap: `window/FindWindow.cs`
-  (302 vs 2234 J), `panel/InfoProductPanel.cs` (248 vs 2126), `acct/WAcctViewer.cs` (58 vs 1516), `panel/ADTabPanel.cs`
-  (607 vs 1995), `window/ZkReportViewer.cs`, `window/WPAttributeDialog.cs`, `apps/form/WFactReconcile.cs`,
-  `apps/form/WTrialBalance.cs`, `apps/form/WPayment.cs`, `component/WListItemRenderer.cs` — being filled next.
+- Size after this batch: 34,149 C# lines in the 331 in-scope files (was 29,610) vs 94,260 Java lines (~36% overall).
+
+### 2026-12-26 behaviour-fill batches 2-3 (commits d279bc6, 3d09c2d)
+
+- Batch 2: `window/ZkReportViewer.cs` (33 -> 2048 lines), `window/WPAttributeDialog.cs` (53 -> 1185),
+  `apps/form/WTrialBalance.cs` (33 -> 1395, incl. embedded `org.compiere.apps.form.TrialBalanceDrill`),
+  `apps/form/WFactReconcile.cs` (106 -> 1185); list head/foot + popup widget surface (`ListCell`, `ListHead`,
+  `ListHeader`, `ListItem`, new `Listfoot`, new `Menuitem`, `Listbox`, `WListbox`, `WEditorPopupMenu`, `Checkbox`,
+  `Combobox`, `Hbox`).
+- Batch 3: `panel/WAttachment.cs` (38 -> 1125), `apps/wf/WWFActivity.cs` (33 -> 834),
+  `apps/form/WArchiveViewer.cs` (18 -> 1149, incl. embedded `org.compiere.apps.form.Archive`),
+  `window/WLocatorDialog.cs` (32 -> 694); `AbstractADWindowPanel.onAttachment()` switched to the Java 5-arg
+  `WAttachment(windowNo, AD_AttachmentID, AD_Table_ID, record_ID, null)` + toolbar Attachment pressed from
+  `tab.HasAttachment()`; additive Tabbox/Row/Label/Datebox/Checkbox members.
+- Size after batch 3: **43,754 C# lines** in the 331 in-scope files vs 94,260 Java lines (~46%). Largest remaining stubs
+  by size gap: `window/FindWindow.cs` (302 vs 2234 J), `panel/InfoProductPanel.cs` (248 vs 2126), `acct/WAcctViewer.cs`
+  (58 vs 1516), `panel/ADTabPanel.cs` (607 vs 1995), `panel/InfoPanel.cs` (1040 vs 2122), `editor/WSearchEditor.cs`
+  (310 vs 1206), `component/GridPanel.cs` (469 vs 1184), `apps/form/WPayment.cs` (402 vs 1106),
+  `component/WListItemRenderer.cs` (256 vs 955), `panel/InfoBPartnerPanel.cs` (254 vs 864), `apps/form/WAttributeGrid.cs`
+  (15 vs 620), `apps/form/WPaySelect.cs` (79 vs 636), `apps/form/WPayPrint.cs` (33 vs 583), `grid/WBPartner.cs` (37 vs 584),
+  `panel/LoginPanel.cs` (30 vs 574), `window/InfoSchedule.cs` (56 vs 579), `apps/form/WMatch.cs` (24 vs 547),
+  `panel/RolePanel.cs` (38 vs 555).
 
 ## 3. Visible Razor wiring (what the browser shows)
 
@@ -141,6 +158,11 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 ## 4. Verification
 
+- Batch 3 (commit 3d09c2d): full solution build 0 warnings / 0 errors; `tools/gate-web.ps1` 154 passed / 0 failed /
+  WEB GATE GREEN; parity scan 3 missing (the 3 Java-comment false positives); republished `C:\ADempiereNetServer`,
+  restarted hidden server (pid 15628): `/health` 200, `/webclient/` 200. Batch 2 (d279bc6) passed the same checks and was
+  republished as pid 27568. Edge CDP is unavailable in this environment now (remote-debug port 9224 closed), so no new
+  browser pass; the CDP passes below are from earlier commits and the Razor SPA source is unchanged since.
 - Final increment (commit 69b5538): `dotnet build ADempiere.sln -c Release --no-incremental -warnaserror` — 0 warnings /
   0 errors; `tools/gate-web.ps1` — 154 passed, 0 failed, WEB GATE GREEN; republished `C:\ADempiereNetServer` and restarted
   hidden server (pid 2536): `/health` 200, `/webclient/` 200. (Edge CDP was not re-run after this republish — the CDP pass
