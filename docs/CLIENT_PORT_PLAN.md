@@ -12143,3 +12143,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WPAttributeEditor: isReadWrite/setReadWrite (component enabled), onEvent, onMenu; WImageEditor: isReadWrite/setReadWrite,
   setValue, onEvent; WChartEditor: dynamicDisplay/isReadWrite/setReadWrite, onEvent; WButtonEditor: isReadWrite/setReadWrite, onEvent.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (ADWindow/ADForm/InfoOrderPanel members)
+
+- `window/ADWindow.cs` (101 J): windowPanelComponent, ctor validates window id / registers window / creates ADWindowPanel,
+  getTitle, getADWindowPanel, getComponent, doCreatePart (initPanel -> Title).
+- `panel/ADForm.cs` (411 J): m_customForm + getICustomForm/setICustomForm, onEvent (virtual; WBrowser overrides), openForm(adFormID)
+  (AD_Form.Classname via DB -> Type lookup -> ADForm instance -> init).
+- `panel/InfoOrderPanel.cs`: setFieldOldValues (fDescription/fDocumentNo/fPOReference), setParameters, onEvent.
+- build 0/0, 154 checks, web gate GREEN.

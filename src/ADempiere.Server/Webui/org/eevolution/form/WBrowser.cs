@@ -78,7 +78,7 @@ public class WBrowser : CustomForm
     public List<int> getSelectedRowKeys() => [];
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void onEvent(object? evt)
+    public override void onEvent(object? evt)
     {
     }
 }

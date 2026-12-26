@@ -29,10 +29,51 @@ public class ADWindow
     {
     }
 
-    /// <summary>Java ctor.</summary>
+    /// <summary>Java windowPanelComponent (the ZK component of the window panel).</summary>
+    private object? windowPanelComponent;
+
+    /// <summary>Java ctor: registers the window and creates the window panel.</summary>
     public ADWindow(IDictionary<string, object?> ctx, int adWindowId, MQuery? query)
     {
+        if (adWindowId <= 0)
+        {
+            throw new ArgumentException("Window Id is invalid");
+        }
+
         this.adWindowId = adWindowId;
         Query = query;
+        if (org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+        {
+            windowNo = desktop.registerWindow(this);
+        }
+
+        windowPanel = new org.adempiere.webui.panel.ADWindowPanel(ctx, windowNo);
+    }
+
+    /// <summary>Java <c>getTitle()</c>.</summary>
+    public string? getTitle() => Title;
+
+    /// <summary>Java <c>getADWindowPanel()</c>.</summary>
+    public object? getADWindowPanel() => windowPanel;
+
+    /// <summary>Java <c>getComponent()</c>: the window panel component.</summary>
+    public object? getComponent() => windowPanelComponent;
+
+    /// <summary>Java <c>doCreatePart(Component parent)</c>: creates the window panel part and initialises the panel.</summary>
+    protected object? doCreatePart(object? parent)
+    {
+        if (windowPanel is not org.adempiere.webui.panel.ADWindowPanel panel)
+        {
+            return null;
+        }
+
+        windowPanelComponent = panel;
+        if (panel.initPanel(adWindowId, Query))
+        {
+            Title = panel.getTitle();
+            return windowPanelComponent;
+        }
+
+        return null;
     }
 }

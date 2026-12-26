@@ -44,4 +44,55 @@ public abstract class ADForm : Component.Window
     public new virtual void dispose()
     {
     }
+
+    /// <summary>Java IFormController m_customForm.</summary>
+    private object? m_customForm;
+
+    /// <summary>Java <c>getICustomForm()</c>.</summary>
+    public object? getICustomForm() => m_customForm;
+
+    /// <summary>Java <c>setICustomForm(IFormController customForm)</c>.</summary>
+    public void setICustomForm(object? customForm) => m_customForm = customForm;
+
+    /// <summary>Java <c>onEvent(Event arg0)</c> - empty in Java.</summary>
+    public virtual void onEvent(object? arg0)
+    {
+    }
+
+    /// <summary>Java <c>openForm(int adFormID)</c>: instantiates the ADForm class registered on the AD_Form record
+    /// (Classname) and initialises it; null when the class cannot be loaded.</summary>
+    public static ADForm? openForm(int adFormId)
+    {
+        var className = Compiere.Util.DB.GetSQLValueStringEx(null,
+            "SELECT Classname FROM AD_Form WHERE AD_Form_ID=? AND IsActive='Y'", adFormId);
+        if (string.IsNullOrEmpty(className))
+        {
+            return null;
+        }
+
+        var name = Compiere.Util.DB.GetSQLValueStringEx(null, "SELECT Name FROM AD_Form WHERE AD_Form_ID=?", adFormId);
+        Type? type = null;
+        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            type = assembly.GetType(className);
+            if (type is not null)
+            {
+                break;
+            }
+        }
+
+        if (type is null || !typeof(ADForm).IsAssignableFrom(type))
+        {
+            return null;
+        }
+
+        if (Activator.CreateInstance(type) is not ADForm form)
+        {
+            return null;
+        }
+
+        form.setICustomForm(form);
+        form.init(adFormId, name);
+        return form;
+    }
 }

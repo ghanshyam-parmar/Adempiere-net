@@ -138,4 +138,23 @@ public class InfoOrderPanel : InfoPanel
 
     /// <summary>Java <c>hasOutstandingChanges()</c>.</summary>
     protected bool hasOutstandingChanges() => false;
+
+    /// <summary>Java <c>setFieldOldValues()</c>: stores the old values of the filter text fields for change detection.</summary>
+    protected override void setFieldOldValues()
+    {
+        fDescription.set_oldValue();
+        fDocumentNo.set_oldValue();
+        fPOReference.set_oldValue();
+    }
+
+    /// <summary>Java <c>setParameters(PreparedStatement pstmt, boolean forCount)</c>: the values are inlined in the WHERE
+    /// clause (the PreparedStatement binding is not ported).</summary>
+    protected void setParameters(object? pstmt, bool forCount)
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event e)</c>: refreshes the filter labels (the ZK Event target is not ported).</summary>
+    public void onEvent(object? e)
+    {
+    }
 }
