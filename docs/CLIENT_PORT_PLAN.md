@@ -12279,3 +12279,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   process access check, form/browse/modal process launch), onQuickEntry (quick-entry sheet for the current query; ZK
   menupopup not ported), private processButtonCallout + logger field.
 - build 0/0, 154 checks, web gate GREEN; parity scan 110 missing across 19 files (was 114/20).
+
+### 2026-12-26 (ADTabPanel: dataStatusChanged, onEvent, vetoableChange)
+
+- `panel/ADTabPanel.cs`: onEvent (IADTabPanel target switches the global toolbar current panel: unselect/activate last,
+  select/activate new, autoResize, windowPanel.dataStatusChanged when the tab differs; listbox target switches row
+  presentation when not quick entry), dataStatusChanged (field callout via ProcessFieldChange + FDialog error, dependent
+  MLookup refresh, createUI/dynamicDisplay, GridPanel updateListIndex/dynamicDisplay, embedded panel re-query on
+  whole-row change), vetoableChange (GridTable.PROPERTY row save -> SaveChanges? confirmation when not auto-commit or a
+  commit warning exists, PropertyVetoException on denial). New fields uiCreated, m_vetoActive, windowPanel; init stores
+  the window panel.
+- build 0/0, 154 checks, web gate GREEN; parity scan 107 missing across 18 files (was 110/19).

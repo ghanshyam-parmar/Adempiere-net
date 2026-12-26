@@ -88,6 +88,7 @@ public class ADTabPanel : IADTabPanel
     {
         this.windowNo = windowNo;
         m_gridTab = gridTab;
+        windowPanel = winPanel;
     }
 
     /// <summary>Java <c>getWindowNo()</c>.</summary>
@@ -123,7 +124,17 @@ public class ADTabPanel : IADTabPanel
     /// <summary>Java <c>createUI()</c>.</summary>
     public void createUI()
     {
+        uiCreated = true;
     }
+
+    /// <summary>Java boolean uiCreated: the ZK UI was created (the port's createUI is a no-op marker).</summary>
+    private bool uiCreated;
+
+    /// <summary>Java boolean m_vetoActive: a save veto is being reverted (ignore the re-fired event).</summary>
+    private bool m_vetoActive;
+
+    /// <summary>Java AbstractADWindowPanel windowPanel: the window panel this tab belongs to.</summary>
+    private object? windowPanel;
 
     /// <summary>Java <c>query()</c>.</summary>
     public void query() => query(false, 0, 0);
@@ -443,5 +454,154 @@ public class ADTabPanel : IADTabPanel
         }
 
         ep.windowPanel = new ADWindowPanel(ctx ?? new Dictionary<string, object?>(), windowNo, gridWindow, tabPanel);
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: an IADTabPanel target switches the global toolbar's current panel
+    /// (unselect/activate the last, select/activate the new one, autoResize and notify the window panel's data status when
+    /// the tab differs); a listbox target switches the row presentation when not in quick entry. The ZK Tab/Tree target
+    /// types are not ported.</summary>
+    public void onEvent(object? eventArg)
+    {
+        var tab = m_gridTab;
+        if (tab is null)
+        {
+            return;
+        }
+
+        if (eventArg is IADTabPanel panel)
+        {
+            var globalToolbar = panel.getGlobalToolbar();
+            if (globalToolbar is not null && ReferenceEquals(panel, globalToolbar.getCurrentPanel()))
+            {
+                return;
+            }
+
+            if (globalToolbar is null)
+            {
+                return;
+            }
+
+            var last = globalToolbar.getCurrentPanel() as IADTabPanel;
+            last?.setUnselected(last);
+            last?.activate(false);
+            panel.setSelected(panel);
+            panel.activate(true);
+            autoResize();
+            if (tab.GetAD_Tab_ID() != (panel.getGridTab() as GridTab)?.GetAD_Tab_ID())
+            {
+                var dataStatusEvent = new DataStatusEvent(this, tab.GetRowCount(), false, false, false);
+                (windowPanel as AbstractADWindowPanel)?.dataStatusChanged(dataStatusEvent);
+            }
+        }
+        else if (eventArg is Component.Grid target
+                 && listPanel is Component.GridPanel gridPanel
+                 && ReferenceEquals(target, gridPanel.getListbox()))
+        {
+            //	BR [ 1063 ]
+            if (isSwitchRowPresentation() && !tab.IsQuickEntry())
+            {
+                switchRowPresentation();
+            }
+        }
+    }
+
+    /// <summary>Java <c>dataStatusChanged(DataStatusEvent e)</c>: processes the field callout / dependent lookups for the
+    /// changed column, refreshes the display and the grid list, and re-queries embedded panels on a whole-row change. The
+    /// ZK tree synchronisation (treePanel/deleteNode/setSelectedNode) is not ported.</summary>
+    public void dataStatusChanged(object? e)
+    {
+        if (e is not DataStatusEvent evt)
+        {
+            return;
+        }
+
+        var tab = m_gridTab;
+        if (tab is null)
+        {
+            return;
+        }
+
+        var col = evt.GetChangedColumn();
+        //  Process Callout
+        var mField = tab.GetField(col);
+        if (mField is not null
+            && (!string.IsNullOrEmpty(mField.GetCallout()) || tab.HasDependants(mField.GetColumnName())))
+        {
+            var msg = tab.ProcessFieldChange(mField); //  Dependencies & Callout
+            if (!string.IsNullOrEmpty(msg))
+            {
+                org.adempiere.webui.window.FDialog.error(windowNo, msg);
+            }
+
+            // Refresh the list on dependant fields
+            foreach (var dependentField in tab.GetDependantFields(mField.GetColumnName()))
+            {
+                //  if the field has a lookup and the lookup is dynamic (contains this column name as variable)
+                if (dependentField?.GetLookup() is Compiere.Model.Lookup.MLookup mLookup
+                    && mLookup.GetValidation().Contains("@" + mField.GetColumnName() + "@", StringComparison.Ordinal))
+                {
+                    _ = mLookup.Refresh();
+                }
+            }
+        }
+
+        if (!uiCreated)
+        {
+            createUI();
+        }
+
+        dynamicDisplay(col);
+
+        //  sync tree: the ZK treePanel is not ported
+        if (listPanel is Component.GridPanel gridPanel && gridPanel.isVisible())
+        {
+            gridPanel.updateListIndex();
+            gridPanel.dynamicDisplay(col);
+        }
+
+        if (includedPanel.Count > 0 && evt.GetChangedColumn() == -1)
+        {
+            foreach (var panel in includedPanel)
+            {
+                (panel.tabPanel as IADTabPanel)?.query(false, 0, 0);
+            }
+        }
+
+        //	Horizontal
+        if (horizontalIncludedPanel.Count > 0 && evt.GetChangedColumn() == -1)
+        {
+            foreach (var panel in horizontalIncludedPanel)
+            {
+                (panel.tabPanel as IADTabPanel)?.query(false, 0, 0);
+            }
+        }
+    }
+
+    /// <summary>Java <c>vetoableChange(PropertyChangeEvent e)</c>: on GridTable.PROPERTY (row save) asks for confirmation
+    /// when auto-commit is off or a commit warning exists; a denied save vetoes the change.</summary>
+    public void vetoableChange(Compiere.Util.PropertyChangeEvent evt)
+    {
+        //  Save Confirmation dialog    MTable-RowSave
+        if (evt.PropertyName == Compiere.Model.GridTable.PROPERTY)
+        {
+            //  throw new PropertyVetoException will call this listener again to revert to old value
+            if (m_vetoActive)
+            {
+                //	ignore
+                m_vetoActive = false;
+                return;
+            }
+
+            var tab = m_gridTab;
+            if (tab is not null
+                && (!Compiere.Util.Env.IsAutoCommit(Compiere.Util.Env.GetCtx()) || (tab.GetCommitWarning()?.Length ?? 0) > 0))
+            {
+                if (!org.adempiere.webui.window.FDialog.ask(getWindowNo(), this, "SaveChanges?", tab.GetCommitWarning()))
+                {
+                    m_vetoActive = true;
+                    throw new Compiere.Util.PropertyVetoException("UserDeniedSave", evt);
+                }
+            }
+        }
     }
 }
