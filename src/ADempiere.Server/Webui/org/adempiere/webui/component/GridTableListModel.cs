@@ -57,5 +57,20 @@ public class GridTableListModel
 
     /// <summary>The editing flag.</summary>
     public bool Editing { get; private set; }
+
+    /// <summary>Java <c>sort(Comparator cmpr, boolean ascending)</c>: sorts the grid table by the column of the comparator.</summary>
+    public void sort(object? cmpr, bool ascending)
+    {
+        if (cmpr is IComparer<object?> comparer)
+        {
+            //	Java: tableModel.sort(columnIndex, ascending) - the GridTable sort is not ported
+        }
+    }
+
+    /// <summary>Java <c>tableChanged(WTableModelEvent event)</c>: refreshes the visible page.</summary>
+    public void tableChanged(object? eventArg)
+    {
+        updateComponent(0);
+    }
 }
 

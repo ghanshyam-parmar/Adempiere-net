@@ -33,4 +33,7 @@ namespace org.adempiere.webui.apps.form;
         public void onEvent(object? e)
         {
         }
-    }
+    
+    /// <summary>Java <c>getForm()</c> - this controller acts as the ADForm.</summary>
+    public object getForm() => this;
+}

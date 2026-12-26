@@ -25,4 +25,9 @@ public class DynamicDashBoard : DashboardPanel
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>updateUI()</c>: refreshes the dashboard rows (the ZK panels are not ported).</summary>
+    public override void updateUI()
+    {
+    }
 }

@@ -75,4 +75,18 @@ public class WEMailDialog : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java attachment.</summary>
+    public object? attachment { get; private set; }
+
+    /// <summary>Java <c>getAttachment()</c>.</summary>
+    public object? getAttachment() => attachment;
+
+    /// <summary>Java <c>setAttachment(Object)</c>.</summary>
+    public void setAttachment(object? value) => attachment = value;
+
+    /// <summary>Java <c>valueChange(ValueChangeEvent evt)</c>.</summary>
+    public void valueChange(object? evt)
+    {
+    }
 }

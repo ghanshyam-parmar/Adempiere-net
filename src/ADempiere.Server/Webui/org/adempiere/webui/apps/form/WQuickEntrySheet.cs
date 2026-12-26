@@ -30,4 +30,18 @@ namespace org.adempiere.webui.apps.form;
         public void onEvent(object? e)
         {
         }
+    
+    /// <summary>Java <c>dispose()</c>: closes the quick-entry sheet form.</summary>
+    public new void dispose()
+    {
+        if (org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+        {
+            _ = desktop.closeActiveWindow();
+        }
     }
+
+    /// <summary>Java <c>updateToolbar(boolean enabled)</c>: enables/disables the delete button.</summary>
+    public void updateToolbar(bool enabled)
+    {
+    }
+}

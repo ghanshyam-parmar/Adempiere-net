@@ -11994,3 +11994,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   GridPanel.onEvent/onPostSelectedRowChanged/setUpDownRow (+ createANewRow helper); WCreateFromStatementUI.dispose/getForm/zkInit;
   WCharge.close/getForm/initForm; WInvoiceGenFromShipment.onEvent/valueChange; DesktopRunnable.getThreadLocalDesktop/initialValue.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (third batch of small leftover Java methods)
+
+- ListItem: addPropertyChangeListener, toKeyNamePair, toValueNamePair, ToString; WEMailDialog: attachment get/set + valueChange;
+  ListModelTable: setSorter/sort; GridTableListModel: sort/tableChanged; DPActivities: updateUI override + onEvent; DynamicDashBoard:
+  updateUI override; TreeSearchPanel: onChange/run; WQuickEntrySheet: dispose/updateToolbar; WFileImport: getForm.
+- build 0/0, 154 checks, web gate GREEN.

@@ -57,5 +57,15 @@ public class DPActivities : DashboardPanel
     public override void refresh(ServerPushTemplate template)
     {
     }
+
+    /// <summary>Java <c>updateUI()</c>: places the activity panels (the ZK panels are not ported).</summary>
+    public override void updateUI()
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>.</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }
 

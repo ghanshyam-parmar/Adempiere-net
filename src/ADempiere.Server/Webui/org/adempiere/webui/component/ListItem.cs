@@ -25,4 +25,26 @@ public class ListItem
         Label = label;
         Value = value;
     }
+
+    private readonly List<object?> m_propertyChangeListeners = [];
+
+    /// <summary>Java <c>addPropertyChangeListener(PropertyChangeListener l)</c>.</summary>
+    public void addPropertyChangeListener(object? l)
+    {
+        if (l is not null)
+        {
+            m_propertyChangeListeners.Add(l);
+        }
+    }
+
+    /// <summary>Java <c>toKeyNamePair()</c>: KeyNamePair((Integer)getValue(), getLabel()).</summary>
+    public Compiere.Util.KeyNamePair toKeyNamePair()
+        => new Compiere.Util.KeyNamePair(Value is int key ? key : 0, Label);
+
+    /// <summary>Java <c>toValueNamePair()</c>: ValueNamePair((String)getValue(), getLabel()).</summary>
+    public Compiere.Util.ValueNamePair toValueNamePair()
+        => new Compiere.Util.ValueNamePair(Value?.ToString(), Label);
+
+    /// <summary>Java <c>toString()</c>: getValue().toString().</summary>
+    public override string ToString() => Value?.ToString() ?? string.Empty;
 }

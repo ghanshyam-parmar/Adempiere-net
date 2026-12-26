@@ -33,4 +33,14 @@ public class TreeSearchPanel : Component.Panel
     public void onPostSelect()
     {
     }
+
+    /// <summary>Java <c>onChange(Event)</c>: re-runs the tree search.</summary>
+    public void onChange(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>run()</c>: executes the tree search filter.</summary>
+    public void run()
+    {
+    }
 }

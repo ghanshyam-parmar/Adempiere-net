@@ -125,5 +125,19 @@ public class ListModelTable<T>
     public void updateComponent(int fromRow, int toRow)
     {
     }
+
+    private object? sorter;
+
+    /// <summary>Java <c>setSorter(ListModelExt lme)</c>.</summary>
+    public void setSorter(object? lme) => sorter = lme;
+
+    /// <summary>Java <c>sort(Comparator cmpr, boolean ascending)</c>: sorts the rows with the comparator.</summary>
+    public void sort(object? cmpr, bool ascending)
+    {
+        if (cmpr is IComparer<object?> comparer)
+        {
+            rows.Sort((a, b) => comparer.Compare(a, b));
+        }
+    }
 }
 
