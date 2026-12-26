@@ -357,7 +357,7 @@ public abstract class InfoPanel : Component.Window
     }
 
     /// <summary>Java <c>getTableLayout()</c>.</summary>
-    protected ColumnInfo[]? getTableLayout() => p_layout;
+    protected virtual ColumnInfo[]? getTableLayout() => p_layout;
 
     /// <summary>Java <c>setTableLayout(ColumnInfo[])</c>.</summary>
     protected void setTableLayout(ColumnInfo[]? layout) => p_layout = layout;
@@ -554,7 +554,7 @@ public abstract class InfoPanel : Component.Window
     }
 
     /// <summary>Java <c>enableButtons()</c>: OK enabled when at least one row is selected; History/Zoom only for exactly one.</summary>
-    protected void enableButtons()
+    protected virtual void enableButtons()
     {
         var selected = p_table.getSelectedIndices().Length;
         var enable = selected == 1;

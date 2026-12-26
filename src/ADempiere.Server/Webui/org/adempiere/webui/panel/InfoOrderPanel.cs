@@ -1,4 +1,5 @@
 using Compiere.Model;
+using Compiere.MiniGrid;
 using Component = org.adempiere.webui.component;
 namespace org.adempiere.webui.panel;
 
@@ -156,5 +157,39 @@ public class InfoOrderPanel : InfoPanel
     /// <summary>Java <c>onEvent(Event e)</c>: refreshes the filter labels (the ZK Event target is not ported).</summary>
     public void onEvent(object? e)
     {
+    }
+
+    /// <summary>Java <c>getTableLayout()</c>: the order info columns (key, partner, date ordered, document no, currency,
+    /// grand total, converted amount, SO flag, description, PO reference, delivered/received and doc status).</summary>
+    protected override ColumnInfo[]? getTableLayout()
+    {
+        var ctx = Compiere.Util.Env.GetCtx();
+        var list = new List<ColumnInfo>
+        {
+            new(" ", "o.C_Order_ID", typeof(Compiere.Util.IDColumn)),
+            new(Compiere.Util.Msg.Translate(ctx, "C_BPartner_ID"),
+                "(SELECT Name FROM C_BPartner bp WHERE bp.C_BPartner_ID=o.C_BPartner_ID)", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "DateOrdered"), "o.DateOrdered", typeof(DateTime)),
+            new(Compiere.Util.Msg.Translate(ctx, "DocumentNo"), "o.DocumentNo", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "C_Currency_ID"),
+                "(SELECT ISO_Code FROM C_Currency c WHERE c.C_Currency_ID=o.C_Currency_ID)", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "GrandTotal"), "o.GrandTotal", typeof(decimal)),
+            new(Compiere.Util.Msg.Translate(ctx, "ConvertedAmount"),
+                "currencyBase(o.GrandTotal,o.C_Currency_ID,o.DateAcct, o.AD_Client_ID,o.AD_Org_ID)", typeof(decimal)),
+            new(Compiere.Util.Msg.Translate(ctx, "IsSOTrx"), "o.IsSOTrx", typeof(bool)),
+            new(Compiere.Util.Msg.Translate(ctx, "Description"), "o.Description", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "POReference"), "o.POReference", typeof(string)),
+        };
+        if (fIsSOTrx)
+        {
+            list.Add(new ColumnInfo(Compiere.Util.Msg.Translate(ctx, "IsDelivered"), "o.IsDelivered", typeof(bool)));
+        }
+        else
+        {
+            list.Add(new ColumnInfo(Compiere.Util.Msg.Translate(ctx, "Received"), "o.IsDelivered", typeof(bool)));
+        }
+
+        list.Add(new ColumnInfo(Compiere.Util.Msg.Translate(ctx, "DocStatus"), "o.docstatus", typeof(string)));
+        return list.ToArray();
     }
 }

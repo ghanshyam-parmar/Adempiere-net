@@ -1,4 +1,6 @@
 using Compiere.Model;
+using Compiere.MiniGrid;
+using Component = org.adempiere.webui.component;
 
 namespace org.adempiere.webui.panel;
 
@@ -153,5 +155,85 @@ public class InfoProductPanel : InfoPanel
     /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the filter values are inlined in the WHERE clause.</summary>
     protected void setParameters(object? pstmt, bool forCount)
     {
+    }
+
+    /// <summary>Java INDEX_PATTRIBUTE: index of the IsInstanceAttribute column (the last layout column).</summary>
+    private int INDEX_PATTRIBUTE;
+
+    /// <summary>Java m_PAttributeButton: the "Product Attribute" button (created by the ZK UI; null in the port).</summary>
+    private Component.Button? m_PAttributeButton { get; set; }
+
+    /// <summary>Java <c>getTableLayout()</c>: the product info columns (key, discontinued, category, value, name, UPC, SKU,
+    /// UOM, vendor and the attribute-instance flag). The price-list and warehouse quantity columns are omitted because the
+    /// port has no fPriceList_ID/fWarehouse_ID/fProductCategory_ID filter fields.</summary>
+    protected override ColumnInfo[]? getTableLayout()
+    {
+        var ctx = Compiere.Util.Env.GetCtx();
+        var list = new List<ColumnInfo>
+        {
+            new(" ", "p.M_Product_ID", typeof(Compiere.Util.IDColumn), false),
+            new(Compiere.Util.Msg.Translate(ctx, "Discontinued")[..1], "p.Discontinued", typeof(bool)),
+            new(Compiere.Util.Msg.Translate(ctx, "M_Product_Category_ID"), "pc.Name", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "Value"), "p.Value", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "Name"), "p.Name", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "UPC"), "p.UPC", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "SKU"), "p.SKU", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "C_UOM_ID"), "u.name", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "Vendor"), "bp.Name", typeof(string)),
+            new(Compiere.Util.Msg.Translate(ctx, "IsInstanceAttribute"), "pa.IsInstanceAttribute", typeof(bool)),
+        };
+
+        INDEX_PATTRIBUTE = list.Count - 1; //	last item
+        return list.ToArray();
+    }
+
+    /// <summary>Java <c>enableButtons()</c>: the attribute button is enabled when the lead row's product has instance
+    /// attributes and (for multi selection) only one record is checked; then the base button logic runs.</summary>
+    protected override void enableButtons()
+    {
+        if (m_PAttributeButton is not null)
+        {
+            if (p_table is null)
+            {
+                return;
+            }
+
+            var row = p_table.getSelectedIndex();
+            var rows = p_table.getRowCount();
+            if (p_table.getShowTotals())
+            {
+                rows -= 1;
+            }
+
+            if (row < 0 || row > rows)
+            {
+                m_PAttributeButton.setEnabled(false);
+                base.enableButtons();
+                return;
+            }
+
+            var enabled = false;
+            try
+            {
+                enabled = p_table.getValueAt(row, INDEX_PATTRIBUTE) is bool value && value;
+            }
+            catch (Exception)
+            {
+                enabled = false;
+            }
+
+            if (enabled && p_table.isMultiSelection())
+            {
+                var checkedRows = getNumRecordsSelected();
+                if (checkedRows > 1)
+                {
+                    enabled = false;
+                }
+            }
+
+            m_PAttributeButton.setEnabled(enabled);
+        }
+
+        base.enableButtons();
     }
 }

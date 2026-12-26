@@ -12235,3 +12235,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   unregisterWindow/getComponent (new). `AbstractDesktop`: virtual defaults for the open* family + setPage;
   `TabbedDesktop`: open* now overrides; DefaultDesktop/NavBarDesktop/NavBar2Desktop setPage overrides.
 - build 0/0, 154 checks, web gate GREEN; parity scan 164 missing across 24 files (was 185/27).
+
+### 2026-12-26 (InfoOrderPanel/InfoProductPanel layouts + enableButtons, WAutoCompleterCity.onChanging)
+
+- `panel/InfoOrderPanel.cs`: getTableLayout() - Java info columns (key IDColumn, partner subselect, DateOrdered, DocumentNo,
+  currency ISO, GrandTotal, currencyBase converted amount, IsSOTrx, Description, POReference, IsDelivered/Received, DocStatus).
+- `panel/InfoProductPanel.cs`: getTableLayout() - product columns (key, Discontinued, category, Value, Name, UPC, SKU, UOM,
+  Vendor, IsInstanceAttribute; price-list/warehouse columns omitted - no filter fields in the port) + INDEX_PATTRIBUTE;
+  enableButtons() - attribute button enablement per lead-row IsInstanceAttribute and single selection, then base.
+- `panel/InfoPanel.cs`: getTableLayout()/enableButtons() now virtual. `component/AutoComplete.cs`: onChanging virtual;
+  `window/WAutoCompleterCity.cs`: onChanging -> refreshData + base.
+- build 0/0, 154 checks, web gate GREEN; parity scan 160 missing across 23 files (was 164/24).

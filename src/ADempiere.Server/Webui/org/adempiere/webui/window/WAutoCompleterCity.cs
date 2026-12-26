@@ -39,5 +39,12 @@ public class WAutoCompleterCity : Component.AutoComplete
     public void onEvent(object? e)
     {
     }
-}
 
+    /// <summary>Java <c>onChanging(InputEvent evt)</c>: restarts the popup timer (ZK timer not ported), refreshes the
+    /// city list for the typed value and calls the base handler.</summary>
+    public override void onChanging(object? evt)
+    {
+        refreshData(evt as string);
+        base.onChanging(evt);
+    }
+}
