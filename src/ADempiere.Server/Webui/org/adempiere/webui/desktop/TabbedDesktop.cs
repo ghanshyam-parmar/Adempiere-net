@@ -43,5 +43,50 @@ public abstract class TabbedDesktop : AbstractDesktop
     public override void showURL(string? url, string? title, bool closeable)
     {
     }
+
+    /// <summary>Java <c>showZoomWindow(int AD_Window_ID, MQuery query)</c>: opens the zoom window (the port opens the window
+    /// panel for the query).</summary>
+    public override void showZoomWindow(int windowId, Compiere.Model.MQuery? query) => openWindow(windowId, query);
+
+    /// <summary>Java <c>showWindow(int AD_Window_ID, MQuery query)</c>: opens the window for the query.</summary>
+    public virtual void showWindow(int adWindowId, Compiere.Model.MQuery? query) => openWindow(adWindowId, query);
+
+    /// <summary>Java <c>showEmbedded(Window window)</c>: adds a window as a tab (title from the window).</summary>
+    protected override void showEmbedded(object? window)
+    {
+        preOpenNewTab();
+        windowContainer?.addWindow(window, (window as org.adempiere.webui.component.Window)?.Title, true);
+    }
+
+    /// <summary>Java <c>closeActiveWindow()</c>: closes the selected tab in the window container.</summary>
+    public override bool closeActiveWindow()
+    {
+        if (windowContainer?.getSelectedTab() is not null)
+        {
+            return windowContainer.closeActiveWindow();
+        }
+
+        return false;
+    }
+
+    /// <summary>Java <c>getActiveWindow()</c>: the component of the selected tab.</summary>
+    public object? getActiveWindow() => windowContainer?.getSelectedTab();
+
+    /// <summary>Java <c>closeWindow(int windowNo)</c>: closes the window (the port unregisters it from the window map;
+    /// the tab-to-window-number link is not modelled by the port's WindowContainer).</summary>
+    public override bool closeWindow(int windowNo)
+    {
+        if (windowContainer is not null && windowContainer.getSelectedTab() is not null)
+        {
+            _ = windowContainer.closeActiveWindow();
+        }
+
+        return base.closeWindow(windowNo);
+    }
+
+    /// <summary>Java <c>preOpenNewTab()</c> - empty in Java.</summary>
+    protected void preOpenNewTab()
+    {
+    }
 }
 
