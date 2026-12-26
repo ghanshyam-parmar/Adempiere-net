@@ -20,7 +20,7 @@ public class WImageEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public object? getComponent() => component;
+    public override object? getComponent() => component;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
     public override string getDisplay() => getValue()?.ToString() ?? string.Empty;

@@ -32,7 +32,7 @@ public class WPAttributeEditor : WEditor
     public override WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.PAttributebox getComponent() => component;
+    public override Component.PAttributebox getComponent() => component;
 
     /// <summary>Java <c>setValue(Object)</c>: null/NO_INSTANCE clears, same value ignored, else display + attributeWhere EXISTS clause.</summary>
     public override void setValue(object? newValue)
@@ -75,13 +75,13 @@ public class WPAttributeEditor : WEditor
     }
 
     /// <summary>Java <c>set_oldValue()</c>.</summary>
-    public void set_oldValue() => oldValue = value;
+    public override void set_oldValue() => oldValue = value;
 
     /// <summary>Java <c>get_oldValue()</c>.</summary>
-    public object? get_oldValue() => oldValue;
+    public override object? get_oldValue() => oldValue;
 
     /// <summary>Java <c>hasChanged()</c>.</summary>
-    public bool hasChanged() => !Equals(oldValue, value);
+    public override bool hasChanged() => !Equals(oldValue, value);
 }
 
 

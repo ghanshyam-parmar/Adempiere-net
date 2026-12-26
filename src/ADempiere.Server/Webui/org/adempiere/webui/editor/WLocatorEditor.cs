@@ -73,7 +73,7 @@ public class WLocatorEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.EditorBox? getComponent() => component;
+    public override Component.EditorBox? getComponent() => component;
 
     /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
     public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
@@ -184,7 +184,7 @@ public class WLocatorEditor : WEditor
     }
 
     /// <summary>Java <c>onEvent(Event event)</c>: opens the locator dialog on click (the ZK event and dialog are not ported).</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 

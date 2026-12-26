@@ -41,7 +41,7 @@ public class WSearchEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Searchbox getComponent() => component;
+    public override Component.Searchbox getComponent() => component;
 
     /// <summary>Java <c>getPopupMenu()</c>.</summary>
     public override WEditorPopupMenu? getPopupMenu() => null;
@@ -92,13 +92,13 @@ public class WSearchEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent().setEnabled(readWrite);
 
     /// <summary>Java <c>set_oldValue()</c>.</summary>
-    public void set_oldValue() => m_oldValue = getValue();
+    public override void set_oldValue() => m_oldValue = getValue();
 
     /// <summary>Java <c>get_oldValue()</c>.</summary>
-    public object? get_oldValue() => m_oldValue;
+    public override object? get_oldValue() => m_oldValue;
 
     /// <summary>Java <c>hasChanged()</c>: true when the current value differs from the stored old value.</summary>
-    public bool hasChanged()
+    public override bool hasChanged()
     {
         var current = getValue();
         if (current is not null)

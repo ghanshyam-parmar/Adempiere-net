@@ -26,7 +26,7 @@ public class WChartEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Panel getComponent() => component;
+    public override Component.Panel getComponent() => component;
 
     /// <summary>Java <c>chartMouseClicked(String key, String category)</c>.</summary>
     public void chartMouseClicked(string key, string category)

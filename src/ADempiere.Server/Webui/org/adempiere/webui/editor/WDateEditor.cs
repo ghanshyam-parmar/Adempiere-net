@@ -84,7 +84,7 @@ public class WDateEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Datebox? getComponent() => component;
+    public override Component.Datebox? getComponent() => component;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];
@@ -96,13 +96,13 @@ public class WDateEditor : WEditor
     public override WEditorPopupMenu? getPopupMenu() => popupMenu;
 
     /// <summary>Java <c>set_oldValue()</c>.</summary>
-    public void set_oldValue() => m_oldValue = getValue();
+    public override void set_oldValue() => m_oldValue = getValue();
 
     /// <summary>Java <c>get_oldValue()</c>.</summary>
-    public object? get_oldValue() => m_oldValue;
+    public override object? get_oldValue() => m_oldValue;
 
     /// <summary>Java <c>hasChanged()</c>: true when the current value differs from the stored old value.</summary>
-    public bool hasChanged()
+    public override bool hasChanged()
     {
         var current = getValue();
         if (current is not null)
@@ -115,7 +115,7 @@ public class WDateEditor : WEditor
 
     /// <summary>Java <c>onEvent(Event event)</c>: onChange / onOK read the date box value and fire the value change event.
     /// The ZK Event type is not ported.</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 

@@ -24,7 +24,7 @@ public class WAssignmentEditor : WEditor
     public override string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.EditorBox? getComponent() => component;
+    public override Component.EditorBox? getComponent() => component;
 
     /// <summary>Java <c>getDisplay()</c>.</summary>
     public override string getDisplay() => getValue()?.ToString() ?? string.Empty;
@@ -42,7 +42,7 @@ public class WAssignmentEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>onEvent(Event event)</c>.</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 }

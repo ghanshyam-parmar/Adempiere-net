@@ -48,7 +48,7 @@ public class WLocationEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Locationbox? getComponent() => component;
+    public override Component.Locationbox? getComponent() => component;
 
     /// <summary>Java <c>getC_Location_ID()</c>: 0 when no location is loaded.</summary>
     public int getC_Location_ID() => location is null ? 0 : location.C_Location_ID;
@@ -76,7 +76,7 @@ public class WLocationEditor : WEditor
 
     /// <summary>Java <c>onEvent(Event event)</c>: the ZK button events (bUrl / bRouteUrl) open the map URL; the ZK Event
     /// type is not ported.</summary>
-    public void onEvent(object? evt)
+    public override void onEvent(object? evt)
     {
     }
 

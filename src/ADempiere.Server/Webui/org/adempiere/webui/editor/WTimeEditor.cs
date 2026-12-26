@@ -69,7 +69,7 @@ public class WTimeEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setReadonly(!readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Timebox? getComponent() => component;
+    public override Component.Timebox? getComponent() => component;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];

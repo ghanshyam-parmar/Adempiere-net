@@ -89,7 +89,7 @@ public class WTableDirEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Combobox getComponent() => component;
+    public override Component.Combobox getComponent() => component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
@@ -204,13 +204,13 @@ public class WTableDirEditor : WEditor
     public override WEditorPopupMenu? getPopupMenu() => popupMenu;
 
     /// <summary>Java <c>set_oldValue()</c>.</summary>
-    public void set_oldValue() => m_oldValue = getValue();
+    public override void set_oldValue() => m_oldValue = getValue();
 
     /// <summary>Java <c>get_oldValue()</c>.</summary>
-    public object? get_oldValue() => m_oldValue;
+    public override object? get_oldValue() => m_oldValue;
 
     /// <summary>Java <c>hasChanged()</c>: null and " " are equivalent (as in Java).</summary>
-    public bool hasChanged()
+    public override bool hasChanged()
     {
         var current = getValue();
         if (current is not null)
@@ -246,7 +246,7 @@ public class WTableDirEditor : WEditor
 
     /// <summary>Java <c>onEvent(Event event)</c>: onSelect fires the value change event when the value changed
     /// (the ZK Event type is not ported).</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 

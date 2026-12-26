@@ -49,7 +49,7 @@ public class WFilenameEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.FilenameBox? getComponent() => component;
+    public override Component.FilenameBox? getComponent() => component;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
@@ -59,7 +59,7 @@ public class WFilenameEditor : WEditor
 
     /// <summary>Java <c>onEvent(Event)</c> (the ZK event type is not ported; the listener bodies are substituted by the
     /// component's public API).</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 }

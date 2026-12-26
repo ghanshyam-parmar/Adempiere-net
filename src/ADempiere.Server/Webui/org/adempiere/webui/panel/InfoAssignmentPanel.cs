@@ -93,16 +93,16 @@ public class InfoAssignmentPanel : InfoPanel
 
     /// <summary>Java <c>hasOutstandingChanges()</c>: the resource type/resource editors or the date boxes changed.</summary>
     protected bool hasOutstandingChanges()
-        => (fieldResourceType is not null && fieldResourceType.hasChanged_now())
-            || (fieldResource is not null && fieldResource.hasChanged_now())
+        => (fieldResourceType is not null && fieldResourceType.hasChanged())
+            || (fieldResource is not null && fieldResource.hasChanged())
             || fieldFrom.hasChanged()
             || fieldTo.hasChanged();
 
     /// <summary>Java <c>setFieldOldValues()</c>: stores the old values of the resource editors and date boxes.</summary>
     protected override void setFieldOldValues()
     {
-        fieldResourceType?.set_oldValue_now();
-        fieldResource?.set_oldValue_now();
+        fieldResourceType?.set_oldValue();
+        fieldResource?.set_oldValue();
         fieldFrom.set_oldValue();
         fieldTo.set_oldValue();
     }

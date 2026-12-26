@@ -33,7 +33,7 @@ public class WBinaryEditor : WEditor
     public override void setMandatory(bool mandatory) => this.mandatory = mandatory;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Button? getComponent() => component;
+    public override Component.Button? getComponent() => component;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onClick"];

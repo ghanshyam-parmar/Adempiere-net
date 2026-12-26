@@ -48,7 +48,7 @@ public class WButtonEditor : WEditor
     public override void setValue(object? newValue) => value = newValue;
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Button? getComponent() => component;
+    public override Component.Button? getComponent() => component;
 
     /// <summary>Java <c>getValues()</c>.</summary>
     public Dictionary<string, string> getValues() => Values;

@@ -64,6 +64,12 @@ public abstract class WEditor
     /// <summary>Java ctor.</summary>
     protected WEditor(GridField? gridField) => this.gridField = gridField;
 
+    /// <summary>Java <c>setComponent(Component comp)</c>.</summary>
+    protected void setComponent(object? comp) => m_component = comp;
+
+    /// <summary>Java protected Component component (stored by setComponent).</summary>
+    protected object? m_component { get; set; }
+
     /// <summary>Java <c>getGridField()</c>.</summary>
     public GridField? getGridField() => gridField;
 
@@ -97,6 +103,11 @@ public abstract class WEditor
     public virtual WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>dynamicDisplay()</c>: reload the component's display (no-op in the base).</summary>
+    /// <summary>Java <c>onEvent(Event event)</c> (abstract-like in the ZK editors).</summary>
+    public virtual void onEvent(object? eventArg)
+    {
+    }
+
     public virtual void dynamicDisplay()
     {
     }
@@ -111,6 +122,9 @@ public abstract class WEditor
 
     /// <summary>Java <c>getDisplay()</c> (abstract in Java; overridden by every concrete editor).</summary>
     public virtual string getDisplay() => string.Empty;
+
+    /// <summary>Java <c>getComponent()</c>: the ZK component of the editor (abstract in Java).</summary>
+    public virtual object? getComponent() => null;
 
     /// <summary>Java <c>setReadWrite(boolean)</c> (abstract in Java; overridden by every concrete editor).</summary>
     public virtual void setReadWrite(bool readWrite)
@@ -269,13 +283,13 @@ public abstract class WEditor
     }
 
     /// <summary>Java <c>set_oldValue()</c>: stores the current value for the change comparison.</summary>
-    public void set_oldValue_now() => m_oldValue = getValue();
+    public virtual void set_oldValue() => m_oldValue = getValue();
 
     /// <summary>Java <c>get_oldValue()</c>.</summary>
-    public object? get_oldValue_now() => m_oldValue;
+    public virtual object? get_oldValue() => m_oldValue;
 
     /// <summary>Java <c>hasChanged()</c>: true when the current value differs from the stored old value.</summary>
-    public bool hasChanged_now()
+    public virtual bool hasChanged()
     {
         var current = getValue();
         if (current is not null)

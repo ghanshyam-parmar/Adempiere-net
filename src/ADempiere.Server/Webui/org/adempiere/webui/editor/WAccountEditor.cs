@@ -45,7 +45,7 @@ public class WAccountEditor : WEditor
     }
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Combinationbox? getComponent() => component;
+    public override Component.Combinationbox? getComponent() => component;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
@@ -134,7 +134,7 @@ public class WAccountEditor : WEditor
 
     /// <summary>Java <c>onEvent(Event event)</c>: onChange/onOK -> cmd_text, onClick -> cmd_button (the ZK Event type is
     /// not ported).</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 

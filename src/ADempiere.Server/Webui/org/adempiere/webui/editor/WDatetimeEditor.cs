@@ -79,7 +79,7 @@ public class WDatetimeEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.DatetimeBox? getComponent() => component;
+    public override Component.DatetimeBox? getComponent() => component;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onChange", "onOK"];
@@ -91,7 +91,7 @@ public class WDatetimeEditor : WEditor
     public override WEditorPopupMenu? getPopupMenu() => null;
 
     /// <summary>Java <c>onEvent(Event event)</c>: onChange/onOK read the value (the ZK Event type is not ported).</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 

@@ -50,7 +50,7 @@ public class WUrlEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Urlbox? getComponent() => component;
+    public override Component.Urlbox? getComponent() => component;
 
     /// <summary>Java LISTENER_EVENTS.</summary>
     public static readonly string[] LISTENER_EVENTS = ["onClick", "onChange", "onOK"];
@@ -59,7 +59,7 @@ public class WUrlEditor : WEditor
     public override string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>onEvent(Event event)</c>: opens the URL on click (the ZK Event type is not ported).</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 

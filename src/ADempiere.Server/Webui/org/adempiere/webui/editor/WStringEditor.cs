@@ -51,7 +51,7 @@ public class WStringEditor : WEditor
     public bool Readonly { get; private set; }
 
     /// <summary>Java <c>getComponent()</c>: the inner textbox of the StringBox.</summary>
-    public Component.Textbox? getComponent() => box?.getTextBox();
+    public override Component.Textbox? getComponent() => box?.getTextBox();
 
     /// <summary>Java <c>init(String obscureType)</c>: column count/multiline rows from the grid field display type,
     /// the popup menu and the obscure type.</summary>
@@ -108,7 +108,7 @@ public class WStringEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setReadonly(!readWrite);
 
     /// <summary>Java <c>onEvent(Event event)</c>: onChange / onOK fire the value change event when the text changed.</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 

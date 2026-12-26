@@ -80,13 +80,13 @@ public class WNumberEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.NumberBox? getComponent() => component;
+    public override Component.NumberBox? getComponent() => component;
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
 
     /// <summary>Java <c>onEvent(Event event)</c>: onChange/onOK read the number (the ZK Event type is not ported).</summary>
-    public void onEvent(object? eventArg)
+    public override void onEvent(object? eventArg)
     {
     }
 

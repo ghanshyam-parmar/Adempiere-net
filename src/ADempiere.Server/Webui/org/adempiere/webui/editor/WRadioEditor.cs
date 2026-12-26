@@ -63,6 +63,6 @@ public class WRadioEditor : WEditor
     public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
 
     /// <summary>Java <c>getComponent()</c>.</summary>
-    public Component.Radio? getComponent() => component;
+    public override Component.Radio? getComponent() => component;
 }
 

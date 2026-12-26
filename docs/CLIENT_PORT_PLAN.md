@@ -12063,3 +12063,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WTranslationDialog.dispose; ADTreePanel.nodeChanged; ADWindowPanel.doCreatePart; InfoAsset/InfoBPartner/InfoInvoice setParameters;
   InfoPAttributeInstancePanel.tableChanged; RolePanel.isDeferrable (false); SidePanel.getMenuPanel; WAttachment.dispose.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (WEditor base alignment: getComponent/setComponent/oldValue/hasChanged/onEvent)
+
+- `editor/WEditor.cs`: renamed port-only set_oldValue_now/get_oldValue_now/hasChanged_now to the Java names as virtual methods;
+  added abstract-like getComponent (virtual object?), protected setComponent + m_component, virtual onEvent.
+- Deriving editors: getComponent/onEvent/oldValue methods are now overrides (21 editor files); InfoAssignmentPanel calls updated.
+- build 0/0, 154 checks, web gate GREEN.
