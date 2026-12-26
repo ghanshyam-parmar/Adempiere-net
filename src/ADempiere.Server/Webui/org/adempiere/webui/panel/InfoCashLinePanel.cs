@@ -149,7 +149,7 @@ public class InfoCashLinePanel : InfoPanel
     }
 
     /// <summary>Java <c>zoom()</c>: zoom to C_CashLine for the selected key (SO window of C_Cash, zoom table/column/value set).</summary>
-    public void zoom()
+    public override void zoom()
     {
         var key = getSelectedKey();
         if (key is null)

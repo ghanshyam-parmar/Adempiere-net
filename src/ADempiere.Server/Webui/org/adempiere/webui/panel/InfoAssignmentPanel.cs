@@ -11,7 +11,7 @@ public class InfoAssignmentPanel : InfoPanel
     public InfoAssignmentPanel(int windowNo, int recordId = 0, string? value = null) => this.windowNo = windowNo;
 
     /// <summary>Java <c>zoom()</c>: zooms to the selected resource assignment (window 236).</summary>
-    public void zoom()
+    public override void zoom()
     {
         var key = getSelectedRowKey();
         if (key is null || key.Value <= 0)

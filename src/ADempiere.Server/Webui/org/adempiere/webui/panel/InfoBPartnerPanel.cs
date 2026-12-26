@@ -149,7 +149,7 @@ public class InfoBPartnerPanel : InfoPanel
     }
 
     /// <summary>Java <c>zoom()</c>: zoom to C_BPartner for the selected key (AEnv.zoom with the SO window).</summary>
-    public void zoom()
+    public override void zoom()
     {
         var key = getSelectedKey();
         if (key is null)

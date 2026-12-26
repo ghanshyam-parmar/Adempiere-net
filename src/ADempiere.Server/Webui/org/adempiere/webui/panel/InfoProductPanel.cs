@@ -41,7 +41,7 @@ public class InfoProductPanel : InfoPanel
     public string? getSQLWhere() => null;
 
     /// <summary>Java <c>zoom()</c>: zoom to M_Product for the selected row key (AEnv.zoom with the SO window of M_Product).</summary>
-    public void zoom()
+    public override void zoom()
     {
         var key = getSelectedKey();
         if (key is null)

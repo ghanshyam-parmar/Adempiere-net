@@ -12127,3 +12127,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `window/FindWindow.cs`: m_findFields + getTargetMField(columnName), getEditorComponent(row, to), onEvent.
 - `component/Combobox.cs`: visible + isVisible/setVisible (ZK visibility used by WDeleteEntity).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (InfoPanel zoom/setSelectedRow/reselectRecord/valueChange/setSizes/insertPagingComponent/tableChanged)
+
+- `panel/InfoPanel.cs`: zoom (virtual; listeners -> zoom ValueChangeEvent, else MTable.GetTableID + AEnv.zoom(recordId)),
+  tableChanged (empty), setSizes/insertPagingComponent (ZK layout no-ops), valueChange, setSelectedRow(record_id) (key column
+  lookup -> setSelectedIndex(0)/row; IDColumn/int key compare), reselectRecord (setSelectedRow -> noRecordSelected/setNumRecordsSelected
+  or recordSelected + count 1, updates p_selectedRecordKey).
+- Child Info*Panels: zoom() are overrides now (8 panels).
+- build 0/0, 154 checks, web gate GREEN.

@@ -574,4 +574,128 @@ public abstract class InfoPanel : Component.Window
     protected void showBusyDialog()
     {
     }
+
+    /// <summary>Java <c>zoom()</c>: fires the zoom value-change event when listeners are registered, else zooms to the
+    /// selected record through its table (derived from the key column when the table name is unknown).</summary>
+    public virtual void zoom()
+    {
+        if (listeners.Count > 0)
+        {
+            var recordKey = p_table.getSelectedRowKey();
+            var evt = new ValueChangeEvent(this, "zoom", recordKey, recordKey);
+            fireValueChange(evt);
+            return;
+        }
+
+        var recordId = p_table.getSelectedRowKey();
+        var adTableId = Compiere.Model.MTable.GetTableID(p_tableName);
+        if (adTableId <= 0 && p_keyColumn is not null && p_keyColumn.EndsWith("_ID", StringComparison.Ordinal))
+        {
+            adTableId = Compiere.Model.MTable.GetTableID(p_keyColumn[..^3]);
+        }
+
+        if (adTableId > 0 && recordId is not null)
+        {
+            org.adempiere.webui.apps.AEnv.zoom(adTableId, recordId.Value);
+        }
+    }
+
+    /// <summary>Java <c>tableChanged(WTableModelEvent event)</c> - empty in Java.</summary>
+    public void tableChanged(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>setSizes()</c>: sizes the ZK layout regions (the ZK layout is not ported).</summary>
+    protected void setSizes()
+    {
+    }
+
+    /// <summary>Java <c>insertPagingComponent()</c>: adds the paging component to the north layout (the ZK layout is not
+    /// ported).</summary>
+    protected void insertPagingComponent()
+    {
+    }
+
+    /// <summary>Java <c>valueChange(ValueChangeEvent evt)</c>: a search/attribute editor change re-runs the query handler
+    /// (the ZK event is not ported).</summary>
+    public void valueChange(ValueChangeEvent evt)
+    {
+        _ = evt;
+    }
+
+    /// <summary>Java <c>setSelectedRow(int record_id)</c>: selects the row with the given key (or the first row when the
+    /// record is not found or the id is not positive).</summary>
+    protected bool setSelectedRow(int record_id)
+    {
+        if (p_table is null || p_table.getKeyColumnIndex() == -1)
+        {
+            return false;
+        }
+
+        if (p_table.getRowCount() == 0)
+        {
+            return false;
+        }
+
+        if (p_table.isMultiSelection() && p_table.isDefaultSelected())
+        {
+            return false;
+        }
+
+        if (record_id <= 0)
+        {
+            p_table.setSelectedIndex(0);
+            return true;
+        }
+
+        var selectedKey = getSelectedKey();
+        if (selectedKey is int key && key == record_id)
+        {
+            return true;
+        }
+
+        var rows = p_table.getRowCount();
+        if (p_table.getShowTotals())
+        {
+            rows -= 1;
+        }
+
+        var keyColumn = p_table.getKeyColumnIndex();
+        for (var row = 0; row < rows; row++)
+        {
+            var data = p_table.getValueAt(row, keyColumn);
+            if (data is Compiere.Util.IDColumn dataColumn && dataColumn.GetRecord_ID() == record_id)
+            {
+                p_table.setSelectedIndex(row);
+                return true;
+            }
+
+            if (data is int intKey && intKey == record_id)
+            {
+                p_table.setSelectedIndex(row);
+                return true;
+            }
+        }
+
+        p_table.setSelectedIndex(0);
+        return true;
+    }
+
+    /// <summary>Java <c>reselectRecord()</c>: tries to reselect the previously selected record, else selects the first row
+    /// and notifies noRecordSelected.</summary>
+    public void reselectRecord()
+    {
+        if (!setSelectedRow(p_selectedRecordKey))
+        {
+            noRecordSelected();
+            setNumRecordsSelected(0);
+        }
+        else
+        {
+            recordSelected(p_table.getLeadRowKey());
+            setNumRecordsSelected(1);
+        }
+
+        p_selectedRecordKey = p_table.getLeadRowKey();
+    }
 }

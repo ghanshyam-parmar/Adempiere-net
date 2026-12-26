@@ -117,7 +117,7 @@ public class InfoOrderPanel : InfoPanel
     }
 
     /// <summary>Java <c>zoom()</c>: zoom to C_Order for the selected key (SO or PO window per fIsSOTrx).</summary>
-    public void zoom()
+    public override void zoom()
     {
         var key = getSelectedKey();
         if (key is null)

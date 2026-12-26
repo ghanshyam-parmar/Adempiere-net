@@ -128,7 +128,7 @@ public class InfoPaymentPanel : InfoPanel
     }
 
     /// <summary>Java <c>zoom()</c>: zoom to C_Payment for the selected key (receipt or payment window per fCheckReceipt).</summary>
-    public void zoom()
+    public override void zoom()
     {
         var key = getSelectedKey();
         if (key is null)
