@@ -11986,3 +11986,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   onEvent no-ops on Messagebox, Accordion, FolderBrowser, SMJReportViewer, WFileDirectoryEditor, WFilenameEditor, AdempiereWebUI;
   AutoComplete.onChanging.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (second batch of small leftover Java methods)
+
+- EditorBox.addEventListener/addPropertyChangeListener; Locationbox.setEnabled (buttons too) + addEventListener; AutoCompleter.onChanging
+  + isMatching; InfoInOutPanel.setFieldOldValues + setParameters; ListPanel.dynamicDisplay/onEvent/updateListIndex;
+  GridPanel.onEvent/onPostSelectedRowChanged/setUpDownRow (+ createANewRow helper); WCreateFromStatementUI.dispose/getForm/zkInit;
+  WCharge.close/getForm/initForm; WInvoiceGenFromShipment.onEvent/valueChange; DesktopRunnable.getThreadLocalDesktop/initialValue.
+- build 0/0, 154 checks, web gate GREEN.

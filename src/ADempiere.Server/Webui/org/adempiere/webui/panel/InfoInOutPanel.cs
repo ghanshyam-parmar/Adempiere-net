@@ -118,4 +118,18 @@ public class InfoInOutPanel : InfoPanel
 
     /// <summary>Java <c>hasOutstandingChanges()</c>.</summary>
     protected bool hasOutstandingChanges() => false;
+
+    /// <summary>Java <c>setFieldOldValues()</c>: stores the current values of the filter fields for change detection.</summary>
+    protected override void setFieldOldValues()
+    {
+        fDocumentNo.set_oldValue();
+        fDescription.set_oldValue();
+        fPOReference.set_oldValue();
+    }
+
+    /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the values are inlined in the WHERE clause (the
+    /// PreparedStatement parameter binding is not ported).</summary>
+    protected void setParameters(object? pstmt, bool forCount)
+    {
+    }
 }

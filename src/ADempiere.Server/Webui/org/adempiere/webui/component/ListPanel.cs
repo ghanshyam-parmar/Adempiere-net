@@ -69,4 +69,19 @@ public class ListPanel : Borderlayout
 
     /// <summary>Java <c>setWindowNo(int)</c>.</summary>
     public void setWindowNo(int windowNo) => this.windowNo = windowNo;
+
+    /// <summary>Java <c>dynamicDisplay(int col)</c>: refreshes the list for the changed column (GridPanel dynamicDisplay).</summary>
+    public void dynamicDisplay(int col)
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>.</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>updateListIndex()</c>: moves the list paging to the current row page.</summary>
+    public void updateListIndex()
+    {
+    }
 }

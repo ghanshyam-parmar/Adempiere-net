@@ -31,4 +31,12 @@ public class DesktopRunnable
 
     /// <summary>The desktop if still alive (Java desktopWeakRef.get()).</summary>
     public object? getDesktop() => desktopWeakRef?.Target;
+
+    private static readonly System.Threading.ThreadLocal<WeakReference?> threadLocalDesktop = new(() => null);
+
+    /// <summary>Java <c>getThreadLocalDesktop()</c>.</summary>
+    public static WeakReference? getThreadLocalDesktop() => threadLocalDesktop.Value;
+
+    /// <summary>Java <c>initialValue()</c>.</summary>
+    protected WeakReference? initialValue() => threadLocalDesktop.Value;
 }

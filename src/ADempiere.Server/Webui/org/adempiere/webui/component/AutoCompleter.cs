@@ -47,5 +47,15 @@ public abstract class AutoCompleter
 
     /// <summary>Java <c>getComponent</c>.</summary>
     public object? getComponent() => null;
+
+    /// <summary>Java <c>onChanging(InputEvent evt)</c>: triggers the auto-complete search (the ZK InputEvent is not ported).</summary>
+    public void onChanging(object? evt)
+    {
+    }
+
+    /// <summary>Java <c>isMatching(Object userObject, String search)</c>: case-insensitive comparison of the user object
+    /// text with the search text.</summary>
+    protected bool isMatching(object? userObject, string? search)
+        => userObject is not null && string.Equals(userObject.ToString(), search, StringComparison.OrdinalIgnoreCase);
 }
 

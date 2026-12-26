@@ -26,4 +26,14 @@ namespace org.adempiere.webui.apps.form;
 
         /// <summary>Java <c>getForm()</c>.</summary>
         public object? getForm() => this;
+    
+    /// <summary>Java <c>onEvent(Event)</c>.</summary>
+    public void onEvent(object? eventArg)
+    {
     }
+
+    /// <summary>Java <c>valueChange(ValueChangeEvent)</c>.</summary>
+    public void valueChange(object? evt)
+    {
+    }
+}

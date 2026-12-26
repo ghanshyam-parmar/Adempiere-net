@@ -55,4 +55,29 @@ public class EditorBox
 
     /// <summary>Java <c>setToolTipText</c>.</summary>
     public void setToolTipText(string? tooltipText) => toolTipText = tooltipText;
+
+    private readonly Dictionary<string, object?> m_eventListeners = [];
+
+    private readonly List<object?> m_propertyChangeListeners = [];
+
+    /// <summary>Java <c>addEventListener(String evtnm, EventListener listener)</c>: registers a component event listener.</summary>
+    public bool addEventListener(string? evtnm, object? listener)
+    {
+        if (evtnm is null || listener is null)
+        {
+            return false;
+        }
+
+        m_eventListeners[evtnm] = listener;
+        return true;
+    }
+
+    /// <summary>Java <c>addPropertyChangeListener(PropertyChangeListener l)</c>.</summary>
+    public void addPropertyChangeListener(object? l)
+    {
+        if (l is not null && !m_propertyChangeListeners.Contains(l))
+        {
+            m_propertyChangeListeners.Add(l);
+        }
+    }
 }

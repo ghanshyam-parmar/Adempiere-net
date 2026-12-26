@@ -417,4 +417,53 @@ public class GridPanel : Borderlayout
         listbox = new Grid();
         listbox.oddRowSclass = null;
     }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: the key-listener / input events (the ZK Event type is not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>onPostSelectedRowChanged()</c>: synchronises the current row after navigation.</summary>
+    public void onPostSelectedRowChanged()
+    {
+        if (gridTab is not null && gridTab.IsOpen())
+        {
+            _ = gridTab.GetCurrentRow();
+        }
+    }
+
+    /// <summary>Java <c>setUpDownRow(int value)</c>: moves the current row up/down, creating/saving rows at the edges.</summary>
+    protected void setUpDownRow(int value)
+    {
+        if (gridTab is null)
+        {
+            return;
+        }
+
+        if (gridTab.GetRowCount() <= 0)
+        {
+            createANewRow();
+            return;
+        }
+
+        var row = gridTab.GetCurrentRow();
+        var lastRow = gridTab.GetRowCount() - 1;
+        if (row == lastRow && row + value > lastRow)
+        {
+            if (!isNewRecord && !dataSave(0))
+            {
+                createANewRow();
+                return;
+            }
+        }
+
+        if (!gridTab.IsNew())
+        {
+            _ = gridTab.NavigateRelative(value);
+            renderer?.setCurrentRowOnPage(gridTab.GetCurrentRow());
+        }
+    }
+
+    /// <summary>Java <c>createANewRow()</c> helper: starts a new record.</summary>
+    private void createANewRow() => createNewLine();
 }

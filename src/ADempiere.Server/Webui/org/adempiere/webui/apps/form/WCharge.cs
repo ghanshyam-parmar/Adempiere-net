@@ -21,4 +21,21 @@ namespace org.adempiere.webui.apps.form;
         public void onEvent(object? e)
         {
         }
+    
+    /// <summary>Java <c>close()</c>: closes the active desktop window.</summary>
+    public void close()
+    {
+        if (org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+        {
+            _ = desktop.closeActiveWindow();
+        }
     }
+
+    /// <summary>Java <c>getForm()</c> - this controller acts as the ADForm.</summary>
+    public object getForm() => this;
+
+    /// <summary>Java <c>initForm()</c>: builds the form UI (no ZK widgets in the port).</summary>
+    protected void initForm()
+    {
+    }
+}
