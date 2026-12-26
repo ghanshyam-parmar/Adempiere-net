@@ -11934,3 +11934,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   rows selected), tableChanged -> info(), zkInit (statusDB empty + info); info() counts the selected boolean rows and updates the
   status line.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (WStringEditor implemented from Java)
+
+- `editor/WStringEditor.cs` (273 J): real implementation over Component.StringBox - ctors (default/GridField/tableEditor),
+  getComponent (inner Textbox), init (cols from display length <= 35, Text->multiline rows 3, TextLong->5, Memo->8, popup menu,
+  obscure type), isReadWrite/setReadWrite (readonly flag), getDisplay/getValue/setValue (+ oldValue), setTypePassword, getEvents,
+  getPopupMenu, onMenu (preference/change log), dynamicDisplay, setComponentReadonly (used by WUnknownEditor).
+- build 0/0, 154 checks, web gate GREEN.
