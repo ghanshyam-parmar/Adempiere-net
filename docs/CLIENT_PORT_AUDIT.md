@@ -1,6 +1,6 @@
-# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (status after the 2026-12-26 Webui fill campaign)
+# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (final status, 2026-12-26)
 
-Date: 2026-12-26 (updated after the Webui fill campaign: republish pid 21512 + CDP pass)
+Date: 2026-12-26 (final: parity scan clean except 3 Java-comment false positives; build 0/0; gate GREEN; republish pid 2536)
 
 ## 1. Structure & naming (verified by script against `zkwebui/WEB-INF/src`)
 
@@ -80,6 +80,35 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
   NavBar2Desktop implementations; WBrowser keyColumnIndex/getWindowNo + lockUI/unlockUI/isUILocked/executeASync/getForm/
   getPanelParameters; WAcctViewer/WAcctViewerData dispose.
 
+### 2026-12-26 final increments (parity gap closure)
+
+- Core moves: `org.eevolution.grid.Browser` (2101 lines: where/order SQL, testCount, initBrowserData/Table, saveSelection/
+  saveResultSelection, selectedRows, delete/updateSelection, getMQuery/keys, exportXLS, BrowserRow) moved from WinForms to
+  `ADempiere.Core/Adempiere/Eevolution/Grid/Browser.cs`; `Compiere.Swing.CEditor`, `Adempiere.Controller.Form.BOMDropForm`
+  and `BOMDropController` moved to Core too (WinForms originals removed; both projects build).
+- `apps/form/WBOMDrop.cs` full port (525 lines): all 18 Java public/protected members (`initForm`, `createSelectionEditor`,
+  `createFeature`, `addCheck`, `addQty`, `addUOM`, `enableBOMList`, `clearBOMList`, `updateFeatureCaption`,
+  `setBOMListHeaders`, `sizeIt`, `enableConfirmOK`, `showDialog`, `dispose`, `onEvent`, `valueChange`, `getProcessInfo`,
+  `setProcessInfo`); explicit `BOMDropForm` impl; widget stand-ins Groupbox/Caption/Radiogroup/Hbox/Vbox/Separator/North/
+  South/Center/HtmlBasedComponent; `WEditor : Compiere.Swing.CEditor` (explicit impl + label in form ctor + read-write state
+  + `Adempiere.Exceptions.ValueChangeListener` adapter); editor form ctors (WTableDirEditor/WNumberEditor/WYesNoEditor/
+  WRadioEditor); ADForm children/size/border/visible + virtual getProcessInfo; Panel/Grid/Borderlayout/EditorBox/NumberBox/
+  Combobox surface.
+- `org.eevolution.form.WBrowser` rewritten as `WBrowser : Eevolution.Grid.Browser, IFormController, ASyncProcess` (was a
+  117-line CustomForm stub): ctor(modal, WindowNo, value, MBrowse, keyColumn, multiSelection, whereClause, isSOTrx),
+  `openBrowse`, `init`/`Init`, `statInit`, `initBrowser`, `executeQuery`, `work` (GetSQL -> GetStatement -> ExecuteReader ->
+  detail.loadTable -> autoSize, status line/DB count, collapsible search open when empty, default select-all), `selectedRows`,
+  `getSelectedRowKeys`, `cmd_zoom`, `cmd_deleteSelection`, `cmd_updateSelection`, `cmd_Zoom`, `cmd_Ok`, `cmd_Cancel`,
+  `cmd_Search`, `cmd_Export`, `showBusyDialog`/`hideBusyDialog`, `setupToolBar`, `initComponents`, `reloadDependents`,
+  `onEvent`, `getForm`, lockUI/unlockUI/isUILocked/executeASync (+ ASyncProcess), `getPanelParameters` (+ override),
+  `setStatusLine`/`setStatusDB`, `onClose`. `WBrowserSearch`: ctors, COLUMNS_1/2, init/validateParameters.
+- `WBrowserTable : Listbox, ..., IBrowserTable` (explicit PascalCase -> Java camelCase forwarding, all 28 interface members);
+  `Listbox` clearSelection/setFocus/isFocus/setWidth/setHeight/setVflex/setFixedLayout/addEventListener; `Tab`
+  addEventListener; `ToolBar` Items/appendChild.
+- Parity scan after these changes: **3 missing across 3 files — all scan false positives** (`ValuePreference.addMenu` and
+  `WCreateFromShipmentUI.loadShipment` are commented-out Java code; `WSortTab.addItem` is an anonymous inner-class method).
+  All real Java `public`/`protected` names in the 331 in-scope files are present.
+
 ## 3. Visible Razor wiring (what the browser shows)
 
 - Header: Java HeaderPanel/UserPanel — `user@client.org` label, Context / Preference / role / Change Role / Log Out, logo → About dialog (4 tabs).
@@ -95,6 +124,10 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 ## 4. Verification
 
+- Final increment (commit 69b5538): `dotnet build ADempiere.sln -c Release --no-incremental -warnaserror` — 0 warnings /
+  0 errors; `tools/gate-web.ps1` — 154 passed, 0 failed, WEB GATE GREEN; republished `C:\ADempiereNetServer` and restarted
+  hidden server (pid 2536): `/health` 200, `/webclient/` 200. (Edge CDP was not re-run after this republish — the CDP pass
+  below is from the previous republish at commit 18bc689; web-UI source is unchanged since then.)
 - `dotnet build -c Release --no-incremental -warnaserror` — 0 warnings / 0 errors.
 - `tools/gate-web.ps1` — 154 checks, WEB GATE GREEN.
 - Edge CDP (2026-12-26 fill campaign, pid 21512 after republish): login GardenAdmin; menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu (2); nav=1; Edit -> editor 18 rows (5 checkboxes, 11 selects); Cancel closes editor; Find panel Name / LIKE / Import% -> 33 rows, status "Find applied (1 restriction(s)) - 33 record(s)"; no page errors.
@@ -110,21 +143,18 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 ## 5. Known remaining gaps
 
-- Method parity scan (`public`/`protected` Java methods, regex over text): **96 methods still absent across 17 of 323 files**
-  (was ~459/119 at round 160, ~287/64 after round 175, 185/27 before this final campaign). Remaining families and why they are open:
-  - apps/form WCreateFrom*UI (Shipment 14, Invoice 13, RMA 9) and WAllocation 7: Java extends `CreateFromInvoice/Shipment/RMA`
-    /`Allocation` from `client/src` (org.compiere.apps.form) which is ported only in ADempiere.Client.WinForms and is not
-    referenced by ADempiere.Server; WCreateFromPanel/WCreateFromFactory exist in Server but the base data/load logic does not.
-  - apps/form WGenForm 12, WBOMDrop 15: ZK form UI (Grid/Groupbox/Hbox/Radiogroup/CEditor; BOMDropForm/CEditor live in WinForms).
-  - acct/WAcctViewerData 7: needs RModel/RColumn (report core) which is not ported; WSortTab.addItem 1 and ValuePreference.addMenu 1
-    are scan false positives (an anonymous inner-class method in Java / a commented-out method).
-  - panel/InfoPanel 3 (onEvent, onQueryCallback, renderItems): the query engine (executeQuery/testCount/readLine + PreparedStatement
-    binding) and the derived panels' setParameters bodies (currently empty; getSQLWhere inlines `?` placeholders) are not wired.
-  - panel/Info*Panel old-value methods (InfoCashLinePanel 3, InfoGeneralPanel 3, InfoPaymentPanel 3 [onEvent], InfoProductPanel 2):
-    the port stores filter fields as plain values (not WEditor/WCheckBox instances), so hasOutstandingChanges/setFieldOldValues
-    would need a state-tracking redesign rather than a direct port.
-  - dashboard/DynamicDashBoard.prepareRow 1 (ZK Row/Label/Rows), org.eevolution.form/WBrowser.work 1 (search grid/statement),
-    WScanBarUI.initForm 1 (staticInitialise/dynamicInitialise/zkInit not ported): depend on unported ZK/UI helpers.
+- Method parity scan (`public`/`protected` Java methods, regex over text): **3 absent across 3 files, all scan false positives**
+  (was 96/17 before the final campaign, 21/6 after WGenForm): `ValuePreference.addMenu` (commented out in Java),
+  `WCreateFromShipmentUI.loadShipment` (commented-out Java block), `WSortTab.addItem` (anonymous inner-class method).
+  All other Java public/protected names are present in the 331 in-scope C# files.
+- Behaviour depth is uneven outside the filled classes: many Webui classes are still POCO stand-ins with only state
+  properties, and ZK widget rendering / event dispatch is substituted by stand-ins (component classes keep state; Blazor
+  Razor components render the served SPA). `WBrowser`/`WBOMDrop` are event-driven by direct method calls, not ZK events.
+- Documented substitutions in the final ports: `WBrowser` search criteria grid is not built (WBrowserSearch returns no
+  editors, so `getPanelParameters()` is empty and queries use only the browse's own where clause); `WBrowser` process runs
+  through `ProcessPanel.process()` (ProcessCtl is WinForms-only); `WBrowser` export logs the file instead of Filedownload;
+  `WBOMDrop` `ConfirmPanel` stand-in's buttons are not wired for event dispatch; `WBOMDrop.showDialog` records the message
+  via `FDialog.info` (no message box).
 - Generic PascalCase component properties (Value, Text, Name, Item(s), Model, Width, Height, …) left as-is: need a symbol-aware pass.
 - Behaviour bodies follow Java where the port's API allows; ZK rendering/event plumbing is substituted by Blazor/Razor.
 - The served `/webclient/` is the Blazor SPA over `/api/v1/*`; the Webui component classes are currently POCO stand-ins (not on
