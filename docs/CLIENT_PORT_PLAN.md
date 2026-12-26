@@ -12434,3 +12434,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   GetPDF list, AEnv.mergePdf for >1, SimplePDFViewer + desktop.showWindow center); lockUI/unlockUI; dispose
   (desktop.closeActiveWindow); getParameterPanel/getMiniTable/getStatusBar.
 - solution build 0/0, 154 checks, web gate GREEN; parity scan 21 missing across 6 files (was 33/7).
+
+### 2026-12-26 (InfoPanel query engine: onQueryCallback/renderItems + executeQuery/testCount/readLine/readData)
+
+- `panel/InfoPanel.cs`: added the page cache fields (pageNo/cacheStart/cacheEnd/m_count/m_triggerRefresh), `executeQuery`
+  (builds the dynamic where clause from the field old values, calls prepareAndExecuteQuery), `testCount` (runs m_sqlCount
+  and stores m_count), `readLine(start,end)` (runs m_sqlMain with the user/order clause and reads one page),
+  `readData(DbDataReader)` (type-based JDBC value mapping: IDColumn, boolean, timestamp, BigDecimal/double/int,
+  KeyNamePair, String), `renderItems()` (ListModelTable page of PAGE_SIZE, status line "count SearchRows_EnterQuery",
+  status DB count), `onQueryCallback()` (re-prepare table when p_resetColumns, remember selection key, setFieldOldValues,
+  executeQuery, renderItems, m_resetRecordID, finally reselectRecord/refresh/enableButtons/m_busy=false).
+  prepareAndExecuteQuery() now invokes onQueryCallback() directly (Java goes through AuEcho).
+- solution build 0/0 (server project), 154 checks, web gate GREEN; parity scan 19 missing across 5 files (remaining
+  WBOMDrop 15 in progress by teammate + WBrowser.work + 3 scan false positives).

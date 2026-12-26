@@ -1,4 +1,5 @@
 using Compiere.MiniGrid;
+using System.Data.Common;
 using Component = org.adempiere.webui.component;
 using org.adempiere.webui.@event;
 namespace org.adempiere.webui.panel;
@@ -722,6 +723,8 @@ public abstract class InfoPanel : Component.Window
     {
         m_busy = true;
         showBusyDialog();
+        //  Java executes onQueryCallback() through AuEcho; the C# port calls it directly.
+        onQueryCallback();
     }
 
     /// <summary>Java boolean p_resetColumns: the layout needs to be rebuilt (true by default, first time always).</summary>
@@ -787,5 +790,251 @@ public abstract class InfoPanel : Component.Window
     /// not ported yet; this virtual provides the override point used by the concrete info panels.</summary>
     public virtual void onEvent(object? eventArg)
     {
+    }
+
+    //	Paging / count state used by the query engine (Java PAGE_SIZE, m_count, pageNo, cacheStart, cacheEnd, p_triggerRefresh).
+    /// <summary>Java PAGE_SIZE.</summary>
+    private const int PAGE_SIZE = 100;
+
+    /// <summary>Java int m_count: the number of rows of the last count query.</summary>
+    private int m_count;
+
+    /// <summary>Java int pageNo.</summary>
+    private int pageNo { get; set; }
+
+    /// <summary>Java int cacheStart.</summary>
+    private int cacheStart { get; set; } = -1;
+
+    /// <summary>Java int cacheEnd.</summary>
+    private int cacheEnd { get; set; } = -1;
+
+    /// <summary>Java boolean p_triggerRefresh (true by default: first time always).</summary>
+    protected bool p_triggerRefresh = true;
+
+    /// <summary>Java <c>executeQuery()</c>: resets the row buffer and count, tests the count, and either uses database
+    /// paging (count &gt; 1000) or reads all rows into <see cref="line"/>.</summary>
+    private void executeQuery()
+    {
+        line = [];
+        cacheStart = -1;
+        cacheEnd = -1;
+
+        testCount();
+        m_useDatabasePaging = m_count > 1000;
+        if (m_useDatabasePaging)
+        {
+            return;
+        }
+        else
+        {
+            readLine(0, -1);
+        }
+    }
+
+    /// <summary>Java private <c>testCount()</c>: runs the count SQL (with the dynamic where clause, translated variables
+    /// and role access SQL) through setParameters(pstmt, true); sets m_count (-2 on error).</summary>
+    private bool testCount()
+    {
+        var dynWhere = getSQLWhere() ?? string.Empty;
+        var sql = new System.Text.StringBuilder(m_sqlCount ?? string.Empty);
+
+        if (dynWhere.Length > 0)
+        {
+            sql.Append(dynWhere); //  includes first AND
+        }
+
+        var countSql = Compiere.Util.Msg.ParseTranslation(Compiere.Util.Env.GetCtx(), sql.ToString());
+        countSql = Compiere.Model.Core.MRole.GetDefault().AddAccessSQL(countSql, getTableName() ?? string.Empty,
+            Compiere.Model.Core.MRole.SQL_FULLYQUALIFIED, Compiere.Model.Core.MRole.SQL_RO);
+        m_count = -1;
+
+        try
+        {
+            using var pstmt = Compiere.Util.DB.PrepareStatement(countSql);
+            setParameters(pstmt, true);
+            var o = pstmt.ExecuteScalar();
+            if (o is not null && o is not DBNull)
+            {
+                m_count = Convert.ToInt32(o);
+            }
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine("[InfoPanel] testCount: " + exception.Message);
+            m_count = -2;
+        }
+
+        return m_count >= 0;
+    }
+
+    /// <summary>Java private <c>readLine(int start, int end)</c>: runs the main SQL (dynamic where clause, user/order
+    /// clause, translated variables, role access SQL, setParameters(pstmt, false)) and reads rows into
+    /// <see cref="line"/>: each row is a List of values typed by the layout column class (IDColumn, Boolean, Timestamp,
+    /// BigDecimal, Double, Integer, KeyNamePair or String).</summary>
+    private List<object?> readLine(int start, int end)
+    {
+        line = [];
+
+        var dynWhere = getSQLWhere() ?? string.Empty;
+        var sql = new System.Text.StringBuilder(m_sqlMain ?? string.Empty);
+        if (dynWhere.Length > 0)
+        {
+            sql.Append(dynWhere); //  includes first AND
+        }
+
+        sql.Append(string.IsNullOrWhiteSpace(m_sqlUserOrder) ? m_sqlOrder : m_sqlUserOrder);
+        var dataSql = Compiere.Util.Msg.ParseTranslation(Compiere.Util.Env.GetCtx(), sql.ToString());
+        dataSql = Compiere.Model.Core.MRole.GetDefault().AddAccessSQL(dataSql, getTableName() ?? string.Empty,
+            Compiere.Model.Core.MRole.SQL_FULLYQUALIFIED, Compiere.Model.Core.MRole.SQL_RO);
+
+        try
+        {
+            using var pstmt = Compiere.Util.DB.PrepareStatement(dataSql);
+            setParameters(pstmt, false);
+            using var rs = pstmt.ExecuteReader();
+            while (rs.Read())
+            {
+                line.Add(readData(rs));
+                if (end > 0 && line.Count > end - start)
+                {
+                    break;
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine("[InfoPanel] readLine: " + exception.Message);
+        }
+
+        return line;
+    }
+
+    /// <summary>Java private <c>readData(ResultSet rs)</c>: reads one row according to the layout column classes.</summary>
+    private List<object?> readData(DbDataReader rs)
+    {
+        var colOffset = 1; //  columns start with 1 (JDBC); reader ordinals are 0-based
+        var data = new List<object?>();
+        var layout = p_layout ?? [];
+        for (var col = 0; col < layout.Length; col++)
+        {
+            object? value = null;
+            var c = layout[col].GetColClass();
+            var colIndex = col + colOffset;
+            var ord = colIndex - 1;
+            if (c == typeof(Compiere.Util.IDColumn))
+            {
+                value = new Compiere.Util.IDColumn(rs.IsDBNull(ord) ? 0 : Convert.ToInt32(rs.GetValue(ord)));
+            }
+            else if (c == typeof(bool))
+            {
+                value = string.Equals(rs.IsDBNull(ord) ? null : rs.GetString(ord), "Y", StringComparison.Ordinal);
+            }
+            else if (c == typeof(DateTime))
+            {
+                value = rs.IsDBNull(ord) ? null : rs.GetDateTime(ord);
+            }
+            else if (c == typeof(decimal))
+            {
+                value = rs.IsDBNull(ord) ? null : rs.GetDecimal(ord);
+            }
+            else if (c == typeof(double))
+            {
+                value = rs.IsDBNull(ord) ? 0d : rs.GetDouble(ord);
+            }
+            else if (c == typeof(int))
+            {
+                value = rs.IsDBNull(ord) ? 0 : rs.GetInt32(ord);
+            }
+            else if (c == typeof(Compiere.Util.KeyNamePair))
+            {
+                var display = rs.IsDBNull(ord) ? null : rs.GetString(ord);
+                var key = rs.IsDBNull(colIndex) ? 0 : rs.GetInt32(colIndex);
+                value = new Compiere.Util.KeyNamePair(key, display);
+                colOffset++;
+            }
+            else
+            {
+                value = rs.IsDBNull(ord) ? null : rs.GetValue(ord);
+            }
+
+            data.Add(value);
+        }
+
+        return data;
+    }
+
+    /// <summary>Java <c>renderItems()</c>: displays the rows of the last query in the table (page of PAGE_SIZE when
+    /// m_count &gt; PAGE_SIZE) through a ListModelTable, then sets the status line ("count SearchRows_EnterQuery") and
+    /// the status DB count; clears the table when there are no rows.</summary>
+    protected virtual void renderItems()
+    {
+        var model = new Component.ListModelTable<object?>();
+        if (m_count > 0)
+        {
+            var rows = m_count > PAGE_SIZE ? readLine(0, PAGE_SIZE) : readLine(0, -1);
+            var columnCount = p_layout?.Length ?? 0;
+            model.setNoColumns(columnCount);
+            model.setNoRows(rows.Count);
+            for (var row = 0; row < rows.Count; row++)
+            {
+                if (rows[row] is List<object?> data)
+                {
+                    for (var col = 0; col < data.Count && col < columnCount; col++)
+                    {
+                        model.setDataAt(data[col], row, col);
+                    }
+                }
+            }
+
+            pageNo = 0;
+        }
+
+        p_table.setData(model, []);
+
+        var no = m_count;
+        setStatusLine(no + " " + Compiere.Util.Msg.GetMsg(Compiere.Util.Env.GetCtx(), "SearchRows_EnterQuery"), false);
+        setStatusDB(no.ToString());
+    }
+
+    /// <summary>Java <c>onQueryCallback()</c>: the query callback - when a refresh is triggered and the columns need a
+    /// reset it re-prepares the table (layout/from/where/order + totals), remembers the selected record key, stores the
+    /// field old values, runs the count/read query, renders the rows and sets the reset-record flag; the finally block
+    /// re-selects the record, refreshes, enables the buttons and clears the busy state.</summary>
+    public void onQueryCallback()
+    {
+        try
+        {
+            if (p_triggerRefresh) //  Could be false if nothing has changed
+            {
+                if (p_resetColumns) //  Reset the table
+                {
+                    prepareTable(getTableLayout() ?? [], getFromClause(), getWhereClause(), getOrderClause());
+                    p_table.setShowTotals(getShowTotals());
+                    p_resetColumns = false;
+                }
+
+                p_triggerRefresh = false;
+            }
+
+            //  Find what is currently selected; the re-selection happens after the query is run
+            var selectedKey = getSelectedRowKey();
+            if (selectedKey is int key && key != 0)
+            {
+                p_selectedRecordKey = key;
+            }
+
+            setFieldOldValues(); // Remember the query criteria values
+            executeQuery();      // Run the query
+            renderItems();       // Display the table
+            //  One query has been performed. From now on, ignore the record_id and use the search criteria.
+            m_resetRecordID = true;
+        }
+        finally
+        {
+            reselectRecord(); // Try to reselect the same record as was previously selected
+            refresh();        // Refresh any subordinate tables or other parts of the info window
+            enableButtons();  // Enable buttons based on the type of record selected
+            m_busy = false;
+        }
     }
 }
