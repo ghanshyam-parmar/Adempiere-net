@@ -12088,3 +12088,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (hide old, createUI + show new, tabList.setSelectedIndex), updateTabState (tabList.refresh).
 - `panel/ADTabPanel.cs`: m_visible + isVisible/setVisible (ZK visibility used by the composite tab).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (AbstractADWindowPanel onFind/onDeleteSelection/onLock/onChat/onProcess)
+
+- `panel/AbstractADWindowPanel.cs`: onFind (save + GridField.CreateFields + WSearch), onDeleteSelection (WDeleteSelection ok/selection +
+  navigate/dataDelete loop + dynamicDisplay), onLock (personal-lock check, GridTab.Lock, LoadChats, toolbar.lock), onChat
+  (key/Name/DocumentNo header + WChat + LoadChats), onProcess (WProcessAction.openOption on toolbar event).
+- `component/CWindowToolbar.cs`: isPersonalLock property; `window/WDeleteSelection.cs`: isOkPressed/setIsOkPressed/getSelection/setSelection.
+- build 0/0, 154 checks, web gate GREEN.

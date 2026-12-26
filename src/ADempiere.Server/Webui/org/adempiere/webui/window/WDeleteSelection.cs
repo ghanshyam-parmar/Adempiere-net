@@ -19,4 +19,20 @@ public class WDeleteSelection
     public void onEvent(object? e)
     {
     }
+
+    private bool m_isOkPressed;
+
+    private int[] m_selection = [];
+
+    /// <summary>Java <c>isOkPressed()</c>.</summary>
+    public bool isOkPressed() => m_isOkPressed;
+
+    /// <summary>Java <c>setIsOkPressed(boolean)</c>.</summary>
+    public void setIsOkPressed(bool ok) => m_isOkPressed = ok;
+
+    /// <summary>Java <c>getSelection()</c>: the selected row indices.</summary>
+    public int[] getSelection() => m_selection;
+
+    /// <summary>Java <c>setSelection(int[])</c>.</summary>
+    public void setSelection(int[] selection) => m_selection = selection;
 }

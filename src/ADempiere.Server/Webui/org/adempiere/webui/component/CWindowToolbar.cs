@@ -91,6 +91,9 @@ public class CWindowToolbar
     /// <summary>The last click event source (Java event).</summary>
     private object? eventArg;
 
+    /// <summary>Java <c>boolean isPersonalLock</c> (MRole.getDefault().isPersonalLock()).</summary>
+    public bool isPersonalLock { get; set; }
+
     /// <summary>The window number (Java windowNo).</summary>
     private int windowNo;
 

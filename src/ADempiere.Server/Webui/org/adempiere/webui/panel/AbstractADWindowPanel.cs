@@ -729,4 +729,153 @@ public abstract class AbstractADWindowPanel
 
         _ = new WArchive(tb.getEvent(), tab.GetAD_Table_ID(), tab.GetRecord_ID());
     }
+
+    /// <summary>Java <c>onFind()</c>: saves, then opens the search window for the active tab fields.</summary>
+    public void onFind()
+    {
+        GridTab? tab = null;
+        if (toolbar is Component.CWindowToolbar tb && tb.getCurrentPanel() is ADTabPanel panel)
+        {
+            tab = panel.getGridTab() as GridTab;
+        }
+
+        tab ??= getActiveGridTab();
+        if (tab is null)
+        {
+            return;
+        }
+
+        if (!onSave(false))
+        {
+            return;
+        }
+
+        var findFields = GridField.CreateFields(Ctx ?? Compiere.Util.Env.GetCtx(), tab.GetWindowNo(), 0, tab.GetAD_Tab_ID());
+        _ = new org.adempiere.webui.WSearch(this, (toolbar as Component.CWindowToolbar)?.getEvent(), tab, findFields);
+    }
+
+    /// <summary>Java <c>onDeleteSelection()</c>: confirms and deletes the selected records.</summary>
+    public void onDeleteSelection()
+    {
+        var tab = getActiveGridTab();
+        if (tab is null || tab.IsReadOnly())
+        {
+            return;
+        }
+
+        var dSelection = new org.adempiere.webui.window.WDeleteSelection(tab);
+        dSelection.showDialog();
+        if (dSelection.isOkPressed())
+        {
+            var indices = dSelection.getSelection();
+            Array.Sort(indices);
+            var offset = 0;
+            for (var i = 0; i < indices.Length; i++)
+            {
+                tab.Navigate(indices[i] - offset);
+                if (tab.DataDelete())
+                {
+                    offset++;
+                }
+            }
+
+            if (adTab is Component.IADTab adTabContainer
+                && adTabContainer.getSelectedTabpanel() is ADTabPanel selectedPanel)
+            {
+                selectedPanel.dynamicDisplay(0);
+            }
+        }
+
+        focusToActivePanel();
+    }
+
+    /// <summary>Java <c>onLock()</c>: toggles the record lock of the current record (personal lock only).</summary>
+    public void onLock()
+    {
+        if (toolbar is Component.CWindowToolbar tb && !tb.isPersonalLock)
+        {
+            return;
+        }
+
+        var tab = getActiveGridTab();
+        if (tab is null)
+        {
+            return;
+        }
+
+        var recordId = tab.GetRecord_ID();
+        if (recordId == -1)
+        {
+            return;
+        }
+
+        var toolbarModel = toolbar as Component.CWindowToolbar;
+        var pressed = toolbarModel?.getButton("Lock")?.pressed ?? false;
+        tab.Lock(Ctx ?? Compiere.Util.Env.GetCtx(), recordId, !pressed);
+        tab.LoadChats();
+        toolbarModel?.@lock(tab.IsLocked());
+    }
+
+    /// <summary>Java <c>onChat()</c>: opens the record chat for the current record.</summary>
+    public void onChat()
+    {
+        var tab = getActiveGridTab();
+        if (tab is null)
+        {
+            return;
+        }
+
+        var recordId = tab.GetRecord_ID();
+        if (recordId == -1)
+        {
+            return;
+        }
+
+        string? infoName = null;
+        string? infoDisplay = null;
+        for (var i = 0; i < tab.GetFieldCount(); i++)
+        {
+            var field = tab.GetField(i);
+            if (field is null)
+            {
+                continue;
+            }
+
+            if (field.IsKey())
+            {
+                infoName = field.GetHeader();
+            }
+
+            if ((field.GetColumnName() == "Name" || field.GetColumnName() == "DocumentNo") && field.GetValue() != null)
+            {
+                infoDisplay = field.GetValue()!.ToString();
+            }
+
+            if (infoName != null && infoDisplay != null)
+            {
+                break;
+            }
+        }
+
+        _ = new org.adempiere.webui.window.WChat(getWindowNo(), tab.GetCM_ChatID());
+        tab.LoadChats();
+    }
+
+    /// <summary>Java <c>onProcess()</c>: opens the process action menu for the current record.</summary>
+    public void onProcess()
+    {
+        if (toolbar is not Component.CWindowToolbar tb || tb.getEvent() is null)
+        {
+            return;
+        }
+
+        var tab = getActiveGridTab();
+        if (tab is null || tab.GetRecord_ID() <= 0)
+        {
+            return;
+        }
+
+        var action = new WProcessAction(this);
+        action.openOption(tb.getEvent());
+    }
 }
