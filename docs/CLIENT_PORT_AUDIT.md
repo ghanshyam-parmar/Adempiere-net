@@ -1,6 +1,6 @@
-# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (status after round 150)
+# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (status after round 157)
 
-Date: 2026-12-26 (updated after round 150: WEditor/Info*Panel/GridPanel/WindowContainer/TabbedDesktop fills + republish/CDP)
+Date: 2026-12-26 (updated after round 157: final republish pid 22672 + CDP pass)
 
 ## 1. Structure & naming (verified by script against `zkwebui/WEB-INF/src`)
 
@@ -72,6 +72,7 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 - `dotnet build -c Release --no-incremental -warnaserror` — 0 warnings / 0 errors.
 - `tools/gate-web.ps1` — 154 checks, WEB GATE GREEN.
+- Edge CDP (round 157 pass, pid 22672 after final republish): menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu; nav=1; editor 18 rows (5 cb, 11 sel); Find Name LIKE Import% 33 of 33 with record count; no page errors.
 - Edge CDP (round 150 pass, pid 9428 after republish): menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu; nav=1; editor 18 rows (5 cb, 11 sel); Find Name LIKE Import% 33 of 33 with record count; no page errors.
 - Edge CDP (round 118 pass, pid 24868): menu 662; home 5 panels / 3 columns; accordion 4; header + 6 uibar buttons;
   about tabs About:Credit:Info:Errors; prefs 4 cb + 1 sel; window 100 rows; tabs Menu|Menu; toolbar clean New,Delete,Ignore(off),Save(off),Refresh,Find,Attachment,Print;
@@ -82,7 +83,7 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 ## 5. Known remaining gaps
 
-- Method parity scan (`public`/`protected` Java methods): **~573 methods still absent across 159 of 323 files** (mostly the ZK
+- Method parity scan (`public`/`protected` Java methods): **~484 methods still absent across 120 of 323 files** (mostly the ZK
   widget/render/event surfaces: InfoPanel internals, ADTabPanel, GridTabRowRenderer render, CWindowToolbar key maps, Info*Panel SQL,
   WListItemRenderer render, StringBox delegations, most Info panels, WAttachment, WBankStatementMatch controller logic).
 - Generic PascalCase component properties (Value, Text, Name, Item(s), Model, Width, Height, …) left as-is: need a symbol-aware pass.
