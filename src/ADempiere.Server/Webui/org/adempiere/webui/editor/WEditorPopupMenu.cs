@@ -87,6 +87,52 @@ public class WEditorPopupMenu
         preferencesEnabled = preferences;
         newEnabled = newRecord;
         updateEnabled = updateRecord;
+        if (zoomEnabled)
+        {
+            var menu = new Component.Menuitem();
+            menu.setParent(this);
+            children.Add(menu);
+        }
+    }
+
+    /// <summary>The ZK children (Java <c>getChildren()</c>; the port creates one zoom <see cref="Menuitem"/> when zoom is
+    /// enabled).</summary>
+    private readonly List<object?> children = [];
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => children;
+
+    /// <summary>The component id (Java ZK <c>getId()</c>; the id used as the cells' context).</summary>
+    private string? id;
+
+    /// <summary>Java ZK <c>getId()</c>: generates a stable id per popup when none was set.</summary>
+    public string? getId() => id ??= "popup_" + Guid.NewGuid().ToString("N");
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? value) => id = value;
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
+    public void appendChild(object? child) => children.Add(child);
+
+    /// <summary>The ZK component attributes (Java <c>getAttribute</c>/<c>setAttribute</c>; cursor ref, &quot;ref&quot;).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
+
+    /// <summary>The event listeners by event name (Java ZK <c>addEventListener</c>; the ZK dispatch is not ported).</summary>
+    private readonly Dictionary<string, object?> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>.</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is not null && listener is not null)
+        {
+            eventListeners[evt] = listener;
+        }
     }
 
     /// <summary>Java mapDisabledItems (action -> disabled).</summary>

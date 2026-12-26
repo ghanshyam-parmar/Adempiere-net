@@ -58,6 +58,9 @@ public class Combobox
     /// <summary>Java <c>setSelectedItem(Comboitem)</c>.</summary>
     public void setSelectedItem(ComboItem? item) => SelectedItem = item;
 
+    /// <summary>Java ZK <c>setSelectedIndex(int)</c>: select the item at the index (-1 clears the selection).</summary>
+    public void setSelectedIndex(int index) => SelectedItem = index >= 0 && index < items.Count ? items[index] : null;
+
     /// <summary>Java ZK <c>removeItemAt(int)</c>.</summary>
     public void removeItemAt(int index)
     {
@@ -142,4 +145,13 @@ public class Combobox
 
     /// <summary>Java <c>setVisible(boolean)</c>.</summary>
     public void setVisible(bool visible) => this.visible = visible;
+
+    /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
 }

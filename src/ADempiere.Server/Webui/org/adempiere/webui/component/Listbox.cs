@@ -27,6 +27,12 @@ public class Listbox
     /// <summary>The items (Java getItems).</summary>
     public List<ListItem> Items { get; } = [];
 
+    /// <summary>The list head (Java ZK <c>getListHead()</c>; set through <see cref="appendChild"/>).</summary>
+    private ListHead? listHead;
+
+    /// <summary>The list foot (Java ZK <c>getListfoot()</c>; set through <see cref="appendChild"/>).</summary>
+    private Listfoot? listfoot;
+
     /// <summary>Enabled (Java isEnabled/setEnabled).</summary>
     public bool Enabled { get; private set; } = true;
 
@@ -102,17 +108,57 @@ public class Listbox
     /// <summary>Java <c>removeAllItems</c>.</summary>
     public void removeAllItems() => Items.Clear();
 
-    /// <summary>Java <c>getListHead</c>.</summary>
-    public ListHead? getListHead() => null;
+    /// <summary>Java <c>getListHead</c>: the head attached with <see cref="appendChild"/> (null before).</summary>
+    public ListHead? getListHead() => listHead;
+
+    /// <summary>Java <c>getListfoot()</c>: the footer attached with <see cref="appendChild"/> (null before).</summary>
+    public Listfoot? getListfoot() => listfoot;
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>: attaches a <see cref="ListHead"/> or <see cref="Listfoot"/>.</summary>
+    public void appendChild(object? child)
+    {
+        switch (child)
+        {
+            case ListHead head:
+                listHead = head;
+                head.setParent(this);
+                break;
+            case Listfoot foot:
+                listfoot = foot;
+                foot.setParent(this);
+                break;
+        }
+    }
 
     /// <summary>Java <c>setSelectedItem(ListItem)</c>: select by identity, -1 when null.</summary>
-    public void setSelectedItem(ListItem? item) => selectedIndex = item is null ? -1 : Items.IndexOf(item);
+    public void setSelectedItem(ListItem? item)
+    {
+        foreach (var entry in Items)
+        {
+            entry.setSelected(false);
+        }
+
+        selectedIndex = item is null ? -1 : Items.IndexOf(item);
+        item?.setSelected(true);
+    }
 
     /// <summary>Java ZK <c>getSelectedIndex()</c>.</summary>
     public int getSelectedIndex() => selectedIndex;
 
     /// <summary>Java <c>setSelectedIndex(int)</c>.</summary>
-    public void setSelectedIndex(int index) => selectedIndex = index;
+    public void setSelectedIndex(int index)
+    {
+        foreach (var entry in Items)
+        {
+            entry.setSelected(false);
+        }
+
+        selectedIndex = index;
+        if (index >= 0 && index < Items.Count)
+        {
+            Items[index].setSelected(true);
+        }
+    }
 
     /// <summary>Java <c>getItemCount()</c>.</summary>
     public int getItemCount() => Items.Count;
@@ -153,11 +199,47 @@ public class Listbox
     /// <summary>Java <c>getValue()</c>: the selected item value.</summary>
     public object? getValue() => getSelectedItem()?.Value;
 
-    /// <summary>Java <c>getSelectedIndices()</c>.</summary>
-    public int[] getSelectedIndices() => selectedIndex >= 0 ? [selectedIndex] : [];
+    /// <summary>Java <c>getSelectedIndices()</c>: the selected item indexes (multi-selection aware).</summary>
+    public int[] getSelectedIndices()
+    {
+        var selected = new List<int>();
+        for (var i = 0; i < Items.Count; i++)
+        {
+            if (Items[i].isSelected())
+            {
+                selected.Add(i);
+            }
+        }
+
+        return selected.Count > 0 ? selected.ToArray() : selectedIndex >= 0 ? [selectedIndex] : [];
+    }
 
     /// <summary>Java <c>setSelectedIndices(int[])</c>.</summary>
-    public void setSelectedIndices(int[]? selected) => selectedIndex = selected is { Length: > 0 } ? selected[0] : -1;
+    public void setSelectedIndices(int[]? selected)
+    {
+        foreach (var entry in Items)
+        {
+            entry.setSelected(false);
+        }
+
+        selectedIndex = -1;
+        if (selected is null)
+        {
+            return;
+        }
+
+        foreach (var index in selected)
+        {
+            if (index >= 0 && index < Items.Count)
+            {
+                Items[index].setSelected(true);
+                if (selectedIndex < 0)
+                {
+                    selectedIndex = index;
+                }
+            }
+        }
+    }
 
     /// <summary>Java <c>setSelectedValueNamePair(ValueNamePair)</c>: select by value.</summary>
     public void setSelectedValueNamePair(Compiere.Util.ValueNamePair? vp)
@@ -329,7 +411,15 @@ public class Listbox
     public object? get_oldValue() => m_oldValue;
 
     /// <summary>Java ZK <c>clearSelection()</c>: drops the current selection.</summary>
-    public void clearSelection() => selectedIndex = -1;
+    public void clearSelection()
+    {
+        foreach (var entry in Items)
+        {
+            entry.setSelected(false);
+        }
+
+        selectedIndex = -1;
+    }
 
     /// <summary>Java ZK <c>setFocus(boolean)</c>: requests the focus (stored as widget state).</summary>
     public void setFocus(bool focus) => focused = focus;
@@ -363,6 +453,25 @@ public class Listbox
 
     /// <summary>The registered event listeners by event name.</summary>
     public Dictionary<string, object?> eventListeners { get; } = [];
+
+    /// <summary>Java ZK <c>removeEventListener(String, EventListener)</c>: removes the listener registered for the event
+    /// name when it is this listener (the ZK event dispatch is not ported).</summary>
+    public void removeEventListener(string? evt, object? listener)
+    {
+        if (evt is not null && eventListeners.TryGetValue(evt, out var current) && ReferenceEquals(current, listener))
+        {
+            eventListeners.Remove(evt);
+        }
+    }
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? tooltipText) => Tooltiptext = tooltipText;
+
+    /// <summary>The tooltip text (Java ZK <c>getTooltiptext()</c>).</summary>
+    public string? Tooltiptext { get; private set; }
 
     /// <summary>Java <c>hasChanged()</c>: true when the current value differs from the stored old value.</summary>
     public bool hasChanged()

@@ -9,8 +9,12 @@ public class Checkbox
     /// <summary>The text.</summary>
     public string? Text { get; set; }
 
-    /// <summary>Selected (Java isSelected -> isChecked).</summary>
-    public bool Selected { get; set; }
+    /// <summary>Selected (Java isSelected -> isChecked): alias of <see cref="Checked"/> so setSelected/isSelected agree.</summary>
+    public bool Selected
+    {
+        get => Checked;
+        set => Checked = value;
+    }
 
     /// <summary>Java <c>setEnabled</c>.</summary>
     public void setEnabled(bool enabled) => Enabled = enabled;

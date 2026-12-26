@@ -42,6 +42,12 @@ public class WListbox : Listbox, IMiniTable
     /// <summary>The data model (Java getModel).</summary>
     public object? Model { get; private set; }
 
+    /// <summary>The item renderer (Java <c>getItemRenderer()</c>).</summary>
+    private readonly WListItemRenderer itemRenderer = new();
+
+    /// <summary>Java <c>getItemRenderer()</c>: the list-column renderer (headers, column classes).</summary>
+    public WListItemRenderer getItemRenderer() => itemRenderer;
+
     /// <summary>Java <c>WListbox()</c>.</summary>
     public WListbox()
     {
@@ -59,6 +65,7 @@ public class WListbox : Listbox, IMiniTable
     public void setData(object model, IEnumerable<string> columnNames)
     {
         Model = model;
+        itemRenderer.clearColumns();
         foreach (var name in columnNames)
         {
             addColumn(name);
@@ -74,6 +81,32 @@ public class WListbox : Listbox, IMiniTable
     /// <summary>Java <c>addColumn(String)</c>.</summary>
     public void addColumn(string header)
     {
+        itemRenderer.addColumn(header);
+    }
+
+    /// <summary>Java <c>renderAll()</c>: renders the model rows into the ZK list items (one <see cref="ListItem"/> per
+    /// row with one <see cref="ListCell"/> per column, values from the model; the selection mirrors the IDColumn flag).
+    /// The browser DOM is not built.</summary>
+    public void renderAll()
+    {
+        Items.Clear();
+        var columns = getColumnCount();
+        for (var row = 0; row < getRowCount(); row++)
+        {
+            var item = new ListItem();
+            item.setIndex(row);
+            item.setSelected(getValueAt(row, 0) is IDColumn id && id.IsSelected());
+            for (var col = 0; col < columns; col++)
+            {
+                var cell = new ListCell();
+                cell.setValue(getValueAt(row, col));
+                cell.setColumnIndex(col);
+                cell.setParent(item);
+                item.appendChild(cell);
+            }
+
+            Items.Add(item);
+        }
     }
 
     /// <summary>Java <c>clear()</c>.</summary>
@@ -101,9 +134,35 @@ public class WListbox : Listbox, IMiniTable
     public object? getValueAt(int row, int column)
         => (Model as ListModelTable<object?>)?.getDataAt(row, convertColumnIndexToModel(column));
 
-    /// <summary>Java <c>setValueAt(Object value, int row, int column)</c>: model.setDataAt(value, row, convertColumnIndexToModel(column)).</summary>
+    /// <summary>Java <c>setValueAt(Object value, int row, int column)</c>: model.setDataAt(value, row, convertColumnIndexToModel(column));
+    /// an <see cref="IDColumn"/> also mirrors its check mark onto the rendered list item and the selected row index.</summary>
     public void setValueAt(object? value, int row, int column)
-        => (Model as ListModelTable<object?>)?.setDataAt(value, row, convertColumnIndexToModel(column));
+    {
+        (Model as ListModelTable<object?>)?.setDataAt(value, row, convertColumnIndexToModel(column));
+        if (value is IDColumn idColumn && row >= 0 && row < Items.Count)
+        {
+            Items[row].setSelected(idColumn.IsSelected());
+            if (idColumn.IsSelected())
+            {
+                if (selectedIndex < 0)
+                {
+                    selectedIndex = row;
+                }
+            }
+            else if (selectedIndex == row)
+            {
+                selectedIndex = -1;
+                for (var i = 0; i < Items.Count; i++)
+                {
+                    if (Items[i].isSelected())
+                    {
+                        selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+    }
 
     /// <summary>Java <c>convertColumnIndexToModel(int viewColumnIndex)</c>.</summary>
     public int convertColumnIndexToModel(int viewColumnIndex) => viewColumnIndex;
@@ -188,7 +247,7 @@ public class WListbox : Listbox, IMiniTable
     /// <summary>Java <c>getLeadRowKey()</c>: selected row key, 0 when none.</summary>
     public int getLeadRowKey() => getSelectedRowKey() ?? 0;
 
-    /// <summary>Java <c>isRowChecked(int row)</c>: the key-column Boolean value (IDColumn not ported).</summary>
+    /// <summary>Java <c>isRowChecked(int row)</c>: the key-column IDColumn check mark or Boolean value.</summary>
     public bool isRowChecked(int row)
     {
         var keyColumn = getKeyColumnIndex();
@@ -198,19 +257,32 @@ public class WListbox : Listbox, IMiniTable
         }
 
         var data = getValueAt(row, convertColumnIndexToView(keyColumn));
+        if (data is IDColumn idColumn)
+        {
+            return idColumn.IsSelected();
+        }
+
         return data is bool value && value;
     }
 
-    /// <summary>Java <c>setRowChecked(int row, boolean setValue)</c>: toggle the key-column Boolean.</summary>
+    /// <summary>Java <c>setRowChecked(int row, boolean setValue)</c>: set the key-column IDColumn check mark or Boolean.</summary>
     public void setRowChecked(int row, bool setValue)
     {
-        var data = getValueAt(row, convertColumnIndexToView(getKeyColumnIndex()));
-        if (data is not bool)
+        object? data = getValueAt(row, convertColumnIndexToView(getKeyColumnIndex()));
+        if (data is IDColumn idColumn)
+        {
+            idColumn.SetSelected(setValue);
+        }
+        else if (data is bool)
+        {
+            data = setValue;
+        }
+        else
         {
             return;
         }
 
-        setValueAt(setValue, row, convertColumnIndexToView(getKeyColumnIndex()));
+        setValueAt(data, row, convertColumnIndexToView(getKeyColumnIndex()));
     }
 
     /// <summary>Java <c>setColorColumn(int modelIndex)</c>.</summary>
@@ -289,6 +361,8 @@ public class WListbox : Listbox, IMiniTable
     {
         setColumnReadOnly(index, readOnly);
         _ = header; // renderer.setColumnHeader/setColumnClass are not ported
+        itemRenderer.setColumnClass(index, classType);
+        itemRenderer.setRO(index, readOnly);
         if (classType is null)
         {
             return;

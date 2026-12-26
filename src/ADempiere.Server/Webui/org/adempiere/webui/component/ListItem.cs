@@ -9,6 +9,15 @@ public class ListItem
     /// <summary>The value.</summary>
     public object? Value { get; }
 
+    /// <summary>The ZK children (Java <c>getChildren()</c>; the list cells).</summary>
+    public List<object?> Children { get; } = [];
+
+    /// <summary>The row index in the listbox (Java ZK <c>getIndex()</c>).</summary>
+    public int Index { get; private set; } = -1;
+
+    /// <summary>Whether the item is selected (Java ZK <c>isSelected()</c>).</summary>
+    public bool Selected { get; private set; }
+
     /// <summary>Java/ ZK <c>Listitem()</c> (used by newListitem).</summary>
     public ListItem()
     {
@@ -25,6 +34,24 @@ public class ListItem
         Label = label;
         Value = value;
     }
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => Children;
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
+    public void appendChild(object? child) => Children.Add(child);
+
+    /// <summary>Java ZK <c>getIndex()</c>.</summary>
+    public int getIndex() => Index;
+
+    /// <summary>Sets the row index.</summary>
+    public void setIndex(int index) => Index = index;
+
+    /// <summary>Java ZK <c>isSelected()</c>.</summary>
+    public bool isSelected() => Selected;
+
+    /// <summary>Java ZK <c>setSelected(boolean)</c>.</summary>
+    public void setSelected(bool selected) => Selected = selected;
 
     private readonly List<object?> m_propertyChangeListeners = [];
 

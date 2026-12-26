@@ -12584,3 +12584,41 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - documented substitutions: ZK rendering/DOM/live event dispatch not ported (onEvent accepts ZkEvent or target component;
   state + component tree built); WAutoCompleterCity still a partial stub (city autocomplete non-functional);
   WebEditorFactory still returns WStringEditor for all fields; FDialog records messages only; Clients.showBusy omitted.
+
+### 2026-12-26 (ZkReportViewer, WPAttributeDialog, WTrialBalance, WFactReconcile full ports)
+
+- `window/ZkReportViewer.cs` rewritten (33-line stub -> ~2048 lines) covering the full Java class: ctor role checks
+  (CanReportTable/CanExportTable/CanLoadTable, Allow_HTML_View/Allow_XLS_View), window registration, _WinInfo_IsReportViewer
+  context, archive-valid check, full toolbar/iframe/export dialog tree, output-type selection (C->CSV, XLSX .xls suffix,
+  XX->4), report rendering to PDF/HTML/XLS/XLSX/CSV with makePrefix temp files, combo SQL (role AddAccessSQL, AD_Tab_v/vt,
+  ASP filter), drill options SQL, NewReport/CopyReport, toolbar actions (refresh/find/customize/send mail/archive/export/
+  load arxml) and all drill/zoom/close listeners; all 29 Java methods.
+- `window/WPAttributeDialog.cs` rewritten (53-line stub -> ~1185 lines): 6-arg ctor (title/modal/registration/MColumn
+  fallback/init/initAttributes/showCenterScreen), initAttributes (product lookup + productASI, MAttributeSetInstance get/new,
+  new/edit checkbox + select, instance/product attribute lines, lot string/list/selection + new-lot, serial + new-serial,
+  guarantee date, description), addAttributeLine, dispose (ClearWinContext + TAB_INFO column/locator), onEvent (bSelect,
+  cbNewEdit, fieldLot, bLot, bSerNo, Ok, Cancel, mZoom), cmd_select (warehouse/docbase/locator context, product+warehouse
+  SQL/title, info-panel result comparison), cmd_newEdit, cmd_zoom, saveSelection (lot/serNo/guarantee, new instance save,
+  attribute save per type with mandatory collection, SetDescription + save), getM_AttributeSetInstance_ID/Name,
+  getM_Locator_ID, isChanged.
+- `apps/form/WTrialBalance.cs` rewritten (33-line stub -> ~1395 lines): full WTrialBalance + embedded
+  org.compiere.apps.form.TrialBalanceDrill base (Fact_Acct_Summary SQL, prior-year-earnings UNION, setColumnClass,
+  executeTrialBalanceProcess via MPInstance/MPInstancePara + ServerProcessCtl); ctor/init layout+listeners, dynInit
+  lookups/defaults (budget, org, period, account from/to, user1, report cube), loadTable validation (cube/period/balanced
+  org) + cube.Update + query + column classes + headers, updateFooter sums & 6 footers, openReport id list & drill,
+  renderListBox (rows, popup attach, alternating colors, 10-cell listfoot, header align/sort none), exportXLS (XlsxWriter
+  temp .xlsx), valueChange/setPeriodToStyle/setOrgStyle, onEvent (refresh/open/click menu->drill/cancel/export/select).
+- `apps/form/WFactReconcile.cs` rewritten (~106 -> ~1185 lines? size 44 KB): `WFactReconcile : CustomForm, IFormController,
+  WTableModelListener, ASyncProcess` — initForm/initComponents/initLayout, loadTableInfo (13-column ColumnInfo layout +
+  FROM/WHERE + SQL fragments/bind order + ORDER BY 13,4,3,5; boolean/date/BP/product filters), dispose/onEvent/zoom,
+  getSelectedRowKeys, resetReconciliation, calculateSelection (difference sum/format/status + Generate/Reset enable),
+  generateReconciliation (Query + MFactReconciliation.MatchCode + SaveEx + Set_ValueOfColumn Fact_Acct_ID), lockUI/
+  unlockUI/isUILocked/executeASync, getForm/GetForm, tableChanged, setStatusLine/setStatusDB, selection helper.
+- additive widget surface: `ListCell`, `ListHead`, `ListHeader`, `ListItem`, `Listfoot` (new), `Menuitem` (new), `Listbox`
+  (list head/foot, multi-selection, removeEventListener, tooltip), `WListbox` (itemRenderer/renderAll/column class,
+  row-checked via key-column IDColumn, selection), `WEditorPopupMenu` (children/Menuitem/attributes), `Checkbox`
+  (Selected aliases Checked), `Combobox` (setSelectedIndex/attributes), `Hbox` (Pack).
+- full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
+- substitutions documented in each class (ZK DOM/event dispatch stand-ins; TrialBalance export XLSX; ZkReportViewer
+  export via ExportFormat* since ReportEngine createHTML/XLS/XLSX/CSV absent; WPAttributeDialog InfoPAttributeInstancePanel
+  select fallback while that panel is a stub; WFactReconcile MClient.getAcctSchema via MClientInfo; AEnv.zoom stub).

@@ -12,4 +12,21 @@ namespace org.adempiere.webui.component;
 /// </remarks>
 public class ListHead
 {
+    /// <summary>Java ZK <c>getParent()</c>/<c>setParent(Component)</c>: the owning listbox.</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>.</summary>
+    public void setParent(object? parent) => Parent = parent;
+
+    /// <summary>Java ZK <c>getChildren()</c>: the headers.</summary>
+    public List<object?> Children { get; } = [];
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => Children;
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
+    public void appendChild(object? child) => Children.Add(child);
 }
