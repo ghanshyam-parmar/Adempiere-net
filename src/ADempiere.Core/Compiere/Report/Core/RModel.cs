@@ -11,16 +11,16 @@ namespace Compiere.Report.Core;
 /// forms), which is the only contract Java declared for it.</para>
 /// <para><b>Documented substitutions:</b></para>
 /// <list type="bullet">
-/// <item><c>Properties ctx</c> → <see cref="IDictionary{TKey,TValue}"/> of string/object (the port's context shape), as
+/// <item><c>Properties ctx</c> â†’ <see cref="IDictionary{TKey,TValue}"/> of string/object (the port's context shape), as
 /// the ported <see cref="Compiere.Acct.AcctViewerData"/> already calls it.</item>
-/// <item><c>java.util.ArrayList</c> → <see cref="List{T}"/>; <c>Integer</c> keys/values in the group and function maps →
+/// <item><c>java.util.ArrayList</c> â†’ <see cref="List{T}"/>; <c>Integer</c> keys/values in the group and function maps â†’
 /// <see cref="int"/>/<see cref="string"/>.</item>
-/// <item><c>java.lang.Class&lt;?&gt;</c> → <see cref="Type"/> (<c>getColumnClass</c>).</item>
+/// <item><c>java.lang.Class&lt;?&gt;</c> â†’ <see cref="Type"/> (<c>getColumnClass</c>).</item>
 /// <item>The <c>TableModel</c> interface members (<c>getRowCount</c>, <c>getColumnCount</c>, <c>getColumnName</c>,
 /// <c>getColumnClass</c>, <c>isCellEditable</c>, <c>getValueAt</c>, <c>setValueAt</c>) are kept with the same names and
 /// semantics; the port's grid consumes them through <see cref="ResultTableModel"/>.</item>
-/// <item><c>IllegalArgumentException</c> → <see cref="ArgumentException"/> (the port's convention for an invalid index);
-/// <c>CLogger</c> → <see cref="CLogger.GetCLogger(Type)"/>.</item>
+/// <item><c>IllegalArgumentException</c> â†’ <see cref="ArgumentException"/> (the port's convention for an invalid index);
+/// <c>CLogger</c> â†’ <see cref="CLogger.GetCLogger(Type)"/>.</item>
 /// <item><c>getRColumn(int)</c> is <c>protected</c> in Java with package access for the report classes; the port declares
 /// it <see langword="internal"/> so <see cref="ResultTable"/>, <see cref="ResultTableModel"/> and
 /// <see cref="RModelExcelExporter"/> reach it, exactly the Java access.</item>
@@ -81,7 +81,7 @@ public class RModel
     /// <returns>the column.</returns>
     /// <exception cref="ArgumentException">when the index is out of range (see the class remarks on the <c>&gt;</c>
     /// check).</exception>
-    internal RColumn GetRColumn(int col)
+    public RColumn GetRColumn(int col)
     {
         if (col < 0 || col > m_data.cols.Count)
         {

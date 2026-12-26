@@ -12338,3 +12338,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   setFieldOldValues (store old text values), setParameters (empty override; binding not ported). getSQLWhere/initInfo remain the
   thin port (the full dynamic-column general info panel is not ported).
 - build 0/0, 154 checks, web gate GREEN; parity scan 84 missing across 13 files (was 87/14).
+
+### 2026-12-26 (WAcctViewerData full fill; RModel/RColumn/RModelData moved to Core)
+
+- Core: moved `Compiere/Report/Core/RModel.cs`, `RColumn.cs`, `RModelData.cs` from ADempiere.Client.WinForms into ADempiere.Core
+  (namespace unchanged); `RModel.GetRColumn(int)` made public so the WinForms report table/exporter still compile.
+- `acct/WAcctViewerData.cs`: constructor (MAcctSchema.getClientAcctSchema, first schema), Record_ID/whereInfo/tableInfo/
+  buttonRecordID/display*/sortBy*/group* fields, fillAcctSchema (KeyNamePair per schema), fillPostingType (MRefList 125),
+  fillTable (Posted tables -> ValueNamePair + tableInfo), fillOrg (empty + client orgs), getButtonText
+  (MLookupFactory.GetLookup_TableDirEmbed + scalar), getButtonRecordID, query() (Fact_Acct where/order, groups, Amount sums),
+  getRModel() (leading key columns, AmtAcctDr/Cr, optional source amounts/qty/doc info, UserElement columns via
+  MAcctSchemaElement -> MColumn reference, PostingType list), createKeyColumns().
+- Solution build 0/0 (incl. WinForms/Setup), 154 checks, web gate GREEN; parity scan 77 missing across 12 files (was 84/13).
