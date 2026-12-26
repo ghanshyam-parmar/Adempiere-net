@@ -12016,3 +12016,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   "Find applied (1 restriction(s)) - 33 record(s)"; no page errors.
 - docs/CLIENT_PORT_AUDIT.md refreshed: method-parity gap now ~484 Java public/protected methods absent across 120 of 323 files
   (was ~573/159 at round 150 and ~944/178 at round 118).
+
+### 2026-12-26 (WGraph Java members)
+
+- `apps/graph/WGraph.cs` (584 J): m_hideTitle (property), m_renderTable, m_renderChart (default true), m_point0_0 (Point struct), m_Y_TargetLabel,
+  X/Y axis labels, zoomFactor, list; getPoint0_0, getX_AxisLabel/setX_AxisLabel, getY_AxisLabel/setY_AxisLabel, getY_TargetLabel/
+  setY_TargetLabel, getZoomFactor/setZoomFactor, isRenderTable/setRenderTable, isRenderChart/setRenderChart, chartMouseClicked,
+  chartMouseMoved, getGraphColumnList, onEvent, valueChange.
+- build 0/0, 154 checks, web gate GREEN.
