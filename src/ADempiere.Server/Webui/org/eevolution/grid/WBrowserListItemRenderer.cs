@@ -1,4 +1,5 @@
-﻿using org.adempiere.webui.component;
+using org.adempiere.webui.component;
+using org.adempiere.webui.@event;
 
 namespace org.eevolution.grid;
 
@@ -13,6 +14,26 @@ public class WBrowserListItemRenderer
 
     /// <summary>Selected items (Java m_selectedItems).</summary>
     protected readonly List<object?> m_selectedItems = [];
+
+    /// <summary>Listeners (Java m_listeners).</summary>
+    protected readonly List<TableValueChangeListener> m_listeners = [];
+
+    /// <summary>Hidden columns (Java hiddenColumns).</summary>
+    private readonly List<WTableColumn> hiddenColumns = [];
+
+    /// <summary>Saved column widths of hidden columns (Java columnAttributesMap).</summary>
+    private readonly Dictionary<WTableColumn, ColumnAttributes> columnAttributesMap = [];
+
+    /// <summary>Java ZK ListitemRendererExt.DETACH_ON_RENDER.</summary>
+    public const int DETACH_ON_RENDER = 2;
+
+    /// <summary>Saved width attributes of a hidden column (Java static class ColumnAttributes).</summary>
+    private sealed class ColumnAttributes
+    {
+        public int minWidth;
+        public int maxWidth;
+        public int preferredWidth;
+    }
 
     /// <summary>Java <c>render(Listitem item, Object data)</c>.</summary>
     public void render(object? item, object? data)
@@ -95,5 +116,140 @@ public class WBrowserListItemRenderer
         /// <summary>Java <c>getColumnIndex()</c>.</summary>
         public int getColumnIndex() => columnIndex;
     }
-}
 
+    /// <summary>Java <c>getColumnComparator(boolean ascending, int columnIndex)</c>.</summary>
+    protected IComparer<object?> getColumnComparator(bool ascending, int columnIndex)
+        => new ColumnComparator(ascending, columnIndex);
+
+    /// <summary>Java <c>getRowPosition(Component source)</c>: the row index of a cell component (the ZK component tree is
+    /// not ported; -1).</summary>
+    protected int getRowPosition(object? source) => -1;
+
+    /// <summary>Java <c>getColumnPosition(Component source)</c>: the column index of a cell component (the ZK component tree
+    /// is not ported; -1).</summary>
+    protected int getColumnPosition(object? source) => -1;
+
+    /// <summary>Java <c>addTableValueChangeListener(TableValueChangeListener)</c>.</summary>
+    public void addTableValueChangeListener(TableValueChangeListener? listener)
+    {
+        if (listener is not null)
+        {
+            m_listeners.Add(listener);
+        }
+    }
+
+    /// <summary>Java <c>removeTableValueChangeListener(TableValueChangeListener)</c>.</summary>
+    public void removeTableValueChangeListener(TableValueChangeListener? listener)
+    {
+        if (listener is not null)
+        {
+            m_listeners.Remove(listener);
+        }
+    }
+
+    /// <summary>Java <c>getControls()</c>: DETACH_ON_RENDER.</summary>
+    public int getControls() => DETACH_ON_RENDER;
+
+    /// <summary>Java <c>newListcell(Listitem item)</c>: a new ListCell.</summary>
+    public ListCell newListcell(object? item) => new();
+
+    /// <summary>Java <c>newListitem(Listbox listbox)</c>: a new ListItem with applyProperties.</summary>
+    public ListItem newListitem(object? listbox)
+    {
+        var item = new ListItem();
+        item.applyProperties();
+        return item;
+    }
+
+    /// <summary>Java <c>setColumnHeader(int index, String header)</c>: sets the header value with '&amp;' cleaned.</summary>
+    public void setColumnHeader(int index, string? header)
+    {
+        if (index >= 0 && index < m_tableColumns.Count)
+        {
+            m_tableColumns[index].setHeaderValue(Compiere.Util.Util.CleanAmp(header ?? string.Empty));
+        }
+    }
+
+    /// <summary>Java <c>setColumnClass(int index, Class classType)</c>.</summary>
+    public void setColumnClass(int index, Type? classType)
+    {
+        if (index >= 0 && index < m_tableColumns.Count)
+        {
+            m_tableColumns[index].setColumnClass(classType);
+        }
+    }
+
+    /// <summary>Java <c>isColumnVisible(WTableColumn column)</c>: not in hiddenColumns.</summary>
+    public bool isColumnVisible(WTableColumn? column) => column is null || !hiddenColumns.Contains(column);
+
+    /// <summary>Java <c>setColumnVisibility(int index, boolean visible)</c>.</summary>
+    public void setColumnVisibility(int index, bool visible)
+    {
+        if (index >= 0 && index < m_tableColumns.Count)
+        {
+            setColumnVisibility(m_tableColumns[index], visible);
+        }
+    }
+
+    /// <summary>Java <c>setColumnVisibility(WTableColumn column, boolean visible)</c>: hiding saves the widths and sets
+    /// them to 0; showing restores the saved widths.</summary>
+    public void setColumnVisibility(WTableColumn? column, bool visible)
+    {
+        if (column is null)
+        {
+            return;
+        }
+
+        if (visible)
+        {
+            if (isColumnVisible(column))
+            {
+                return;
+            }
+
+            if (!columnAttributesMap.TryGetValue(column, out var attributes))
+            {
+                return;
+            }
+
+            column.setMinWidth(attributes.minWidth);
+            column.setMaxWidth(attributes.maxWidth);
+            column.setPreferredWidth(attributes.preferredWidth);
+            columnAttributesMap.Remove(column);
+            hiddenColumns.Remove(column);
+        }
+        else
+        {
+            if (!isColumnVisible(column))
+            {
+                return;
+            }
+
+            var attributes = new ColumnAttributes
+            {
+                minWidth = column.getMinWidth(),
+                maxWidth = column.getMaxWidth(),
+                preferredWidth = column.getPreferredWidth(),
+            };
+            columnAttributesMap[column] = attributes;
+            column.setMinWidth(0);
+            column.setMaxWidth(0);
+            column.setPreferredWidth(0);
+            hiddenColumns.Add(column);
+        }
+    }
+
+    /// <summary>Java <c>valueChange(ValueChangeEvent evt)</c>: a WEditor change writes the new value into its grid field.</summary>
+    public void valueChange(ValueChangeEvent evt)
+    {
+        if (evt.getSource() is org.adempiere.webui.editor.WEditor editor)
+        {
+            var changedField = editor.getGridField();
+            if (changedField is not null)
+            {
+                changedField.SetValue(evt.getNewValue(), false);
+                _ = changedField.GetVO().ColumnNameAlias;
+            }
+        }
+    }
+}

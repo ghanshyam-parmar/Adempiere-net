@@ -12246,3 +12246,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `panel/InfoPanel.cs`: getTableLayout()/enableButtons() now virtual. `component/AutoComplete.cs`: onChanging virtual;
   `window/WAutoCompleterCity.cs`: onChanging -> refreshData + base.
 - build 0/0, 154 checks, web gate GREEN; parity scan 160 missing across 23 files (was 164/24).
+
+### 2026-12-26 (WBrowserListItemRenderer: listeners, column visibility, comparator, cell factories, valueChange)
+
+- `org/eevolution/grid/WBrowserListItemRenderer.cs`: added m_listeners, hiddenColumns + ColumnAttributes map, DETACH_ON_RENDER;
+  add/removeTableValueChangeListener, getColumnComparator, getRowPosition/getColumnPosition (ZK component tree not ported -> -1),
+  getControls, newListcell/newListitem, setColumnHeader, setColumnClass, isColumnVisible, setColumnVisibility x2 (save/restore
+  min/max/preferred widths), valueChange (WEditor -> GridField.SetValue).
+- build 0/0, 154 checks, web gate GREEN; parity scan 147 missing across 21 files (was 160/22).
