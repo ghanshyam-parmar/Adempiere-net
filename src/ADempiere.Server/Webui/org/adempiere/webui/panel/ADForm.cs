@@ -27,6 +27,51 @@ public abstract class ADForm : Component.Window
     /// <summary>Java <c>getFormName()</c>.</summary>
     public string? getFormName() => Title;
 
+    /// <summary>The ZK children of the form (Java ZK <c>getChildren()</c>); used by the ZK form layout ports.</summary>
+    private readonly List<object?> children = [];
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => children;
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
+    public void appendChild(object? child) => children.Add(child);
+
+    /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>Border (Java ZK <c>setBorder(String)</c>).</summary>
+    public string? Border { get; private set; }
+
+    /// <summary>Visible (Java ZK <c>isVisible()</c>/<c>setVisible(boolean)</c>).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
+    /// <summary>Java ZK <c>setBorder(String)</c>.</summary>
+    public void setBorder(string? border) => Border = border;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>The form style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
+    public string? Style { get; private set; }
+
     /// <summary>Java <c>initForm()</c>.</summary>
     protected virtual void initForm()
     {
@@ -36,7 +81,7 @@ public abstract class ADForm : Component.Window
     protected object? m_processInfo;
 
     /// <summary>Java <c>getProcessInfo()</c>.</summary>
-    public object? getProcessInfo() => m_processInfo;
+    public virtual object? getProcessInfo() => m_processInfo;
 
     /// <summary>Java <c>setProcessInfo(ProcessInfo)</c>.</summary>
     public virtual void setProcessInfo(object? processInfo) => m_processInfo = processInfo;

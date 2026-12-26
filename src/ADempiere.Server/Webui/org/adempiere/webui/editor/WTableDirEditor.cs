@@ -13,7 +13,7 @@ public class WTableDirEditor : WEditor
     private object? value;
 
     /// <summary>The combobox component (Java getComponent).</summary>
-    public Component.Combobox component { get; } = new();
+    public Component.Combobox component { get; private set; } = new();
 
     /// <summary>Java <c>WTableDirEditor(GridField)</c>.</summary>
     public WTableDirEditor(GridField GridField) : base(GridField)
@@ -31,6 +31,25 @@ public class WTableDirEditor : WEditor
         setColumnName(columnName);
         setMandatory(mandatory);
         setReadWrite(!readOnly && updateable);
+    }
+
+    /// <summary>Java <c>WTableDirEditor(Lookup lookup, String label, String description, boolean mandatory,
+    /// boolean readonly, boolean updateable)</c>: constructor for use if a grid field is unavailable; the label is the
+    /// column name (the editor's label component is built by the base WEditor form constructor).</summary>
+    public WTableDirEditor(Compiere.Model.Lookup.Lookup lookup, string? label, string? description, bool mandatory,
+        bool readOnly, bool updateable)
+        : base(new Component.Combobox(), lookup?.GetColumnName(), label, description, mandatory, readOnly, updateable)
+    {
+        if (lookup is null)
+        {
+            throw new ArgumentException("Lookup cannot be null");
+        }
+
+        //	The base WEditor form constructor stores the component passed to it (m_component); keep the typed property
+        //	pointing at that same component so getComponent()/setValue() work on the Form-created combobox.
+        component = (Component.Combobox?)m_component ?? new Component.Combobox();
+        m_lookup = lookup;
+        popupMenu = new WEditorPopupMenu(true, true, false);
     }
 
     /// <summary>The previous value (Java oldValue).</summary>
@@ -296,4 +315,3 @@ public class WTableDirEditor : WEditor
         }
     }
 }
-

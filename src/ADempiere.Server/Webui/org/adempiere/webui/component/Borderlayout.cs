@@ -5,6 +5,18 @@ namespace org.adempiere.webui.component;
 /// </summary>
 public class Borderlayout
 {
+    /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
     /// <summary>North child.</summary>
     public object? North { get; private set; }
 
@@ -53,5 +65,23 @@ public class Borderlayout
     {
         Center = c;
         return this;
+    }
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>: a <see cref="North"/>, <see cref="South"/> or
+    /// <see cref="Center"/> child becomes the corresponding named region.</summary>
+    public void appendChild(object? c)
+    {
+        switch (c)
+        {
+            case North north:
+                North = north;
+                break;
+            case South south:
+                South = south;
+                break;
+            case Center center:
+                Center = center;
+                break;
+        }
     }
 }

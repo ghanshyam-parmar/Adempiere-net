@@ -9,6 +9,22 @@ public class Grid
     /// <summary>The rows (Java newRows).</summary>
     public Rows? Rows { get; private set; }
 
+    /// <summary>The children (Java ZK <c>getChildren()</c>; the Rows created by <see cref="newRows"/>).</summary>
+    public List<object?> Children { get; } = [];
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => Children;
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>: a Rows child becomes the grid's rows.</summary>
+    public void appendChild(object? child)
+    {
+        Children.Add(child);
+        if (child is Rows rows)
+        {
+            Rows = rows;
+        }
+    }
+
     /// <summary>Java oddRowSclass.</summary>
     private string? oddRowSclass;
 
@@ -29,6 +45,7 @@ public class Grid
     public Rows newRows()
     {
         Rows = new Rows();
+        Children.Add(Rows);
         return Rows;
     }
 
@@ -42,6 +59,11 @@ public class Grid
             if (noStrip)
             {
                 rows.setNoStrip(true);
+            }
+
+            if (!Children.Contains(rows))
+            {
+                Children.Add(rows);
             }
         }
 

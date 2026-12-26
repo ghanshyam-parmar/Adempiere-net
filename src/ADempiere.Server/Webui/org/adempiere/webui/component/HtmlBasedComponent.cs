@@ -1,0 +1,80 @@
+namespace org.adempiere.webui.component;
+
+/// <summary>
+/// Minimal stand-in for the ZK <c>org.zkoss.zk.ui.HtmlBasedComponent</c> the ported ZK widgets share: the child list and
+/// the size / style / visibility state. The ZK DOM and rendering are not ported; the state is kept for the forms.
+/// </summary>
+public class HtmlBasedComponent
+{
+    /// <summary>The children (Java ZK <c>getChildren()</c>).</summary>
+    public List<object?> Children { get; } = [];
+
+    /// <summary>The component id (Java ZK <c>getId()</c>/<c>setId(String)</c>).</summary>
+    public string? Id { get; set; }
+
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>The height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>The style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>The sclass (Java ZK <c>getSclass()</c>/<c>setSclass(String)</c>).</summary>
+    public string? Sclass { get; private set; }
+
+    /// <summary>The tooltip (Java ZK <c>getTooltiptext()</c>/<c>setTooltiptext(String)</c>).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Visible (Java ZK <c>isVisible()</c>/<c>setVisible(boolean)</c>).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
+    public virtual void appendChild(object? child) => Children.Add(child);
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => Children;
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getHeight()</c>.</summary>
+    public string? getHeight() => Height;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>getSclass()</c>.</summary>
+    public string? getSclass() => Sclass;
+
+    /// <summary>Java ZK <c>setSclass(String)</c>.</summary>
+    public void setSclass(string? sclass) => Sclass = sclass;
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? tooltiptext) => Tooltiptext = tooltiptext;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+}

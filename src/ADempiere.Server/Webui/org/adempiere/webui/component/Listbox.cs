@@ -314,6 +314,42 @@ public class Listbox
     /// <summary>Java <c>get_oldValue()</c>.</summary>
     public object? get_oldValue() => m_oldValue;
 
+    /// <summary>Java ZK <c>clearSelection()</c>: drops the current selection.</summary>
+    public void clearSelection() => selectedIndex = -1;
+
+    /// <summary>Java ZK <c>setFocus(boolean)</c>: requests the focus (stored as widget state).</summary>
+    public void setFocus(bool focus) => focused = focus;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
+    /// <summary>Java ZK <c>setVflex(boolean)</c>.</summary>
+    public void setVflex(bool value) => vflex = value;
+
+    /// <summary>Java ZK <c>setFixedLayout(boolean)</c>.</summary>
+    public void setFixedLayout(bool value) => fixedLayout = value;
+
+    /// <summary>Whether the widget holds the focus (Java ZK <c>isFocus()</c>).</summary>
+    public bool isFocus() => focused;
+
+    private bool focused;
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: the ZK event dispatch is not ported; the listener
+    /// is kept per event name (the browser table/form register themselves for <c>onSelect</c>).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is not null && listener is not null)
+        {
+            eventListeners[evt] = listener;
+        }
+    }
+
+    /// <summary>The registered event listeners by event name.</summary>
+    public Dictionary<string, object?> eventListeners { get; } = [];
+
     /// <summary>Java <c>hasChanged()</c>: true when the current value differs from the stored old value.</summary>
     public bool hasChanged()
     {

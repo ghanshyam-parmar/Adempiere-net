@@ -8,7 +8,7 @@ namespace org.adempiere.webui.editor;
 /// Port of <c>org.adempiere.webui.editor.WEditor</c> (752 J, first part): the abstract editor base - GridField, read-write flag,
 /// the component handle. (WStringEditor is a further stub so the two small editors below compile.)
 /// </summary>
-public abstract class WEditor
+public abstract class WEditor : Compiere.Swing.CEditor
 {
     /// <summary>Java private static final String[] LISTENER_EVENTS (empty in the base editor).</summary>
     private static readonly string[] LISTENER_EVENTS = [];
@@ -81,6 +81,10 @@ public abstract class WEditor
         strLabel = label;
         setColumnName(columnName);
         setMandatory(mandatory);
+        //	Java WEditor.init(): the label component is created from strLabel and the read-write state follows
+        //	readonly/updateable. (The grid-field constructors keep their historical port behaviour.)
+        this.label = new Component.Label(strLabel);
+        setReadWrite(!(readOnly || !updateable));
     }
 
     /// <summary>Java <c>setComponent(Component comp)</c>.</summary>
@@ -216,6 +220,19 @@ public abstract class WEditor
         {
             listeners.Add(listener);
         }
+    }
+
+    /// <summary>Java <c>addValueChangeListener(ValueChangeListener)</c> with the <c>org.adempiere.exceptions</c>
+    /// listener used by the controller contracts (documented adaptation: the port's editor listeners use the webui
+    /// event types, so the listener is wrapped into an adapter that converts the event).</summary>
+    public void addValueChangeListener(Adempiere.Exceptions.ValueChangeListener? listener)
+    {
+        if (listener is null)
+        {
+            return;
+        }
+
+        addValueChangeListener(new ExceptionValueChangeListenerAdapter(listener));
     }
 
     /// <summary>Java <c>removeValuechangeListener(ValueChangeListener)</c>.</summary>
@@ -375,4 +392,58 @@ public abstract class WEditor
     public void addVetoableChangeListener(object? listener)
     {
     }
+
+    /// <summary>Adapts the <c>org.adempiere.exceptions.ValueChangeListener</c> of the controller contracts to the
+    /// webui <see cref="ValueChangeListener"/> the ported editors fire.</summary>
+    private sealed class ExceptionValueChangeListenerAdapter : ValueChangeListener
+    {
+        private readonly Adempiere.Exceptions.ValueChangeListener listener;
+
+        public ExceptionValueChangeListenerAdapter(Adempiere.Exceptions.ValueChangeListener listener)
+            => this.listener = listener;
+
+        public void valueChange(ValueChangeEvent evt)
+            => listener.ValueChange(new Adempiere.Exceptions.ValueChangeEvent(evt.getSource(), evt.getPropertyName(),
+                evt.getOldValue(), evt.getNewValue()));
+    }
+
+    //	--- Compiere.Swing.CEditor: Java WEditor implements CEditor through its get/set methods below. ---
+
+    /// <inheritdoc />
+    void Compiere.Swing.CEditor.SetReadWrite(bool readWrite) => setReadWrite(readWrite);
+
+    /// <inheritdoc />
+    bool Compiere.Swing.CEditor.IsReadWrite() => isReadWrite();
+
+    /// <inheritdoc />
+    void Compiere.Swing.CEditor.SetMandatory(bool mandatory) => setMandatory(mandatory);
+
+    /// <inheritdoc />
+    bool Compiere.Swing.CEditor.IsMandatory() => isMandatory();
+
+    /// <inheritdoc />
+    void Compiere.Swing.CEditor.SetBackground(bool error) => setBackground(error);
+
+    /// <inheritdoc />
+    void Compiere.Swing.CEditor.SetValue(object? value) => setValue(value);
+
+    /// <inheritdoc />
+    object? Compiere.Swing.CEditor.GetValue() => getValue();
+
+    /// <inheritdoc />
+    string Compiere.Swing.CEditor.GetDisplay() => getDisplay();
+
+    /// <inheritdoc />
+    void Compiere.Swing.CEditor.AddVetoableChangeListener(Compiere.Util.IVetoableChangeListener listener)
+        => addVetoableChangeListener(listener);
+
+    /// <inheritdoc />
+    void Compiere.Swing.CEditor.AddValueChangeListener(Adempiere.Exceptions.ValueChangeListener listener)
+        => addValueChangeListener(listener);
+
+    /// <inheritdoc />
+    GridField? Compiere.Swing.CEditor.GetField() => getField();
+
+    /// <inheritdoc />
+    void Compiere.Swing.CEditor.PropertyChange(Compiere.Util.PropertyChangeEvent evt) => propertyChange(evt);
 }

@@ -1,0 +1,23 @@
+namespace org.adempiere.webui.component;
+
+/// <summary>Port of <c>org.zkoss.zkex.zul.Center</c> stand-in: the center region of a <see cref="Borderlayout"/>.</summary>
+public class Center : HtmlBasedComponent
+{
+    /// <summary>Border (Java ZK <c>setBorder(String)</c>).</summary>
+    public string? Border { get; private set; }
+
+    /// <summary>Flex (Java ZK <c>setFlex(boolean)</c>).</summary>
+    public bool Flex { get; private set; }
+
+    /// <summary>Autoscroll (Java ZK <c>setAutoscroll(boolean)</c>).</summary>
+    public bool Autoscroll { get; private set; }
+
+    /// <summary>Java ZK <c>setBorder(String)</c>.</summary>
+    public void setBorder(string? border) => Border = border;
+
+    /// <summary>Java ZK <c>setFlex(boolean)</c>.</summary>
+    public void setFlex(bool flex) => Flex = flex;
+
+    /// <summary>Java ZK <c>setAutoscroll(boolean)</c>.</summary>
+    public void setAutoscroll(bool autoscroll) => Autoscroll = autoscroll;
+}

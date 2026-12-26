@@ -1,4 +1,5 @@
 using org.adempiere.webui.editor;
+using org.adempiere.webui.component;
 
 namespace org.eevolution.form;
 
@@ -8,6 +9,47 @@ namespace org.eevolution.form;
 /// </summary>
 public class WBrowserSearch
 {
+    /// <summary>Java <c>BrowserSearch.COLUMNS_1</c>: one criteria column pair per row.</summary>
+    public const int COLUMNS_1 = 1;
+
+    /// <summary>Java <c>BrowserSearch.COLUMNS_2</c>: two criteria column pairs per row.</summary>
+    public const int COLUMNS_2 = 2;
+
+    /// <summary>The window number (Java <c>WindowNo</c> ctor arg).</summary>
+    public int WindowNo { get; }
+
+    /// <summary>The smart browse id (Java <c>p_AD_Browse_ID</c> ctor arg).</summary>
+    public int AD_Browse_ID { get; }
+
+    /// <summary>The number of column pairs (Java <c>getColumns()</c>).</summary>
+    public int Columns { get; private set; }
+
+    /// <summary>Java <c>WBrowserSearch(int WindowNo, int p_AD_Browse_ID)</c>.</summary>
+    public WBrowserSearch(int windowNo, int adBrowseId) : this(windowNo, adBrowseId, COLUMNS_1)
+    {
+    }
+
+    /// <summary>Java <c>WBrowserSearch(int WindowNo, int p_AD_Browse_ID, int columns)</c>.</summary>
+    public WBrowserSearch(int windowNo, int adBrowseId, int columns)
+    {
+        WindowNo = windowNo;
+        AD_Browse_ID = adBrowseId;
+        Columns = columns;
+    }
+
+    /// <summary>Java <c>getColumns()</c>.</summary>
+    public int getColumns() => Columns;
+
+    /// <summary>Java <c>setColumns(int)</c>.</summary>
+    public void setColumns(int columns) => Columns = columns;
+
+    /// <summary>Java <c>init()</c> (BrowserSearch): creates the search grid components (only once).</summary>
+    public void init() => initComponents();
+
+    /// <summary>Java <c>validateParameters()</c>: the ported search grid has no criteria editors, so there is nothing
+    /// mandatory to miss; returns <see langword="null"/> (valid).</summary>
+    public string? validateParameters() => null;
+
     /// <summary>The main panel (Java mainPanel; ZK Panel substituted by a marker object).</summary>
     public object? mainPanel { get; private set; }
 

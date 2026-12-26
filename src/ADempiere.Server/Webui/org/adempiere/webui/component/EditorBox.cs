@@ -1,7 +1,7 @@
 namespace org.adempiere.webui.component;
 
 /// <summary>Common surface of the component package's EditorBox subclasses (Text + the setText of the String constructors).</summary>
-public class EditorBox
+public class EditorBox : HtmlBasedComponent
 {
     /// <summary>The text (Java getText/setText).</summary>
     public string? Text { get; set; }

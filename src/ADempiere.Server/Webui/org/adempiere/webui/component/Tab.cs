@@ -6,6 +6,18 @@ public class Tab
     /// <summary>The tab label (Java setLabel).</summary>
     public string? Label { get; set; }
 
+    /// <summary>The registered ZK event listeners by event name (Java <c>addEventListener</c>).</summary>
+    public Dictionary<string, object?> eventListeners { get; } = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>.</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is not null && listener is not null)
+        {
+            eventListeners[evt] = listener;
+        }
+    }
+
     /// <summary>The linked panel close action (Java getLinkedPanel().onClose()).</summary>
     public Action? closeAction { get; set; }
 

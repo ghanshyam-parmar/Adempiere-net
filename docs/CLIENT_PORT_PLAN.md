@@ -12447,3 +12447,41 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   prepareAndExecuteQuery() now invokes onQueryCallback() directly (Java goes through AuEcho).
 - solution build 0/0 (server project), 154 checks, web gate GREEN; parity scan 19 missing across 5 files (remaining
   WBOMDrop 15 in progress by teammate + WBrowser.work + 3 scan false positives).
+
+### 2026-12-26 (WBOMDrop full port + WBrowser full port onto Core Browser; parity scan clean except 3 Java-comment false positives)
+
+- Core moves (WinForms originals removed; both projects still build): `org.eevolution.grid.Browser` (`Eevolution.Grid.Browser`,
+  2101 J-equiv lines: SQL where/order, testCount, initBrowserData/table, saveSelection/saveResultSelection, selectedRows,
+  delete/update selection, getMQuery/selected keys, exportXLS) moved from `ADempiere.Client.WinForms/Eevolution/Grid/Browser.cs`
+  to `ADempiere.Core/Adempiere/Eevolution/Grid/Browser.cs`; `Compiere.Swing.CEditor`, `Adempiere.Controller.Form.BOMDropForm`
+  and `BOMDropController` moved to Core. `ADempiere.Core` builds with no UI toolkit (gate check PASS).
+- `apps/form/WBOMDrop.cs` (full port, 525 lines): all 18 Java public/protected members: ctor, `initForm` (Groupbox/Caption/
+  Radiogroup/Hbox/Vbox/Separator/North/South/Center stand-ins, confirm panel, product selection grid, toolbar),
+  `createSelectionEditor(displayType, MLookup, columnName, name, description, rowNo, colNo)` -> WTableDirEditor/WNumberEditor/
+  WYesNoEditor/WRadioEditor with value-change listener bridge, `createFeature`, `addCheck`, `addQty`, `addUOM`, `enableBOMList`,
+  `clearBOMList`, `updateFeatureCaption`, `setBOMListHeaders`, `sizeIt`, `enableConfirmOK`, `showDialog`, `dispose`,
+  `onEvent`, `valueChange`, `getProcessInfo`, `setProcessInfo`; implements `BOMDropForm` (explicit) + `IDisposable.Dispose`.
+- `org.adempiere.webui.editor`: `WEditor : Compiere.Swing.CEditor` (explicit PascalCase interface impl), label creation in the
+  form ctor, read-write state, `Adempiere.Exceptions.ValueChangeListener` adapter; form ctors on WTableDirEditor(WLookup...),
+  WNumberEditor, WYesNoEditor, WRadioEditor.
+- new widget stand-ins: `HtmlBasedComponent` (children/width/height/style/id/visible), `Groupbox`, `Caption`, `Radiogroup`,
+  `Hbox`, `Vbox`, `Separator`, `North`, `South`, `Center`; `Borderlayout` size/appendChild, `Panel : HtmlBasedComponent`,
+  `Grid`/`EditorBox`/`NumberBox`/`Combobox` surface, `ADForm` children/size/border/visible + virtual getProcessInfo.
+- `org.eevolution.form.WBrowser` rewritten as `WBrowser : Eevolution.Grid.Browser, IFormController, ASyncProcess`
+  (was a 117-line CustomForm stub): ctor(modal, WindowNo, value, MBrowse, keyColumn, multiSelection, whereClause, isSOTrx)
+  (registerWindow + IsSOTrx + copyWinContext + setContextWhere + init), `openBrowse`, `init`/`Init`, `statInit`, `initBrowser`,
+  `executeQuery` (validate, enable buttons, initBrowserTable, testCount -> InfoHighRecordCount ask, work),
+  `work` (GetSQL -> GetStatement -> ExecuteReader -> detail.loadTable -> autoSize, status line + DB count, collapsible
+  search open when 0 rows, select-all default `isAllSelected = isSelectedByDefault()` + `selectedRows()`),
+  `selectedRows`, `getSelectedRowKeys`, `cmd_zoom`, `cmd_deleteSelection`, `cmd_updateSelection`, `cmd_Zoom`, `cmd_Ok`
+  (saveResultSelection/saveSelection, process parameters + alias/table/selection values, process, close/reset),
+  `cmd_Cancel`, `cmd_Search`, `cmd_Export`, `showBusyDialog`/`hideBusyDialog`, `setupToolBar`, `initComponents`,
+  `reloadDependents`, `onEvent`, `getForm` (+ IFormController.GetForm), lockUI/unlockUI/isUILocked/executeASync + ASyncProcess,
+  `getPanelParameters` (+ override), `setStatusLine`/`setStatusDB`, `onClose`.
+- `WBrowserSearch`: ctors (WindowNo, AD_Browse_ID[, columns]), COLUMNS_1/2, getColumns/setColumns, init/validateParameters.
+- `WBrowserTable : Listbox, ..., IBrowserTable` (explicit PascalCase -> Java camelCase forwarding for all 28 members);
+  `browser?.getWindowNo()`. `Listbox`: clearSelection/setFocus/isFocus/setWidth/setHeight/setVflex/setFixedLayout/
+  addEventListener/eventListeners. `Tab`: addEventListener/eventListeners. `ToolBar`: Items/appendChild.
+- solution build 0/0, 154 checks, web gate GREEN. Parity scan: **3 missing across 3 files, all scan false positives**
+  (`ValuePreference.addMenu` commented-out, `WSortTab.addItem` anonymous inner class, `WCreateFromShipmentUI.loadShipment`
+  commented-out block in Java).

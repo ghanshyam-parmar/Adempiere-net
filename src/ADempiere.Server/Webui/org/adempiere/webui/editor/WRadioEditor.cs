@@ -21,6 +21,19 @@ public class WRadioEditor : WEditor
         component = new Component.Radio();
     }
 
+    /// <summary>Java <c>WRadioEditor(String columnName, String label, String description, boolean mandatory,
+    /// boolean readonly, boolean updateable)</c>: form constructor. The base WEditor form constructor builds the label
+    /// component; as in Java <c>init()</c> the label text moves onto the radio and the label is cleared.</summary>
+    public WRadioEditor(string columnName, string? label, string? description, bool mandatory, bool readOnly,
+        bool updateable)
+        : base(new Component.Radio(), columnName, label, description, mandatory, readOnly, updateable)
+    {
+        component = (Component.Radio?)m_component ?? new Component.Radio();
+        getComponent()?.setText(getLabel()?.getValue());
+        getLabel()?.setValue("");
+        setReadWrite(!(readOnly || !updateable));
+    }
+
     /// <summary>The old value (Java boolean oldValue).</summary>
     private bool oldValue;
 
@@ -92,4 +105,3 @@ public class WRadioEditor : WEditor
         }
     }
 }
-

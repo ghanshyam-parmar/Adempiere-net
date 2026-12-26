@@ -18,6 +18,9 @@ public class WNumberEditor : WEditor
 
     private object? value;
 
+    /// <summary>Java int displayType: the display type the number format/integral state follows.</summary>
+    private int displayType = Compiere.Util.DisplayType.Number;
+
     /// <summary>The number box component (Java getComponent).</summary>
     public Component.NumberBox? component { get; private set; }
 
@@ -37,6 +40,20 @@ public class WNumberEditor : WEditor
     public WNumberEditor(GridField? GridField, bool integral) : base(GridField)
     {
         component = new Component.NumberBox(integral);
+        displayType = integral ? Compiere.Util.DisplayType.Integer : Compiere.Util.DisplayType.Number;
+    }
+
+    /// <summary>Java <c>WNumberEditor(String columnName, boolean mandatory, boolean readonly, boolean updateable,
+    /// int displayType, String title)</c>: form constructor; the NumberBox is integral for DisplayType.Integer and the
+    /// base WEditor form constructor builds the label from title and applies the read-write state.</summary>
+    public WNumberEditor(string columnName, bool mandatory, bool readOnly, bool updateable, int displayType,
+        string? title)
+        : base(new Component.NumberBox(displayType == Compiere.Util.DisplayType.Integer), columnName, title, null,
+            mandatory, readOnly, updateable)
+    {
+        component = (Component.NumberBox?)m_component ?? new Component.NumberBox(displayType == Compiere.Util.DisplayType.Integer);
+        this.displayType = Compiere.Util.DisplayType.IsNumeric(displayType) ? displayType : Compiere.Util.DisplayType.Number;
+        setReadWrite(!(readOnly || !updateable));
     }
 
     /// <summary>The old value (Java oldValue: BigDecimal).</summary>
@@ -99,4 +116,3 @@ public class WNumberEditor : WEditor
         }
     }
 }
-

@@ -8,6 +8,18 @@ public class Combobox
     /// <summary>Enabled (Java setEnabled -> setDisabled(!enabled)).</summary>
     public bool Enabled { get; set; } = true;
 
+    /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
     /// <summary>The items (Java getItems).</summary>
     public IReadOnlyList<ComboItem> Items => items;
 

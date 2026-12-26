@@ -21,6 +21,19 @@ public class WYesNoEditor : WEditor
         component = new Component.Checkbox();
     }
 
+    /// <summary>Java <c>WYesNoEditor(String columnName, String label, String description, boolean mandatory,
+    /// boolean readonly, boolean updateable)</c>: form constructor. The base WEditor form constructor builds the label
+    /// component; as in Java <c>init()</c> the label text moves onto the checkbox and the label is cleared.</summary>
+    public WYesNoEditor(string columnName, string? label, string? description, bool mandatory, bool readOnly,
+        bool updateable)
+        : base(new Component.Checkbox(), columnName, label, description, mandatory, readOnly, updateable)
+    {
+        component = (Component.Checkbox?)m_component ?? new Component.Checkbox();
+        getComponent()?.setText(getLabel()?.getValue());
+        getLabel()?.setValue("");
+        setReadWrite(!(readOnly || !updateable));
+    }
+
     /// <summary>The old value (Java Boolean oldValue).</summary>
     private bool oldValue;
 
@@ -92,4 +105,3 @@ public class WYesNoEditor : WEditor
         }
     }
 }
-

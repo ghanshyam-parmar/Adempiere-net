@@ -15,7 +15,7 @@ namespace org.eevolution.grid;
 /// component <see cref="Listbox"/> stand-in; BrowserRow is the Core <see cref="BrowserRow"/>; the item renderer is the
 /// C# <see cref="WBrowserListItemRenderer"/>.
 /// </summary>
-public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListener
+public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListener, IBrowserTable
 {
     private static readonly CLogger logger = CLogger.GetCLogger(typeof(WBrowserTable));
 
@@ -299,7 +299,7 @@ public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListe
             if (field.IsDisplayed == "Y")
             {
                 setColumnClass(col,
-                    MBrowseField.createGridFieldVO(field, browser?.WindowNo ?? 0),
+                    MBrowseField.createGridFieldVO(field, browser?.getWindowNo() ?? 0),
                     field.AD_Reference_ID,
                     field.IsReadOnly == "Y",
                     //	#845 Bad translation for table column
@@ -422,7 +422,7 @@ public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListe
                         value = rs.IsDBNull(col) ? null : rs.GetValue(col);
                     }
 
-                    var gridField = MBrowseField.createGridFieldVO(field, browser?.WindowNo ?? 0);
+                    var gridField = MBrowseField.createGridFieldVO(field, browser?.getWindowNo() ?? 0);
                     gridField.SetValue(value, true);
                     //	Set Value
                     setValueAnyColumn(row, col, gridField);
@@ -663,7 +663,7 @@ public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListe
                 continue;
             }
 
-            var gridField = MBrowseField.createGridFieldVO(field, browser?.WindowNo ?? 0);
+            var gridField = MBrowseField.createGridFieldVO(field, browser?.getWindowNo() ?? 0);
             if (DisplayType.IsNumeric(field.AD_Reference_ID))
             {
                 gridField.SetValue(total[col], true);
@@ -874,7 +874,7 @@ public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListe
     /// <summary>Java <c>processCallOut(GridField field, Object value, Object oldValue, int currentRow, int currentColumn)</c>:
     /// delegates to BrowserRow.ProcessCallOut.</summary>
     public string processCallOut(GridField field, object? value, object? oldValue, int currentRow, int currentColumn)
-        => browserRows?.ProcessCallOut(ctx, browser?.WindowNo ?? 0, field, value, oldValue, currentRow, currentColumn)
+        => browserRows?.ProcessCallOut(ctx, browser?.getWindowNo() ?? 0, field, value, oldValue, currentRow, currentColumn)
            ?? string.Empty;
 
     /// <summary>Java <c>getSelectedColumn()</c> (Java returns getSelectedIndex()).</summary>
@@ -883,4 +883,62 @@ public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListe
     /// <summary>Java <c>getGridFieldAt(int row, int column)</c>: the GridField of the row/display column from browserRows.</summary>
     public GridField? getGridFieldAt(int row, int column)
         => browserRows is null ? null : browserRows.GetValue(row, browserRows.GetTableIndex(column));
+
+    //  IBrowserTable (the Core org.eevolution.grid controller contract): explicit PascalCase forwarding to the Java-named
+    //  port methods, exactly as the Java class implements the interface members (same bodies, camelCase names).
+    bool IBrowserTable.IsCellEditable(int row, int column) => isCellEditable(row, column);
+
+    object? IBrowserTable.GetValueAt(int row, int column) => getValueAt(row, column);
+
+    BrowserRow IBrowserTable.GetData() => browserRows!;
+
+    void IBrowserTable.SetValueAt(object? value, int row, int column) => setValueAt(value, row, column);
+
+    string IBrowserTable.PrepareTable(List<MBrowseField> fields, bool multiSelection) => prepareTable(fields, multiSelection);
+
+    int IBrowserTable.GetSelectedColumn() => getSelectedColumn();
+
+    int IBrowserTable.LoadTable(DbDataReader rs) => loadTable(rs);
+
+    string IBrowserTable.ProcessCallOut(GridField field, object? value, object? oldValue, int currentRow, int currentColumn)
+        => processCallOut(field, value, oldValue, currentRow, currentColumn);
+
+    GridField? IBrowserTable.GetGridFieldAt(int row, int column) => getGridFieldAt(row, column);
+
+    int IBrowserTable.ConvertColumnIndexToModel(int viewColumnIndex) => convertColumnIndexToModel(viewColumnIndex);
+
+    void IBrowserTable.SetColumnReadOnly(int index, bool readOnly) => setColumnReadOnly(index, readOnly);
+
+    bool IBrowserTable.IsShowTotals() => isShowTotals();
+
+    void IBrowserTable.SetShowTotals(bool show) => setShowTotals(show);
+
+    void IBrowserTable.AddColumn(string header) => addColumn(header);
+
+    void IBrowserTable.SetValueAt(int row, int column, GridField value) => setValueAt(row, column, value);
+
+    void IBrowserTable.SetColumnClass(int index, GridField gField, int displayType, bool readOnly, string header)
+        => setColumnClass(index, gField, displayType, readOnly, header);
+
+    int? IBrowserTable.GetSelectedRowKey() => getSelectedRowKey();
+
+    int IBrowserTable.GetSelectedRow() => getSelectedRow();
+
+    void IBrowserTable.SetRowCount(int rowCount) => setRowCount(rowCount);
+
+    int IBrowserTable.GetColumnCount() => getColumnCount();
+
+    int IBrowserTable.GetRowCount() => getRowCount();
+
+    void IBrowserTable.SetMultiSelection(bool multiSelection) => setMultiSelection(multiSelection);
+
+    bool IBrowserTable.IsMultiSelection() => isMultiSelection();
+
+    int IBrowserTable.GetColorCode(int row) => getColorCode(row);
+
+    void IBrowserTable.SetColorCompare(object? dataCompare) => setColorCompare(dataCompare);
+
+    void IBrowserTable.Repaint() => repaint();
+
+    void IBrowserTable.AutoSize() => autoSize();
 }
