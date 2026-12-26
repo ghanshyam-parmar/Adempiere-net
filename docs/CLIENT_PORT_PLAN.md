@@ -11955,3 +11955,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (addWindow with window title), closeActiveWindow (windowContainer.closeActiveWindow), getActiveWindow (selected tab),
   closeWindow(no) (closes selected tab + base unregister), preOpenNewTab (empty).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (republish pid 9428 + Edge CDP verification + audit refresh at round 150)
+
+- build 0/0, 154 checks, WEB GATE GREEN; republished C:\ADempiereNetServer -> pid 9428; /health 200, /webclient/ 200.
+- Edge CDP after republish: menu 662; home 5 panels; accordion 4; header "GardenAdmin@GardenWorld.*"; Menu window 100 rows,
+  tabs "Menu | Menu", nav=1; editor 18 rows (5 checkboxes, 11 selects); Find Name LIKE Import% -> 33 rows and
+  "Find applied (1 restriction(s)) - 33 record(s)"; no page errors.
+- docs/CLIENT_PORT_AUDIT.md refreshed: method-parity gap now ~573 Java public/protected methods absent across 159 of 323 files
+  (was ~944 across 178 at round 118).
