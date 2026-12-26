@@ -13,6 +13,9 @@ public interface IMiniTable
     /// <summary>Sets a cell value.</summary>
     void SetValueAt(object? value, int row, int column);
 
+    /// <summary>Returns the value of a cell (Java's IMiniTable.getValueAt).</summary>
+    object? GetValueAt(int row, int column);
+
     /// <summary>Converts a view column index to the model index.</summary>
     int ConvertColumnIndexToModel(int viewColumnIndex);
 

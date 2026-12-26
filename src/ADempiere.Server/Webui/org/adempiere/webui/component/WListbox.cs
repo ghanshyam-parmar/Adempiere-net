@@ -9,7 +9,7 @@ namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.WListbox</c> (1456 J, partial): the grid/listbox model wrapper (key column,
 /// a ListModelTable data model, cell get/set, column helpers). ZK rendering / TableValueChangeListener plumbing not ported yet.</summary>
-public class WListbox : Listbox
+public class WListbox : Listbox, IMiniTable
 {
     /// <summary>Logger (Java <c>CLogger.getCLogger(MiniTable.class)</c>).</summary>
     private static readonly CLogger Log = CLogger.GetCLogger(typeof(IMiniTable));
@@ -794,4 +794,103 @@ public class WListbox : Listbox
             }
         }
     }
+
+    //	IMiniTable (org.compiere.minigrid.IMiniTable): the Core interface uses the legacy PascalCase names; the camelCase
+    //	methods above are the Java-faithful surface (Java: WListbox extends Listbox implements IMiniTable).
+
+    /// <inheritdoc />
+    void IMiniTable.SetValueAt(object? value, int row, int column) => setValueAt(value, row, column);
+
+    /// <inheritdoc />
+    object? IMiniTable.GetValueAt(int row, int column) => getValueAt(row, column);
+
+    /// <inheritdoc />
+    int IMiniTable.ConvertColumnIndexToModel(int viewColumnIndex) => convertColumnIndexToModel(viewColumnIndex);
+
+    /// <inheritdoc />
+    int IMiniTable.ConvertColumnIndexToView(int modelColumnIndex) => convertColumnIndexToView(modelColumnIndex);
+
+    /// <inheritdoc />
+    void IMiniTable.SetColumnReadOnly(int index, bool readOnly) => setColumnReadOnly(index, readOnly);
+
+    /// <inheritdoc />
+    string? IMiniTable.PrepareTable(ColumnInfo[] layout, string? from, string? where, bool multiSelection,
+        string? tableName) => prepareTable(layout, from, where, multiSelection, tableName);
+
+    /// <inheritdoc />
+    void IMiniTable.AddColumn(string header) => addColumn(header);
+
+    /// <inheritdoc />
+    void IMiniTable.SetColumnClass(int index, Type? classType, bool readOnly, string? header)
+        => setColumnClass(index, classType, readOnly, header);
+
+    /// <inheritdoc />
+    void IMiniTable.SetColumnClass(int index, Type? classType, bool readOnly)
+        => setColumnClass(index, classType, readOnly);
+
+    /// <inheritdoc />
+    void IMiniTable.LoadTable(DbDataReader reader) => loadTable(reader);
+
+    /// <inheritdoc />
+    void IMiniTable.LoadTable(PO[] pos) => loadTable(pos);
+
+    /// <inheritdoc />
+    void IMiniTable.SetKeyColumnIndex(int keyColumnIndex) => setKeyColumnIndex(keyColumnIndex);
+
+    /// <inheritdoc />
+    int IMiniTable.GetKeyColumnIndex() => getKeyColumnIndex();
+
+    /// <inheritdoc />
+    List<int>? IMiniTable.GetSelectedKeys() => getSelectedKeys();
+
+    /// <inheritdoc />
+    int? IMiniTable.GetSelectedRowKey() => getSelectedRowKey();
+
+    /// <inheritdoc />
+    int IMiniTable.GetSelectedRow() => getSelectedRow();
+
+    /// <inheritdoc />
+    int IMiniTable.GetRowKey(int row) => getRowKey(row);
+
+    /// <inheritdoc />
+    bool IMiniTable.IsRowChecked(int row) => isRowChecked(row);
+
+    /// <inheritdoc />
+    void IMiniTable.SetRowCount(int rowCount) => setRowCount(rowCount);
+
+    /// <inheritdoc />
+    ColumnInfo[] IMiniTable.GetLayoutInfo() => getLayoutInfo() ?? [];
+
+    /// <inheritdoc />
+    int IMiniTable.GetColumnCount() => getColumnCount();
+
+    /// <inheritdoc />
+    int IMiniTable.GetRowCount() => getRowCount();
+
+    /// <inheritdoc />
+    bool IMiniTable.GetShowTotals() => getShowTotals();
+
+    /// <inheritdoc />
+    void IMiniTable.SetMultiSelection(bool multiSelection) => setMultiSelection(multiSelection);
+
+    /// <inheritdoc />
+    bool IMiniTable.IsMultiSelection() => isMultiSelection();
+
+    /// <inheritdoc />
+    int IMiniTable.GetColorCode(int row) => getColorCode(row);
+
+    /// <inheritdoc />
+    void IMiniTable.SetColorCompare(object? dataCompare) => setColorCompare(dataCompare);
+
+    /// <inheritdoc />
+    void IMiniTable.Repaint() => repaint();
+
+    /// <inheritdoc />
+    void IMiniTable.AutoSize() => autoSize();
+
+    /// <inheritdoc />
+    int IMiniTable.ConvertRowIndexToModel(int row) => convertRowIndexToModel(row);
+
+    /// <inheritdoc />
+    void IMiniTable.SetRowChecked(int row, bool value) => setRowChecked(row, value);
 }

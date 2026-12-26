@@ -12350,3 +12350,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getRModel() (leading key columns, AmtAcctDr/Cr, optional source amounts/qty/doc info, UserElement columns via
   MAcctSchemaElement -> MColumn reference, PostingType list), createKeyColumns().
 - Solution build 0/0 (incl. WinForms/Setup), 154 checks, web gate GREEN; parity scan 77 missing across 12 files (was 84/13).
+
+### 2026-12-26 (WCreateFromRMAUI full port; CreateFrom* bases moved to Core; WListbox implements IMiniTable)
+
+- Core: moved `Compiere/Apps/Form/CreateFrom.cs` (from Compiere/Grid), `CreateFromHelper.cs`, `CreateFromRMA.cs`,
+  `CreateFromInvoice.cs`, `CreateFromShipment.cs` and `Compiere/Grid/ICreateFrom.cs` from ADempiere.Client.WinForms into
+  ADempiere.Core; `IMiniTable` gained `GetValueAt(int,int)`; the CreateFrom* GetValueAt helpers now call
+  `miniTable.GetValueAt`.
+- `component/WListbox.cs`: implements `IMiniTable` (explicit PascalCase members delegating to the camelCase Java methods).
+- `panel/ADForm.cs`: `setProcessInfo` now virtual.
+- `apps/form/WCreateFromRMAUI.cs`: extends Compiere.Apps.Forms.CreateFromRMA, implements IFormController + ValueChangeListener:
+  ctor + private RmaContainer (CustomForm.setProcessInfo override: p_WindowNo, ValidTable, dynInit, zkInit), dynInit
+  (initBPartner + listener + loadRMA), zkInit (bPartnerLabel text), valueChange (C_BPartner_ID -> loadRMA + panel tableChanged),
+  initBPartner (WSearchEditor col 3499 from window context), loadRMA, loadTableOIS (ListModelTable rows + OIS column names,
+  ConfigureMiniTable), info() false, getWindowNo, dispose, getForm/GetForm.
+- solution build 0/0, 154 checks, web gate GREEN; parity scan 68 missing across 11 files (was 77/12).

@@ -233,12 +233,6 @@ public class CreateFromRMA : CreateFromHelper
     /// <exception cref="NotSupportedException">when the table is not a <see cref="MiniTable"/>.</exception>
     private static object? GetValueAt(IMiniTable miniTable, int row, int column)
     {
-        if (miniTable is MiniTable table)
-        {
-            return table.GetValueAt(row, column);
-        }
-
-        throw new NotSupportedException(
-            "IMiniTable.getValueAt is not declared by the ported IMiniTable; pass a MiniGrid.MiniTable.");
+        return miniTable.GetValueAt(row, column);
     }
 }
