@@ -1,6 +1,6 @@
 # CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (final status, 2026-12-26)
 
-Date: 2026-12-26 (final: parity scan clean except 3 Java-comment false positives; build 0/0; gate GREEN; republish pid 2536)
+Date: 2026-12-26 (latest: parity scan clean except 3 Java-comment false positives; build 0/0; gate GREEN; republish pid 27640)
 
 ## 1. Structure & naming (verified by script against `zkwebui/WEB-INF/src`)
 
@@ -108,6 +108,23 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 - Parity scan after these changes: **3 missing across 3 files — all scan false positives** (`ValuePreference.addMenu` and
   `WCreateFromShipmentUI.loadShipment` are commented-out Java code; `WSortTab.addItem` is an anonymous inner-class method).
   All real Java `public`/`protected` names in the 331 in-scope files are present.
+
+### 2026-12-26 behaviour-fill batch (commit 80e53cf)
+
+- Full Java-class rewrites (stub or partial -> complete behaviour port): `window/WLocationDialog.cs` (42 -> 751 lines),
+  `window/WAccountDialog.cs` (302 -> 1325 lines), `panel/InvoiceHistory.cs` (16 -> 966 lines),
+  `panel/InfoPAttributePanel.cs` (22 -> 761 lines). See `docs/CLIENT_PORT_PLAN.md` for the per-class method lists.
+- Additive ZK window/widget surface: `Window` children/size/style/border/closable/sizable/maximizable/attributes;
+  `ToolBar` orient/style/items; `North` flex; `ConfirmPanel` style + one-arg addActionListener; `Grid` style/getRows;
+  `Row` style/Spans; `Rows` appendChild/getChildren; `Separator` setBar; `Listbox` id/mold/rows/multiple/size/selection;
+  `Label` tooltip; `Textbox` id; `Button` image; `AutoComplete` combobox surface; `Tabbox/Tab/Tabpanel/Tabpanels/Tabs`
+  children; `FDialog` error/warn overloads; `WAccountEditor` uses the Java 3-arg WAccountDialog ctor; `ADForm` /
+  `AdempiereWebUI` `new` modifiers for the inherited Window members.
+- Size after this batch: 34,149 C# lines in the 331 in-scope files (was 29,610) vs 94,260 Java lines (~36% overall;
+  small/stub-heavy classes dominate the remainder). Largest remaining stubs by size gap: `window/FindWindow.cs`
+  (302 vs 2234 J), `panel/InfoProductPanel.cs` (248 vs 2126), `acct/WAcctViewer.cs` (58 vs 1516), `panel/ADTabPanel.cs`
+  (607 vs 1995), `window/ZkReportViewer.cs`, `window/WPAttributeDialog.cs`, `apps/form/WFactReconcile.cs`,
+  `apps/form/WTrialBalance.cs`, `apps/form/WPayment.cs`, `component/WListItemRenderer.cs` — being filled next.
 
 ## 3. Visible Razor wiring (what the browser shows)
 
