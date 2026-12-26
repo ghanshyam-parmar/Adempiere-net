@@ -11926,3 +11926,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 
 - `window/FindWindow.cs`: m_createNew + isCreateNew, OnPostVisible (focus no-op), setVisible, valueChange (editor value -> cell).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (WCreateFromPanel and WCreateFromWindow missing Java members)
+
+- `apps/form/WCreateFromPanel.cs` + `WCreateFromWindow.cs`: parameterPanel/confirmPanel/statusBar/dataTable fields;
+  getWListbox, getParameterPanel, getConfirmPanel, setStatusLine(selectedRowCount, text) ("count - text" + OK button enabled when
+  rows selected), tableChanged -> info(), zkInit (statusDB empty + info); info() counts the selected boolean rows and updates the
+  status line.
+- build 0/0, 154 checks, web gate GREEN.
