@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -19,6 +20,9 @@ public class WLocatorEditor : WEditor
 
     /// <summary>The window number (Java m_WindowNo).</summary>
     private int m_WindowNo;
+
+    /// <summary>Java popupMenu (WEditorPopupMenu).</summary>
+    public WEditorPopupMenu? popupMenu { get; set; }
 
     /// <summary>The editor box component (Java component).</summary>
     private Component.EditorBox? component;
@@ -130,6 +134,73 @@ public class WLocatorEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>getPopupMenu()</c>.</summary>
+    public override WEditorPopupMenu? getPopupMenu() => popupMenu;
+
+    /// <summary>Java <c>actionRefresh()</c>: refreshes the locator lookup when writable and re-sets the current value.</summary>
+    public void actionRefresh()
+    {
+        if (m_mLocator != null)
+        {
+            var curValue = getValue();
+            if (isReadWrite())
+            {
+                m_mLocator.Refresh();
+            }
+
+            if (curValue != null)
+            {
+                setValue(curValue);
+            }
+        }
+    }
+
+    /// <summary>Java <c>actionZoom()</c>: zooms to the M_Locator record (Warehouse &amp; Locators window 139).</summary>
+    public void actionZoom()
+    {
+        const int adWindowId = 139;
+        var zoomQuery = new MQuery();
+        zoomQuery.AddRestriction("M_Locator_ID", MQuery.EQUAL, getValue());
+        zoomQuery.SetRecordCount(1);
+        org.adempiere.webui.apps.AEnv.zoom(adWindowId, zoomQuery);
+    }
+
+    /// <summary>Java <c>onMenu(ContextMenuEvent evt)</c>: requery / zoom / change log.</summary>
+    public void onMenu(ContextMenuEvent evt)
+    {
+        if (WEditorPopupMenu.REQUERY_EVENT.Equals(evt.getContextEvent()))
+        {
+            actionRefresh();
+        }
+        else if (WEditorPopupMenu.ZOOM_EVENT.Equals(evt.getContextEvent()))
+        {
+            actionZoom();
+        }
+        else if (WEditorPopupMenu.CHANGE_LOG_EVENT.Equals(evt.getContextEvent()))
+        {
+            _ = new org.adempiere.webui.window.WRecordInfo(gridField);
+        }
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: opens the locator dialog on click (the ZK event and dialog are not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>propertyChange(PropertyChangeEvent evt)</c>: a GridField property change sets the value.</summary>
+    public override void propertyChange(object? evt)
+    {
+        if (evt is System.ComponentModel.PropertyChangedEventArgs args && args.PropertyName == GridField.PROPERTY)
+        {
+            setValue(getValue());
+        }
+    }
+
+    /// <summary>Java <c>setField(GridField mField)</c> - empty in Java.</summary>
+    public void setField(GridField? mField)
+    {
+    }
 }
 
 

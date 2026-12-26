@@ -11942,3 +11942,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   obscure type), isReadWrite/setReadWrite (readonly flag), getDisplay/getValue/setValue (+ oldValue), setTypePassword, getEvents,
   getPopupMenu, onMenu (preference/change log), dynamicDisplay, setComponentReadonly (used by WUnknownEditor).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (WLocatorEditor missing Java members)
+
+- `editor/WLocatorEditor.cs` (526 J): popupMenu + getPopupMenu, actionRefresh (lookup.Refresh + re-set value), actionZoom
+  (MQuery M_Locator_ID + AEnv.zoom 139), onMenu (REQUERY/ZOOM/CHANGE_LOG), onEvent, propertyChange, setField.
+- build 0/0, 154 checks, web gate GREEN.
