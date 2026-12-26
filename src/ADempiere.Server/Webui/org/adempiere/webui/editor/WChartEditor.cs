@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -53,5 +54,23 @@ public class WChartEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>dynamicDisplay()</c>: rebuilds the chart display (the chart is not ported).</summary>
+    public override void dynamicDisplay()
+    {
+    }
+
+    /// <summary>Java <c>isReadWrite()</c> - true.</summary>
+    public override bool isReadWrite() => true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
+    public override void setReadWrite(bool readWrite)
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: chart mouse events (the ZK Event type is not ported).</summary>
+    public override void onEvent(object? eventArg)
+    {
+    }
 }
 

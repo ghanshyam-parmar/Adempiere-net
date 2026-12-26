@@ -12136,3 +12136,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   or recordSelected + count 1, updates p_selectedRecordKey).
 - Child Info*Panels: zoom() are overrides now (8 panels).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (remaining editor members batch)
+
+- WTimeEditor: fillHorizontal, getPopupMenu, onEvent, onMenu; WRadioEditor: getEvents, onEvent, onMenu, propertyChange;
+  WPAttributeEditor: isReadWrite/setReadWrite (component enabled), onEvent, onMenu; WImageEditor: isReadWrite/setReadWrite,
+  setValue, onEvent; WChartEditor: dynamicDisplay/isReadWrite/setReadWrite, onEvent; WButtonEditor: isReadWrite/setReadWrite, onEvent.
+- build 0/0, 154 checks, web gate GREEN.

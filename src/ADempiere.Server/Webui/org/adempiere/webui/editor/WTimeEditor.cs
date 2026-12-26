@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -76,5 +77,27 @@ public class WTimeEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>fillHorizontal()</c>: the editor fills its container (the ZK layout is not ported).</summary>
+    public override void fillHorizontal()
+    {
+    }
+
+    /// <summary>Java <c>getPopupMenu()</c> - null (no popup menu).</summary>
+    public override WEditorPopupMenu? getPopupMenu() => null;
+
+    /// <summary>Java <c>onEvent(Event event)</c>: onChange/onOK read the time (the ZK Event type is not ported).</summary>
+    public override void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>onMenu(ContextMenuEvent evt)</c>: change log action.</summary>
+    public void onMenu(ContextMenuEvent evt)
+    {
+        if (WEditorPopupMenu.CHANGE_LOG_EVENT.Equals(evt.getContextEvent()))
+        {
+            _ = new org.adempiere.webui.window.WRecordInfo(gridField);
+        }
+    }
 }
 

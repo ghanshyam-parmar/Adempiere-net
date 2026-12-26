@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -39,5 +40,25 @@ public class WImageEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>isReadWrite()</c> - true.</summary>
+    public override bool isReadWrite() => true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>: sets the component enabled state.</summary>
+    public override void setReadWrite(bool readWrite)
+    {
+        if (component is Component.Button button)
+        {
+            button.setEnabled(readWrite);
+        }
+    }
+
+    /// <summary>Java <c>setValue(Object value)</c>.</summary>
+    public override void setValue(object? newValue) => value = newValue;
+
+    /// <summary>Java <c>onEvent(Event event)</c>: opens the image dialog (the ZK Event type is not ported).</summary>
+    public override void onEvent(object? eventArg)
+    {
+    }
 }
 

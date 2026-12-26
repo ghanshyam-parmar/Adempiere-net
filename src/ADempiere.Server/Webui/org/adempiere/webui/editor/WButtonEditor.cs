@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -61,5 +62,16 @@ public class WButtonEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>isReadWrite()</c> - true.</summary>
+    public override bool isReadWrite() => true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>: sets the button enabled state.</summary>
+    public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
+
+    /// <summary>Java <c>onEvent(Event event)</c>: button click (the ZK Event type is not ported).</summary>
+    public override void onEvent(object? eventArg)
+    {
+    }
 }
 

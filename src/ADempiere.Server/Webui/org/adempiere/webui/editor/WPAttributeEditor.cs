@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -82,6 +83,26 @@ public class WPAttributeEditor : WEditor
 
     /// <summary>Java <c>hasChanged()</c>.</summary>
     public override bool hasChanged() => !Equals(oldValue, value);
+
+    /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
+    public override bool isReadWrite() => getComponent().isEnabled();
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>: sets the component enabled state.</summary>
+    public override void setReadWrite(bool readWrite) => getComponent().setEnabled(readWrite);
+
+    /// <summary>Java <c>onEvent(Event event)</c>: opens the attribute instance dialog (the ZK Event type is not ported).</summary>
+    public override void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>onMenu(ContextMenuEvent evt)</c>: change log action.</summary>
+    public void onMenu(ContextMenuEvent evt)
+    {
+        if (WEditorPopupMenu.CHANGE_LOG_EVENT.Equals(evt.getContextEvent()))
+        {
+            _ = new org.adempiere.webui.window.WRecordInfo(gridField);
+        }
+    }
 }
 
 
