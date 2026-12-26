@@ -26,4 +26,13 @@ public class WAttachment : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>dispose()</c>: closes the attachment dialog.</summary>
+    public new void dispose()
+    {
+        if (org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+        {
+            _ = desktop.closeActiveWindow();
+        }
+    }
 }

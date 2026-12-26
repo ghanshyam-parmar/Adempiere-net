@@ -17,4 +17,10 @@ namespace org.adempiere.webui.apps.wf;
 
         /// <summary>Java <c>getIconHeight()</c>.</summary>
         public int getIconHeight() => 16;
+    
+    /// <summary>Java <c>paintIcon(Component c, Graphics g, int x, int y)</c>: draws the workflow icon (the Java2D paint is not
+    /// ported).</summary>
+    public void paintIcon(object? c, object? g, int x, int y)
+    {
     }
+}

@@ -84,4 +84,9 @@ public class InfoAssetPanel : InfoPanel
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the filter values are inlined in the WHERE clause.</summary>
+    protected void setParameters(object? pstmt, bool forCount)
+    {
+    }
 }

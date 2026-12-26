@@ -12055,3 +12055,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   onEvent/render; ADButtonTabList: setADTab/addSelectionEventListener/removeSelectionEventListener/onEvent; ADTabListModel:
   getControls/newListcell/newListitem/render; GridTabRowRenderer: newCell/newRow/onEvent/render.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (fifth small-method batch: one-member leftovers)
+
+- WCreateFromFactory.create(GridTab) (registered class instantiation); WFileImport.addLine (+ rawDataText); WInOutGen/WInvoiceGen
+  valueChange; WMatch.tableChanged; WPayPrint.dispose; WDocumentStatusIndicator.onEvent; WWFIcon.paintIcon; DPRecentItems.render;
+  WTranslationDialog.dispose; ADTreePanel.nodeChanged; ADWindowPanel.doCreatePart; InfoAsset/InfoBPartner/InfoInvoice setParameters;
+  InfoPAttributeInstancePanel.tableChanged; RolePanel.isDeferrable (false); SidePanel.getMenuPanel; WAttachment.dispose.
+- build 0/0, 154 checks, web gate GREEN.

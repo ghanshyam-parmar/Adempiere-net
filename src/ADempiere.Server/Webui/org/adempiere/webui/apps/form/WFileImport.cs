@@ -36,4 +36,13 @@ namespace org.adempiere.webui.apps.form;
     
     /// <summary>Java <c>getForm()</c> - this controller acts as the ADForm.</summary>
     public object getForm() => this;
+
+    /// <summary>Java rawData text (the ZK text area is not ported; the text is stored in a string).</summary>
+    public string? rawDataText { get; set; }
+
+    /// <summary>Java <c>addLine(String line)</c>: prefixes the line to the current raw data text.</summary>
+    public void addLine(string? line)
+    {
+        rawDataText = (line ?? string.Empty) + (rawDataText ?? string.Empty);
+    }
 }

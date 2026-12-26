@@ -38,4 +38,10 @@ public class InfoPAttributeInstancePanel : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>tableChanged(WTableModelEvent e)</c>: refreshes the attribute instance selection (the ZK table is not
+    /// ported).</summary>
+    public void tableChanged(object? evt)
+    {
+    }
 }

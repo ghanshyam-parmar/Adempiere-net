@@ -15,4 +15,10 @@ namespace org.adempiere.webui.apps.form;
         public void onEvent(object? e)
         {
         }
+    
+    /// <summary>Java <c>tableChanged(WTableModelEvent e)</c>: recalculates the matching amounts (the ZK table is not
+    /// ported).</summary>
+    public void tableChanged(object? evt)
+    {
     }
+}

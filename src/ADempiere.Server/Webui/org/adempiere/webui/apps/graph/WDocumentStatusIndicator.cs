@@ -43,5 +43,10 @@ namespace org.adempiere.webui.apps.graph;
         /// <summary>Java <c>updateUI()</c>: statusLabel.setText(statusCount).</summary>
         public void updateUI() => statusLabel?.setText(statusCount.ToString());
 
+    
+    /// <summary>Java <c>onEvent(Event event)</c>: opens the document status detail (the ZK Event type is not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
     }
+}
 

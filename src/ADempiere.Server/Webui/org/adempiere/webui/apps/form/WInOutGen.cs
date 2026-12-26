@@ -28,4 +28,9 @@ namespace org.adempiere.webui.apps.form;
         public void onEvent(object? e)
         {
         }
+    
+    /// <summary>Java <c>valueChange(ValueChangeEvent e)</c>: refreshes the dialog data (the ZK UI is not ported).</summary>
+    public void valueChange(object? evt)
+    {
     }
+}

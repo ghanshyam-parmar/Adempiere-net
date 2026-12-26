@@ -41,5 +41,8 @@ public class ADWindowPanel : AbstractADWindowPanel
     public void onClose(object? tabPanel)
     {
     }
+
+    /// <summary>Java <c>doCreatePart(Component parent)</c>: the window panel is its own UI part.</summary>
+    protected object? doCreatePart(object? parent) => this;
 }
 

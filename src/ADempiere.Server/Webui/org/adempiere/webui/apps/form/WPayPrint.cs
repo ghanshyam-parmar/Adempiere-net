@@ -21,4 +21,13 @@ namespace org.adempiere.webui.apps.form;
         public void valueChange(object? e)
         {
         }
+    
+    /// <summary>Java <c>dispose()</c>: closes the active desktop window.</summary>
+    public void dispose()
+    {
+        if (org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+        {
+            _ = desktop.closeActiveWindow();
+        }
     }
+}

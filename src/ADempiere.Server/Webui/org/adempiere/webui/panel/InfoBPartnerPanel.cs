@@ -246,4 +246,9 @@ public class InfoBPartnerPanel : InfoPanel
         Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), p_WindowNo, Compiere.Util.Env.TAB_INFO, "AD_User_ID", m_AD_User_ID.ToString());
         Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), p_WindowNo, Compiere.Util.Env.TAB_INFO, "C_BPartner_Location_ID", m_C_BPartner_Location_ID.ToString());
     }
+
+    /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the filter values are inlined in the WHERE clause.</summary>
+    protected void setParameters(object? pstmt, bool forCount)
+    {
+    }
 }

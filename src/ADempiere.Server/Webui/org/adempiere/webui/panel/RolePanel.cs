@@ -32,4 +32,7 @@ public class RolePanel : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>isDeferrable()</c> - false.</summary>
+    public bool isDeferrable() => false;
 }

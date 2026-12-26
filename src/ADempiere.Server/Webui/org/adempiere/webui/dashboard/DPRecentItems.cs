@@ -59,4 +59,9 @@ public class DPRecentItems : DashboardPanel
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>render(Treeitem ti, Object node)</c>: renders a recent-item tree row (the ZK tree render is not ported).</summary>
+    public void render(object? ti, object? node)
+    {
+    }
 }

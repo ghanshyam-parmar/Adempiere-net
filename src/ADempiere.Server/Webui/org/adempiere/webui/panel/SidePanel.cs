@@ -11,4 +11,7 @@ public class SidePanel : Component.Panel
     public SidePanel()
     {
     }
+
+    /// <summary>Java <c>getMenuPanel()</c>: the menu panel (not modelled by the port; null).</summary>
+    public object? getMenuPanel() => null;
 }

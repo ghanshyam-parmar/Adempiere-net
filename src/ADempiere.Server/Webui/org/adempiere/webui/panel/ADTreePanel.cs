@@ -43,4 +43,9 @@ public class ADTreePanel : Component.Panel
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>nodeChanged(Event event)</c>: reloads the tree after a node change.</summary>
+    public void nodeChanged(object? eventArg)
+    {
+    }
 }

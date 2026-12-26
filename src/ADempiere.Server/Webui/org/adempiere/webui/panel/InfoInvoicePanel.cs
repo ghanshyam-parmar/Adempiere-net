@@ -180,4 +180,9 @@ public class InfoInvoicePanel : InfoPanel
         Compiere.Util.Env.SetContext(Compiere.Util.Env.GetCtx(), p_WindowNo, Compiere.Util.Env.TAB_INFO, "C_InvoicePaySchedule_ID",
             C_InvoicePaySchedule_ID is null || C_InvoicePaySchedule_ID.Value <= 0 ? "0" : C_InvoicePaySchedule_ID.Value.ToString());
     }
+
+    /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the filter values are inlined in the WHERE clause.</summary>
+    protected void setParameters(object? pstmt, bool forCount)
+    {
+    }
 }
