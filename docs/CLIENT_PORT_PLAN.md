@@ -12024,3 +12024,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   setY_TargetLabel, getZoomFactor/setZoomFactor, isRenderTable/setRenderTable, isRenderChart/setRenderChart, chartMouseClicked,
   chartMouseMoved, getGraphColumnList, onEvent, valueChange.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (InfoProductPanel remaining hooks)
+
+- `panel/InfoProductPanel.cs`: m_M_Product_ID, hasZoom true, getOrderClause (pc.Name/Value/QtyAvailable DESC), recordSelected,
+  noRecordSelected, refresh, saveSelectionDetail (M_Product_ID + attribute/locator defaults into TAB_INFO), setParameters.
+- build 0/0, 154 checks, web gate GREEN.
