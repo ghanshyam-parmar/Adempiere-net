@@ -66,4 +66,7 @@ public class Button
 
     /// <summary>Java <c>isPressed()</c>.</summary>
     public bool isPressed() => pressed;
+
+    /// <summary>Java <c>addActionListener(EventListener listener)</c>: registers the listener for onClick.</summary>
+    public void addActionListener(object? listener) => addEventListener("onClick", listener);
 }

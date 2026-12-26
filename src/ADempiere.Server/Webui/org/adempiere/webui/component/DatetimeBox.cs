@@ -47,4 +47,18 @@ public class DatetimeBox : Panel
 
     /// <summary>Java <c>getTimebox</c>.</summary>
     public object? getTimebox() => timeBox;
+
+    private readonly Dictionary<string, object?> eventListeners = [];
+
+    /// <summary>Java <c>addEventListener(String evtnm, EventListener listener)</c>.</summary>
+    public bool addEventListener(string? evtnm, object? listener)
+    {
+        if (evtnm is null || listener is null)
+        {
+            return false;
+        }
+
+        eventListeners[evtnm] = listener;
+        return true;
+    }
 }

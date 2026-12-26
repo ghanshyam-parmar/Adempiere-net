@@ -29,4 +29,10 @@ public class FolderBrowser : Window
 
     /// <summary>Sets the selected path (the Java path field).</summary>
     public void setPath(string? path) => this.path = path;
+
+    /// <summary>Java <c>onEvent(Event)</c> (the ZK event type is not ported; the listener bodies are substituted by the
+    /// component's public API).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }

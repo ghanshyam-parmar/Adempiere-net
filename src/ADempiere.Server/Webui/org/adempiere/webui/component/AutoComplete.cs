@@ -28,4 +28,9 @@ public class AutoComplete : Combobox
 
     /// <summary>Java <c>setValue</c>.</summary>
     public void setValue(string? value) => Value = value;
+
+    /// <summary>Java <c>onChanging(InputEvent evt)</c> (the ZK InputEvent is not ported).</summary>
+    public void onChanging(object? evt)
+    {
+    }
 }

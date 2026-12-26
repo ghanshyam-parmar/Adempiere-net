@@ -71,4 +71,10 @@ public class AdempiereWebUI : Component.Window, IWebClient
 
     /// <inheritdoc />
     public object? getKeylistener() => null;
+
+    /// <summary>Java <c>onEvent(Event)</c> (the ZK event type is not ported; the listener bodies are substituted by the
+    /// component's public API).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }

@@ -11978,3 +11978,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `panel/InfoPanel.cs`: confirmPanel (ConfirmPanel with Ok/Cancel), getColumnHeader(ColumnInfo[]) (layout header texts),
   enableButtons() (OK enabled with a selection; History/Zoom only for exactly one), showBusyDialog (BusyDialog not ported).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (small leftover widget methods batch)
+
+- Button.addActionListener; Radio.addActionListener; Textbox.onEvent (focus state); DatetimeBox.addEventListener;
+  ToolBarButton.setTooltiptext; Combobox.getRealStyleFlags; Rows.insertBefore; Tabbox.getSelectedTabpanel;
+  onEvent no-ops on Messagebox, Accordion, FolderBrowser, SMJReportViewer, WFileDirectoryEditor, WFilenameEditor, AdempiereWebUI;
+  AutoComplete.onChanging.
+- build 0/0, 154 checks, web gate GREEN.

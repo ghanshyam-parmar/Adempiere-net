@@ -18,4 +18,10 @@ public class Tabbox
             throw new IndexOutOfRangeException(exception.Message, exception);
         }
     }
+
+    /// <summary>The selected tab panel (Java getSelectedTabpanel).</summary>
+    public object? selectedTabpanel { get; set; }
+
+    /// <summary>Java <c>getSelectedTabpanel()</c>.</summary>
+    public object? getSelectedTabpanel() => selectedTabpanel;
 }

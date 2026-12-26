@@ -29,4 +29,25 @@ public class Rows
             }
         }
     }
+
+    /// <summary>Java <c>insertBefore(Component child, Component refChild)</c>: inserts the child before the reference row.</summary>
+    public bool insertBefore(object? child, object? refChild)
+    {
+        if (child is null)
+        {
+            return false;
+        }
+
+        var index = refChild is null ? -1 : Children.IndexOf(refChild);
+        if (index >= 0)
+        {
+            Children.Insert(index, child);
+        }
+        else
+        {
+            Children.Add(child);
+        }
+
+        return true;
+    }
 }

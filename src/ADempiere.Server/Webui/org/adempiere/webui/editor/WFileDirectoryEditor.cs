@@ -56,5 +56,11 @@ public class WFileDirectoryEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>onEvent(Event)</c> (the ZK event type is not ported; the listener bodies are substituted by the
+    /// component's public API).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }
 

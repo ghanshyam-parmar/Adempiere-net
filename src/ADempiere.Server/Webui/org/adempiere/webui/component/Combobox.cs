@@ -116,4 +116,10 @@ public class Combobox
         var item = getSelectedItem();
         return item is not null && Equals(item.Value, value);
     }
+
+    /// <summary>Java style flags.</summary>
+    protected int styleFlags { get; set; }
+
+    /// <summary>Java <c>getRealStyleFlags()</c>: the real combo-box style flags.</summary>
+    protected int getRealStyleFlags() => styleFlags;
 }

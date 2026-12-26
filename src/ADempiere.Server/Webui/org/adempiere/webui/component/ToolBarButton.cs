@@ -101,6 +101,12 @@ public class ToolBarButton : ISclassComponent
 
     /// <summary>The visible state.</summary>
     public bool Visible { get; private set; } = true;
+
+    /// <summary>Java <c>setTooltiptext(String tooltiptext)</c>.</summary>
+    public void setTooltiptext(string? tooltiptext) => tooltipText = tooltiptext;
+
+    /// <summary>The tooltip text (Java getTooltiptext).</summary>
+    public string? tooltipText { get; private set; }
 }
 
 

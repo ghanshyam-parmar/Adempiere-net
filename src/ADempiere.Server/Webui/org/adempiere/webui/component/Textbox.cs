@@ -255,4 +255,20 @@ public class Textbox
         addEventListener("onFocus", listener);
         addEventListener("onBlur", listener);
     }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: onFocus/onBlur tracks the focus state (Java m_infocus).</summary>
+    public void onEvent(object? eventArg)
+    {
+        if (eventArg is string eventName)
+        {
+            if (eventName == "onFocus")
+            {
+                infocus = true;
+            }
+            else if (eventName == "onBlur")
+            {
+                infocus = false;
+            }
+        }
+    }
 }

@@ -41,4 +41,10 @@ public class Accordion : Borderlayout
 
     /// <summary>Java <c>getHeader(int)</c>.</summary>
     public object? getHeader(int index) => index >= 0 && index < labels.Count ? labels[index] : null;
+
+    /// <summary>Java <c>onEvent(Event)</c> (the ZK event type is not ported; the listener bodies are substituted by the
+    /// component's public API).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }

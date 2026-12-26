@@ -43,4 +43,15 @@ public class Radio
 
     /// <summary>Java <c>hasChanged()</c>.</summary>
     public bool hasChanged() => !Equals(oldValue, Value);
+
+    private readonly Dictionary<string, object?> eventListeners = [];
+
+    /// <summary>Java <c>addActionListener(EventListener listener)</c>: registers the listener for onClick.</summary>
+    public void addActionListener(object? listener)
+    {
+        if (listener is not null)
+        {
+            eventListeners["onClick"] = listener;
+        }
+    }
 }
