@@ -12070,3 +12070,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   added abstract-like getComponent (virtual object?), protected setComponent + m_component, virtual onEvent.
 - Deriving editors: getComponent/onEvent/oldValue methods are now overrides (21 editor files); InfoAssignmentPanel calls updated.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (WPayment getters/setters from Java)
+
+- `apps/form/WPayment.cs` (1106 J): FIELD_* constants (payment/kType/kNumber/kName/kExp/kApproval/kAmount/tAccount/sCheckNumber/
+  sAccountNumber/sRouting/sCurrency/bCurrency/pTerm/bAmount/sAmount/bDate/sCheck/sBankAccount/bCashBook/tAmount), widget fields
+  (listboxes, textboxes, WNumberEditor/WDateEditor, labels), m_needSave/m_isLocked; getPaymentRule, getBankAccount, getBPBankAccount,
+  getCashBook, getPaymentTerm, getDateAcct, getPaymentAmount, getCreditCardType/Number/Expiry/Name, getCheckAccountNumber/
+  RoutingNumber/Number, setMandatory (all 21 labels), setError, lockUI, unlockUI, needSave.
+- build 0/0, 154 checks, web gate GREEN.
