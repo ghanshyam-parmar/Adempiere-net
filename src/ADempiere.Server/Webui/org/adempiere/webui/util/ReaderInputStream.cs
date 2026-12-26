@@ -16,8 +16,8 @@ public class ReaderInputStream : Stream
 {
     private const int ByteMask = 0xFF;
 
-    /// <summary>Source reader (Java <c>in</c>).</summary>
-    private readonly TextReader _in;
+    /// <summary>Source reader (Java <c>in</c>; null after <see cref="close()"/>).</summary>
+    private TextReader? _in;
 
     private readonly Encoding _encoding;
 
@@ -59,6 +59,11 @@ public class ReaderInputStream : Stream
     /// <summary>Reads the next byte (Java <c>read()</c> (Stream.ReadByte)).</summary>
     public override int ReadByte()
     {
+        if (_in is null)
+        {
+            throw new IOException("Stream Closed");
+        }
+
         if (_begin >= _slack.Length)
         {
             _slack = fillBuffer();
@@ -75,6 +80,11 @@ public class ReaderInputStream : Stream
     /// <summary>Reads bytes (Java <c>read(byte[], int, int)</c>).</summary>
     public override int Read(byte[] buffer, int offset, int count)
     {
+        if (_in is null)
+        {
+            throw new IOException("Stream Closed");
+        }
+
         ArgumentNullException.ThrowIfNull(buffer);
         if (count == 0)
         {
@@ -105,8 +115,9 @@ public class ReaderInputStream : Stream
 
     private byte[] fillBuffer()
     {
+        var source = _in ?? throw new IOException("Stream Closed");
         var chars = new char[4096];
-        var read = _in.Read(chars, 0, chars.Length);
+        var read = source.Read(chars, 0, chars.Length);
         if (read <= 0)
         {
             return [];
@@ -116,14 +127,49 @@ public class ReaderInputStream : Stream
     }
 
     /// <summary>Bytes available (Java <c>available()</c>: the slack still to return).</summary>
-    public int available() => _slack.Length - _begin;
+    public int available()
+    {
+        if (_in is null)
+        {
+            throw new IOException("Stream Closed");
+        }
+
+        return _slack.Length - _begin;
+    }
+
+    /// <summary>Reads the next byte (Java <c>read()</c>; maps to <see cref="ReadByte"/>).</summary>
+    public int read() => ReadByte();
+
+    /// <summary>Reads bytes (Java <c>read(byte[], int, int)</c>; maps to <see cref="Read(byte[], int, int)"/>).</summary>
+    public int read(byte[] b, int off, int len) => Read(b, off, len);
+
+    /// <summary>Not supported by .NET readers (Java <c>mark(int limit)</c> calls <c>in.mark(limit)</c>; the port keeps
+    /// mark/reset as no-ops that throw <see cref="NotSupportedException"/>).</summary>
+    public void mark(int limit)
+    {
+        _ = limit;
+        throw new NotSupportedException();
+    }
+
+    /// <summary>Closes the reader and drops the slack buffer (Java <c>close()</c>); subsequent reads throw
+    /// <see cref="IOException"/> ("Stream Closed") as in Java.</summary>
+    public void close()
+    {
+        if (_in is not null)
+        {
+            _in.Dispose();
+            _in = null;
+            _slack = [];
+            _begin = 0;
+        }
+    }
 
     /// <summary>Closes the reader (Java <c>close()</c>).</summary>
     protected override void Dispose(bool disposing)
     {
         if (disposing)
         {
-            _in.Dispose();
+            close();
         }
 
         base.Dispose(disposing);
@@ -149,4 +195,3 @@ public class ReaderInputStream : Stream
     /// <summary>Not supported.</summary>
     public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 }
-

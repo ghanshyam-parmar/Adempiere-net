@@ -71,7 +71,7 @@ public abstract class WEditor
     protected object? m_component { get; set; }
 
     /// <summary>Java <c>getGridField()</c>.</summary>
-    public GridField? getGridField() => gridField;
+    public virtual GridField? getGridField() => gridField;
 
     /// <summary>Visible state (Java isVisible/setVisible; the ZK label follows the component).</summary>
     public bool Visible { get; private set; } = true;

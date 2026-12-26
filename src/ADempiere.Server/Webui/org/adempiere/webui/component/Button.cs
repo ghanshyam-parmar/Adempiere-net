@@ -17,6 +17,21 @@ public class Button
     {
     }
 
+    /// <summary>Java ZK <c>getLabel()</c>.</summary>
+    public string? getLabel() => Label;
+
+    /// <summary>Java ZK <c>setLabel(String)</c>.</summary>
+    public void setLabel(string? label) => Label = label;
+
+    /// <summary>The tooltip text (Java ZK setTooltiptext/getTooltiptext).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? text) => Tooltiptext = text;
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
     /// <summary>Java <c>Button(String label)</c>.</summary>
     public Button(string label) => Label = label;
 

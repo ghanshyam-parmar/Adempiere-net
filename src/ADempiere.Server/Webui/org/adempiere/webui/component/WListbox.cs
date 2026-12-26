@@ -1,4 +1,9 @@
+using System.Data.Common;
 using Compiere.MiniGrid;
+using Compiere.Model;
+using Compiere.Model.Core;
+using Compiere.Util;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.component;
 
@@ -6,6 +11,9 @@ namespace org.adempiere.webui.component;
 /// a ListModelTable data model, cell get/set, column helpers). ZK rendering / TableValueChangeListener plumbing not ported yet.</summary>
 public class WListbox : Listbox
 {
+    /// <summary>Logger (Java <c>CLogger.getCLogger(MiniTable.class)</c>).</summary>
+    private static readonly CLogger Log = CLogger.GetCLogger(typeof(IMiniTable));
+
     /// <summary>INFO_DEFAULTSELECTED.</summary>
     public const string SYSCONFIG_INFO_DEFAULTSELECTED = "INFO_DEFAULTSELECTED";
 
@@ -37,6 +45,8 @@ public class WListbox : Listbox
     /// <summary>Java <c>WListbox()</c>.</summary>
     public WListbox()
     {
+        //	Java: new WListItemRenderer() + setModel(new ListModelTable()); the ZK renderer plumbing is not ported.
+        Model = new ListModelTable<object?>();
     }
 
     /// <summary>Java <c>setAutoResize</c>.</summary>
@@ -278,12 +288,21 @@ public class WListbox : Listbox
     public void setColumnClass(int index, Type? classType, bool readOnly, string? header)
     {
         setColumnReadOnly(index, readOnly);
-        if (classType is not null)
+        _ = header; // renderer.setColumnHeader/setColumnClass are not ported
+        if (classType is null)
+        {
+            return;
+        }
+
+        //	Java: if (index < m_modelHeaderClass.size()) set(index, classType); else add(classType)
+        if (index < m_modelHeaderClass.Count)
+        {
+            m_modelHeaderClass[index] = classType;
+        }
+        else
         {
             m_modelHeaderClass.Add(classType);
         }
-
-        _ = header;
     }
 
     /// <summary>Java <c>setColumnClass(int index, Class classType, boolean readOnly)</c>.</summary>
@@ -434,6 +453,344 @@ public class WListbox : Listbox
             {
                 setValueAt(" Σ  ", newRow - 1, col);
                 markerSet = true;
+            }
+        }
+    }
+
+    /// <summary>Java <c>prepareTable(ColumnInfo[], String, String, boolean, String)</c>: prepares the layout (adding the
+    /// role access SQL) and returns the SQL used to load the table.</summary>
+    public string prepareTable(ColumnInfo[] layout, string? from, string? where, bool multiSelection, string? tableName)
+        => prepareTable(layout, from, where, multiSelection, tableName, true);
+
+    /// <summary>Java <c>prepareTable(ColumnInfo[], String, String, boolean, String, boolean)</c>: sets the layout, the
+    /// colour/key columns and the column classes, then builds the SELECT and (when <paramref name="addAccessSQL"/> is
+    /// true) adds the role access SQL. <c>StringBuffer</c> → <see cref="System.Text.StringBuilder"/>.</summary>
+    public string prepareTable(ColumnInfo[] layout, string? from, string? where, bool multiSelection, string? tableName, bool addAccessSQL)
+    {
+        ArgumentNullException.ThrowIfNull(layout);
+        var sql = new System.Text.StringBuilder("SELECT ");
+        setLayout(layout);
+
+        clearColumns();
+        setColorColumn(-1); // No color column assigned.
+
+        setMultiSelection(multiSelection);
+
+        //  add columns & sql
+        for (var columnIndex = 0; columnIndex < layout.Length; columnIndex++)
+        {
+            //  create sql
+            if (columnIndex > 0)
+            {
+                _ = sql.Append(", ");
+            }
+            _ = sql.Append(layout[columnIndex].GetColSQL());
+
+            //  adding ID column
+            if (layout[columnIndex].IsKeyPairCol())
+            {
+                _ = sql.Append(',').Append(layout[columnIndex].GetKeyPairColSQL());
+            }
+
+            //  add to model
+            addColumn(layout[columnIndex]);
+
+            // set the colour column
+            if (layout[columnIndex].IsColorColumn())
+            {
+                setColorColumn(columnIndex);
+            }
+            if (layout[columnIndex].GetColClass() == typeof(IDColumn))
+            {
+                setKeyColumnIndex(columnIndex);
+            }
+        }
+
+        //  set editors (two steps)
+        for (var columnIndex = 0; columnIndex < layout.Length; columnIndex++)
+        {
+            setColumnClass(columnIndex,
+                layout[columnIndex].GetColClass(),
+                layout[columnIndex].IsReadOnly(),
+                layout[columnIndex].GetColHeader());
+        }
+
+        _ = sql.Append(" FROM ").Append(from);
+        _ = sql.Append(" WHERE ").Append(where);
+
+        if ((from?.Length ?? 0) == 0)
+        {
+            return sql.ToString();
+        }
+        //
+        if (addAccessSQL)
+        {
+            var finalSQL = MRole.GetDefault().AddAccessSQL(sql.ToString(),
+                tableName ?? string.Empty,
+                MRole.SQL_FULLYQUALIFIED,
+                MRole.SQL_RO);
+
+            Log.Finest(finalSQL);
+
+            return finalSQL;
+        }
+
+        return sql.ToString();
+    }
+
+    /// <summary>Java private <c>setLayout(ColumnInfo[])</c>: stores the layout and sizes the model's columns.</summary>
+    private void setLayout(ColumnInfo[] layout)
+    {
+        m_layout = layout;
+        if (Model is ListModelTable<object?> model)
+        {
+            model.setNoColumns(layout.Length);
+        }
+    }
+
+    /// <summary>Java private <c>clearColumns()</c>: clears the renderer's columns (not ported) and the model's column count.</summary>
+    private void clearColumns()
+    {
+        if (Model is ListModelTable<object?> model)
+        {
+            model.setNoColumns(0);
+        }
+    }
+
+    /// <summary>Java <c>addColumn(ColumnInfo)</c>: adds the column to the renderer (not ported) and increments the model's
+    /// column count.</summary>
+    public void addColumn(ColumnInfo info)
+    {
+        _ = info;
+        if (Model is ListModelTable<object?> model)
+        {
+            model.addColumn();
+        }
+    }
+
+    /// <summary>Java private <c>isColumnClassMismatch(int, Class)</c>: true when the layout class differs from the class
+    /// registered for the column in <see cref="m_modelHeaderClass"/>.</summary>
+    private bool isColumnClassMismatch(int col, Type? columnClass) => !Equals(columnClass, m_modelHeaderClass[col]);
+
+    /// <summary>Java <c>loadTable(ResultSet rs)</c>: loads the rows using the layout from
+    /// <see cref="prepareTable(ColumnInfo[], string?, string?, bool, string?)"/>; the reader is not closed.
+    /// <c>ResultSet</c> → <see cref="DbDataReader"/> (JDBC 1-based columns → 0-based ordinals) and Java's
+    /// <c>getItemCount()</c> row index (ZK item rendering) → the model row count (<see cref="getRowCount"/>).</summary>
+    public void loadTable(DbDataReader rs)
+    {
+        ArgumentNullException.ThrowIfNull(rs);
+        var layout = getLayout() ?? throw new NotSupportedException("Layout not defined");
+
+        clearTable();
+
+        var no = 0;
+        try
+        {
+            while (rs.Read())
+            {
+                var row = getRowCount();
+                setRowCount(row + 1);
+                var rsColOffset = 1;
+                no++;
+                for (var col = 0; col < layout.Length; col++)
+                {
+                    // reset the data value
+                    object? data = null;
+                    var columnClass = layout[col].GetColClass();
+                    var rsColIndex = col + rsColOffset;
+                    var ordinal = rsColIndex - 1; //  result set columns start with 1 in Java
+
+                    if (isColumnClassMismatch(col, columnClass))
+                    {
+                        throw new org.adempiere.webui.exception.ApplicationException(
+                            "Cannot enter a " + (columnClass?.Name ?? "null") + " in column " + col + ". "
+                            + "An object of type " + m_modelHeaderClass[col].Name + " was expected.");
+                    }
+
+                    if (columnClass == typeof(IDColumn)
+                        && !string.Equals(layout[col].GetColSQL(), "'Row' AS \"Row\"", StringComparison.Ordinal))
+                    {
+                        data = new IDColumn(JdbcRead.GetInt(rs, ordinal));
+                    }
+                    else if (columnClass == typeof(IDColumn))
+                    {
+                        data = new IDColumn(no);
+                    }
+                    else if (columnClass == typeof(bool))
+                    {
+                        var text = JdbcRead.GetString(rs, ordinal);
+                        data = text is not null && string.Equals(text, "Y", StringComparison.Ordinal);
+                    }
+                    else if (columnClass == typeof(DateTime))
+                    {
+                        data = JdbcRead.GetTimestamp(rs, ordinal);
+                    }
+                    else if (columnClass == typeof(decimal))
+                    {
+                        data = JdbcRead.GetDecimal(rs, ordinal);
+                    }
+                    else if (columnClass == typeof(double))
+                    {
+                        data = rs.IsDBNull(ordinal) ? 0d : rs.GetDouble(ordinal);
+                    }
+                    else if (columnClass == typeof(int))
+                    {
+                        data = JdbcRead.GetInt(rs, ordinal);
+                    }
+                    else if (columnClass == typeof(KeyNamePair))
+                    {
+                        // TODO factor out this generation
+                        var display = JdbcRead.GetString(rs, ordinal);
+                        var key = JdbcRead.GetInt(rs, ordinal + 1);
+                        data = new KeyNamePair(key, display);
+                        rsColOffset++;
+                    }
+                    else
+                    {
+                        // TODO factor out this cleanup
+                        var s = JdbcRead.GetString(rs, ordinal);
+                        if (s is not null)
+                        {
+                            data = s.Trim(); // problems with NCHAR
+                        }
+                    }
+                    //  store in underlying model
+                    (Model as ListModelTable<object?>)?.setDataAt(data, row, col);
+                }
+            }
+        }
+        catch (DbException exception)
+        {
+            Log.Log(Compiere.Util.LogLevel.Severe, "", exception);
+        }
+
+        autoSize();
+        if (getShowTotals())
+        {
+            addTotals(layout);
+        }
+
+        // repaint the table
+        repaint();
+
+        Log.Config("Row(rs)=" + getRowCount());
+    }
+
+    /// <summary>Java <c>loadTable(PO[] pos)</c>: loads one row per persistent object, reading the layout's column SQL as
+    /// the value column name (IDColumn → new IDColumn; BigDecimal → double).</summary>
+    public void loadTable(PO[] pos)
+    {
+        ArgumentNullException.ThrowIfNull(pos);
+        var layout = m_layout ?? throw new NotSupportedException("Layout not defined");
+
+        //  Clear Table
+        clearTable();
+
+        for (var poIndex = 0; poIndex < pos.Length; poIndex++)
+        {
+            var myPO = pos[poIndex];
+            var row = getRowCount();
+            setRowCount(row + 1);
+
+            for (var col = 0; col < layout.Length; col++)
+            {
+                var columnName = layout[col].GetColSQL();
+                var data = myPO.Get_Value(columnName);
+                if (data is not null)
+                {
+                    var columnClass = layout[col].GetColClass();
+
+                    if (isColumnClassMismatch(col, columnClass))
+                    {
+                        throw new org.adempiere.webui.exception.ApplicationException(
+                            "Cannot enter a " + (columnClass?.Name ?? "null") + " in column " + col + ". "
+                            + "An object of type " + m_modelHeaderClass[col].Name + " was expected.");
+                    }
+
+                    if (columnClass == typeof(IDColumn))
+                    {
+                        data = new IDColumn(Convert.ToInt32(data, System.Globalization.CultureInfo.InvariantCulture));
+                    }
+                    else if (columnClass == typeof(double))
+                    {
+                        data = Convert.ToDouble(data, System.Globalization.CultureInfo.InvariantCulture);
+                    }
+                }
+                //  store
+                (Model as ListModelTable<object?>)?.setDataAt(data, row, col);
+            }
+        }
+
+        autoSize();
+        if (getShowTotals())
+        {
+            addTotals(layout);
+        }
+
+        // repaint the table
+        repaint();
+
+        Log.Config("Row(array)=" + getRowCount());
+    }
+
+    /// <summary>Java <c>tableValueChange(TableValueChangeEvent event)</c>: a Boolean value on an IDColumn toggles its
+    /// selected flag (and writes the IDColumn back); any other value is stored directly in the model.</summary>
+    public void tableValueChange(TableValueChangeEvent eventArg)
+    {
+        var col = eventArg.getColumn(); // column of table field which caused the event
+        var row = eventArg.getRow(); // row of table field which caused the event
+
+        // if the event was caused by an ID Column and the value is a boolean
+        // then set the IDColumn's select field
+        if (col >= 0 && row >= 0)
+        {
+            if (getValueAt(row, col) is IDColumn idColumn && eventArg.getNewValue() is bool newBoolean)
+            {
+                idColumn.SetSelected(newBoolean);
+                setValueAt(idColumn, row, col);
+            }
+            // otherwise just set the value in the model to the new value
+            else
+            {
+                setValueAt(eventArg.getNewValue(), row, col);
+            }
+        }
+    }
+
+    /// <summary>Java <c>tableChanged(WTableModelEvent event)</c>: repaints on a whole-table change; for a row/range
+    /// change in an editable table refreshes the model component and keeps the selection. The ZK ListItem re-render is
+    /// substituted by the model's <c>updateComponent</c> and the selection is tracked by the listbox selected index.</summary>
+    public void tableChanged(WTableModelEvent eventArg)
+    {
+        if (eventArg.getType() == WTableModelEvent.CONTENTS_CHANGED
+            && eventArg.getColumn() == WTableModelEvent.ALL_COLUMNS
+            && eventArg.getFirstRow() == WTableModelEvent.ALL_ROWS)
+        {
+            repaint();
+        }
+        else if (eventArg.getType() == WTableModelEvent.CONTENTS_CHANGED
+            && eventArg.getFirstRow() != WTableModelEvent.ALL_ROWS
+            && m_readWriteColumn.Count > 0
+            && Model is ListModelTable<object?> model)
+        {
+            var firstRow = eventArg.getFirstRow();
+            if (eventArg.getLastRow() > firstRow)
+            {
+                var indices = getSelectedIndices();
+                model.updateComponent(firstRow, eventArg.getLastRow());
+                if (indices is not null && indices.Length > 0)
+                {
+                    setSelectedIndices(indices);
+                }
+            }
+            else
+            {
+                var selected = getSelectedIndex() == firstRow;
+                model.updateComponent(firstRow);
+                if (selected && getSelectedIndex() != firstRow)
+                {
+                    setSelectedIndex(firstRow);
+                }
             }
         }
     }

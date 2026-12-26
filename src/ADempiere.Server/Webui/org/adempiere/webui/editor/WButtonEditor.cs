@@ -33,6 +33,9 @@ public class WButtonEditor : WEditor
     /// <summary>Java <c>getProcess_ID</c>.</summary>
     public int getProcess_ID() => Process_ID;
 
+    /// <summary>Java <c>getGridField()</c>: the editor's grid field.</summary>
+    public override GridField? getGridField() => gridField;
+
     /// <summary>Java <c>getDisplay()</c>.</summary>
     public override string getDisplay() => getValue()?.ToString() ?? string.Empty;
 
@@ -74,4 +77,3 @@ public class WButtonEditor : WEditor
     {
     }
 }
-

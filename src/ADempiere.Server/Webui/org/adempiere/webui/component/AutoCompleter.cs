@@ -33,8 +33,8 @@ public abstract class AutoCompleter
     /// <summary>Java <c>getPopupMinimumChars</c>.</summary>
     public int getPopupMinimumChars() => popupMinimumChars;
 
-    /// <summary>Java <c>setUserObject</c>.</summary>
-    public void setUserObject(object? userObject) => this.userObject = userObject;
+    /// <summary>Java <c>setUserObject</c> (virtual so <c>WSearchEditorAutoComplete</c> can override it as in Java).</summary>
+    public virtual void setUserObject(object? userObject) => this.userObject = userObject;
 
     /// <summary>Java <c>getUserOject</c> (the Java typo is kept).</summary>
     public object? getUserOject() => userObject;
@@ -58,4 +58,3 @@ public abstract class AutoCompleter
     protected bool isMatching(object? userObject, string? search)
         => userObject is not null && string.Equals(userObject.ToString(), search, StringComparison.OrdinalIgnoreCase);
 }
-

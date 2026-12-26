@@ -12193,3 +12193,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `component/SimpleFavoriteTreeModel.cs`: overrides getRoot/getChild/getParent/find/setItemDraggable/isItemDraggable,
   render/onEvent/addOnDropEventListener over a now-virtual SimpleTreeModel base (same delegation behaviour).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (batch: WBinaryEditor full + IADTab/editor parity; WListbox, DPUserFavorites, WSearchEditorAutoComplete, ReaderInputStream, WebUIServlet)
+
+- `editor/WBinaryEditor.cs`: full Java body - m_data/m_mandatory, init() (label " ", button "-", tooltip from gridField),
+  getDisplay from the button label, isReadWrite/setReadWrite, setValue (null "-", byte[] "#len", else simple type name),
+  onEvent(onClick) opening WMediaDialog and firing ValueChangeEvent. `component/Button.cs` gains ZK getLabel/setLabel/
+  setTooltiptext.
+- `editor/WEditor.cs`: getGridField now virtual (`WButtonEditor` override); `component/IADTab.cs`: LEFT/RIGHT,
+  setTabplacement, findADTabpanel.
+- `component/WListbox.cs`: prepareTable x2 (SELECT build, key/colour columns, column classes, MRole access SQL),
+  loadTable (DbDataReader -> model rows, PO[]), tableChanged, tableValueChange. `dashboard/DPUserFavorites.cs`:
+  expandAll/collapseAll/onChange/onEvent (initTree now uses SimpleFavoriteTreeModel.initADTree).
+  `editor/WSearchEditorAutoComplete.cs`: fetchUserObject/setUserObject/onEvent (AutoCompleter.setUserObject virtual).
+  `util/ReaderInputStream.cs`: read()/read(byte[],int,int)/mark/close with Java IOException on closed stream.
+  `session/WebUIServlet.cs`: enteringServiceMethod/leavingServiceMethod/numServices (Monitor counter wired in service).
+- build 0/0, 154 checks, web gate GREEN.

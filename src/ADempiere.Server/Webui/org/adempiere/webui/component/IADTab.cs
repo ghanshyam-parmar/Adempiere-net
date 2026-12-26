@@ -46,4 +46,16 @@ public interface IADTab
 
     /// <summary>Java <c>getADTabpanel(int)</c>.</summary>
     object? getADTabpanel(int index);
+
+    /// <summary>Java <c>LEFT</c> constant: tabs placed on the left.</summary>
+    const int LEFT = 0;
+
+    /// <summary>Java <c>RIGHT</c> constant: tabs placed on the right.</summary>
+    const int RIGHT = 1;
+
+    /// <summary>Java <c>setTabplacement(int tabPlacement)</c>: left or right.</summary>
+    void setTabplacement(int tabPlacement);
+
+    /// <summary>Java <c>findADTabpanel(GridTab gTab)</c>: the tab panel for the grid tab, or null if not found.</summary>
+    object? findADTabpanel(GridTab gTab);
 }
