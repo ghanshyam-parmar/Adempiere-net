@@ -12152,3 +12152,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (AD_Form.Classname via DB -> Type lookup -> ADForm instance -> init).
 - `panel/InfoOrderPanel.cs`: setFieldOldValues (fDescription/fDocumentNo/fPOReference), setParameters, onEvent.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (AbstractADWindowPanel createPart/onEvent/dataStatusChanged/onReport)
+
+- `panel/AbstractADWindowPanel.cs`: createPart (createADTab, addSelectionEventListener, setADWindowPanel), onEvent (tab list
+  selection -> setActiveTab/refresh), dataStatusChanged (status DB/line, error confirm + focus error field, warning confirm,
+  first/last navigation, new/copy/refresh/delete/delete-selection/ignore/save enable states, history pressed, reloadFieldTrxInfo,
+  attachment/chat enable+pressed, Find pressed, personal lock, adTab.evaluate, print/report enable), onReport (CanReportTable,
+  onSave, query copy + where/link/key column restriction + WReport).
+- build 0/0, 154 checks, web gate GREEN.

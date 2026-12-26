@@ -878,4 +878,320 @@ public abstract class AbstractADWindowPanel
         var action = new WProcessAction(this);
         action.openOption(tb.getEvent());
     }
+
+    /// <summary>Java <c>createPart(Object parent)</c>: creates the AD tab, wires the selection listener and the window
+    /// panel, then returns the part.</summary>
+    public object? createPart(object? parent)
+    {
+        if (parent is not null)
+        {
+            this.parent = parent;
+        }
+
+        adTab = createADTab();
+        if (adTab is Component.IADTab tab)
+        {
+            tab.addSelectionEventListener(this);
+        }
+
+        if (adTab is Component.AbstractADTab abstractTab)
+        {
+            abstractTab.setADWindowPanel(this);
+        }
+
+        return this;
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: handles the tab selection event (the event target is passed as the tab
+    /// list / "onSelect" string since the ZK Event type is not ported).</summary>
+    public void onEvent(object? evt)
+    {
+        if (evt is string name && name != "onSelect")
+        {
+            return;
+        }
+
+        var tabList = evt as Component.IADTabList;
+        if (tabList is null)
+        {
+            return;
+        }
+
+        var newTabIndex = tabList.getSelectedIndex();
+        if (setActiveTab(newTabIndex))
+        {
+            tabList.refresh();
+        }
+        else
+        {
+            tabList.setSelectedIndex(currentTabIndex);
+        }
+    }
+
+    /// <summary>Java <c>dataStatusChanged(DataStatusEvent e)</c>: updates the status bar, confirms errors/warnings, updates the
+    /// toolbar enable states and evaluates the tab for the data status.</summary>
+    public void dataStatusChanged(DataStatusEvent e)
+    {
+        var tab = getActiveGridTab();
+        var toolbarModel = toolbar as Component.CWindowToolbar;
+        if (tab is null || toolbarModel is null)
+        {
+            return;
+        }
+
+        if (adTab is Component.IADTab currentTabPanel
+            && currentTabPanel.getSelectedTabpanel() is ADTabPanel tabPanel
+            && tabPanel.getGlobalToolbar() is null)
+        {
+            return;
+        }
+
+        var dbInfo = e.GetMessage();
+        if (tab.IsQueryActive())
+        {
+            dbInfo = "[ " + dbInfo + " ]";
+        }
+
+        statusBar?.setStatusDB(dbInfo, e);
+
+        if (e.GetAD_Message() is not null || e.GetInfo() is not null)
+        {
+            var sb = new System.Text.StringBuilder();
+            var msg = e.GetMessage();
+            if (!string.IsNullOrEmpty(msg) && e.GetAD_Message() is not null)
+            {
+                sb.Append(Compiere.Util.Msg.GetMsg(Compiere.Util.Env.GetCtx(), e.GetAD_Message()));
+            }
+
+            var info = e.GetInfo();
+            if (!string.IsNullOrEmpty(info))
+            {
+                if (sb.Length > 0 && !sb.ToString().Trim().EndsWith(":", StringComparison.Ordinal))
+                {
+                    sb.Append(": ");
+                }
+
+                sb.Append(info);
+            }
+
+            if (sb.Length > 0)
+            {
+                var pos = sb.ToString().IndexOf('\n');
+                if (pos != -1 && pos + 1 < sb.Length)
+                {
+                    sb.Remove(pos, 1).Insert(pos, " - ");
+                }
+
+                var showPopup = e.IsError() || !string.Equals(e.GetAD_Message(), "DEFAULT_STATUS_MESSAGE", StringComparison.Ordinal);
+                statusBar?.setStatusLine(sb.ToString(), e.IsError(), showPopup);
+            }
+        }
+
+        if (e.IsError() && !e.IsConfirmed())
+        {
+            if (adTab is Component.IADTab tabForFocus && tabForFocus.getSelectedTabpanel() is ADTabPanel focusPanel)
+            {
+                foreach (var field in tab.GetFields())
+                {
+                    if (field.IsError())
+                    {
+                        focusPanel.setFocusToField(field.GetColumnName());
+                        focusPanel.updateMandatoryLabels();
+                        break;
+                    }
+                }
+            }
+
+            e.SetConfirmed(true);
+        }
+        else if (e.IsWarning() && !e.IsConfirmed())
+        {
+            e.SetConfirmed(true);
+        }
+
+        toolbarModel.enableFirstNavigation(!e.IsFirstRow() && !tab.IsSortTab());
+        toolbarModel.enableLastNavigation(!e.IsLastRow() && !tab.IsSortTab());
+
+        var changed = e.IsChanged() || e.IsInserting();
+        boolChanges = changed;
+        var readOnly = tab.IsReadOnly();
+        var insertRecord = !readOnly && tab.IsInsertRecord();
+        toolbarModel.enabledNew(insertRecord && !tab.IsSortTab());
+        toolbarModel.enableCopy(!changed && insertRecord && !tab.IsSortTab());
+        toolbarModel.enableRefresh(!changed);
+        toolbarModel.enableDelete(!changed && !readOnly && !tab.IsSortTab());
+        toolbarModel.enableDeleteSelection(!changed && !readOnly && !tab.IsSortTab());
+        if (readOnly && tab.IsAlwaysUpdateField())
+        {
+            readOnly = false;
+        }
+
+        toolbarModel.enableIgnore(changed && !readOnly);
+        toolbarModel.enableSave(changed && !readOnly);
+
+        if (e.GetTotalRows() == 0 && insertRecord)
+        {
+            toolbarModel.enabledNew(true);
+            toolbarModel.enableDelete(false);
+            toolbarModel.enableDeleteSelection(false);
+        }
+
+        if (isFirstTab())
+        {
+            toolbarModel.getButton("HistoryRecords")?.setPressed(!tab.IsOnlyCurrentRows());
+        }
+
+        if (getADTab() is Component.IADTab tab2 && tab2.getSelectedTabpanel() is ADTabPanel panel2)
+        {
+            panel2.reloadFieldTrxInfo();
+        }
+
+        var canHaveAttachment = tab.CanHaveAttachment();
+        if (canHaveAttachment && e.IsLoading() && tab.GetCurrentRow() > e.GetLoadedRows())
+        {
+            canHaveAttachment = false;
+        }
+
+        if (canHaveAttachment && tab.GetRecord_ID() == -1)
+        {
+            canHaveAttachment = false;
+        }
+
+        if (canHaveAttachment)
+        {
+            toolbarModel.enableAttachment(true);
+            toolbarModel.getButton("Attachment")?.setPressed(tab.HasAttachment());
+        }
+        else
+        {
+            toolbarModel.enableAttachment(false);
+        }
+
+        var canHaveChat = true;
+        if (e.IsLoading() && tab.GetCurrentRow() > e.GetLoadedRows())
+        {
+            canHaveChat = false;
+        }
+
+        if (canHaveChat && tab.GetRecord_ID() == -1)
+        {
+            canHaveChat = false;
+        }
+
+        if (canHaveChat)
+        {
+            toolbarModel.enableChat(true);
+            toolbarModel.getButton("Chat")?.setPressed(tab.HasChat());
+        }
+        else
+        {
+            toolbarModel.enableChat(false);
+        }
+
+        toolbarModel.getButton("Find")?.setPressed(tab.IsQueryActive());
+        if (toolbarModel.isPersonalLock)
+        {
+            toolbarModel.@lock(tab.IsLocked());
+        }
+
+        if (adTab is Component.IADTab tabForEvaluate)
+        {
+            tabForEvaluate.evaluate(e);
+        }
+
+        toolbarModel.enablePrint(tab.IsPrinted());
+        toolbarModel.enableReport(true);
+    }
+
+    /// <summary>Java <c>onReport()</c>: opens the report dialog for the current tab row (saves first, builds the query from
+    /// the current row / link column).</summary>
+    public void onReport()
+    {
+        var tab = getActiveGridTab();
+        if (tab is null)
+        {
+            return;
+        }
+
+        if (!Compiere.Model.Core.MRole.GetDefault().CanReportTable(tab.GetAD_Table_ID()))
+        {
+            return;
+        }
+
+        if (!onSave(false))
+        {
+            return;
+        }
+
+        var oldQuery = tab.GetQuery();
+        MQuery query;
+        try
+        {
+            query = oldQuery.DeepCopy();
+        }
+        catch (Exception)
+        {
+            query = oldQuery;
+        }
+
+        var where = tab.GetWhereClause();
+        if (!string.IsNullOrEmpty(where))
+        {
+            query.AddRestriction(where);
+        }
+
+        var queryColumn = tab.GetLinkColumnName();
+        if (string.IsNullOrEmpty(queryColumn))
+        {
+            queryColumn = tab.GetKeyColumnName();
+        }
+
+        string? infoName = null;
+        string? infoDisplay = null;
+        for (var i = 0; i < tab.GetFieldCount(); i++)
+        {
+            var field = tab.GetField(i);
+            if (field is null)
+            {
+                continue;
+            }
+
+            if (field.IsKey())
+            {
+                infoName = field.GetHeader();
+            }
+
+            if ((field.GetColumnName() == "Name" || field.GetColumnName() == "DocumentNo") && field.GetValue() != null)
+            {
+                infoDisplay = field.GetValue()!.ToString();
+            }
+
+            if (infoName != null && infoDisplay != null)
+            {
+                break;
+            }
+        }
+
+        var ctx = Ctx ?? Compiere.Util.Env.GetCtx();
+        var gridPanel = (toolbar as Component.CWindowToolbar)?.getCurrentPanel() as ADTabPanel;
+        if ((!string.IsNullOrEmpty(queryColumn) && query.GetRestrictionCount() == 0)
+            || (!string.IsNullOrEmpty(queryColumn) && gridPanel is not null && !gridPanel.isGridView())
+            || (!string.IsNullOrEmpty(queryColumn) && tab.GetRowCount() == 1))
+        {
+            if (queryColumn.EndsWith("_ID", StringComparison.Ordinal))
+            {
+                query = new MQuery(tab.GetTableName());
+                query.AddRestriction(queryColumn, MQuery.EQUAL,
+                    Compiere.Util.Env.GetContextAsInt(ctx, windowNo, queryColumn), infoName, infoDisplay);
+            }
+            else
+            {
+                query.AddRestriction(queryColumn, MQuery.EQUAL,
+                    Compiere.Util.Env.GetContext(ctx, windowNo, queryColumn), infoName, infoDisplay);
+            }
+        }
+
+        _ = new org.adempiere.webui.apps.WReport(tab.GetAD_Table_ID(), query,
+            (toolbar as Component.CWindowToolbar)?.getEvent(), windowNo, tab.GetWhereClause() ?? string.Empty);
+    }
 }
