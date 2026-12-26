@@ -12079,3 +12079,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getCashBook, getPaymentTerm, getDateAcct, getPaymentAmount, getCreditCardType/Number/Expiry/Name, getCheckAccountNumber/
   RoutingNumber/Number, setMandatory (all 21 labels), setError, lockUI, unlockUI, needSave.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (CompositeADTab from Java + ADTabPanel visibility)
+
+- `component/CompositeADTab.cs` (163 J): tabLabelList/div, ctor (tabList.setADTab(this)), doCreatePart, doAddTab (ADTabLabel from
+  GridTab name/level/description + panel setVisible(false)), evaluate, getSelectedTabpanel/getSelectedIndex (first visible panel),
+  addSelectionEventListener, getTabSelectionComponent, isUseExternalSelection (true), findADTabpanel, doTabSelectionChanged
+  (hide old, createUI + show new, tabList.setSelectedIndex), updateTabState (tabList.refresh).
+- `panel/ADTabPanel.cs`: m_visible + isVisible/setVisible (ZK visibility used by the composite tab).
+- build 0/0, 154 checks, web gate GREEN.

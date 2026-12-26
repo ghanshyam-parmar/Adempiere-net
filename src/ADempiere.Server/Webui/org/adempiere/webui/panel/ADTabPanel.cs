@@ -108,6 +108,15 @@ public class ADTabPanel : IADTabPanel
     /// <summary>Java <c>getGridTab()</c>.</summary>
     public object? getGridTab() => m_gridTab;
 
+    /// <summary>Visibility of the tab panel (ZK Component.isVisible/setVisible).</summary>
+    private bool m_visible = true;
+
+    /// <summary>Java <c>isVisible()</c>.</summary>
+    public bool isVisible() => m_visible;
+
+    /// <summary>Java <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => m_visible = visible;
+
     /// <summary>Java <c>setGridTab(GridTab)</c>.</summary>
     public void setGridTab(GridTab gridTab) => m_gridTab = gridTab;
 
