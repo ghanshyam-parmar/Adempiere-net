@@ -12270,3 +12270,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   processCallOut (BrowserRow.ProcessCallOut), getSelectedColumn, getGridFieldAt.
 - `org/eevolution/form/WBrowser.cs`: keyColumnIndex + getWindowNo() (new). `component/ListModelTable.cs`: getSize(), clear().
 - build 0/0, 154 checks, web gate GREEN; parity scan 114 missing across 20 files (was 147/21).
+
+### 2026-12-26 (AbstractADWindowPanel: actionButton/actionPerformed/onPrint/onQuickEntry + button callout)
+
+- `panel/AbstractADWindowPanel.cs`: onPrint (tab print process -> ProcessInfo + ProcessModalDialog, else onReport), actionPerformed
+  (WButtonEditor source -> processButtonCallout; error to status bar, else actionButton), actionButton (Record_ID zoom,
+  PaymentRule WPayment dialog, DocAction WDocActionPanel, CreateFrom factory, Posted accounting viewer/postImmediate,
+  process access check, form/browse/modal process launch), onQuickEntry (quick-entry sheet for the current query; ZK
+  menupopup not ported), private processButtonCallout + logger field.
+- build 0/0, 154 checks, web gate GREEN; parity scan 110 missing across 19 files (was 114/20).

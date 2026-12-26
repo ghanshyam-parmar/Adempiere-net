@@ -9,6 +9,9 @@ namespace org.adempiere.webui.panel;
 /// </summary>
 public abstract class AbstractADWindowPanel
 {
+    /// <summary>Logger (Java logger).</summary>
+    private static readonly Compiere.Util.CLogger logger = Compiere.Util.CLogger.GetCLogger(typeof(AbstractADWindowPanel));
+
     /// <summary>The window number.</summary>
     public int windowNo { get; protected set; }
 
@@ -1193,5 +1196,364 @@ public abstract class AbstractADWindowPanel
 
         _ = new org.adempiere.webui.apps.WReport(tab.GetAD_Table_ID(), query,
             (toolbar as Component.CWindowToolbar)?.getEvent(), windowNo, tab.GetWhereClause() ?? string.Empty);
+    }
+
+    /// <summary>Java <c>onPrint()</c>: runs the print process defined for the current tab (saving first), or falls back to
+    /// the report dialog when the tab has no print process.</summary>
+    public void onPrint()
+    {
+        var currentGridTab = getActiveGridTab();
+        if (currentGridTab is null)
+        {
+            return;
+        }
+
+        // Get process defined for this tab
+        var adProcessId = currentGridTab.GetAD_Process_ID();
+        //	No report defined
+        if (adProcessId == 0)
+        {
+            onReport();
+            return;
+        }
+
+        if (!onSave(false))
+        {
+            return;
+        }
+
+        var tableId = currentGridTab.GetAD_Table_ID();
+        var recordId = currentGridTab.GetRecord_ID();
+        var isDirectPrint = Compiere.Model.Process.MProcess.Get(Ctx ?? Compiere.Util.Env.GetCtx(), adProcessId).IsDirectPrint == "Y";
+        var pi = new Compiere.Process.ProcessInfo(null, adProcessId, tableId, recordId);
+        pi.SetWindowNo(windowNo);
+        var processModalDialog = new org.adempiere.webui.apps.ProcessModalDialog(this, windowNo, pi, isDirectPrint);
+        if (processModalDialog.isValidDialog())
+        {
+            //	Java: setPosition("center") + setPage + doModal(); the port's ProcessModalDialog has no modal loop, so it
+            //	is shown through AEnv like the other windows.
+            processModalDialog.setVisible(true);
+            org.adempiere.webui.apps.AEnv.showWindow(processModalDialog);
+        }
+        else
+        {
+            processModalDialog.runProcess();
+        }
+    }
+
+    /// <summary>Java private <c>processButtonCallout(WButtonEditor button)</c>: processes the field callout of the button's
+    /// column.</summary>
+    private string? processButtonCallout(org.adempiere.webui.editor.WButtonEditor button)
+    {
+        var tab = getActiveGridTab();
+        if (tab is null)
+        {
+            return null;
+        }
+
+        var field = tab.GetField(button.getColumnName());
+        return field is null ? null : tab.ProcessCallout(field);
+    }
+
+    /// <summary>Java <c>actionPerformed(ActionEvent event)</c>: a WButtonEditor action runs the button callout first; a
+    /// callout error is shown in the status line, otherwise the button action starts.</summary>
+    public void actionPerformed(org.adempiere.webui.@event.ActionEvent eventArg)
+    {
+        if (eventArg.getSource() is org.adempiere.webui.editor.WButtonEditor button)
+        {
+            var error = processButtonCallout(button);
+            if (!string.IsNullOrWhiteSpace(error))
+            {
+                statusBar?.setStatusLine(error, true);
+                return;
+            }
+
+            actionButton(button);
+        }
+    }
+
+    /// <summary>Java <c>actionButton(WButtonEditor wButton)</c>: starts the button's action - Record_ID zoom, PaymentRule
+    /// dialog, DocAction panel, CreateFrom, Posted accounting viewer/post, or the process (form / browser / modal dialog).
+    /// The ZK dialogs are shown through AEnv; ZK-only attributes (modal position etc.) are not ported.</summary>
+    public void actionButton(org.adempiere.webui.editor.WButtonEditor wButton)
+    {
+        var currentGridTab = getActiveGridTab();
+        if (currentGridTab is null)
+        {
+            return;
+        }
+
+        if (currentGridTab.HasChangedCurrentTabAndParents())
+        {
+            var msg = Compiere.Util.CLogger.RetrieveErrorString("Please ReQuery Window");
+            org.adempiere.webui.window.FDialog.error(windowNo, msg);
+            return;
+        }
+
+        logger.Info(wButton.ToString());
+
+        var startWOasking = false;
+        var col = wButton.getColumnName() ?? string.Empty;
+        var ctx = Ctx ?? Compiere.Util.Env.GetCtx();
+
+        //  Zoom
+        if (col == "Record_ID")
+        {
+            var adTableId = Compiere.Util.Env.GetContextAsInt(ctx, windowNo, "AD_Table_ID");
+            var zoomRecordId = Compiere.Util.Env.GetContextAsInt(ctx, windowNo, "Record_ID");
+            org.adempiere.webui.apps.AEnv.zoom(adTableId, zoomRecordId);
+            return;
+        }
+
+        //  save first
+        if (currentGridTab.NeedSave(true, false))
+        {
+            if (!onSave(false))
+            {
+                return;
+            }
+        }
+
+        var tableId = currentGridTab.GetAD_Table_ID();
+
+        //	Record_ID
+        var recordId = currentGridTab.GetRecord_ID();
+
+        //	Record_ID - Language Handling
+        if (recordId == -1 && currentGridTab.GetKeyColumnName() == "AD_Language")
+        {
+            recordId = Compiere.Util.Env.GetContextAsInt(ctx, windowNo, "AD_Language_ID");
+        }
+
+        //	Record_ID - Change Log ID
+        if (recordId == -1 && (wButton.getProcess_ID() == 306 || wButton.getProcess_ID() == 307))
+        {
+            var changeLogId = currentGridTab.GetValue("AD_ChangeLog_ID");
+            recordId = changeLogId is int intId ? intId : Convert.ToInt32(changeLogId ?? 0);
+        }
+
+        //	Ensure it's saved
+        if (recordId == -1 && currentGridTab.GetKeyColumnName().EndsWith("_ID", StringComparison.Ordinal))
+        {
+            org.adempiere.webui.window.FDialog.error(windowNo, "SaveErrorRowNotFound");
+            return;
+        }
+
+        var isProcessMandatory = false;
+        Compiere.Model.Process.MProcess? process = null;
+        if (wButton.getProcess_ID() != 0)
+        {
+            process = Compiere.Model.Process.MProcess.Get(ctx, wButton.getProcess_ID());
+        }
+
+        //	Pop up Payment Rules
+        if (col == "PaymentRule")
+        {
+            var vp = new org.adempiere.webui.apps.form.WPayment(windowNo, currentGridTab, wButton);
+            if (vp.isInitOK())
+            {
+                org.adempiere.webui.apps.AEnv.showWindow(vp);
+            }
+
+            if (vp.needSave())
+            {
+                onSave(false);
+                onRefresh(false);
+            }
+        }
+        //	Pop up Document Action (Workflow)
+        else if (col == "DocAction"
+                 || (col == "StartProcess" && process is not null && process.AD_Workflow_ID != 0))
+        {
+            isProcessMandatory = true;
+            var win = new org.adempiere.webui.panel.WDocActionPanel(currentGridTab);
+            if (win.getNumberOfOptions() == 0)
+            {
+                logger.Info("DocAction - No Options");
+                return;
+            }
+            else
+            {
+                org.adempiere.webui.apps.AEnv.showWindow(win);
+                if (!win.isStartProcess())
+                {
+                    return;
+                }
+
+                startWOasking = true;
+            }
+        }
+        //  Pop up Create From
+        else if (col == "CreateFrom")
+        {
+            var cf = org.adempiere.webui.apps.form.WCreateFromFactory.create(currentGridTab);
+            if (cf is not null)
+            {
+                //	Java ICreateFrom: isInitOK() / showWindow() (the WinForms-only interface is called by reflection here)
+                var initOk = cf.GetType().GetMethod("isInitOK")?.Invoke(cf, null) as bool? ?? false;
+                if (initOk)
+                {
+                    cf.GetType().GetMethod("showWindow")?.Invoke(cf, null);
+                    currentGridTab.DataRefresh();
+                }
+
+                return;
+            }
+            // else may start process
+        }
+        //  Posting
+        else if (col == "Posted" && Compiere.Model.Core.MRole.GetDefault().IsShowAcct == "Y")
+        {
+            //  Check Doc Status
+            var processed = Compiere.Util.Env.GetContext(ctx, windowNo, "Processed") ?? string.Empty;
+            if (processed != "Y")
+            {
+                var docStatus = Compiere.Util.Env.GetContext(ctx, windowNo, "DocStatus") ?? string.Empty;
+                if (docStatus == Compiere.Process.DocAction.STATUS_Completed
+                    || docStatus == Compiere.Process.DocAction.STATUS_Closed
+                    || docStatus == Compiere.Process.DocAction.STATUS_Reversed
+                    || docStatus == Compiere.Process.DocAction.STATUS_Voided)
+                {
+                    //	OK to post
+                }
+                else
+                {
+                    org.adempiere.webui.window.FDialog.error(windowNo, "PostDocNotComplete");
+                    return;
+                }
+            }
+
+            // try to get table and record id from context data (eg for unposted view); otherwise use current table/record
+            var postTableId = Compiere.Util.Env.GetContextAsInt(ctx, windowNo, "AD_Table_ID", true);
+            var postRecordId = Compiere.Util.Env.GetContextAsInt(ctx, windowNo, "Record_ID", true);
+            if (postTableId == 0 || postRecordId == 0)
+            {
+                postTableId = currentGridTab.GetAD_Table_ID();
+                postRecordId = currentGridTab.GetRecord_ID();
+            }
+
+            //  Check Post Status
+            var ps = currentGridTab.GetValue("Posted");
+            if (ps is not null && ps.Equals("Y"))
+            {
+                _ = new org.adempiere.webui.acct.WAcctViewer(
+                    Compiere.Util.Env.GetContextAsInt(ctx, windowNo, "AD_Client_ID"), postTableId, postRecordId);
+            }
+            else
+            {
+                if (org.adempiere.webui.window.FDialog.ask(windowNo, null, "PostImmediate?"))
+                {
+                    var force = ps is not null && !ps.Equals("N");
+                    var error = org.adempiere.webui.apps.AEnv.postImmediate(windowNo,
+                        Compiere.Util.Env.GetAD_Client_ID(ctx), postTableId, postRecordId, force);
+                    if (error is not null)
+                    {
+                        org.adempiere.webui.window.FDialog.error(windowNo, "PostingError-N", error);
+                    }
+
+                    onRefresh(false);
+                }
+            }
+
+            return;
+        }
+
+        //  Start Process
+        logger.Config("Process_ID=" + wButton.getProcess_ID() + ", Record_ID=" + recordId);
+
+        if (wButton.getProcess_ID() == 0)
+        {
+            if (isProcessMandatory)
+            {
+                org.adempiere.webui.window.FDialog.error(windowNo,
+                    Compiere.Util.Msg.Translate(ctx, "@NotFound@ @AD_Process_ID@"));
+            }
+
+            return;
+        }
+
+        //	Save item changed
+        if (currentGridTab.NeedSave(true, false))
+        {
+            if (!onSave(false))
+            {
+                return;
+            }
+        }
+
+        //	Validate Access
+        var role = Compiere.Model.Core.MRole.GetDefault(ctx, false);
+        var accessRW = process is null ? null : role.CheckProcessAccess(process.AD_Process_ID);
+        if (accessRW is null || !accessRW.Value)
+        {
+            org.adempiere.webui.window.FDialog.error(windowNo, "AccessCannotProcess");
+            return;
+        }
+
+        var adFormID = process!.AD_Form_ID;
+        var adBrowseID = process.AD_Browse_ID;
+        if (adFormID != 0)
+        {
+            var title2 = wButton.getDescription();
+            if (string.IsNullOrEmpty(title2))
+            {
+                title2 = wButton.getDisplay();
+            }
+
+            var pi = new Compiere.Process.ProcessInfo(title2, wButton.getProcess_ID(), tableId, recordId);
+            pi.SetWindowNo(windowNo);
+            pi.SetAD_User_ID(Compiere.Util.Env.GetAD_User_ID(ctx));
+            pi.SetAD_Client_ID(Compiere.Util.Env.GetAD_Client_ID(ctx));
+            var form = ADForm.openForm(adFormID);
+            form?.setProcessInfo(pi);
+            if (form is not null)
+            {
+                //	Java: MODE_MODAL + INSERT_NEXT attributes, closable/maximizable/sizable/contentStyle (ZK only).
+                org.adempiere.webui.apps.AEnv.showWindow(form);
+            }
+
+            currentGridTab.DataRefreshAll();
+        }
+        else if (adBrowseID != 0)
+        {
+            var title3 = wButton.getDescription();
+            if (string.IsNullOrEmpty(title3))
+            {
+                title3 = wButton.getDisplay();
+            }
+
+            var pi = new Compiere.Process.ProcessInfo(title3, wButton.getProcess_ID(), tableId, recordId);
+            pi.SetAD_User_ID(Compiere.Util.Env.GetAD_User_ID(ctx));
+            pi.SetAD_Client_ID(Compiere.Util.Env.GetAD_Client_ID(ctx));
+            //	Java: ASPUtil.getBrowse(adBrowseID) + new WBrowser(true, windowNo, "", browse, "", true, "", isSOTrx);
+            //	the port's WBrowser is opened through its static openBrowse with the browse id.
+            var isSOTrx = "Y".Equals(Compiere.Util.Env.GetContext(ctx, windowNo, "IsSOTrx"), StringComparison.Ordinal);
+            _ = org.eevolution.form.WBrowser.openBrowse(windowNo, adBrowseID, null, isSOTrx);
+            onRefresh(false);
+        }
+        else
+        {
+            var pi = new Compiere.Process.ProcessInfo(wButton.getDescription(), wButton.getProcess_ID(), tableId, recordId);
+            pi.SetWindowNo(windowNo);
+            var dialog = new org.adempiere.webui.apps.ProcessModalDialog(this, windowNo, pi, startWOasking);
+            dialog.setVisible(true);
+            org.adempiere.webui.apps.AEnv.showWindow(dialog);
+        }
+    }
+
+    /// <summary>Java <c>onQuickEntry()</c>: opens the quick-entry menu (AllRecords / NewRecord) whose items call
+    /// showQuickGridPanel. The ZK Menupopup/Menuitem types are not ported, so the quick-entry sheet is opened directly for
+    /// the current query (the AllRecords action).</summary>
+    public void onQuickEntry()
+    {
+        logger.Fine("Invoke Quick Entry Form");
+        var tabPanel = (toolbar as Component.CWindowToolbar)?.getCurrentPanel() as ADTabPanel;
+        var currentGrid = tabPanel?.getGridTab() ?? getActiveGridTab();
+        if (tabPanel is null || currentGrid is null)
+        {
+            return;
+        }
+
+        _ = new org.adempiere.webui.apps.form.WQuickEntrySheet(tabPanel.getListPanel(), currentGrid, tabPanel, this);
     }
 }
