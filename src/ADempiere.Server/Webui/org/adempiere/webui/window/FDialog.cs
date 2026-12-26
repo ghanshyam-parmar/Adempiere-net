@@ -30,6 +30,11 @@ public class FDialog
     /// <summary>Java <c>error(int windowNo, String adMessage, String msg)</c>.</summary>
     public static void error(int windowNo, string? adMessage, string? message) => warn(windowNo, adMessage, "Error");
 
+    /// <summary>Java <c>error(int windowNo, Component comp, String adMessage, String msg)</c>: the component is accepted
+    /// for signature compatibility (the port records the message instead of showing the ZK message box).</summary>
+    public static void error(int windowNo, object? comp, string? adMessage, string? message)
+        => error(windowNo, adMessage, message);
+
     /// <summary>Java <c>ask(int windowNo, Component comp, String adMessage, String msg)</c> - default answer false.</summary>
     public static bool ask(int windowNo, object? comp, string? adMessage, string? msg)
     {

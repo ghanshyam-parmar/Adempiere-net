@@ -8,4 +8,10 @@ public class Panel : HtmlBasedComponent
 
     /// <summary>Vertical.</summary>
     public const string VERTICAL = "vertical";
+
+    /// <summary>Alignment (Java ZK <c>getAlign()</c>/<c>setAlign(String)</c>).</summary>
+    public string? Align { get; private set; }
+
+    /// <summary>Java ZK <c>setAlign(String)</c>.</summary>
+    public void setAlign(string? align) => Align = align;
 }

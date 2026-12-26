@@ -12512,3 +12512,24 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - solution build 0/0 (WBankStatementMatch compiles; 154 checks / gate pending the concurrent WScanBarUI increment).
 - documented substitutions: ZK rendering/CSS omitted; East/Space substituted by Panel/Separator; Clients.showBusy not
   ported; `e.getModel()` read via `WTableModelEvent.getSource()`; FDialog 4-arg error via `FDialog.warn`.
+
+### 2026-12-26 (WScanBarUI full port onto Core ScanBar)
+
+- `org.eevolution.form.WScanBarUI` rewritten from the 79-line stub to `WScanBarUI : Eevolution.Services.ScanBar,
+  IFormController, ValueChangeListener` (ScanBar moved to Core in commit 1a72a37): ctor, `initForm`
+  (staticInitialise -> createProductPanel/productPanel/createConfirmPanel, dynamicInitialise, zkInit), 14-row scan grid
+  (locator/locatorTo WLocatorEditor, product Textbox, qty WNumberEditor, productValue/UOM Textbox, UPC/lot/serNo
+  WStringEditor), product table WListbox (5 columns), confirm panel; `valueChange` (locator/product events: error when
+  no locator, UPC -> product lookup, lot/serial validation), `onEvent` (OK -> CreateLine() -> close; onChange/onOK/click
+  dispatch; lot/serial targets), `addScanProduct/addScanLot/addScanSetNo/addProductLine/cleanFields` (aggregate scanned
+  rows by product+lot+serial, duplicate/invalid errors, qty default 1), `setLocator/setLocatorTo`, `createConfirmPanel`,
+  `close`, `getForm` (+ IFormController.GetForm), `getProcessInfo` (+ base override, zero-id ProcessInfo with
+  INTERFACE_TYPE_ZK fallback), `productTablePanel` (Java `productPanel()` method; field keeps its Java name).
+- additive component surface needed: `Row.Spans/setSpans`, `North/South.Border/setBorder`, `Panel.Align/setAlign`,
+  `Borderlayout.Style/setStyle`, `NumberBox.setFocus`, `EditorBox.setFocus/infocus`, `ConfirmPanel.addActionListener(this)`
+  (one-arg, iterates created buttons), `FDialog.error(windowNo, comp, adMessage, msg)` 4-arg overload.
+- solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (the same 3 Java-comment false positives).
+- documented substitutions: ZK DOM/rendering and live event dispatch not ported; Events.ON_* -> "onChange"/"onOK"/"onClick";
+  Java field+method name collision `productPanel` -> method renamed `productTablePanel`; `getDisplay()==""` null check;
+  scalar product lookup `product.C_UOM_ID` -> MUOM.Get(...).Name; ListModelTable row-by-row builder
+  (newListModelTable) + setNoColumns(5); editor visibility mirrored on the component where available.

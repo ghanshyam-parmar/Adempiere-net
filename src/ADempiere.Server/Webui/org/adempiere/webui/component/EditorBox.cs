@@ -56,6 +56,16 @@ public class EditorBox : HtmlBasedComponent
     /// <summary>Java <c>setToolTipText</c>.</summary>
     public void setToolTipText(string? tooltipText) => toolTipText = tooltipText;
 
+    /// <summary>The focus flag (Java ZK <c>setFocus(boolean)</c>).</summary>
+    public bool infocus { get; private set; }
+
+    /// <summary>Java ZK <c>setFocus(boolean)</c>: focus flag (and the anchor text box when present).</summary>
+    public void setFocus(bool focus)
+    {
+        infocus = focus;
+        textBox?.setFocus(focus);
+    }
+
     private readonly Dictionary<string, object?> m_eventListeners = [];
 
     private readonly List<object?> m_propertyChangeListeners = [];

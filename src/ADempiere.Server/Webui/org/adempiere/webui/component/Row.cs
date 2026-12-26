@@ -6,6 +6,12 @@ public class Row
     /// <summary>The row style (Java setStyle, used by Rows.setNoStrip).</summary>
     public string? Style { get; set; }
 
+    /// <summary>The column span (Java ZK <c>getSpans()</c>/<c>setSpans(String)</c>).</summary>
+    public string? Spans { get; private set; }
+
+    /// <summary>Java ZK <c>setSpans(String)</c>.</summary>
+    public void setSpans(string? spans) => Spans = spans;
+
     /// <summary>The row id (Java ZK setId/getId): used for the dynamic dashboard record id.</summary>
     public string? Id { get; set; }
 

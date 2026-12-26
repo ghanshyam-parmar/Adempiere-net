@@ -48,6 +48,9 @@ public class NumberBox : HtmlBasedComponent
     /// <summary>Java <c>focus()</c>.</summary>
     public void focus() => infocus = true;
 
+    /// <summary>Java ZK <c>setFocus(boolean)</c>: focus flag.</summary>
+    public void setFocus(bool focus) => infocus = focus;
+
     /// <summary>Java <c>getDecimalbox()</c>.</summary>
     public object? getDecimalbox() => decimalBox;
 

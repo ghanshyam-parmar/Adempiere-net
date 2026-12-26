@@ -11,6 +11,12 @@ public class Borderlayout
     /// <summary>Height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
     public string? Height { get; private set; }
 
+    /// <summary>Style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
     /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
     public void setWidth(string? width) => Width = width;
 

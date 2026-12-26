@@ -137,6 +137,16 @@ public class ConfirmPanel
         }
     }
 
+    /// <summary>Java <c>addActionListener(EventListener listener)</c>: alias for the onClick listener. The port's default
+    /// constructor does not add its buttons to the left/right/center lists, so the created buttons are used directly.</summary>
+    public void addActionListener(object? listener)
+    {
+        foreach (var button in Buttons)
+        {
+            button.addEventListener("onClick", listener);
+        }
+    }
+
     /// <summary>Java <c>addButton(Button)</c>: alias for addComponentsLeft.</summary>
     public void addButton(Button button) => addComponentsLeft(button);
 
