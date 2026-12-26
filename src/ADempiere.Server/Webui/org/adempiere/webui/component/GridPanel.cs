@@ -137,7 +137,7 @@ public class GridPanel : Borderlayout
     }
 
     /// <summary>Java <c>getListbox()</c>.</summary>
-    public Grid? getListbox() => null;
+    public Grid? getListbox() => listbox;
 
     /// <summary>Java <c>repaintComponents()</c>: repaint all editors of the renderer (ZK repaint - the port marks the editors).</summary>
     public void repaintComponents()
@@ -415,7 +415,7 @@ public class GridPanel : Borderlayout
     protected void createListbox()
     {
         listbox = new Grid();
-        listbox.oddRowSclass = null;
+        listbox.setOddRowSclass(null);
     }
 
     /// <summary>Java <c>onEvent(Event event)</c>: the key-listener / input events (the ZK Event type is not ported).</summary>

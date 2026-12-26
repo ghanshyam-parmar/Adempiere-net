@@ -12096,3 +12096,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (key/Name/DocumentNo header + WChat + LoadChats), onProcess (WProcessAction.openOption on toolbar event).
 - `component/CWindowToolbar.cs`: isPersonalLock property; `window/WDeleteSelection.cs`: isOkPressed/setIsOkPressed/getSelection/setSelection.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (Grid Java members)
+
+- `component/Grid.cs` (179 J): oddRowSclass field + getOddRowSclass/setOddRowSclass (empty clears), insertBefore (no-strip on new
+  Rows), addEventListener(String, listener) / addEventListener(priority, String, listener) with listener priority map,
+  removeEventListener, copyEventListeners (skips onInitModel).
+- `component/GridPanel.cs`: createListbox uses setOddRowSclass(null); getListbox returns the created Grid.
+- build 0/0, 154 checks, web gate GREEN.
