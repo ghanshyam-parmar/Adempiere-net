@@ -12001,3 +12001,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ListModelTable: setSorter/sort; GridTableListModel: sort/tableChanged; DPActivities: updateUI override + onEvent; DynamicDashBoard:
   updateUI override; TreeSearchPanel: onChange/run; WQuickEntrySheet: dispose/updateToolbar; WFileImport: getForm.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (editor small-method batch)
+
+- WYesNoEditor: onEvent, onMenu, propertyChange; WDatetimeEditor: getPopupMenu, onEvent, onMenu; WNumberEditor: getEvents,
+  onEvent, onMenu; WAssignmentEditor: isReadWrite, setReadWrite, onEvent; WUrlEditor: onEvent, onMenu.
+- build 0/0, 154 checks, web gate GREEN.

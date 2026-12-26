@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -33,5 +34,16 @@ public class WAssignmentEditor : WEditor
 
     /// <summary>Java <c>setValue(Object)</c>.</summary>
     public override void setValue(object? newValue) => value = newValue;
+
+    /// <summary>Java <c>isReadWrite()</c>: the component's enabled state.</summary>
+    public override bool isReadWrite() => getComponent()?.isEnabled() ?? true;
+
+    /// <summary>Java <c>setReadWrite(boolean)</c>.</summary>
+    public override void setReadWrite(bool readWrite) => getComponent()?.setEnabled(readWrite);
+
+    /// <summary>Java <c>onEvent(Event event)</c>.</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }
 

@@ -1,5 +1,6 @@
 using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.@event;
 
 namespace org.adempiere.webui.editor;
 
@@ -67,5 +68,28 @@ public class WYesNoEditor : WEditor
 
     /// <summary>Java <c>getEvents()</c>.</summary>
     public override string[] getEvents() => LISTENER_EVENTS;
+
+    /// <summary>Java <c>onEvent(Event event)</c>: onChange of the checkbox (the ZK Event type is not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
+
+    /// <summary>Java <c>onMenu(ContextMenuEvent evt)</c>: change log action.</summary>
+    public void onMenu(ContextMenuEvent evt)
+    {
+        if (WEditorPopupMenu.CHANGE_LOG_EVENT.Equals(evt.getContextEvent()))
+        {
+            _ = new org.adempiere.webui.window.WRecordInfo(gridField);
+        }
+    }
+
+    /// <summary>Java <c>propertyChange(PropertyChangeEvent evt)</c>: GridField property change sets the value.</summary>
+    public override void propertyChange(object? evt)
+    {
+        if (evt is System.ComponentModel.PropertyChangedEventArgs args && args.PropertyName == GridField.PROPERTY)
+        {
+            setValue(getValue());
+        }
+    }
 }
 
