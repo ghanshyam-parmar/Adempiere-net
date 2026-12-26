@@ -15,10 +15,15 @@ public class WTableModelEvent : ZkListDataEvent
     protected int m_column;
     private readonly int m_firstRow;
     private readonly int m_lastRow;
+    private readonly object? m_source;
+
+    /// <summary>The event source (Java <c>getSource()</c>: the ListModel whose rows changed).</summary>
+    public object? getSource() => m_source;
 
     /// <summary>All rows changed. Java <c>WTableModelEvent(ListModel)</c>.</summary>
     public WTableModelEvent(object? source) : base(CONTENTS_CHANGED)
     {
+        m_source = source;
         m_firstRow = 0;
         m_lastRow = int.MaxValue;
         m_column = ALL_COLUMNS;
@@ -27,6 +32,7 @@ public class WTableModelEvent : ZkListDataEvent
     /// <summary>One row. Java <c>WTableModelEvent(ListModel, int)</c>.</summary>
     public WTableModelEvent(object? source, int row) : base(CONTENTS_CHANGED)
     {
+        m_source = source;
         m_firstRow = m_lastRow = row;
         m_column = ALL_COLUMNS;
     }
@@ -34,6 +40,7 @@ public class WTableModelEvent : ZkListDataEvent
     /// <summary>One row/column. Java <c>WTableModelEvent(ListModel, int, int)</c>.</summary>
     public WTableModelEvent(object? source, int row, int column) : base(CONTENTS_CHANGED)
     {
+        m_source = source;
         m_firstRow = m_lastRow = row;
         m_column = column;
     }
@@ -41,6 +48,7 @@ public class WTableModelEvent : ZkListDataEvent
     /// <summary>An interval. Java <c>WTableModelEvent(ListModel, int, int, int, int)</c>.</summary>
     public WTableModelEvent(object? source, int firstRow, int lastRow, int column, int type) : base(type)
     {
+        m_source = source;
         m_firstRow = firstRow;
         m_lastRow = lastRow;
         m_column = column;

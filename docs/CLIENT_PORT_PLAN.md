@@ -12385,3 +12385,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `editor/WStringEditor.cs`: Java form ctor (columnName, mandatory, readonly, updateable, displayLength, maxLength, lookup,
   editor). `component/Checkbox.cs`: setTooltiptext/Tooltiptext. `component/Listbox.cs`: setVisible/isVisible/Visible.
 - solution build 0/0, 154 checks, web gate GREEN; parity scan 42 missing across 10 files (was 68/11).
+
+### 2026-12-26 (WAllocation full port; Allocation base moved to Core; WTableDirEditor form ctor; WTableModelEvent.getSource)
+
+- Core: moved `Compiere/Apps/Form/Allocation.cs` from ADempiere.Client.WinForms into ADempiere.Core (MiniTable GetValueAt
+  helper -> IMiniTable.GetValueAt).
+- `editor/WTableDirEditor.cs`: Java ctor (columnName, mandatory, readonly, updateable, Lookup) + lookup fallback m_lookup.
+  `event/WTableModelEvent.cs`: stores/returns the event source (Java getSource()) - WAllocation.tableChanged reads the
+  invoice model from it.
+- `apps/form/WAllocation.cs`: extends Compiere.Apps.Forms.Allocation, implements IFormController/WTableModelListener/
+  ValueChangeListener: ctor (SetWindowNo, DynInit, dynInit, zkInit), setProcessInfo (SetFromPO, preset partner/currency/
+  org, from-parent load or calculate), dynInit (6 lookups/editors: currency 3505, org 839, partner 3499, charge 61804,
+  orgWrite 3863, APAR 14082, login-date default, listeners, status line), zkInit (label texts, confirm panel, multi-currency
+  default), onEvent (multiCurrency -> loadBPartner; Cancel -> dispose; Ok -> description + saveData), dispose (from parent:
+  form.dispose else desktop closeActiveWindow), tableChanged (write-off on update with m_isCalculating guard + calculate),
+  valueChange (AD_Org_ID, C_BPartner_ID, C_Charge_ID, AD_OrgTrx_ID, C_Currency_ID, Date, APAR), setAllocateButton,
+  loadBPartner (payment/invoice models + column names/classes + recreateListHead + ChangeIndexForTables + calculate),
+  calculate (calculatePayment/calculateInvoice, alloc date, currency display, difference + setAllocateButton), saveData
+  (SetAD_Org_ID + Trx.Run(SaveData) + status line + loadBPartner + error dialog), getForm/GetForm.
+- solution build 0/0, 154 checks, web gate GREEN; parity scan 35 missing across 9 files (was 42/10).

@@ -21,6 +21,18 @@ public class WTableDirEditor : WEditor
         popupMenu = new WEditorPopupMenu(true, true, false);
     }
 
+    /// <summary>Java <c>WTableDirEditor(String columnName, boolean mandatory, boolean readonly, boolean updateable,
+    /// Lookup lookup)</c>: a table-direct editor for a form field without a grid field.</summary>
+    public WTableDirEditor(string? columnName, bool mandatory, bool readOnly, bool updateable,
+        Compiere.Model.Lookup.Lookup? lookup) : base(null)
+    {
+        m_lookup = lookup;
+        popupMenu = new WEditorPopupMenu(true, true, false);
+        setColumnName(columnName);
+        setMandatory(mandatory);
+        setReadWrite(!readOnly && updateable);
+    }
+
     /// <summary>The previous value (Java oldValue).</summary>
     private object? oldValue;
 
@@ -31,7 +43,10 @@ public class WTableDirEditor : WEditor
     private WEditorPopupMenu? popupMenu;
 
     /// <summary>The lookup of the grid field (Java lookup).</summary>
-    private Compiere.Model.Lookup.Lookup? lookup => gridField?.GetLookup();
+    private Compiere.Model.Lookup.Lookup? lookup => gridField?.GetLookup() ?? m_lookup;
+
+    /// <summary>The lookup of a form editor without a grid field (Java ctor lookup).</summary>
+    private readonly Compiere.Model.Lookup.Lookup? m_lookup;
 
     /// <summary>Java <c>getDisplay()</c>: the selected item label.</summary>
     public override string getDisplay() => getComponent().getSelectedItem()?.Label ?? string.Empty;
@@ -281,5 +296,4 @@ public class WTableDirEditor : WEditor
         }
     }
 }
-
 
