@@ -12104,3 +12104,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   removeEventListener, copyEventListeners (skips onInitModel).
 - `component/GridPanel.cs`: createListbox uses setOddRowSclass(null); getListbox returns the created Grid.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (WListItemRenderer Java members)
+
+- `component/WListItemRenderer.cs` (955 J): ColumnComparator.compare (extracts the columnIndex value of two rows and compares,
+  ascending aware; Compare delegates), render, renderListHead, getColumnPosition/getRowPosition (ZK component tree not ported, -1),
+  onEvent.
+- build 0/0, 154 checks, web gate GREEN.

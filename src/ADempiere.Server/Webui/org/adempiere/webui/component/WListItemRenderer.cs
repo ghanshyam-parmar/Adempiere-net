@@ -120,9 +120,14 @@ public class WListItemRenderer
         public int getColumnIndex() => columnIndex;
 
         /// <summary>Compares two values by their string form (the Java comparator's simple fallback).</summary>
-        public int Compare(object? a, object? b)
+        public int Compare(object? a, object? b) => compare(a, b);
+
+        /// <summary>Java <c>compare(Object o1, Object o2)</c>: compares the columnIndex-th value of two rows.</summary>
+        public int compare(object? o1, object? o2)
         {
-            var result = string.Compare(a?.ToString(), b?.ToString(), StringComparison.Ordinal);
+            object? item1 = o1 is System.Collections.IList l1 && columnIndex < l1.Count ? l1[columnIndex] : o1;
+            object? item2 = o2 is System.Collections.IList l2 && columnIndex < l2.Count ? l2[columnIndex] : o2;
+            var result = string.Compare(item1?.ToString(), item2?.ToString(), StringComparison.Ordinal);
             return ascending ? result : -result;
         }
     }
@@ -221,6 +226,30 @@ public class WListItemRenderer
         {
             hiddenColumns.Add(column);
         }
+    }
+
+    /// <summary>Java <c>render(Listitem item, Object data)</c>: renders one list row (the ZK Listitem/Listcell rendering is
+    /// not ported).</summary>
+    public void render(object? item, object? data)
+    {
+    }
+
+    /// <summary>Java <c>renderListHead(ListHead head)</c>: renders the column headers (the ZK Listhead is not ported).</summary>
+    public void renderListHead(object? head)
+    {
+    }
+
+    /// <summary>Java <c>getColumnPosition(Component source)</c>: the column index of a cell component (the ZK component tree is
+    /// not ported; -1).</summary>
+    public int getColumnPosition(object? source) => -1;
+
+    /// <summary>Java <c>getRowPosition(Component source)</c>: the row index of a cell component (the ZK component tree is not
+    /// ported; -1).</summary>
+    public int getRowPosition(object? source) => -1;
+
+    /// <summary>Java <c>onEvent(Event event)</c>: handles cell editor value changes (the ZK Event type is not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
     }
 }
 
