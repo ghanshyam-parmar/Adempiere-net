@@ -12254,3 +12254,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getControls, newListcell/newListitem, setColumnHeader, setColumnClass, isColumnVisible, setColumnVisibility x2 (save/restore
   min/max/preferred widths), valueChange (WEditor -> GridField.SetValue).
 - build 0/0, 154 checks, web gate GREEN; parity scan 147 missing across 21 files (was 160/22).
+
+### 2026-12-26 (WBrowserTable full port: 33 Java methods; WBrowser keyColumnIndex/getWindowNo; ListModelTable clear/getSize)
+
+- `org/eevolution/grid/WBrowserTable.cs` now extends the component Listbox and implements TableValueChangeListener +
+  WTableModelListener: ctor(WBrowser), setData(model, columnNames), setModel/getModel (registers listener), initialiseHeader,
+  isCellEditable (Boolean/IDColumn), getValueAt/setValueAt(value...)/setValueAt(row,col,GridField)/setValueAnyColumn,
+  convertColumnIndexToModel/ToView, convertRowIndexToModel, setColumnReadOnly, prepareTable(List<MBrowseField>,bool)
+  (view-column SELECT, browserRows registration, displayed columns, column classes), clearColumns, addColumn(String/MBrowseField),
+  setColumnClass x2, setColorColumn, getFields, loadTable(DbDataReader) (IDColumn/Integer/numeric/date/YesNo/other mapping,
+  GridField values, callouts, totals), clear, getSelectedRowKey/getSelectedRow/getLeadRowKey, setRowCount, clearTable,
+  getRowCount, setMultiSelection/isMultiSelection, setColorCompare, getColorCode (numeric/date compare), setShowTotals/
+  isShowTotals, addTotals (numeric sums, sigma marker), tableValueChange, repaint, tableChanged, getColumnCount,
+  getKeyColumnIndex/setKey/setKeyColumnIndex, getSelectedKeys, autoSize, isRowChecked/setRowChecked, getData,
+  processCallOut (BrowserRow.ProcessCallOut), getSelectedColumn, getGridFieldAt.
+- `org/eevolution/form/WBrowser.cs`: keyColumnIndex + getWindowNo() (new). `component/ListModelTable.cs`: getSize(), clear().
+- build 0/0, 154 checks, web gate GREEN; parity scan 114 missing across 20 files (was 147/21).

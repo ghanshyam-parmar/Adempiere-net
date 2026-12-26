@@ -50,6 +50,12 @@ public class ListModelTable<T>
     /// <summary>The number of rows (Java getNoRows).</summary>
     public int getNoRows() => rows.Count;
 
+    /// <summary>Java <c>getSize()</c> (ZK ListModelList): the row count.</summary>
+    public int getSize() => rows.Count;
+
+    /// <summary>Java <c>clear()</c>: removes all rows.</summary>
+    public void clear() => rows.Clear();
+
     /// <summary>Java <c>getDataAt(int rowIndex, int columnIndex)</c>.</summary>
     public object? getDataAt(int rowIndex, int columnIndex)
     {
@@ -140,4 +146,3 @@ public class ListModelTable<T>
         }
     }
 }
-

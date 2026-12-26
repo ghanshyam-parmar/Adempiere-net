@@ -14,6 +14,12 @@ public class WBrowser : CustomForm
     /// <summary>The window number.</summary>
     public int WindowNo { get; private set; }
 
+    /// <summary>Java browser.keyColumnIndex: the key column index set by the browser table.</summary>
+    public int keyColumnIndex { get; set; }
+
+    /// <summary>Java <c>getWindowNo()</c>.</summary>
+    public new int getWindowNo() => WindowNo;
+
     /// <summary>The browser id.</summary>
     public int AD_Browse_ID { get; private set; }
 
