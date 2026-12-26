@@ -3,6 +3,24 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.adempiere.webui.component.Tabbox</c> (53 J): Tabbox with getTabpanel(index).</summary>
 public class Tabbox
 {
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>The height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
+    /// <summary>Java ZK <c>getHeight()</c>.</summary>
+    public string? getHeight() => Height;
+
     private readonly System.Collections.ArrayList tabList = new();
     private readonly System.Collections.ArrayList panelList = new();
     private Tabs? tabsComponent;

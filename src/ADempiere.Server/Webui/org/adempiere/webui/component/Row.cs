@@ -12,6 +12,15 @@ public class Row
     /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
     public void setStyle(string? style) => Style = style;
 
+    /// <summary>Alignment (Java ZK <c>getAlign()</c>/<c>setAlign(String)</c>).</summary>
+    public string? Align { get; private set; }
+
+    /// <summary>Java ZK <c>setAlign(String)</c>.</summary>
+    public void setAlign(string? align) => Align = align;
+
+    /// <summary>Java ZK <c>getAlign()</c>.</summary>
+    public string? getAlign() => Align;
+
     /// <summary>The column span (Java ZK <c>getSpans()</c>/<c>setSpans(String)</c>).</summary>
     public string? Spans { get; private set; }
 

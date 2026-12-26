@@ -34,6 +34,12 @@ public class Checkbox
     /// <summary>Java <c>setText</c>: '&amp;' removed.</summary>
     public void setText(string? label) => Text = label?.Replace("&", string.Empty);
 
+    /// <summary>Java/ ZK <c>setLabel(String)</c>: sets the label text.</summary>
+    public void setLabel(string? label) => Text = label;
+
+    /// <summary>Java/ ZK <c>getLabel()</c>.</summary>
+    public string? getLabel() => Text;
+
     /// <summary>Checked state (Java isChecked/setChecked).</summary>
     public bool Checked { get; set; }
 

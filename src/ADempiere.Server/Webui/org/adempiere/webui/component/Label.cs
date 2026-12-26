@@ -30,6 +30,15 @@ public class Label : ISclassComponent
 
     private string? style;
 
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
     /// <summary>Java ZK <c>getStyle()</c>.</summary>
     public string? getStyle() => style;
 

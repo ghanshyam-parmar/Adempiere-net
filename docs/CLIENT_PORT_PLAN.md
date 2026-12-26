@@ -12622,3 +12622,39 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - substitutions documented in each class (ZK DOM/event dispatch stand-ins; TrialBalance export XLSX; ZkReportViewer
   export via ExportFormat* since ReportEngine createHTML/XLS/XLSX/CSV absent; WPAttributeDialog InfoPAttributeInstancePanel
   select fallback while that panel is a stub; WFactReconcile MClient.getAcctSchema via MClientInfo; AEnv.zoom stub).
+
+### 2026-12-26 (WAttachment, WWFActivity, WArchiveViewer, WLocatorDialog full ports)
+
+- `panel/WAttachment.cs` rewritten (38-line stub -> 1125 lines): 5-arg ctor (existing/new MAttachment, staticInit,
+  loadAttachments, AEnv.showWindow, displayData(0,false), iframe re-sync, modal) + 2-arg compat overload; staticInit
+  component tree (Borderlayout/North/Center/South, Hbox toolbar/confirm panel, listbox select mold, textbox, row buttons
+  with images/tooltips/listeners); dispose, loadAttachments, displayData(int,bool), displaySelected, getFileName; onEvent
+  OK (change detection, TextMsg, SaveEx, Delete(true) when empty), Cancel, DeleteAll, Delete entry, list select, Load,
+  Save/export, Refresh, Timer; loadFile (duplicate-name update vs new entry), getMediaData(Media) (in-memory or 1000-byte
+  buffered copy), deleteAttachment, deleteAttachmentEntry, saveAttachmentToFile. Hooks FileUploadProvider/MediaProvider,
+  LastDownload, ClientScripts; nested stand-ins Iframe/Div/Timer/Media/AMedia.
+- `apps/wf/WWFActivity.cs` rewritten (33-line stub -> 834 lines): WWFActivity : ADForm with initForm/onEvent override,
+  getActivitiesCount, loadActivities (owner/invoker/responsible user/role SQL, MRole.AddAccessSQL, MAX_ACTIVITIES_IN_LIST),
+  display (node/description/help/history HTML, user-choice YesNo/List/text, user window/form answer buttons, status),
+  resetDisplay, cmd_zoom (AEnv.zoom), cmd_button (user window equal query via PO table name, user form ADForm.openForm,
+  smart browse WBrowser.openBrowse), onOK (forward/user-choice/user-confirmation inside Trx, rollback/close returns,
+  FillMandatory/CannotForward errors, commit, result dialog, reload/display(-1)).
+- `apps/form/WArchiveViewer.cs` rewritten (18-line stub -> 1149 lines): in-file base org.compiere.apps.form.Archive
+  (m_WindowNo/m_archives/m_index/m_AD_Table_ID/m_Record_ID, getProcessData/getTableData/getUserData, isSame, cmd_query SQL
+  with filter + process/table access clauses) + WArchiveViewer : Archive, IFormController: ctor (dynInit/jbInit), dynInit
+  (process/table/user/created-by items, WSearchEditor bpartner lookup via MLookupFactory 2762), jbInit (query grid,
+  ViewerQuery/ViewerResult tabs, result grid prev/next, created by, date+time, name/description/help, refresh/update,
+  iframe, confirmPanel, updateQDisplay, iframe size from desktop height), onEvent (updateArchive, Cancel, Ok, reportField,
+  bBack/bNext, bRefresh), updateQDisplay/updateVDisplay (index clamp, "No Record Found", "x of y", archive content),
+  reportViewer, cmd_updateArchive (isSame + name, SaveEx, index++, display), cmd_query, query, getForm.
+- `window/WLocatorDialog.cs` rewritten (32-line stub -> 694 lines): ctor(title, MLocatorLookup, M_Locator_ID, mandatory,
+  only_Warehouse_ID, windowNo), initComponents, initLocator, displayLocator, enableNew, getWarehouseInfo, createValue,
+  actionOK, getValue, isChanged, onEvent; warehouse SQL via MRole.AddAccessSQL, parameterised warehouse-info SQL, lookup
+  FillComboBox, locator list build/select, MLocator.Get find-or-create, append/select new locator, FillMandatory error.
+- `AbstractADWindowPanel.onAttachment()` now calls the Java 5-arg `new WAttachment(windowNo, tab.GetAD_AttachmentID(),
+  tab.GetAD_Table_ID(), recordId, null)` and sets the Attachment toolbar button pressed from `tab.HasAttachment()`.
+- additive widget members: Tabbox width/height; Row align; Label width; Datebox setReadonly/isReadonly; Checkbox
+  setLabel/getLabel.
+- full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
+- documented substitutions: ZK DOM/live event dispatch stand-ins; WAttachment file upload via provider hooks + LastDownload;
+  WWFActivity Clients.showBusy no-op and synchronous onOK; WArchiveViewer nested ArchiveIframe/ArchiveMedia/Div.

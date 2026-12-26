@@ -53,6 +53,12 @@ public class Datebox
     /// <summary>Java <c>isEnabled</c>.</summary>
     public bool isEnabled() => ! readOnly;
 
+    /// <summary>Java ZK <c>setReadonly(boolean)</c>.</summary>
+    public void setReadonly(bool readOnly) => this.readOnly = readOnly;
+
+    /// <summary>Java ZK <c>isReadonly()</c>.</summary>
+    public bool isReadonly() => readOnly;
+
     /// <summary>Java <c>set_oldValue</c>.</summary>
     public void set_oldValue() => m_oldValue = Value;
 

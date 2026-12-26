@@ -580,11 +580,12 @@ public abstract class AbstractADWindowPanel
             return;
         }
 
-        _ = new WAttachment(windowNo, tab.GetAD_AttachmentID());
+        _ = new WAttachment(windowNo, tab.GetAD_AttachmentID(), tab.GetAD_Table_ID(), recordId, null);
         tab.LoadAttachments();
         if (toolbar is org.adempiere.webui.component.CWindowToolbar toolbarModel)
         {
             toolbarModel.enableAttachment(true);
+            toolbarModel.getButton("Attachment")?.setPressed(tab.HasAttachment());
         }
 
         focusToActivePanel();
