@@ -15,6 +15,15 @@ public class Checkbox
     /// <summary>Java <c>setEnabled</c>.</summary>
     public void setEnabled(bool enabled) => Enabled = enabled;
 
+    /// <summary>The tooltip text (Java ZK setTooltiptext/getTooltiptext).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? text) => Tooltiptext = text;
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
     /// <summary>Java <c>isEnabled</c>.</summary>
     public bool isEnabled() => Enabled;
 

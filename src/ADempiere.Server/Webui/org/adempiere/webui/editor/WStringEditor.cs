@@ -44,6 +44,18 @@ public class WStringEditor : WEditor
         init(GridField?.GetObscureType());
     }
 
+    /// <summary>Java <c>WStringEditor(String columnName, boolean mandatory, boolean readonly, boolean updateable, int displayLength, int maxLength, MLookup lookup, String editor)</c>: a string editor for a form field without a GridField.</summary>
+    public WStringEditor(string? columnName, bool mandatory, bool readOnly, bool updateable, int displayLength,
+        int maxLength, object? lookup, object? editor) : base(null)
+    {
+        box = new Component.StringBox();
+        setColumnName(columnName);
+        setMandatory(mandatory);
+        getComponent()?.setCols(displayLength > 0 ? displayLength : 10);
+        getComponent()?.setMaxlength(maxLength);
+        setReadWrite(!readOnly && updateable);
+    }
+
     /// <summary>Password type (Java setTypePassword).</summary>
     public bool TypePassword { get; private set; }
 

@@ -30,6 +30,15 @@ public class Listbox
     /// <summary>Enabled (Java isEnabled/setEnabled).</summary>
     public bool Enabled { get; private set; } = true;
 
+    /// <summary>Visibility (Java ZK setVisible/isVisible).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
     /// <summary>The selected index (Java getSelectedIndex).</summary>
     public int selectedIndex { get; set; } = -1;
 

@@ -12365,3 +12365,23 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   initBPartner (WSearchEditor col 3499 from window context), loadRMA, loadTableOIS (ListModelTable rows + OIS column names,
   ConfigureMiniTable), info() false, getWindowNo, dispose, getForm/GetForm.
 - solution build 0/0, 154 checks, web gate GREEN; parity scan 68 missing across 11 files (was 77/12).
+
+### 2026-12-26 (WCreateFromInvoiceUI + WCreateFromShipmentUI full ports; editor/checkbox form ctors)
+
+- `apps/form/WCreateFromInvoiceUI.cs`: extends Compiere.Apps.Forms.CreateFromInvoice; container CustomForm.setProcessInfo
+  (p_WindowNo, ValidTable, dynInit, zkInit); dynInit hides RMA fields unless DOCBASETYPE_APCreditMemo; initBPartner
+  (WSearchEditor col 3499 + initial loading); initBPOrderDetails/initBPShipmentDetails/initBPRMADetails (order/shipment/RMA
+  dropdowns, empty entry, action listeners); onEvent (order/shipment/RMA selection clears the others and loads rows);
+  valueChange (C_BPartner_ID -> initBPOrderDetails); zkInit labels; loadOrder/loadRMA/loadShipment/loadTableOIS; info false,
+  getWindowNo, dispose, getForm/GetForm. [Obsolete] matching Java @Deprecated.
+- `apps/form/WCreateFromShipmentUI.cs`: extends CreateFromShipment; dynInit (sameWarehouseCb, MLocatorLookup + WLocatorEditor,
+  initBPartner(false) + listener, locatorLabel mandatory, WStringEditor UPC + onChange listener); zkInit (labels, checkbox
+  text/tooltip); onEvent (order/invoice/RMA selections -> loadOrder/loadInvoice/loadRMA with locator, sameWarehouseCb ->
+  initBPOrderDetails, UPC field -> checkProductUsingUPC); valueChange; initBPartner; initBPInvoiceDetails/initBPOrderDetails/
+  initBPRMADetails; loadOrder/loadInvoice/loadRMA/loadTableOIS; checkProductUsingUPC + findProductRow (MProduct.GetByUPC);
+  info false, getWindowNo, dispose, getForm/GetForm. [Obsolete] matching Java @Deprecated. Java's commented-out
+  loadShipment(int) is not ported (scan false positive).
+- `editor/WLocatorEditor.cs`: Java form ctor (columnName, mandatory, readonly, updateable, MLocatorLookup, windowNo).
+  `editor/WStringEditor.cs`: Java form ctor (columnName, mandatory, readonly, updateable, displayLength, maxLength, lookup,
+  editor). `component/Checkbox.cs`: setTooltiptext/Tooltiptext. `component/Listbox.cs`: setVisible/isVisible/Visible.
+- solution build 0/0, 154 checks, web gate GREEN; parity scan 42 missing across 10 files (was 68/11).

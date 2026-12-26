@@ -43,6 +43,20 @@ public class WLocatorEditor : WEditor
         setDefault_Locator_ID();
     }
 
+    /// <summary>Java <c>WLocatorEditor(String columnName, boolean mandatory, boolean readonly, boolean updateable, MLocatorLookup lookup, int windowNo)</c>: the locator editor for a form field without a GridField.</summary>
+    public WLocatorEditor(string columnName, bool mandatory, bool readOnly, bool updateable,
+        Compiere.Model.Lookup.MLocatorLookup? lookup, int windowNo) : base(null)
+    {
+        component = new Component.EditorBox();
+        m_WindowNo = windowNo;
+        m_mLocator = lookup ?? new Compiere.Model.Lookup.MLocatorLookup(Compiere.Util.Env.GetCtx(), windowNo);
+        component.setButtonImage("/images/Locator10.png");
+        setColumnName(columnName);
+        setMandatory(mandatory);
+        setReadWrite(!readOnly && updateable);
+        setDefault_Locator_ID();
+    }
+
     /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
     public override string getDisplay() => getComponent()?.getText() ?? string.Empty;
 
