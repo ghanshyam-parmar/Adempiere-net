@@ -11964,3 +11964,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   "Find applied (1 restriction(s)) - 33 record(s)"; no page errors.
 - docs/CLIENT_PORT_AUDIT.md refreshed: method-parity gap now ~573 Java public/protected methods absent across 159 of 323 files
   (was ~944 across 178 at round 118).
+
+### 2026-12-26 (LoginWindow and WPaySelect Java members)
+
+- `window/LoginWindow.cs` (243 J): setTypedPassword, setPassReset/isPassReset, cleanup, changeRole (Env.SetCtx + MUser.Get +
+  loginOk(user)), externalAuthentication (ctx + loginOk(user)).
+- `apps/form/WPaySelect.cs` (636 J): m_isLock/m_pi, dispose, tableChanged, lockUI/unlockUI, executeASync, isUILocked, getForm,
+  setFieldOldValues, valueChange.
+- build 0/0, 154 checks, web gate GREEN.
