@@ -41,7 +41,7 @@ public class InfoInOutPanel : InfoPanel
 
     /// <summary>Java <c>getSQLWhere()</c>: M_InOut filter clauses (ID / DocumentNo / Description / POReference / BPartner /
     /// Shipper / MovementDate from-to / IsSOTrx).</summary>
-    public string getSQLWhere()
+    public override string getSQLWhere()
     {
         var sql = new System.Text.StringBuilder();
 
@@ -129,7 +129,7 @@ public class InfoInOutPanel : InfoPanel
 
     /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the values are inlined in the WHERE clause (the
     /// PreparedStatement parameter binding is not ported).</summary>
-    protected void setParameters(object? pstmt, bool forCount)
+    protected override void setParameters(object? pstmt, bool forCount)
     {
     }
 }

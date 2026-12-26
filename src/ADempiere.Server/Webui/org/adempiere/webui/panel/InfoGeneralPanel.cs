@@ -27,5 +27,5 @@ public class InfoGeneralPanel : InfoPanel
     }
 
     /// <summary>Java <c>getSQLWhere()</c>.</summary>
-    public string? getSQLWhere() => null;
+    public override string? getSQLWhere() => null;
 }

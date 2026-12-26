@@ -55,7 +55,7 @@ public class InfoCashLinePanel : InfoPanel
 
     /// <summary>Java <c>getSQLWhere()</c>: C_CashLine filter clauses (ID / Cash / CashBook / BankAccount / Charge /
     /// Invoice+Payment (either or both) / StatementDate from-to / Amount from-to, ABS per cbAbsolute, equality when from==to).</summary>
-    public string getSQLWhere()
+    public override string getSQLWhere()
     {
         var sql = new System.Text.StringBuilder();
         if (fieldID != 0)

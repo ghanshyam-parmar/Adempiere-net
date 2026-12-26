@@ -52,7 +52,7 @@ public class InfoInvoicePanel : InfoPanel
 
     /// <summary>Java <c>getSQLWhere()</c>: C_Invoice filter clauses (ID / DocumentNo / Description / BPartner / Order /
     /// DateInvoiced from-to / GrandTotal from-to / IsPaid / IsSOTrx).</summary>
-    public string getSQLWhere()
+    public override string getSQLWhere()
     {
         var sql = new System.Text.StringBuilder();
         //	=> ID
@@ -182,7 +182,7 @@ public class InfoInvoicePanel : InfoPanel
     }
 
     /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the filter values are inlined in the WHERE clause.</summary>
-    protected void setParameters(object? pstmt, bool forCount)
+    protected override void setParameters(object? pstmt, bool forCount)
     {
     }
 }

@@ -40,7 +40,7 @@ public class InfoProductPanel : InfoPanel
     }
 
     /// <summary>Java <c>getSQLWhere()</c>.</summary>
-    public string? getSQLWhere() => null;
+    public override string? getSQLWhere() => null;
 
     /// <summary>Java <c>zoom()</c>: zoom to M_Product for the selected row key (AEnv.zoom with the SO window of M_Product).</summary>
     public override void zoom()
@@ -153,7 +153,7 @@ public class InfoProductPanel : InfoPanel
     }
 
     /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the filter values are inlined in the WHERE clause.</summary>
-    protected void setParameters(object? pstmt, bool forCount)
+    protected override void setParameters(object? pstmt, bool forCount)
     {
     }
 

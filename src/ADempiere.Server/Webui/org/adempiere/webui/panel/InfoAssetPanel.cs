@@ -33,7 +33,7 @@ public class InfoAssetPanel : InfoPanel
     public object? fProduct_ID { get; set; }
 
     /// <summary>Java <c>getSQLWhere()</c>: A_Asset filter clauses (ID / Value / Name LIKE, C_BPartner_ID, M_Product_ID).</summary>
-    public string getSQLWhere()
+    public override string getSQLWhere()
     {
         var sql = new System.Text.StringBuilder();
         if (fieldID != 0)
@@ -86,7 +86,7 @@ public class InfoAssetPanel : InfoPanel
     }
 
     /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the filter values are inlined in the WHERE clause.</summary>
-    protected void setParameters(object? pstmt, bool forCount)
+    protected override void setParameters(object? pstmt, bool forCount)
     {
     }
 }

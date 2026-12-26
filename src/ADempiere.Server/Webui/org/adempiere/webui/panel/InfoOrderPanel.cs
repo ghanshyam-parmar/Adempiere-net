@@ -51,7 +51,7 @@ public class InfoOrderPanel : InfoPanel
 
     /// <summary>Java <c>getSQLWhere()</c>: C_Order filter clauses (ID / DocumentNo / Description / POReference / BPartner /
     /// DateOrdered from-to / GrandTotal from-to / IsSOTrx / IsDelivered).</summary>
-    public string getSQLWhere()
+    public override string getSQLWhere()
     {
         var sql = new System.Text.StringBuilder();
         //	=> ID
@@ -150,7 +150,7 @@ public class InfoOrderPanel : InfoPanel
 
     /// <summary>Java <c>setParameters(PreparedStatement pstmt, boolean forCount)</c>: the values are inlined in the WHERE
     /// clause (the PreparedStatement binding is not ported).</summary>
-    protected void setParameters(object? pstmt, bool forCount)
+    protected override void setParameters(object? pstmt, bool forCount)
     {
     }
 

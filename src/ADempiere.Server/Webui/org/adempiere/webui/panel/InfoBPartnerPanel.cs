@@ -38,7 +38,7 @@ public class InfoBPartnerPanel : InfoPanel
 
     /// <summary>Java <c>getSQLWhere()</c>: builds the WHERE clause from the filter fields (ID / Value / Name / Contact /
     /// EMail / Phone / Postal, joined with AND or OR per checkAND) plus the customer/vendor restriction (checkCustomer).</summary>
-    public string getSQLWhere()
+    public override string getSQLWhere()
     {
         var list = new List<string>();
         //	=> ID
@@ -248,7 +248,7 @@ public class InfoBPartnerPanel : InfoPanel
     }
 
     /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c>: the filter values are inlined in the WHERE clause.</summary>
-    protected void setParameters(object? pstmt, bool forCount)
+    protected override void setParameters(object? pstmt, bool forCount)
     {
     }
 }

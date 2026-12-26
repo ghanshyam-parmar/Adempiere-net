@@ -724,6 +724,54 @@ public abstract class InfoPanel : Component.Window
         showBusyDialog();
     }
 
+    /// <summary>Java boolean p_resetColumns: the layout needs to be rebuilt (true by default, first time always).</summary>
+    protected bool p_resetColumns = true;
+
+    /// <summary>Java String m_sqlMain: the main SQL statement built by prepareTable.</summary>
+    private string? m_sqlMain;
+
+    /// <summary>Java String m_sqlCount: the count SQL statement.</summary>
+    private string? m_sqlCount;
+
+    /// <summary>Java String m_sqlOrder: the ORDER BY clause.</summary>
+    private string? m_sqlOrder;
+
+    /// <summary>Java String m_sqlUserOrder: the user ORDER BY clause.</summary>
+    private string? m_sqlUserOrder { get; set; }
+
+    /// <summary>Java <c>prepareTable(ColumnInfo[] layout, String from, String where, String orderBy)</c>: wipes the table
+    /// for dynamic columns, lets WListbox.prepareTable build the SQL/layout, and stores the main/count/order SQL.</summary>
+    protected virtual void prepareTable(ColumnInfo[] layout, string? from, string? where, string? orderBy)
+    {
+        //  For dynamic columns, we need to wipe the table.
+        if (p_resetColumns)
+        {
+            p_table.clear();
+            //  Prevent repeats
+            p_resetColumns = false;
+        }
+
+        var sql = p_table.prepareTable(layout, from, where, p_multipleSelection && m_modal, getTableName(), false);
+        p_layout = p_table.getLayout();
+        m_sqlMain = sql;
+        m_sqlCount = "SELECT COUNT(*) FROM " + from + " WHERE " + where;
+        m_sqlOrder = "";
+        m_sqlUserOrder = "";
+        if (!string.IsNullOrEmpty(orderBy))
+        {
+            m_sqlOrder = " ORDER BY " + orderBy;
+        }
+    }
+
+    /// <summary>Java abstract <c>getSQLWhere()</c>: the dynamic WHERE clause of the concrete info panel (empty in the base).</summary>
+    public virtual string? getSQLWhere() => string.Empty;
+
+    /// <summary>Java abstract <c>setParameters(PreparedStatement pstmt, boolean forCount)</c>: binds the SQL parameters
+    /// of the concrete info panel (empty in the base; the port's filter values are inlined in getSQLWhere).</summary>
+    protected virtual void setParameters(object? pstmt, bool forCount)
+    {
+    }
+
     /// <summary>Java <c>sort(Comparator cmpr, boolean ascending)</c>: sorts the row data with the column comparator
     /// (database paging ordering is not ported) and re-renders.</summary>
     public void sort(object? cmpr, bool ascending)

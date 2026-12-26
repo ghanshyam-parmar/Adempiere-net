@@ -12290,3 +12290,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   commit warning exists, PropertyVetoException on denial). New fields uiCreated, m_vetoActive, windowPanel; init stores
   the window panel.
 - build 0/0, 154 checks, web gate GREEN; parity scan 107 missing across 18 files (was 110/19).
+
+### 2026-12-26 (InfoPanel: prepareTable + getSQLWhere/setParameters virtual contract; derived overrides)
+
+- `panel/InfoPanel.cs`: p_resetColumns, m_sqlMain/m_sqlCount/m_sqlOrder/m_sqlUserOrder; prepareTable(layout, from, where, orderBy)
+  - clears the table for dynamic columns, WListbox.prepareTable builds the SELECT (multi selection + modal flag, no access
+  SQL), stores p_layout and the main/count/order SQL; public virtual getSQLWhere() (empty base) and protected virtual
+  setParameters(pstmt, forCount) (empty base, as Java abstract).
+- Derived Info*Panels (Asset/Assignment/BPartner/CashLine/General/InOut/Invoice/Order/Payment/Product): getSQLWhere and
+  setParameters marked override.
+- build 0/0, 154 checks, web gate GREEN; parity scan 104 missing across 18 files (was 107/18).

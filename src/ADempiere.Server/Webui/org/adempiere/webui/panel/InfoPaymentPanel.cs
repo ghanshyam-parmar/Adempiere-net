@@ -49,7 +49,7 @@ public class InfoPaymentPanel : InfoPanel
 
     /// <summary>Java <c>getSQLWhere()</c>: C_Payment filter clauses (ID / DocumentNo / BPartner / BankAccount / DateTrx from-to /
     /// PayAmt from-to / IsReceipt per the receipt/payment checks).</summary>
-    public string getSQLWhere()
+    public override string getSQLWhere()
     {
         var sql = new System.Text.StringBuilder();
 

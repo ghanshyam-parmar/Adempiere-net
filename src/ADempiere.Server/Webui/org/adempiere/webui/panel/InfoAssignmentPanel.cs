@@ -50,7 +50,7 @@ public class InfoAssignmentPanel : InfoPanel
 
     /// <summary>Java <c>getSQLWhere()</c>: S_ResourceAssignment filter clauses (ID / ResourceType / Resource / AssignDateFrom /
     /// AssignDateTo).</summary>
-    public string getSQLWhere()
+    public override string getSQLWhere()
     {
         var sql = new System.Text.StringBuilder();
         if (fieldID != 0)
@@ -108,7 +108,7 @@ public class InfoAssignmentPanel : InfoPanel
     }
 
     /// <summary>Java <c>setParameters(PreparedStatement, boolean)</c> - empty in Java (the values are inlined in the SQL).</summary>
-    protected void setParameters(object? pstmt, bool forCount)
+    protected override void setParameters(object? pstmt, bool forCount)
     {
     }
 }
