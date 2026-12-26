@@ -12300,3 +12300,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Derived Info*Panels (Asset/Assignment/BPartner/CashLine/General/InOut/Invoice/Order/Payment/Product): getSQLWhere and
   setParameters marked override.
 - build 0/0, 154 checks, web gate GREEN; parity scan 104 missing across 18 files (was 107/18).
+
+### 2026-12-26 (WAcctViewerData/WAcctViewer dispose; WBrowser process-UI methods)
+
+- `acct/WAcctViewerData.cs`: dispose() - clears ASchemas/ASchema + Env.clearWinContext(windowNo).
+  `acct/WAcctViewer.cs`: accountViewerData field + dispose() (dispose data, null it, Window.dispose()).
+- `org/eevolution/form/WBrowser.cs`: getForm() (the CustomForm itself), lockUI/executeASync (empty as Java), isUILocked() false,
+  unlockUI(pi) (ZK parameter/result panels not ported), getPanelParameters() (ZK searchGrid editor map not ported -> empty map).
+- build 0/0, 154 checks, web gate GREEN; parity scan 96 missing across 17 files (was 104/18).

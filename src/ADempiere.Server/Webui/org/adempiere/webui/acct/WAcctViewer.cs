@@ -44,4 +44,15 @@ public class WAcctViewer : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java WAcctViewerData accountViewerData.</summary>
+    private WAcctViewerData? accountViewerData;
+
+    /// <summary>Java <c>dispose()</c>: disposes the query data and detaches the window.</summary>
+    public new void dispose()
+    {
+        accountViewerData?.dispose();
+        accountViewerData = null;
+        base.dispose();
+    }
 }

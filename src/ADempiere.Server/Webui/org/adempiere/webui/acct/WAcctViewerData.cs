@@ -38,4 +38,13 @@ public class WAcctViewerData
 
     /// <summary>AD_Table_ID.</summary>
     public int AD_Table_ID;
+
+    /// <summary>Java <c>dispose()</c>: clears the schema selection and the window context (the whereInfo cache is not
+    /// modelled in the port).</summary>
+    public void dispose()
+    {
+        ASchemas = null;
+        ASchema = null;
+        Compiere.Util.Env.ClearWinContext(Compiere.Util.Env.GetCtx(), windowNo);
+    }
 }

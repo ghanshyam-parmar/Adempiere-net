@@ -87,4 +87,31 @@ public class WBrowser : CustomForm
     public override void onEvent(object? evt)
     {
     }
+
+    /// <summary>Java <c>getForm()</c>: the browser's custom form (the browser itself is the CustomForm).</summary>
+    public CustomForm getForm() => this;
+
+    /// <summary>Java <c>lockUI(ProcessInfo pi)</c> - empty in Java.</summary>
+    public void lockUI(Compiere.Process.ProcessInfo? pi)
+    {
+    }
+
+    /// <summary>Java <c>isUILocked()</c> - false in Java.</summary>
+    public bool isUILocked() => false;
+
+    /// <summary>Java <c>executeASync(ProcessInfo pi)</c> - empty in Java.</summary>
+    public void executeASync(Compiere.Process.ProcessInfo? pi)
+    {
+    }
+
+    /// <summary>Java <c>unlockUI(ProcessInfo pi)</c>: passes the process info to the parameter panel and opens the result
+    /// (the ZK parameter/result panels are not ported; the process info is accepted and ignored).</summary>
+    public void unlockUI(Compiere.Process.ProcessInfo? pi)
+    {
+        _ = pi;
+    }
+
+    /// <summary>Java <c>getPanelParameters()</c>: the visible, non-info-only search field editors as GridFields keyed by
+    /// parameter name. The ZK searchGrid editor map is not ported, so the map is empty.</summary>
+    public Dictionary<string, Compiere.Model.GridField> getPanelParameters() => [];
 }
