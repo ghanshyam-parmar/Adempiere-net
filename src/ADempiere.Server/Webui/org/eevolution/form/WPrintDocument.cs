@@ -7,8 +7,8 @@ using org.adempiere.webui.window;
 namespace org.eevolution.form;
 
 /// <summary>
-/// Port of <c>org.eevolution.form.WPrintDocument</c> (Java 137 lines, partial/structural): prints a document / document list
-/// through the report engine (IPrintDocument).
+/// Port of <c>org.eevolution.form.WPrintDocument</c> (Java 137 lines): prints a document or a document list through the
+/// report engine (Java <c>implements IPrintDocument</c>).
 /// </summary>
 public class WPrintDocument
 {
@@ -24,7 +24,7 @@ public class WPrintDocument
         {
             loopAndPrint(po, printFormatId, windowNo);
         }
-        else if (FDialog.ask(windowNo, null, "PrintDocument", po.ToString()))
+        else if (FDialog.ask(windowNo, null, "PrintDocument", displayValue(po)))
         {
             loopAndPrint(po, printFormatId, windowNo);
         }
@@ -46,7 +46,7 @@ public class WPrintDocument
             }
             finally
             {
-                retValue = FDialog.ask(windowNo, null, Msg.GetMsg(Env.GetCtx(), "PrintAgain"));
+                retValue = FDialog.ask(windowNo, null, Msg.GetMsg(Env.GetCtx(), "PrintoutOK?"));
             }
         }
         while (!retValue);
@@ -99,5 +99,63 @@ public class WPrintDocument
     /// <summary>Java <c>print(List&lt;PO&gt; documentList, int printFormatId, int windowNo, boolean askPrint)</c>.</summary>
     public void print(List<object?>? documentList, int printFormatId, int windowNo, bool askPrint)
     {
+        if (documentList is null)
+        {
+            return;
+        }
+
+        var documentLabels = new System.Text.StringBuilder();
+        foreach (var item in documentList)
+        {
+            if (item is not PO document)
+            {
+                continue;
+            }
+
+            if (documentLabels.Length > 0)
+            {
+                documentLabels.Append(Env.NL);
+            }
+
+            //  Add to String
+            documentLabels.Append(displayValue(document));
+        }
+
+        if (!askPrint
+            || FDialog.ask(windowNo, null, "PrintAllDocuments", documentLabels.ToString()))
+        {
+            foreach (var item in documentList)
+            {
+                if (item is not PO document)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    printDocument(document, printFormatId, windowNo);
+                }
+                catch (Exception)
+                {
+                }
+            }
+        }
+    }
+
+    /// <summary>Java <c>PO.getDisplayValue()</c>: the identifier value of the document. The ported <see cref="PO"/> has
+    /// no identifier helper, so the first non-empty of the usual identifier columns (Name, DocumentNo, Value) is used,
+    /// falling back to the record key.</summary>
+    private static string displayValue(PO document)
+    {
+        foreach (var column in new[] { "Name", "DocumentNo", "Value" })
+        {
+            var value = document.Get_ValueAsString(document.GetColumnIndex(column));
+            if (!string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+        }
+
+        return document.GetID().ToString(System.Globalization.CultureInfo.InvariantCulture);
     }
 }

@@ -12533,3 +12533,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Java field+method name collision `productPanel` -> method renamed `productTablePanel`; `getDisplay()==""` null check;
   scalar product lookup `product.C_UOM_ID` -> MUOM.Get(...).Name; ListModelTable row-by-row builder
   (newListModelTable) + setNoColumns(5); editor visibility mirrored on the component where available.
+
+### 2026-12-26 (WPrintDocument list overload + Java message strings)
+
+- `org.eevolution.form.WPrintDocument`: completed `print(List<PO>, printFormatId, windowNo, askPrint)` (builds the
+  document labels joined by Env.NL, confirms with "PrintAllDocuments" when askPrint, prints each document with its own
+  try/catch), `print(PO...)` now asks "PrintDocument" with the display value, `loopAndPrint` asks "PrintoutOK?" (as Java),
+  removed the early null-format return to match Java (NRE-tolerant catch as in Java), added private `displayValue(PO)`
+  (Name/DocumentNo/Value, else the record key — PO.getDisplayValue is not in the ported PO slice). build 0/0.
