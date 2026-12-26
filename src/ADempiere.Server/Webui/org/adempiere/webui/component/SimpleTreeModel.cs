@@ -216,5 +216,98 @@ public class SimpleTreeModel
 
     }
 
+
+    /// <summary>Java onDropListners: the drop listeners of the tree.</summary>
+    private readonly List<object?> onDropListeners = [];
+
+    /// <summary>Java <c>initADTree(Tree tree, int treeId, int windowNo, String whereClause)</c>.</summary>
+    public static SimpleTreeModel initADTree(object? tree, int treeId, int windowNo, string? whereClause)
+        => initADTree(tree, treeId, windowNo, true, whereClause, null);
+
+    /// <summary>Java <c>initADTree(Tree tree, int AD_Tree_ID, int windowNo, boolean editable, String whereClause,
+    /// String trxName)</c>: builds the AD tree model from MTree and attaches the drop listener when editable.</summary>
+    public static SimpleTreeModel initADTree(object? tree, int adTreeId, int windowNo, bool editable, string? whereClause, string? trxName)
+    {
+        var vTree = new Compiere.Model.Core.MTree(Compiere.Util.Env.GetCtx(), adTreeId, editable, true, whereClause, trxName);
+        var rootNode = vTree.GetRoot();
+        var treeModel = rootNode is null ? new SimpleTreeModel(null) : createFrom(rootNode);
+        treeModel.setItemDraggable(editable);
+        if (editable)
+        {
+            treeModel.addOnDropEventListener(new ADTreeOnDropListener(tree, treeModel, vTree, windowNo));
+        }
+
+        return treeModel;
+    }
+
+    /// <summary>Java <c>createFrom(MTreeNode root)</c>: builds the tree model from the MTree root and its children.</summary>
+    public static SimpleTreeModel createFrom(Compiere.Model.Core.MTreeNode root)
+    {
+        var stRoot = new SimpleTreeNode(root, root.ToString());
+        foreach (var childNode in root.GetChildren())
+        {
+            var stNode = new SimpleTreeNode(childNode, childNode.ToString());
+            stRoot.Children.Add(stNode);
+            if (childNode.GetChildCount() > 0)
+            {
+                populate(stNode, childNode);
+            }
+        }
+
+        return new SimpleTreeModel(stRoot);
+    }
+
+    private static void populate(SimpleTreeNode stNode, Compiere.Model.Core.MTreeNode root)
+    {
+        foreach (var childNode in root.GetChildren())
+        {
+            var stNodeChild = new SimpleTreeNode(childNode, childNode.ToString());
+            stNode.Children.Add(stNodeChild);
+            if (childNode.GetChildCount() > 0)
+            {
+                populate(stNodeChild, childNode);
+            }
+        }
+    }
+
+    /// <summary>Java <c>addOnDropEventListener(EventListener listener)</c>.</summary>
+    public void addOnDropEventListener(object? listener)
+    {
+        if (listener is not null)
+        {
+            onDropListeners.Add(listener);
+        }
+    }
+
+    /// <summary>Java <c>render(Treeitem ti, Object node)</c>: renders a tree row (the ZK Treeitem/Treecell is not ported).</summary>
+    public void render(object? ti, object? node)
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: fires the drop listeners on the onDrop event.</summary>
+    public void onEvent(object? eventArg)
+    {
+        if (eventArg is string name && name == "onDrop")
+        {
+            foreach (var listener in onDropListeners)
+            {
+                if (listener is Action action)
+                {
+                    action();
+                }
+            }
+        }
+    }
+
+    /// <summary>Java <c>nodeUpdated(SimpleTreeNode node)</c>: notifies the tree data listeners that the node contents
+    /// changed (the ZK TreeDataEvent is not ported).</summary>
+    public void nodeUpdated(SimpleTreeNode node)
+    {
+        var parent = getParent(node);
+        if (parent is not null)
+        {
+            _ = parent.Children.IndexOf(node);
+        }
+    }
 }
 

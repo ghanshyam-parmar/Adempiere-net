@@ -12111,3 +12111,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ascending aware; Compare delegates), render, renderListHead, getColumnPosition/getRowPosition (ZK component tree not ported, -1),
   onEvent.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (SimpleTreeModel createFrom/initADTree/onDrop/render/nodeUpdated)
+
+- `component/SimpleTreeModel.cs` (319 J): onDropListeners, initADTree (4-arg and 6-arg: MTree ctor with editable/allNodes/whereClause/trxName,
+  createFrom(root), setItemDraggable, ADTreeOnDropListener when editable), createFrom(MTreeNode) + populate, addOnDropEventListener,
+  render, onEvent (onDrop -> listeners), nodeUpdated.
+- `component/SimpleFavoriteTreeModel.cs`: new modifiers on addOnDropEventListener/createFrom/render/onEvent (inherited members).
+- build 0/0, 154 checks, web gate GREEN.
