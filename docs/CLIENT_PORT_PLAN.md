@@ -11972,3 +11972,9 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `apps/form/WPaySelect.cs` (636 J): m_isLock/m_pi, dispose, tableChanged, lockUI/unlockUI, executeASync, isUILocked, getForm,
   setFieldOldValues, valueChange.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (InfoPanel getColumnHeader/enableButtons/showBusyDialog)
+
+- `panel/InfoPanel.cs`: confirmPanel (ConfirmPanel with Ok/Cancel), getColumnHeader(ColumnInfo[]) (layout header texts),
+  enableButtons() (OK enabled with a selection; History/Zoom only for exactly one), showBusyDialog (BusyDialog not ported).
+- build 0/0, 154 checks, web gate GREEN.

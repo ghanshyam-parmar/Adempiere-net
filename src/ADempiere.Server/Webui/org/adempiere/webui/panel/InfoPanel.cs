@@ -87,6 +87,9 @@ public abstract class InfoPanel : Component.Window
     /// <summary>Java p_table (WListbox).</summary>
     protected Component.WListbox p_table = new();
 
+    /// <summary>Java confirmPanel (ConfirmPanel with Ok/Cancel).</summary>
+    public Component.ConfirmPanel confirmPanel { get; } = new(true);
+
     /// <summary>Java <c>loadedOK()</c>.</summary>
     public bool loadedOK() => p_loadedOK;
 
@@ -535,6 +538,40 @@ public abstract class InfoPanel : Component.Window
 
     /// <summary>Java <c>refresh()</c>: re-runs the query (the ZK preparation is not ported).</summary>
     protected virtual void refresh()
+    {
+    }
+
+    /// <summary>Java <c>getColumnHeader(ColumnInfo[] p_layout)</c>: the column header texts of the layout.</summary>
+    public List<string?> getColumnHeader(ColumnInfo[] p_layout)
+    {
+        var columnHeader = new List<string?>();
+        foreach (var info in p_layout)
+        {
+            columnHeader.Add(info.GetColHeader());
+        }
+
+        return columnHeader;
+    }
+
+    /// <summary>Java <c>enableButtons()</c>: OK enabled when at least one row is selected; History/Zoom only for exactly one.</summary>
+    protected void enableButtons()
+    {
+        var selected = p_table.getSelectedIndices().Length;
+        var enable = selected == 1;
+        confirmPanel.getOKButton()?.setEnabled(selected > 0);
+        if (hasHistory())
+        {
+            confirmPanel.getButton(Component.ConfirmPanel.A_HISTORY)?.setEnabled(enable);
+        }
+
+        if (hasZoom())
+        {
+            confirmPanel.getButton(Component.ConfirmPanel.A_ZOOM)?.setEnabled(enable);
+        }
+    }
+
+    /// <summary>Java <c>showBusyDialog()</c>: shows the busy dialog (BusyDialog is not ported).</summary>
+    protected void showBusyDialog()
     {
     }
 }
