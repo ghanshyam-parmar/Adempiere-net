@@ -1,4 +1,4 @@
-﻿using Compiere.Model;
+using Compiere.Model;
 
 namespace org.adempiere.webui.util;
 
@@ -35,5 +35,8 @@ public class DocumentSearch : AbstractDocumentSearch
         WindowOpenRequested?.Invoke(windowId, query);
         return true;
     }
+
+    /// <summary>Java <c>openWindow(int windowId, MQuery query)</c>: the Java name of the open-window hook.</summary>
+    protected bool openWindow(int windowId, MQuery query) => OpenWindow(windowId, query);
 }
 

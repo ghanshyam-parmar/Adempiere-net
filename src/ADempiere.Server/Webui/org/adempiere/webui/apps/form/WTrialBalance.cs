@@ -22,4 +22,12 @@ namespace org.adempiere.webui.apps.form;
         public void valueChange(object? e)
         {
         }
-    }
+    
+    /// <summary>Java <c>getColumnPosition(Component source)</c>: the ZK list cell column (the ZK component tree is not
+    /// ported; -1).</summary>
+    protected int getColumnPosition(object? source) => -1;
+
+    /// <summary>Java <c>getRowPosition(Component source)</c>: the ZK list item row (the ZK component tree is not ported;
+    /// -1).</summary>
+    protected int getRowPosition(object? source) => -1;
+}

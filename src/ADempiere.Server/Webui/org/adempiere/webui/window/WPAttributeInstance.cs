@@ -34,4 +34,10 @@ public class WPAttributeInstance : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>mouseClicked(MouseEvent e)</c>: selects the attribute instance row (the ZK MouseEvent is not
+    /// ported).</summary>
+    public void mouseClicked(object? e)
+    {
+    }
 }

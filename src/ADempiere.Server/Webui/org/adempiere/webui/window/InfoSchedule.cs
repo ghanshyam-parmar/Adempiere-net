@@ -43,4 +43,14 @@ public class InfoSchedule : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>dispose()</c>: closes the dialog window.</summary>
+    public new void dispose()
+    {
+        base.dispose();
+        if (org.adempiere.webui.session.SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+        {
+            _ = desktop.closeActiveWindow();
+        }
+    }
 }

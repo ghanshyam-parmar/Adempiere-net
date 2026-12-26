@@ -71,6 +71,17 @@ public class NavBar2Desktop : TabbedDesktop
         autoHideMenu();
         base.openWorkflow(workflowId);
     }
+
+    /// <summary>Java page (Page; the ZK layout is not ported).</summary>
+    private object? m_page;
+
+    /// <summary>Java <c>setPage(Page page)</c>.</summary>
+    public void setPage(object? page) => m_page = page;
+
+    /// <summary>Java <c>onEvent(Event event)</c>: menu selection events (the ZK Event type is not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }
 
 

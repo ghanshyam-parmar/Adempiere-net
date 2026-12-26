@@ -31,4 +31,7 @@ public class WTask : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>run()</c>: runs the task.</summary>
+    public void run() => executeTask();
 }

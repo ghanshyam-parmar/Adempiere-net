@@ -12161,3 +12161,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   attachment/chat enable+pressed, Find pressed, personal lock, adTab.evaluate, print/report enable), onReport (CanReportTable,
   onSave, query copy + where/link/key column restriction + WReport).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (one-member leftover batch across process/window/util/desktop)
+
+- WProcessInfo.setClassName + dynamicTranslate (ADClassNameMap / package+W prefix translation, type existence check);
+  SortComparator.compare; WAlertDialog.onEvent; WChat.actionPerformed; WContext.onEvent; WTask.run; DocumentSearch.openWindow;
+  WTrialBalance.getColumnPosition/getRowPosition; WLocationDialog/WPAttributeDialog/InfoSchedule/WAccountDialog dispose;
+  WPAttributeInstance.mouseClicked; ServerContext.initialValue (getCurrentInstance creates an empty context);
+  NavBarDesktop/NavBar2Desktop setPage/onEvent.
+- build 0/0, 154 checks, web gate GREEN.

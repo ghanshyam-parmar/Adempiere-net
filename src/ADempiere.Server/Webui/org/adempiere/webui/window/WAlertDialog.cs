@@ -15,4 +15,13 @@ public class WAlertDialog : Component.Window
         Title = "Note";
         Text = text;
     }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: closes the dialog on OK (the event target is passed as the control id).</summary>
+    public void onEvent(object? eventArg)
+    {
+        if (eventArg is string id && id == Component.ConfirmPanel.A_OK)
+        {
+            dispose();
+        }
+    }
 }

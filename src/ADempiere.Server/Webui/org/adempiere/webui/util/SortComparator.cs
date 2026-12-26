@@ -95,4 +95,7 @@ public sealed class SortComparator : IComparer<object?>
         //	Convert to string value
         return m_collator.Compare(cmp1.ToString(), cmp2.ToString()) * m_multiplier;
     }
+
+    /// <summary>Java <c>compare(Object o1, Object o2)</c> (the C# IComparer entry point is Compare).</summary>
+    public int compare(object? o1, object? o2) => Compare(o1, o2);
 }

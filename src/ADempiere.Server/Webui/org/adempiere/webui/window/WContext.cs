@@ -11,4 +11,13 @@ public class WContext : Component.Window
     {
         shadow = false;
     }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: closes the context dialog on OK.</summary>
+    public void onEvent(object? evt)
+    {
+        if (evt is string id && id == Component.ConfirmPanel.A_OK)
+        {
+            dispose();
+        }
+    }
 }

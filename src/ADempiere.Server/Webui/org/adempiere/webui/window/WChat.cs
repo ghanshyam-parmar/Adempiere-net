@@ -23,4 +23,14 @@ public class WChat : Component.Window
     public void onEvent(object? e)
     {
     }
+
+    /// <summary>Java <c>actionPerformed(Event e)</c>: saves the chat entry on OK and closes the window (the chat model is not
+    /// ported).</summary>
+    public void actionPerformed(object? e)
+    {
+        if (e is string id && id == Component.ConfirmPanel.A_OK)
+        {
+            dispose();
+        }
+    }
 }
