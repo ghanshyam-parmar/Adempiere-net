@@ -12,7 +12,7 @@ public class InfoPaymentPanel : InfoPanel
     public InfoPaymentPanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void initInfo()
+    public override void initInfo()
     {
     }
 
@@ -148,5 +148,5 @@ public class InfoPaymentPanel : InfoPanel
     protected override bool hasZoom() => true;
 
     /// <summary>Java <c>hasOutstandingChanges()</c>.</summary>
-    protected bool hasOutstandingChanges() => false;
+    protected override bool hasOutstandingChanges() => false;
 }

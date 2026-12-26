@@ -137,7 +137,7 @@ public class InfoOrderPanel : InfoPanel
     protected override bool hasZoom() => true;
 
     /// <summary>Java <c>hasOutstandingChanges()</c>.</summary>
-    protected bool hasOutstandingChanges() => false;
+    protected override bool hasOutstandingChanges() => false;
 
     /// <summary>Java <c>setFieldOldValues()</c>: stores the old values of the filter text fields for change detection.</summary>
     protected override void setFieldOldValues()

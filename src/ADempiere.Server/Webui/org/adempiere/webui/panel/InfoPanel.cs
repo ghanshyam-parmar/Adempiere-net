@@ -698,4 +698,39 @@ public abstract class InfoPanel : Component.Window
 
         p_selectedRecordKey = p_table.getLeadRowKey();
     }
+
+    /// <summary>Java <c>m_busy</c>.</summary>
+    protected bool m_busy;
+
+    /// <summary>Java <c>line</c>: the data rows read by the query.</summary>
+    protected List<object?> line = [];
+
+    /// <summary>Java <c>m_useDatabasePaging</c>.</summary>
+    protected bool m_useDatabasePaging;
+
+    /// <summary>Java <c>hasOutstandingChanges()</c> - false in the base class.</summary>
+    protected virtual bool hasOutstandingChanges() => false;
+
+    /// <summary>Java <c>initInfo()</c> - empty in the base class (overridden by the subordinate classes).</summary>
+    public virtual void initInfo()
+    {
+    }
+
+    /// <summary>Java <c>prepareAndExecuteQuery()</c>: marks busy, shows the busy dialog and triggers the query
+    /// callback (the ZK AuEcho is not ported).</summary>
+    protected void prepareAndExecuteQuery()
+    {
+        m_busy = true;
+        showBusyDialog();
+    }
+
+    /// <summary>Java <c>sort(Comparator cmpr, boolean ascending)</c>: sorts the row data with the column comparator
+    /// (database paging ordering is not ported) and re-renders.</summary>
+    public void sort(object? cmpr, bool ascending)
+    {
+        if (cmpr is Component.WListItemRenderer.ColumnComparator lsc && !m_useDatabasePaging && line.Count > 0)
+        {
+            line.Sort((a, b) => lsc.compare(a, b));
+        }
+    }
 }

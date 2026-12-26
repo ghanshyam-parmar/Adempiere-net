@@ -12179,3 +12179,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   "Find applied (1 restriction(s)) - 33 record(s)"; no page errors.
 - docs/CLIENT_PORT_AUDIT.md refreshed: method-parity gap now ~287 Java public/protected methods absent across 64 of 323 files
   (was ~484/120 at round 157, ~573/159 at round 150 and ~944/178 at round 118).
+
+### 2026-12-26 (InfoPanel remaining simple members: hasOutstandingChanges/initInfo/prepareAndExecuteQuery/sort)
+
+- `panel/InfoPanel.cs`: m_busy, line, m_useDatabasePaging; hasOutstandingChanges (virtual, false), initInfo (virtual, empty),
+  prepareAndExecuteQuery (busy + busy dialog), sort (ColumnComparator sorts the row data when not DB paging).
+- Derived Info*Panels: initInfo/hasOutstandingChanges are overrides (9 panels); base initInfo public virtual to match the public
+  derived declarations.
+- build 0/0, 154 checks, web gate GREEN.

@@ -92,7 +92,7 @@ public class InfoAssignmentPanel : InfoPanel
     }
 
     /// <summary>Java <c>hasOutstandingChanges()</c>: the resource type/resource editors or the date boxes changed.</summary>
-    protected bool hasOutstandingChanges()
+    protected override bool hasOutstandingChanges()
         => (fieldResourceType is not null && fieldResourceType.hasChanged())
             || (fieldResource is not null && fieldResource.hasChanged())
             || fieldFrom.hasChanged()

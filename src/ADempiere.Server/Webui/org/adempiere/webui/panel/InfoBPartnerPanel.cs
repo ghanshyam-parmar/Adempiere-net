@@ -12,7 +12,7 @@ public class InfoBPartnerPanel : InfoPanel
     public InfoBPartnerPanel(int recordId, string? value, int windowNo) => this.windowNo = windowNo;
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void initInfo()
+    public override void initInfo()
     {
     }
 
@@ -169,7 +169,7 @@ public class InfoBPartnerPanel : InfoPanel
     protected override bool hasZoom() => true;
 
     /// <summary>Java <c>hasOutstandingChanges()</c>: true when any filter field differs (Java compares old values).</summary>
-    protected bool hasOutstandingChanges()
+    protected override bool hasOutstandingChanges()
         => fieldValue.hasChanged() || fieldName.hasChanged() || fieldContact.hasChanged()
             || fieldEMail.hasChanged() || fieldPhone.hasChanged() || fieldPostal.hasChanged();
 

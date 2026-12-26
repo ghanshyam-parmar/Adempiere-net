@@ -20,7 +20,7 @@ public class InfoProductPanel : InfoPanel
     }
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void initInfo()
+    public override void initInfo()
     {
     }
 

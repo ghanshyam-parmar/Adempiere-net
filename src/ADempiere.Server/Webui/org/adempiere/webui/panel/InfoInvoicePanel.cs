@@ -12,7 +12,7 @@ public class InfoInvoicePanel : InfoPanel
     public InfoInvoicePanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
     /// <summary>Java <c>initInfo()</c>.</summary>
-    public void initInfo()
+    public override void initInfo()
     {
     }
 
