@@ -1,4 +1,4 @@
-# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (status after round 157)
+# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (status after round 160)
 
 Date: 2026-12-26 (updated after round 157: final republish pid 22672 + CDP pass)
 
@@ -83,7 +83,7 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 ## 5. Known remaining gaps
 
-- Method parity scan (`public`/`protected` Java methods): **~484 methods still absent across 120 of 323 files** (mostly the ZK
+- Method parity scan (`public`/`protected` Java methods): **~459 methods still absent across 119 of 323 files** (mostly the ZK
   widget/render/event surfaces: InfoPanel internals, ADTabPanel, GridTabRowRenderer render, CWindowToolbar key maps, Info*Panel SQL,
   WListItemRenderer render, StringBox delegations, most Info panels, WAttachment, WBankStatementMatch controller logic).
 - Generic PascalCase component properties (Value, Text, Name, Item(s), Model, Width, Height, …) left as-is: need a symbol-aware pass.

@@ -12030,3 +12030,20 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `panel/InfoProductPanel.cs`: m_M_Product_ID, hasZoom true, getOrderClause (pc.Name/Value/QtyAvailable DESC), recordSelected,
   noRecordSelected, refresh, saveSelectionDetail (M_Product_ID + attribute/locator defaults into TAB_INFO), setParameters.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (final round 160/160 closing state)
+
+- Structure/naming: 323 org.adempiere.webui Java classes -> 323 C# files + 8 external ports = 331 (0 missing, 0 extra); first public
+  type == file name, namespace == Java package; camelCase Java methods; 9 C#-mandated PascalCase overrides.
+- Verification: build 0/0, 154 checks, WEB GATE GREEN; C:\ADempiereNetServer pid 22672 (health 200); Edge CDP pass after republish
+  (menu 662, home 5 panels, accordion 4, header GardenAdmin@GardenWorld.*, window 100 rows, tabs Menu|Menu, editor 18 rows/5cb/11sel,
+  Find 33 of 33 with record count, no page errors); DB lookup search e1093dd verified.
+- Behaviour: ~135 classes filled from Java in total (editors incl. WStringEditor/WEditor/WAccountEditor/WSearchEditor/WLocatorEditor;
+  widgets; GridPanel/ADTabPanel/IADTabPanel/GridTabRowRenderer/WListbox/WListItemRenderer/CWindowToolbar/WindowContainer; InfoPanel +
+  InfoProduct/InfoBPartner/InfoOrder/InfoInvoice/InfoInOut/InfoPayment/InfoCashLine/InfoAsset/InfoAssignment; ProcessDialog/
+  ProcessPanel/ProcessModalDialog; WSortTab; WFactReconcile; WPaySelect; LoginWindow; TabbedDesktop; AbstractDesktop; AEnv; WGraph;
+  AboutWindow; SimpleFavoriteTreeModel; WCreateFromPanel/Window; etc.) + visible Razor wiring.
+- Remaining: method-parity gap ~459 Java public/protected methods absent across 119 of 323 files (includes interface members that
+  exist in the port but are declared without access modifiers in C#), mostly ZK render/event surfaces, WPayment/WBOMDrop/
+  WCreateFrom* form UIs, WGenForm, InfoPanel remaining SQL/UI internals, WBankStatementMatch controller.
+- Goal round budget 160/160 exhausted -> goal marked blocked; work remains for (c).
