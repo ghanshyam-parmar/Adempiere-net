@@ -12331,3 +12331,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `panel/InfoProductPanel.cs`: hasOutstandingChanges (false; no filter editors modelled) + setFieldOldValues no-op.
 - `panel/InfoPanel.cs`: virtual onEvent override point; InfoAsset/InfoBPartner/InfoOrder/InfoProduct onEvent marked override.
 - build 0/0, 154 checks, web gate GREEN; parity scan 87 missing across 14 files (was 96/17).
+
+### 2026-12-26 (InfoGeneralPanel old-value tracking + setParameters)
+
+- `panel/InfoGeneralPanel.cs`: fieldID + txt1..txt4 Textbox criterion fields; hasOutstandingChanges (txt1..txt4.hasChanged()),
+  setFieldOldValues (store old text values), setParameters (empty override; binding not ported). getSQLWhere/initInfo remain the
+  thin port (the full dynamic-column general info panel is not ported).
+- build 0/0, 154 checks, web gate GREEN; parity scan 84 missing across 13 files (was 87/14).

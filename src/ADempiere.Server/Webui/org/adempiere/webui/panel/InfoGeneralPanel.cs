@@ -28,4 +28,38 @@ public class InfoGeneralPanel : InfoPanel
 
     /// <summary>Java <c>getSQLWhere()</c>.</summary>
     public override string? getSQLWhere() => null;
+
+    /// <summary>Java fieldID: the ID criterion.</summary>
+    public int fieldID { get; set; }
+
+    /// <summary>Java Textbox txt1: the first query criterion.</summary>
+    public Component.Textbox txt1 { get; set; } = new();
+
+    /// <summary>Java Textbox txt2: the second query criterion.</summary>
+    public Component.Textbox txt2 { get; set; } = new();
+
+    /// <summary>Java Textbox txt3: the third query criterion.</summary>
+    public Component.Textbox txt3 { get; set; } = new();
+
+    /// <summary>Java Textbox txt4: the fourth query criterion.</summary>
+    public Component.Textbox txt4 { get; set; } = new();
+
+    /// <summary>Java <c>setParameters(PreparedStatement pstmt, boolean forCount)</c>: binds fieldID and the four text
+    /// criteria (the PreparedStatement binding is not ported, as in the other info panels).</summary>
+    protected override void setParameters(object? pstmt, bool forCount)
+    {
+    }
+
+    /// <summary>Java <c>hasOutstandingChanges()</c>: true when one of the four criterion text fields changed.</summary>
+    protected override bool hasOutstandingChanges()
+        => txt1.hasChanged() || txt2.hasChanged() || txt3.hasChanged() || txt4.hasChanged();
+
+    /// <summary>Java <c>setFieldOldValues()</c>: stores the old values of the four criterion text fields.</summary>
+    protected override void setFieldOldValues()
+    {
+        txt1.set_oldValue();
+        txt2.set_oldValue();
+        txt3.set_oldValue();
+        txt4.set_oldValue();
+    }
 }
