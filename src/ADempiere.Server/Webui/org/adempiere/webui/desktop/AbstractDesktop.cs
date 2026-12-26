@@ -32,6 +32,37 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
     /// <summary>Java <c>setClientInfo(ClientInfo)</c>.</summary>
     public void setClientInfo(ClientInfo? info) => clientInfo = info;
 
+    /// <summary>Java <c>setPage(Page page)</c>: attaches the desktop to the page (the ZK page binding is not ported).</summary>
+    public virtual void setPage(object? page)
+    {
+    }
+
+    /// <summary>Java <c>openProcessDialog(int processId, boolean soTrx)</c>: opens the process dialog (overridden by the
+    /// desktop implementations).</summary>
+    public virtual object? openProcessDialog(int processId, bool soTrx) => null;
+
+    /// <summary>Java <c>openForm(int formId)</c>: opens the form (overridden by the desktop implementations).</summary>
+    public virtual object? openForm(int formId) => null;
+
+    /// <summary>Java <c>openBrowse(int AD_Browse_ID, Boolean isSOTrx)</c> (overridden by the desktop implementations).</summary>
+    public virtual object? openBrowse(int adBrowseId, bool? isSoTrx) => null;
+
+    /// <summary>Java <c>openWindow(int windowId)</c> (overridden by the desktop implementations).</summary>
+    public virtual object? openWindow(int windowId) => null;
+
+    /// <summary>Java <c>openWindow(int windowId, MQuery query)</c> (overridden by the desktop implementations).</summary>
+    public virtual object? openWindow(int windowId, Compiere.Model.MQuery? query) => null;
+
+    /// <summary>Java <c>openTask(int task_ID)</c> (overridden by the desktop implementations).</summary>
+    public virtual void openTask(int taskId)
+    {
+    }
+
+    /// <summary>Java <c>openWorkflow(int workflow_ID)</c> (overridden by the desktop implementations).</summary>
+    public virtual void openWorkflow(int workflowId)
+    {
+    }
+
     /// <inheritdoc />
     public int registerWindow(object? win)
     {
@@ -118,4 +149,3 @@ public abstract class AbstractDesktop : AbstractUIPart, IDesktop
         return result;
     }
 }
-

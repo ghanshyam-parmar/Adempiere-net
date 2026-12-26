@@ -41,7 +41,7 @@ public class DefaultDesktop : TabbedDesktop
     private object? m_page;
 
     /// <summary>Java <c>setPage(Page page)</c>: stores the page (the ZK layout page binding is not ported).</summary>
-    public void setPage(object? page) => m_page = page;
+    public override void setPage(object? page) => m_page = page;
 
     /// <summary>Java <c>preOpenNewTab()</c>: hides the menu (autoHideMenu is a ZK visual effect, not ported).</summary>
     protected new void preOpenNewTab()

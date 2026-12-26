@@ -15,27 +15,27 @@ public abstract class TabbedDesktop : AbstractDesktop
     }
 
     /// <summary>Java <c>openWindow(int)</c>.</summary>
-    public virtual object? openWindow(int windowId) => openWindow(windowId, null);
+    public override object? openWindow(int windowId) => openWindow(windowId, null);
 
     /// <summary>Java <c>openWindow(int, MQuery)</c>.</summary>
-    public virtual object? openWindow(int windowId, Compiere.Model.MQuery? query) => new org.adempiere.webui.window.ADWindow(new Dictionary<string, object?>(), windowId);
+    public override object? openWindow(int windowId, Compiere.Model.MQuery? query) => new org.adempiere.webui.window.ADWindow(new Dictionary<string, object?>(), windowId);
 
     /// <summary>Java <c>openProcessDialog(int, boolean)</c>.</summary>
-    public virtual object? openProcessDialog(int processId, bool soTrx) => null;
+    public override object? openProcessDialog(int processId, bool soTrx) => null;
 
     /// <summary>Java <c>openForm(int)</c>.</summary>
-    public virtual object? openForm(int formId) => null;
+    public override object? openForm(int formId) => null;
 
     /// <summary>Java <c>openBrowse(int, Boolean)</c>.</summary>
-    public virtual object? openBrowse(int browseId, bool? isSOTrx) => null;
+    public override object? openBrowse(int browseId, bool? isSOTrx) => null;
 
     /// <summary>Java <c>openWorkflow(int)</c>.</summary>
-    public virtual void openWorkflow(int workflowId)
+    public override void openWorkflow(int workflowId)
     {
     }
 
     /// <summary>Java <c>openTask(int)</c>.</summary>
-    public virtual void openTask(int taskId)
+    public override void openTask(int taskId)
     {
     }
 
@@ -89,4 +89,3 @@ public abstract class TabbedDesktop : AbstractDesktop
     {
     }
 }
-

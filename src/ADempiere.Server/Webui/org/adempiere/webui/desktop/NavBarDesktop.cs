@@ -83,7 +83,7 @@ public class NavBarDesktop : TabbedDesktop
     private object? m_page;
 
     /// <summary>Java <c>setPage(Page page)</c>.</summary>
-    public void setPage(object? page) => m_page = page;
+    public override void setPage(object? page) => m_page = page;
 
     /// <summary>Java <c>onEvent(Event event)</c>: menu selection events (the ZK Event type is not ported).</summary>
     public void onEvent(object? eventArg)

@@ -12221,3 +12221,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   setValue via m_lookup + m_lastDisplay, onEvent (onChange/onOK/onClick state), createBPartner (col 3499) and createProduct
   (col 3840) via MLookupFactory.Get; lookup direct-access SQL/actionText/actionButton remain to port.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (AEnv window VO/post/merge/logout; SessionContextListener; IDesktop contract + desktop impls)
+
+- `apps/AEnv.cs`: getMWindowVO (GridWindowVO.create + language|role CCache + clone + window-context sync), postImmediate
+  (MAcctSchema.getClientAcctSchema + Doc.PostImmediate), mergePdf (IText7Document.MergePdf), logout0 (#AD_Session_ID cache
+  removal + MSession.Logout).
+- `session/SessionContextListener.cs`: full Java listener surface - init(execution,parent) returns bool, cleanup(3-arg and
+  Desktop overload) disposes ServerContext, prepare/beforeResume/afterResume/abortResume refresh the context, complete
+  re-sets it when !isValidContext, static isValidContext (session id + Client/User/Role match) and setContextForSession
+  (ServerContext from SessionManager.getSessionContext; execution handle = session id string or context dictionary).
+- `desktop/IDesktop.cs`: added openProcessDialog/openForm/openBrowse/openWindow x2/openTask/openWorkflow/setPage/setClientInfo/
+  unregisterWindow/getComponent (new). `AbstractDesktop`: virtual defaults for the open* family + setPage;
+  `TabbedDesktop`: open* now overrides; DefaultDesktop/NavBarDesktop/NavBar2Desktop setPage overrides.
+- build 0/0, 154 checks, web gate GREEN; parity scan 164 missing across 24 files (was 185/27).

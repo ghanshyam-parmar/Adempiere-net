@@ -291,4 +291,94 @@ namespace org.adempiere.webui.apps;
             query.AddRestriction("Record_ID", Compiere.Model.MQuery.EQUAL, recordId);
             zoom(s_workflow_Window_ID, query);
         }
+
+        /// <summary>Java windowCache: per language|role window VO cache.</summary>
+        private static readonly Dictionary<string, CCache<int, Compiere.Model.GridWindowVO>> windowCache = [];
+
+        /// <summary>Java <c>getMWindowVO(int WindowNo, int AD_Window_ID, int AD_Menu_ID)</c>: the window value object,
+        /// taken from the (language|role) cache when caching is on, else created by GridWindowVO.create, cached and
+        /// synced with the window context keys (WindowNo + "|").</summary>
+        public static Compiere.Model.GridWindowVO? getMWindowVO(int WindowNo, int AD_Window_ID, int AD_Menu_ID)
+        {
+            var ctx = Env.GetCtx();
+            Compiere.Model.GridWindowVO? mWindowVO = null;
+            var windowKey = Env.GetLanguage(ctx).GetLocale() + "|" + Env.GetAD_Role_ID(ctx);
+            if (AD_Window_ID != 0 && Ini.IsCacheWindow())
+            {
+                lock (windowCache)
+                {
+                    if (windowCache.TryGetValue(windowKey, out var cache))
+                    {
+                        mWindowVO = cache.Get(AD_Window_ID);
+                        if (mWindowVO is not null)
+                        {
+                            mWindowVO = mWindowVO.Clone(WindowNo);
+                        }
+                    }
+                }
+            }
+
+            //  Create Window Model on Client
+            if (mWindowVO is null)
+            {
+                mWindowVO = Compiere.Model.GridWindowVO.Create(ctx, WindowNo, AD_Window_ID, AD_Menu_ID);
+                if (mWindowVO is not null)
+                {
+                    lock (windowCache)
+                    {
+                        if (!windowCache.TryGetValue(windowKey, out var cache))
+                        {
+                            cache = new CCache<int, Compiere.Model.GridWindowVO>("AD_Window", 10);
+                            windowCache[windowKey] = cache;
+                        }
+
+                        cache.Put(AD_Window_ID, mWindowVO);
+                    }
+                }
+            }
+
+            if (mWindowVO is null)
+            {
+                return null;
+            }
+
+            //  Check (remote) context
+            if (!ReferenceEquals(mWindowVO.ctx, ctx))
+            {
+                foreach (var key in mWindowVO.ctx.Keys.ToArray())
+                {
+                    if (key.StartsWith(WindowNo + "|", StringComparison.Ordinal))
+                    {
+                        var value = mWindowVO.ctx[key];
+                        Env.SetContext(ctx, key, value?.ToString());
+                    }
+                }
+
+                mWindowVO.SetCtx(ctx);
+            }
+
+            return mWindowVO;
+        }
+
+        /// <summary>Java <c>postImmediate(int WindowNo, int AD_Client_ID, int AD_Table_ID, int Record_ID,
+        /// boolean force)</c>: immediate accounting post with the client's accounting schemas; null on success else error.</summary>
+        public static string? postImmediate(int WindowNo, int AD_Client_ID, int AD_Table_ID, int Record_ID, bool force)
+        {
+            var ass = Compiere.Model.Acct.Core.MAcctSchema.GetClientAcctSchema(Env.GetCtx(), AD_Client_ID);
+            return Compiere.Acct.Doc.PostImmediate(ass, AD_Table_ID, Record_ID, force, null);
+        }
+
+        /// <summary>Java <c>mergePdf(List&lt;File&gt; pdfList, File outFile)</c>: merges the PDF files through IText7Document.</summary>
+        public static void mergePdf(List<FileInfo> pdfList, FileInfo outFile)
+            => Adempiere.Pdf.IText7Document.MergePdf(pdfList, outFile);
+
+        /// <summary>Java <c>logout0()</c>: removes the window cache entry for the session and ends the AD_Session.</summary>
+        public static void logout0()
+        {
+            var ctx = Env.GetCtx();
+            var sessionID = Env.GetContext(ctx, "#AD_Session_ID");
+            windowCache.Remove(sessionID ?? string.Empty);
+            //  End Session
+            Compiere.Model.MSession.Get(ctx, false)?.Logout();
+        }
 }
