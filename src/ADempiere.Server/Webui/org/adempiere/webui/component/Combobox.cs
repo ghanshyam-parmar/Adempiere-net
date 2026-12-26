@@ -122,4 +122,12 @@ public class Combobox
 
     /// <summary>Java <c>getRealStyleFlags()</c>: the real combo-box style flags.</summary>
     protected int getRealStyleFlags() => styleFlags;
+
+    private bool visible = true;
+
+    /// <summary>Java <c>isVisible()</c>.</summary>
+    public bool isVisible() => visible;
+
+    /// <summary>Java <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => this.visible = visible;
 }

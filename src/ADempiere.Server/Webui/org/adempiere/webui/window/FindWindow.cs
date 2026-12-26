@@ -246,4 +246,35 @@ public class FindWindow : Component.Window
     public void valueChange(org.adempiere.webui.@event.ValueChangeEvent evt)
     {
     }
+
+    /// <summary>Java m_findFields (the fields of the find window).</summary>
+    private Compiere.Model.GridField[] m_findFields = [];
+
+    /// <summary>Java <c>getTargetMField(String columnName)</c>: the find field with the given column name.</summary>
+    public Compiere.Model.GridField? getTargetMField(string? columnName)
+    {
+        if (columnName is null)
+        {
+            return null;
+        }
+
+        foreach (var field in m_findFields)
+        {
+            if (columnName == field.GetColumnName())
+            {
+                return field;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Java <c>getEditorComponent(ListItem row, boolean to)</c>: the editor for a find-row cell (the ZK Listitem
+    /// row and editor factory are not ported; null).</summary>
+    public object? getEditorComponent(object? row, bool to) => null;
+
+    /// <summary>Java <c>onEvent(Event event)</c>: handles the find-row add/remove actions (the ZK Event type is not ported).</summary>
+    public void onEvent(object? eventArg)
+    {
+    }
 }

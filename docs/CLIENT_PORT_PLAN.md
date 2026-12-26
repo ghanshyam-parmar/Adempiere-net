@@ -12119,3 +12119,11 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   render, onEvent (onDrop -> listeners), nodeUpdated.
 - `component/SimpleFavoriteTreeModel.cs`: new modifiers on addOnDropEventListener/createFrom/render/onEvent (inherited members).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (WDeleteEntity + FindWindow helpers + Combobox visibility)
+
+- `apps/form/WDeleteEntity.cs` (394 J): form/confirmPanel/labels/clientPick/tablePick/definitionPick fields; dynInit (label texts,
+  definition hidden), dispose, getForm, onEvent (isTableBased toggle / Cancel), valueChange, addToNode.
+- `window/FindWindow.cs`: m_findFields + getTargetMField(columnName), getEditorComponent(row, to), onEvent.
+- `component/Combobox.cs`: visible + isVisible/setVisible (ZK visibility used by WDeleteEntity).
+- build 0/0, 154 checks, web gate GREEN.
