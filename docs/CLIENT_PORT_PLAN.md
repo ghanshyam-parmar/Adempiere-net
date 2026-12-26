@@ -12209,3 +12209,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `util/ReaderInputStream.cs`: read()/read(byte[],int,int)/mark/close with Java IOException on closed stream.
   `session/WebUIServlet.cs`: enteringServiceMethod/leavingServiceMethod/numServices (Monitor counter wired in service).
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (HTMLExtension, FindWindow inner node, WSearchEditor ctors/factories)
+
+- `report/HTMLExtension.cs`: getScriptURL/getStyleURL now use contextPath; implements Compiere.Print.IHTMLExtension and adds
+  extendIDColumn/extendRowElement (ECS element tree not ported - documented gap, object-typed element args as in the Core interface).
+- `window/FindWindow.cs`: Java private inner class SimpleTreeNode (nodeId/parentId, getNodeId/getParentId) for the product
+  category tree search.
+- `editor/WEditor.cs`: new protected ctor (comp, columnName, label, description, mandatory, readonly, updateable).
+  `editor/WSearchEditor.cs`: Lookup-based ctors, init() popup menu/button image, m_lookup/m_settingValue/m_lastDisplay,
+  setValue via m_lookup + m_lastDisplay, onEvent (onChange/onOK/onClick state), createBPartner (col 3499) and createProduct
+  (col 3840) via MLookupFactory.Get; lookup direct-access SQL/actionText/actionButton remain to port.
+- build 0/0, 154 checks, web gate GREEN.

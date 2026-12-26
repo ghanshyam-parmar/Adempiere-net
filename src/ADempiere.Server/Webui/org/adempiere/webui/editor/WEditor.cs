@@ -64,6 +64,25 @@ public abstract class WEditor
     /// <summary>Java ctor.</summary>
     protected WEditor(GridField? gridField) => this.gridField = gridField;
 
+    /// <summary>Java <c>WEditor(Component comp, String columnName, String label, String description, boolean mandatory,
+    /// boolean readonly, boolean updateable)</c>: constructor for use if a grid field is unavailable.</summary>
+    protected WEditor(object? comp, string? columnName, string? label, string? description, bool mandatory, bool readOnly,
+        bool updateable)
+    {
+        if (comp is null)
+        {
+            throw new ArgumentException("Component cannot be null");
+        }
+
+        setComponent(comp);
+        this.readOnly = readOnly;
+        this.description = description;
+        this.updateable = updateable;
+        strLabel = label;
+        setColumnName(columnName);
+        setMandatory(mandatory);
+    }
+
     /// <summary>Java <c>setComponent(Component comp)</c>.</summary>
     protected void setComponent(object? comp) => m_component = comp;
 

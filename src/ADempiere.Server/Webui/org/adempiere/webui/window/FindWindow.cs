@@ -277,4 +277,26 @@ public class FindWindow : Component.Window
     public void onEvent(object? eventArg)
     {
     }
+
+    /// <summary>Java private inner class <c>SimpleTreeNode</c>: simple tree node for the product category tree search
+    /// (node id + parent id).</summary>
+    private class SimpleTreeNode
+    {
+        private readonly int nodeId;
+
+        private readonly int parentId;
+
+        /// <summary>Java ctor <c>SimpleTreeNode(int nodeId, int parentId)</c>.</summary>
+        public SimpleTreeNode(int nodeId, int parentId)
+        {
+            this.nodeId = nodeId;
+            this.parentId = parentId;
+        }
+
+        /// <summary>Java <c>getNodeId()</c>: the category id.</summary>
+        public int getNodeId() => nodeId;
+
+        /// <summary>Java <c>getParentId()</c>: the parent category id.</summary>
+        public int getParentId() => parentId;
+    }
 }
