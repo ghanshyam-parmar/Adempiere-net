@@ -12404,3 +12404,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   calculate (calculatePayment/calculateInvoice, alloc date, currency display, difference + setAllocateButton), saveData
   (SetAD_Org_ID + Trx.Run(SaveData) + status line + loadBPartner + error dialog), getForm/GetForm.
 - solution build 0/0, 154 checks, web gate GREEN; parity scan 35 missing across 9 files (was 42/10).
+
+### 2026-12-26 (DynamicDashBoard.prepareRow/onEvent + Row id/children; WScanBarUI.initForm)
+
+- `dashboard/DynamicDashBoard.cs`: context fields (browseId/pageSize/zoomWindowId/zoomTabId/zoomFieldId/eventName/
+  zoomTableName/zoomTableColumnName/displayZoomCol) read in the ctor; prepareRow(DbDataReader, Label[], Rows) - type-based
+  label mapping (varchar/character varying, numeric, bpchar/character, timestamptz variants), zoom offset (1 or 2 columns),
+  label append, row id from zoomTableColumnName, default onDoubleClick event, setParent(rows); onEvent(row/id) - MQuery zoom
+  (zoom value/table/column/recordCount 1/restriction) via AEnv.zoom; helpers IsType + logger.
+- `component/Row.cs`: Id/setId/getId, Children/appendChild, Parent/setParent/getParent.
+- `org/eevolution/form/WScanBarUI.cs`: ctor calls initForm(); initForm runs createConfirmPanel (staticInitialise/zkInit
+  ZK product panel/layout not ported); form field initialised with CustomForm.
+- solution build 0/0, 154 checks, web gate GREEN; parity scan 33 missing across 7 files (was 35/9). Remaining are WBOMDrop 15
+  + WGenForm 12 (ZK-only form UI / unported CEditor+BOMDropForm), InfoPanel.onQueryCallback/renderItems, WBrowser.work,
+  and scan false positives (ValuePreference.addMenu, WSortTab.addItem, WCreateFromShipmentUI.loadShipment).

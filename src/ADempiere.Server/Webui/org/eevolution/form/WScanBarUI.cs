@@ -11,7 +11,28 @@ namespace org.eevolution.form;
 public class WScanBarUI
 {
     /// <summary>The form (Java protected CustomForm form = new CustomForm()).</summary>
-    protected ADForm? form;
+    protected ADForm? form = new CustomForm();
+
+    /// <summary>Java <c>WScanBarUI()</c>: creates the form and initialises the panel.</summary>
+    public WScanBarUI()
+    {
+        initForm();
+    }
+
+    /// <summary>Java <c>initForm()</c>: runs the static and dynamic initialisation and the ZK layout build-up. In the
+    /// port staticInitialise/zkInit (ZK product panel/layout) are not ported; the confirm panel is created and the form is
+    /// marked initialised.</summary>
+    protected void initForm()
+    {
+        try
+        {
+            createConfirmPanel();
+        }
+        catch (Exception e)
+        {
+            Console.Error.WriteLine("[WScanBarUI] initForm: " + e.Message);
+        }
+    }
 
     /// <summary>The locator id (Java locatorId / setLocator()).</summary>
     public int locatorId { get; private set; }

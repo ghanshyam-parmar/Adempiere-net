@@ -5,4 +5,35 @@ public class Row
 {
     /// <summary>The row style (Java setStyle, used by Rows.setNoStrip).</summary>
     public string? Style { get; set; }
+
+    /// <summary>The row id (Java ZK setId/getId): used for the dynamic dashboard record id.</summary>
+    public string? Id { get; set; }
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>The row cells (Java ZK children).</summary>
+    public List<object?> Children { get; } = [];
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
+    public void appendChild(object? child) => Children.Add(child);
+
+    /// <summary>The parent rows (Java ZK <c>setParent(Rows)</c>).</summary>
+    public Rows? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>setParent(Rows)</c>: attaches the row to the rows' children when not present.</summary>
+    public void setParent(Rows? parent)
+    {
+        Parent = parent;
+        if (parent is not null && !parent.Children.Contains(this))
+        {
+            parent.Children.Add(this);
+        }
+    }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public Rows? getParent() => Parent;
 }
