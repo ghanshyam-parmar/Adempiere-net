@@ -21,6 +21,7 @@ public abstract class ADForm : Component.Window
     {
         m_AD_Form_ID = adFormId;
         Title = name;
+        initForm();
     }
 
     /// <summary>Java <c>getFormName()</c>.</summary>

@@ -12418,3 +12418,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - solution build 0/0, 154 checks, web gate GREEN; parity scan 33 missing across 7 files (was 35/9). Remaining are WBOMDrop 15
   + WGenForm 12 (ZK-only form UI / unported CEditor+BOMDropForm), InfoPanel.onQueryCallback/renderItems, WBrowser.work,
   and scan false positives (ValuePreference.addMenu, WSortTab.addItem, WCreateFromShipmentUI.loadShipment).
+
+### 2026-12-26 (WGenForm full port; GenForm moved to Core; ADForm.init calls initForm; Tabbox index/listener)
+
+- Core: moved `Compiere/Apps/Form/GenForm.cs` from ADempiere.Client.WinForms to ADempiere.Core (no WinForms deps).
+- `panel/ADForm.cs`: init(adFormId, name) now calls initForm() (as Java ADForm.init does).
+  `component/Tabbox.cs`: selectedIndex/getSelectedIndex/setSelectedIndex, addEventListener (no-op), appendChild.
+- `apps/form/WGenForm.cs` (now : ADForm, WTableModelListener): ctor stores the GenForm; initForm -> zkInit + dynInit;
+  dynInit (GenForm.ConfigureMiniTable(miniTable), model listener, status DB " ", tab listener); postQueryEvent ->
+  onExecuteQuery -> genForm.ExecuteQuery(); onEvent (Tab -> setSelectionActive(index==0); Cancel -> dispose; else
+  genForm.Validate()); tableChanged (counts selected IDColumn rows, status DB line); saveSelection -> genForm.SaveSelection;
+  generate (info content, lockUI, runProcess); runProcess (ProcessModalDialog auto-start of the GenForm ProcessInfo,
+  ProcessCtl is WinForms-only); generateComplete (Generate tab, summary/log markup, ids -> m_ids + onAfterProcess);
+  onAfterProcess (FDialog.ask(askPrintMsg) -> onPrint); onPrint (ReportEngine per print format / report engine type,
+  GetPDF list, AEnv.mergePdf for >1, SimplePDFViewer + desktop.showWindow center); lockUI/unlockUI; dispose
+  (desktop.closeActiveWindow); getParameterPanel/getMiniTable/getStatusBar.
+- solution build 0/0, 154 checks, web gate GREEN; parity scan 21 missing across 6 files (was 33/7).
