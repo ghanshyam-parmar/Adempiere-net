@@ -12320,3 +12320,14 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - docs/CLIENT_PORT_AUDIT.md refreshed: this campaign's fills, CDP line, and known remaining gaps = 96 Java public/protected
   methods across 17 of 323 files (was ~459/119 at round 160) with the unported-base reasons listed.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (Info panel old-value tracking: InfoPaymentPanel/InfoCashLinePanel/InfoProductPanel; InfoPanel.onEvent virtual)
+
+- `panel/InfoPaymentPanel.cs`: hasOutstandingChanges (fDocumentNo.hasChanged + tracked snapshots for amount/date/bpartner/
+  bank account/receipt/payment flags), setFieldOldValues snapshot, setParameters (empty, as other info panels),
+  onEvent (OnlyReceipt/OnlyPayment exclusivity then base.onEvent; ZK Checkbox target -> event name string).
+- `panel/InfoCashLinePanel.cs`: hasOutstandingChanges/setFieldOldValues snapshot for amt/date/cash/cashbook/account/charge/
+  invoice/payment/absolute-flag, setParameters (empty).
+- `panel/InfoProductPanel.cs`: hasOutstandingChanges (false; no filter editors modelled) + setFieldOldValues no-op.
+- `panel/InfoPanel.cs`: virtual onEvent override point; InfoAsset/InfoBPartner/InfoOrder/InfoProduct onEvent marked override.
+- build 0/0, 154 checks, web gate GREEN; parity scan 87 missing across 14 files (was 96/17).

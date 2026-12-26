@@ -147,6 +147,72 @@ public class InfoPaymentPanel : InfoPanel
     /// <summary>Java <c>hasZoom()</c> - true.</summary>
     protected override bool hasZoom() => true;
 
-    /// <summary>Java <c>hasOutstandingChanges()</c>.</summary>
-    protected override bool hasOutstandingChanges() => false;
+    //	Old values of the plain-value filter fields (Java WEditor/WCheckBox oldValue) for change detection.
+    private decimal? oldAmtFrom;
+    private decimal? oldAmtTo;
+    private object? oldBPartner_ID;
+    private object? oldBankAccount_ID;
+    private DateTime? oldDateFrom;
+    private DateTime? oldDateTo;
+    private bool oldCheckReceipt;
+    private bool oldCheckPayment;
+
+    /// <summary>Java <c>hasOutstandingChanges()</c>: true when a tracked filter field changed since the last query.</summary>
+    protected override bool hasOutstandingChanges()
+        => fDocumentNo.hasChanged()
+           || !Equals(fBankAccount_ID, oldBankAccount_ID)
+           || fCheckPayment != oldCheckPayment
+           || fCheckReceipt != oldCheckReceipt
+           || !Equals(fBPartner_ID, oldBPartner_ID)
+           || fAmtFrom != oldAmtFrom
+           || fAmtTo != oldAmtTo
+           || fDateFrom != oldDateFrom
+           || fDateTo != oldDateTo;
+
+    /// <summary>Java <c>setFieldOldValues()</c>: records the current value of every tracked filter field as the old
+    /// value.</summary>
+    protected override void setFieldOldValues()
+    {
+        oldAmtFrom = fAmtFrom;
+        oldAmtTo = fAmtTo;
+        fDocumentNo.set_oldValue();
+        oldBankAccount_ID = fBankAccount_ID;
+        oldCheckPayment = fCheckPayment;
+        oldCheckReceipt = fCheckReceipt;
+        oldBPartner_ID = fBPartner_ID;
+        oldDateFrom = fDateFrom;
+        oldDateTo = fDateTo;
+    }
+
+    /// <summary>Java <c>setParameters(PreparedStatement pstmt, boolean forCount)</c>: binds the WHERE parameters
+    /// (the PreparedStatement binding is not ported, as in the other info panels).</summary>
+    protected override void setParameters(object? pstmt, bool forCount)
+    {
+    }
+
+    /// <summary>Java <c>onEvent(Event e)</c>: makes the Only Receipt / Only Payment checkboxes exclusive and passes the
+    /// event to the base panel. The ZK Checkbox target is not ported: the checkbox name is passed as the event argument
+    /// string ("OnlyReceipt" / "OnlyPayment").</summary>
+    public override void onEvent(object? e)
+    {
+        if (!p_loadedOK)
+        {
+            return;
+        }
+
+        if (e is string name)
+        {
+            if (name == "OnlyReceipt" && fCheckReceipt)
+            {
+                fCheckPayment = false;
+            }
+
+            if (name == "OnlyPayment" && fCheckPayment)
+            {
+                fCheckReceipt = false;
+            }
+        }
+
+        base.onEvent(e);
+    }
 }

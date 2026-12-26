@@ -81,7 +81,7 @@ public class InfoProductPanel : InfoPanel
     public int getM_AttributeSet_ID() => M_AttributeSet_ID;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void onEvent(object? e)
+    public override void onEvent(object? e)
     {
     }
 
@@ -235,5 +235,14 @@ public class InfoProductPanel : InfoPanel
         }
 
         base.enableButtons();
+    }
+
+    /// <summary>Java <c>hasOutstandingChanges()</c>: no tracked filter editors exist in the port (the filter fields are
+    /// not modelled), so there are never outstanding changes.</summary>
+    protected override bool hasOutstandingChanges() => false;
+
+    /// <summary>Java <c>setFieldOldValues()</c>: records the filter editor old values (no filter editors in the port).</summary>
+    protected override void setFieldOldValues()
+    {
     }
 }

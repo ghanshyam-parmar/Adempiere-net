@@ -155,7 +155,7 @@ public class InfoOrderPanel : InfoPanel
     }
 
     /// <summary>Java <c>onEvent(Event e)</c>: refreshes the filter labels (the ZK Event target is not ported).</summary>
-    public void onEvent(object? e)
+    public override void onEvent(object? e)
     {
     }
 

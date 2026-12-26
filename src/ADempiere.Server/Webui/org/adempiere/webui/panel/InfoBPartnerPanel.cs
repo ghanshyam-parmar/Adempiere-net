@@ -17,7 +17,7 @@ public class InfoBPartnerPanel : InfoPanel
     }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void onEvent(object? e)
+    public override void onEvent(object? e)
     {
     }
 

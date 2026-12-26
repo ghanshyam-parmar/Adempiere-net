@@ -781,4 +781,11 @@ public abstract class InfoPanel : Component.Window
             line.Sort((a, b) => lsc.compare(a, b));
         }
     }
+
+    /// <summary>Java <c>onEvent(Event event)</c>: the criteria-panel event dispatch (text/checkbox change, OK/Reset/Refresh/
+    /// Cancel/History/Customize/Zoom buttons, table double click and key events). The ZK Event/Component target model is
+    /// not ported yet; this virtual provides the override point used by the concrete info panels.</summary>
+    public virtual void onEvent(object? eventArg)
+    {
+    }
 }

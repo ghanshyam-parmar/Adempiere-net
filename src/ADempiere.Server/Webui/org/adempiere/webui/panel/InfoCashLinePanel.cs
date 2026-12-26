@@ -170,4 +170,54 @@ public class InfoCashLinePanel : InfoPanel
 
     /// <summary>Java <c>hasZoom()</c> - true.</summary>
     protected override bool hasZoom() => true;
+
+    //	Old values of the plain-value filter fields (Java WEditor/WCheckBox oldValue) for change detection.
+    private decimal? oldAmtFrom;
+    private decimal? oldAmtTo;
+    private object? oldCash_ID;
+    private object? oldCashBook_ID;
+    private object? oldBankAccount_ID;
+    private object? oldCharge_ID;
+    private object? oldInvoice_ID;
+    private object? oldPayment_ID;
+    private DateTime? oldDateFrom;
+    private DateTime? oldDateTo;
+    private bool oldCbAbsolute;
+
+    /// <summary>Java <c>hasOutstandingChanges()</c>: true when a tracked filter field changed since the last query.</summary>
+    protected override bool hasOutstandingChanges()
+        => fAmtFrom != oldAmtFrom
+           || fAmtTo != oldAmtTo
+           || !Equals(fBankAccount_ID, oldBankAccount_ID)
+           || !Equals(fCash_ID, oldCash_ID)
+           || !Equals(fCashBook_ID, oldCashBook_ID)
+           || !Equals(fCharge_ID, oldCharge_ID)
+           || fDateFrom != oldDateFrom
+           || fDateTo != oldDateTo
+           || !Equals(fInvoice_ID, oldInvoice_ID)
+           || !Equals(fPayment_ID, oldPayment_ID)
+           || cbAbsolute != oldCbAbsolute;
+
+    /// <summary>Java <c>setFieldOldValues()</c>: records the current value of every tracked filter field as the old
+    /// value.</summary>
+    protected override void setFieldOldValues()
+    {
+        oldAmtFrom = fAmtFrom;
+        oldAmtTo = fAmtTo;
+        oldBankAccount_ID = fBankAccount_ID;
+        oldCash_ID = fCash_ID;
+        oldCashBook_ID = fCashBook_ID;
+        oldCharge_ID = fCharge_ID;
+        oldDateFrom = fDateFrom;
+        oldDateTo = fDateTo;
+        oldInvoice_ID = fInvoice_ID;
+        oldPayment_ID = fPayment_ID;
+        oldCbAbsolute = cbAbsolute;
+    }
+
+    /// <summary>Java <c>setParameters(PreparedStatement pstmt, boolean forCount)</c>: binds the WHERE parameters
+    /// (the PreparedStatement binding is not ported, as in the other info panels).</summary>
+    protected override void setParameters(object? pstmt, bool forCount)
+    {
+    }
 }

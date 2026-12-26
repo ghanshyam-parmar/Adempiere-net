@@ -81,7 +81,7 @@ public class InfoAssetPanel : InfoPanel
     protected override bool hasZoom() => true;
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
-    public void onEvent(object? e)
+    public override void onEvent(object? e)
     {
     }
 
