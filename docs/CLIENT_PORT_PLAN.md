@@ -12308,3 +12308,15 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `org/eevolution/form/WBrowser.cs`: getForm() (the CustomForm itself), lockUI/executeASync (empty as Java), isUILocked() false,
   unlockUI(pi) (ZK parameter/result panels not ported), getPanelParameters() (ZK searchGrid editor map not ported -> empty map).
 - build 0/0, 154 checks, web gate GREEN; parity scan 96 missing across 17 files (was 104/18).
+
+### 2026-12-26 (republish pid 21512 + Edge CDP verification + audit refresh)
+
+- Republished Adempiere.Server to C:\ADempiereNetServer, started hidden via start-server.vbs; /health 200, /webclient/ 200;
+  new server pid 21512 (grpc 47100, web 8080).
+- Edge CDP pass against http://127.0.0.1:8080/webclient/ (headless 9224): login GardenAdmin (Load roles -> Sign in); menu 662;
+  home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; click Menu -> 100 rows, tabs Menu|Menu (2), nav=1; Edit -> editor
+  18 rows (5 checkboxes, 11 selects); Cancel closes editor; Find panel Name / LIKE / Import% -> 33 rows with status
+  "Find applied (1 restriction(s)) - 33 record(s)"; no page errors.
+- docs/CLIENT_PORT_AUDIT.md refreshed: this campaign's fills, CDP line, and known remaining gaps = 96 Java public/protected
+  methods across 17 of 323 files (was ~459/119 at round 160) with the unported-base reasons listed.
+- build 0/0, 154 checks, web gate GREEN.

@@ -1,6 +1,6 @@
-# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (status after round 160)
+# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (status after the 2026-12-26 Webui fill campaign)
 
-Date: 2026-12-26 (updated after round 175: republish pid 16532 + CDP pass)
+Date: 2026-12-26 (updated after the Webui fill campaign: republish pid 21512 + CDP pass)
 
 ## 1. Structure & naming (verified by script against `zkwebui/WEB-INF/src`)
 
@@ -55,6 +55,31 @@ About/Preference: AboutWindow, WPreference data, WOnlyCurrentDays (primitives), 
 WBrowserListItemRenderer + ColumnComparator, WPrintDocument, WBrowser, WBrowserScan/UI partly), WScanBarUI partial,
 WBankStatementMatch (self-contained methods; controller in WinForms only), Combobox2Default.render.
 
+### 2026-12-26 Webui fill campaign (latest)
+
+- Editors: WBinaryEditor full (Button label/tooltip, setValue byte[]/#len/type name, isReadWrite, onEvent -> WMediaDialog),
+  WSearchEditor Lookup ctors + init popup/button image + createBPartner/createProduct (MLookupFactory) + onEvent state,
+  WEditor protected (comp, columnName, label, description, mandatory, readonly, updateable) ctor + virtual getGridField,
+  WButtonEditor.getGridField, AutoComplete.onChanging virtual, WAutoCompleterCity.onChanging, Button getLabel/setLabel/
+  setTooltiptext, IADTab LEFT/RIGHT/setTabplacement/findADTabpanel.
+- Tree/input: SimpleFavoriteTreeModel overrides getRoot/getChild/getParent/find/itemDraggable/render/onEvent;
+  DPUserFavorites expandAll/collapseAll/onChange/onEvent; WSearchEditorAutoComplete fetchUserObject/setUserObject/onEvent;
+  ReaderInputStream read x2/mark/close; WebUIServlet entering/leavingServiceMethod/numServices.
+- Tables: WListbox prepareTable x2 (layout, key/colour columns, column classes, MRole access SQL), loadTable (DbDataReader,
+  PO[]), tableChanged, tableValueChange; ListModelTable getSize/clear; WBrowserTable full port (33 Java methods onto the
+  Listbox stand-in + Core BrowserRow: setData/setModel, prepareTable(List<MBrowseField>), loadTable(DbDataReader), totals,
+  colours, selection, row checked, callouts, table changed/value change); WBrowserListItemRenderer listeners, visibility,
+  headers/classes, comparator, cell factories, valueChange.
+- Window/panel: AbstractADWindowPanel actionButton/actionPerformed/onPrint/onQuickEntry + processButtonCallout;
+  ADTabPanel onEvent/dataStatusChanged/vetoableChange (+windowPanel/uiCreated/m_vetoActive); InfoPanel prepareTable + virtual
+  getSQLWhere/setParameters + derived overrides, p_resetColumns + SQL fields; InfoOrderPanel/InfoProductPanel getTableLayout,
+  InfoProductPanel enableButtons; HTMLExtension report URLs + IHTMLExtension hooks; FindWindow inner SimpleTreeNode.
+- Session/desktop/apps: AEnv getMWindowVO (GridWindowVO.create + language|role CCache + clone + ctx sync), postImmediate,
+  mergePdf, logout0; SessionContextListener listener surface (init/cleanup/prepare/before/after/abortResume/complete/
+  isValidContext/setContextForSession); IDesktop full contract + AbstractDesktop/TabbedDesktop/DefaultDesktop/NavBarDesktop/
+  NavBar2Desktop implementations; WBrowser keyColumnIndex/getWindowNo + lockUI/unlockUI/isUILocked/executeASync/getForm/
+  getPanelParameters; WAcctViewer/WAcctViewerData dispose.
+
 ## 3. Visible Razor wiring (what the browser shows)
 
 - Header: Java HeaderPanel/UserPanel — `user@client.org` label, Context / Preference / role / Change Role / Log Out, logo → About dialog (4 tabs).
@@ -72,6 +97,7 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 - `dotnet build -c Release --no-incremental -warnaserror` — 0 warnings / 0 errors.
 - `tools/gate-web.ps1` — 154 checks, WEB GATE GREEN.
+- Edge CDP (2026-12-26 fill campaign, pid 21512 after republish): login GardenAdmin; menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu (2); nav=1; Edit -> editor 18 rows (5 checkboxes, 11 selects); Cancel closes editor; Find panel Name / LIKE / Import% -> 33 rows, status "Find applied (1 restriction(s)) - 33 record(s)"; no page errors.
 - Edge CDP (round 175 pass, pid 16532 after republish): menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu; nav=1; editor 18 rows (5 cb, 11 sel); Find Name LIKE Import% 33 of 33 with record count; no page errors.
 - Edge CDP (round 157 pass, pid 22672 after final republish): menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu; nav=1; editor 18 rows (5 cb, 11 sel); Find Name LIKE Import% 33 of 33 with record count; no page errors.
 - Edge CDP (round 150 pass, pid 9428 after republish): menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu; nav=1; editor 18 rows (5 cb, 11 sel); Find Name LIKE Import% 33 of 33 with record count; no page errors.
@@ -84,8 +110,22 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 ## 5. Known remaining gaps
 
-- Method parity scan (`public`/`protected` Java methods): **~459 methods still absent across 119 of 323 files** (mostly the ZK
-  widget/render/event surfaces: InfoPanel internals, ADTabPanel, GridTabRowRenderer render, CWindowToolbar key maps, Info*Panel SQL,
-  WListItemRenderer render, StringBox delegations, most Info panels, WAttachment, WBankStatementMatch controller logic).
+- Method parity scan (`public`/`protected` Java methods, regex over text): **96 methods still absent across 17 of 323 files**
+  (was ~459/119 at round 160, ~287/64 after round 175, 185/27 before this final campaign). Remaining families and why they are open:
+  - apps/form WCreateFrom*UI (Shipment 14, Invoice 13, RMA 9) and WAllocation 7: Java extends `CreateFromInvoice/Shipment/RMA`
+    /`Allocation` from `client/src` (org.compiere.apps.form) which is ported only in ADempiere.Client.WinForms and is not
+    referenced by ADempiere.Server; WCreateFromPanel/WCreateFromFactory exist in Server but the base data/load logic does not.
+  - apps/form WGenForm 12, WBOMDrop 15: ZK form UI (Grid/Groupbox/Hbox/Radiogroup/CEditor; BOMDropForm/CEditor live in WinForms).
+  - acct/WAcctViewerData 7: needs RModel/RColumn (report core) which is not ported; WSortTab.addItem 1 and ValuePreference.addMenu 1
+    are scan false positives (an anonymous inner-class method in Java / a commented-out method).
+  - panel/InfoPanel 3 (onEvent, onQueryCallback, renderItems): the query engine (executeQuery/testCount/readLine + PreparedStatement
+    binding) and the derived panels' setParameters bodies (currently empty; getSQLWhere inlines `?` placeholders) are not wired.
+  - panel/Info*Panel old-value methods (InfoCashLinePanel 3, InfoGeneralPanel 3, InfoPaymentPanel 3 [onEvent], InfoProductPanel 2):
+    the port stores filter fields as plain values (not WEditor/WCheckBox instances), so hasOutstandingChanges/setFieldOldValues
+    would need a state-tracking redesign rather than a direct port.
+  - dashboard/DynamicDashBoard.prepareRow 1 (ZK Row/Label/Rows), org.eevolution.form/WBrowser.work 1 (search grid/statement),
+    WScanBarUI.initForm 1 (staticInitialise/dynamicInitialise/zkInit not ported): depend on unported ZK/UI helpers.
 - Generic PascalCase component properties (Value, Text, Name, Item(s), Model, Width, Height, …) left as-is: need a symbol-aware pass.
 - Behaviour bodies follow Java where the port's API allows; ZK rendering/event plumbing is substituted by Blazor/Razor.
+- The served `/webclient/` is the Blazor SPA over `/api/v1/*`; the Webui component classes are currently POCO stand-ins (not on
+  the SPA's call path), so these fills improve port fidelity/parity, not the visible SPA (appearance would need the ZK/theme port).
