@@ -9,8 +9,17 @@ public class ConfirmPanel
     /// <summary>The component id (Java getId(); the port uses the action command as id).</summary>
     public string? Id { get; set; }
 
+    /// <summary>The style (Java ZK getStyle/setStyle).</summary>
+    public string? Style { get; private set; }
+
     /// <summary>Java <c>getId()</c>.</summary>
     public string? getId() => Id;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
 
     /// <summary>Ok.</summary>
     public const string A_OK = "Ok";

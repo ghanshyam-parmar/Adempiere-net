@@ -30,6 +30,15 @@ public class HtmlBasedComponent
     /// <summary>Visible (Java ZK <c>isVisible()</c>/<c>setVisible(boolean)</c>).</summary>
     public bool Visible { get; private set; } = true;
 
+    /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
+
     /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
     public virtual void appendChild(object? child) => Children.Add(child);
 

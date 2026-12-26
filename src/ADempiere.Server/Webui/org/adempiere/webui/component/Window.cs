@@ -36,8 +36,95 @@ public class Window
     /// <summary>The id (Java getId).</summary>
     public string? Id { get; set; }
 
+    /// <summary>The child components (Java ZK getChildren/appendChild).</summary>
+    public List<object?> Children { get; } = [];
+
+    /// <summary>The width (Java ZK getWidth/setWidth).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>The height (Java ZK getHeight/setHeight).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>The style (Java ZK getStyle/setStyle).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>The border (Java ZK getBorder/setBorder).</summary>
+    public string? Border { get; private set; }
+
+    /// <summary>Closable (Java ZK isClosable/setClosable).</summary>
+    public bool Closable { get; private set; } = true;
+
+    /// <summary>Sizable (Java ZK isSizable/setSizable).</summary>
+    public bool Sizable { get; private set; } = true;
+
+    /// <summary>Maximizable (Java ZK isMaximizable/setMaximizable).</summary>
+    public bool Maximizable { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setMaximizable(boolean)</c>.</summary>
+    public void setMaximizable(bool maximizable) => Maximizable = maximizable;
+
+    /// <summary>Java ZK <c>isMaximizable()</c>.</summary>
+    public bool isMaximizable() => Maximizable;
+
+    /// <summary>The component attributes (Java ZK getAttribute/setAttribute).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
     /// <summary>shadow (Java setShadow(false) in the ctor).</summary>
     public bool shadow { get; set; }
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => Children;
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
+    public void appendChild(object? child) => Children.Add(child);
+
+    /// <summary>Java ZK <c>getTitle()</c>.</summary>
+    public string? getTitle() => Title;
+
+    /// <summary>Java ZK <c>setTitle(String)</c>.</summary>
+    public void setTitle(string? title) => Title = title;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getHeight()</c>.</summary>
+    public string? getHeight() => Height;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>getBorder()</c>.</summary>
+    public string? getBorder() => Border;
+
+    /// <summary>Java ZK <c>setBorder(String)</c>.</summary>
+    public void setBorder(string? border) => Border = border;
+
+    /// <summary>Java ZK <c>isClosable()</c>.</summary>
+    public bool isClosable() => Closable;
+
+    /// <summary>Java ZK <c>setClosable(boolean)</c>.</summary>
+    public void setClosable(bool closable) => Closable = closable;
+
+    /// <summary>Java ZK <c>isSizable()</c>.</summary>
+    public bool isSizable() => Sizable;
+
+    /// <summary>Java ZK <c>setSizable(boolean)</c>.</summary>
+    public void setSizable(bool sizable) => Sizable = sizable;
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
 
     /// <summary>Java <c>Window()</c>: setShadow(false).</summary>
     public Window()

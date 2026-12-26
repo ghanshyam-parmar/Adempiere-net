@@ -6,6 +6,12 @@ public class North : HtmlBasedComponent
     /// <summary>Border (Java ZK <c>setBorder(String)</c>).</summary>
     public string? Border { get; private set; }
 
+    /// <summary>Flex (Java ZK <c>setFlex(boolean)</c>).</summary>
+    public bool Flex { get; private set; }
+
     /// <summary>Java ZK <c>setBorder(String)</c>.</summary>
     public void setBorder(string? border) => Border = border;
+
+    /// <summary>Java ZK <c>setFlex(boolean)</c>.</summary>
+    public void setFlex(bool flex) => Flex = flex;
 }

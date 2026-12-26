@@ -70,7 +70,7 @@ public class WAccountEditor : WEditor
             C_AcctSchema_ID = Compiere.Util.Env.GetContextAsInt(ctx, "$C_AcctSchema_ID");
         }
 
-        var ad = new org.adempiere.webui.window.WAccountDialog(gridField?.GetHeader());
+        var ad = new org.adempiere.webui.window.WAccountDialog(gridField?.GetHeader(), m_mAccount!, C_AcctSchema_ID);
         var newValue = ad.getValue();
         if (newValue is null)
         {
@@ -147,4 +147,3 @@ public class WAccountEditor : WEditor
         }
     }
 }
-

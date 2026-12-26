@@ -24,11 +24,21 @@ public class FDialog
     /// <summary>Java <c>warn(int windowNo, String adMessage)</c>.</summary>
     public static void warn(int windowNo, string? adMessage) => warn(windowNo, adMessage, null);
 
+    /// <summary>Java <c>warn(int windowNo, Component comp, String adMessage, String message)</c>: the component is
+    /// accepted for signature compatibility (the port records <paramref name="adMessage"/> as LastMessage and the
+    /// detail <paramref name="message"/> as LastTitle instead of showing the ZK message box).</summary>
+    public static void warn(int windowNo, object? comp, string? adMessage, string? message)
+        => warn(windowNo, adMessage, message);
+
     /// <summary>Java <c>error(int windowNo, String adMessage)</c>.</summary>
     public static void error(int windowNo, string? adMessage) => warn(windowNo, adMessage, "Error");
 
     /// <summary>Java <c>error(int windowNo, String adMessage, String msg)</c>.</summary>
     public static void error(int windowNo, string? adMessage, string? message) => warn(windowNo, adMessage, "Error");
+
+    /// <summary>Java <c>error(int windowNo, Component comp, String adMessage)</c>: component overload used by the
+    /// ported dialogs (e.g. WAccountDialog); the component is accepted for signature compatibility.</summary>
+    public static void error(int windowNo, object? comp, string? adMessage) => error(windowNo, comp, adMessage, null);
 
     /// <summary>Java <c>error(int windowNo, Component comp, String adMessage, String msg)</c>: the component is accepted
     /// for signature compatibility (the port records the message instead of showing the ZK message box).</summary>

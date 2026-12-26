@@ -6,6 +6,12 @@ public class Row
     /// <summary>The row style (Java setStyle, used by Rows.setNoStrip).</summary>
     public string? Style { get; set; }
 
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
     /// <summary>The column span (Java ZK <c>getSpans()</c>/<c>setSpans(String)</c>).</summary>
     public string? Spans { get; private set; }
 

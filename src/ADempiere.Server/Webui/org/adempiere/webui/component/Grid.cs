@@ -6,6 +6,9 @@ public class Grid
     /// <summary>Whether no-strip was set (Java makeNoStrip).</summary>
     public bool noStrip { get; private set; }
 
+    /// <summary>The style (Java ZK getStyle/setStyle).</summary>
+    public string? Style { get; private set; }
+
     /// <summary>The rows (Java newRows).</summary>
     public Rows? Rows { get; private set; }
 
@@ -41,6 +44,21 @@ public class Grid
     /// <summary>Java <c>makeNoStrip()</c>.</summary>
     public void makeNoStrip() => noStrip = true;
 
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
     /// <summary>Java <c>newRows()</c>.</summary>
     public Rows newRows()
     {
@@ -48,6 +66,9 @@ public class Grid
         Children.Add(Rows);
         return Rows;
     }
+
+    /// <summary>Java ZK <c>getRows()</c>: the grid's rows (null before <see cref="newRows"/>).</summary>
+    public Rows? getRows() => Rows;
 
     /// <summary>Java <c>insertBefore(Component child, Component refChild)</c>: no-strip applies to the new Rows.</summary>
     public bool insertBefore(object? child, object? refChild)

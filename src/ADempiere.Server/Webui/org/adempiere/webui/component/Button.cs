@@ -71,8 +71,14 @@ public class Button
     private readonly Dictionary<string, object?> eventListeners = [];
 
     /// <summary>Java <c>setPressed(boolean)</c>.</summary>
-    /// <summary>Java ZK <c>setImage(String)</c>.</summary>
+    /// <summary>Java ZK <c>setImage(String)</c>: the image path.</summary>
     public string? Image { get; set; }
+
+    /// <summary>Java ZK <c>getImage()</c>.</summary>
+    public string? getImage() => Image;
+
+    /// <summary>Java ZK <c>setImage(String)</c>.</summary>
+    public void setImage(string? image) => Image = image;
 
     public bool pressed { get; private set; }
 

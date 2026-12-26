@@ -8,6 +8,9 @@ public class Rows
     /// <summary>Children (Java getChildren).</summary>
     public System.Collections.IList Children { get; } = new System.Collections.ArrayList();
 
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public System.Collections.IList getChildren() => Children;
+
     /// <summary>Java <c>newRow()</c>: a new Row appended to the children.</summary>
     public Row newRow()
     {
@@ -49,5 +52,14 @@ public class Rows
         }
 
         return true;
+    }
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>: appends a row (the Java code adds rows to Rows directly).</summary>
+    public void appendChild(object? child)
+    {
+        if (child is not null)
+        {
+            Children.Add(child);
+        }
     }
 }

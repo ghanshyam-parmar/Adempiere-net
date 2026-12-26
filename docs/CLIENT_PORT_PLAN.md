@@ -12541,3 +12541,46 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   try/catch), `print(PO...)` now asks "PrintDocument" with the display value, `loopAndPrint` asks "PrintoutOK?" (as Java),
   removed the early null-format return to match Java (NRE-tolerant catch as in Java), added private `displayValue(PO)`
   (Name/DocumentNo/Value, else the record key — PO.getDisplayValue is not in the ported PO slice). build 0/0.
+
+### 2026-12-26 (WLocationDialog, WAccountDialog, InvoiceHistory, InfoPAttributePanel full ports + ZK Window/widget surface)
+
+- `window/WLocationDialog.cs` rewritten (42-line stub -> 751 lines) covering the full Java class: ctor (title LocationNew/
+  LocationUpdate, TAB_INFO reset, country list, setCountry, region list + translated label, setRegion, initLocation,
+  290px/closable/border/modal), initComponents (13 labels, 5 textboxes, WAutoCompleterCity, region/country Listboxes, 3
+  NumberBoxes, OK/Cancel/Map/Route buttons), init/12 field rows, createRow/getRow, addComponents, initLocation (region
+  validation + TAB_INFO C_Region_ID/C_Country_ID, capture sequence @-split, CO/A1-A4/C/P/A/R ordering, existing-record fill
+  with lat/long/alt), setCountry/setRegion, isChanged/getValue, onEvent (OK: city-region fallback, validate_OK/
+  FillMandatory, action_OK save/change/dispose or CityNotFound; Cancel; Map URL; Route URL via MOrgInfo; country/region
+  change handling), validate_OK, action_OK, dispose, isHasRegion/startBrowser.
+- `window/WAccountDialog.cs` rewritten (302-line partial -> 1325 lines) covering the full Java class: ctor (title/500x700/
+  registerWindow/init/initAccount/showCenterScreen), init (toolbar orient/style/images/tooltips/onClick listeners, modal,
+  border, closable=false, ADTabPanel + CWindowToolbar, ConfirmPanel, status bar), initAccount (s_AcctSchema cache, window
+  context, AD_Window_ID=153 GridWindowVO, GridWindow/GridTab/InitTab, field display checks, MAcctSchemaElement editor rows
+  for all 16 element types, Alias when HasAlias, description row, MQuery restrictions, no-row vs existing-combination
+  query, tab.Query(false), activate, status), addLine, loadInfo/loadInfoOf (full SELECT * C_ValidCombination), dispose/
+  saveSelection, onEvent (Ok/Cancel/bSave/bIgnore/bRefresh), dataStatusChanged, action_Find (deep copy + UPPER alias/
+  combination LIKE + 16 element equalities), action_Save (mandatory builder, duplicate check, alias UPDATE, existing
+  loadInfo; new MAccount.Get + SaveEx + alias SaveEx), action_Ignore, getValue, valueChange.
+- `panel/InvoiceHistory.cs` rewritten (16-line stub -> 966 lines) covering the full Java class: ctor/jbInit/dynInit, tabs
+  (Price, Order Price History, Reserved, Ordered, Unconfirmed, ATP), queryProduct/queryBPartner/fillTable/fillLabel,
+  onEvent, initOrderPriceHistoryTab, initReservedOrderedTab (PP_Order/DD_Order unions), initUnconfirmedTab, initAtpTab
+  (C_Order/DD_Order/PP_Order unions).
+- `panel/InfoPAttributePanel.cs` rewritten (22-line stub -> 761 lines) covering the full Java class: ctor (attribute set
+  from InfoProductPanel parent, title/border/maximizable/sizable, jbInit/dynInit, AEnv.showCenterWindow), jbInit,
+  dynInit (guarantee-date mode list, lot selection from MLot.getByAttributeSetId, serial/lot/lot-id/guarantee rows),
+  addAttributes (MRole access SQL over M_Attribute, product/instance group headings + separators, Listbox/WNumberEditor/
+  WStringEditor fields, "-/to" number rows), getAttributeList (KeyNamePair), initLotSelection, onEvent (OK: setDisplay +
+  createQuery + dispose; Cancel: clear + dispose), createQuery (serNo/lot/lot-id/guarantee date, instance attr EXISTS
+  over M_Storage/M_AttributeSetInstance, product attr over M_AttributeSetInstance/M_AttributeInstance), getWhereClause,
+  getDisplay, setDisplay, setIdOf/attributeIdOf.
+- shared additive widget surface: `Window` children/size/style/border/closable/sizable/maximizable/attributes;
+  `ToolBar` orient/style/items; `North` flex; `ConfirmPanel` style + one-arg addActionListener; `Grid` style/getRows;
+  `Row` style/Spans/setSpans; `Rows` appendChild/getChildren; `Separator` setBar; `Listbox` getId/setId/getMold/setMold/
+  getRows/setRows/setMultiple/isMultiple/setWidth/setHeight/setVflex/setFixedLayout/clearSelection/setFocus; `Label`
+  tooltip; `Textbox` Id; `Button` image; `AutoComplete` ZK combobox surface; `Tabbox/Tab/Tabpanel/Tabpanels/Tabs`
+  children/appendChild; `FDialog` error/warn overloads; `WAccountEditor` uses the Java 3-arg WAccountDialog ctor;
+  `ADForm`/`AdempiereWebUI` `new` modifiers for the inherited Window members.
+- full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
+- documented substitutions: ZK rendering/DOM/live event dispatch not ported (onEvent accepts ZkEvent or target component;
+  state + component tree built); WAutoCompleterCity still a partial stub (city autocomplete non-functional);
+  WebEditorFactory still returns WStringEditor for all fields; FDialog records messages only; Clients.showBusy omitted.

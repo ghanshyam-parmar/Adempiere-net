@@ -147,4 +147,13 @@ public class Label : ISclassComponent
 
     /// <summary>Java <c>setZoomable(boolean)</c>.</summary>
     public void setZoomable(bool zoomable) => m_zoomable = zoomable;
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? text) => Tooltiptext = text;
+
+    /// <summary>The tooltip text (Java ZK <c>getTooltiptext()</c>).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
 }

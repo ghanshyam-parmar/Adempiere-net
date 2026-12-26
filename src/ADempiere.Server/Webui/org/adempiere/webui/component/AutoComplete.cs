@@ -33,4 +33,46 @@ public class AutoComplete : Combobox
     public virtual void onChanging(object? evt)
     {
     }
+
+    /// <summary>Java ZK <c>getValue()</c>: the text of the combo box.</summary>
+    public string? getValue() => Value;
+
+    /// <summary>Java ZK <c>getText()</c>.</summary>
+    public string? getText() => Value;
+
+    /// <summary>Java ZK <c>setText(String)</c>.</summary>
+    public void setText(string? text) => Value = text;
+
+    private int cols;
+
+    /// <summary>Java ZK <c>getCols()</c>.</summary>
+    public int getCols() => cols;
+
+    /// <summary>Java ZK <c>setCols(int)</c>.</summary>
+    public void setCols(int cols) => this.cols = cols;
+
+    /// <summary>Autodrop (Java ZK <c>isAutodrop()</c>/<c>setAutodrop(boolean)</c>).</summary>
+    public bool Autodrop { get; private set; }
+
+    /// <summary>Java ZK <c>setAutodrop(boolean)</c>.</summary>
+    public void setAutodrop(bool autodrop) => Autodrop = autodrop;
+
+    /// <summary>Whether autocomplete is on (Java ZK <c>isAutocomplete()</c>/<c>setAutocomplete(boolean)</c>).</summary>
+    public bool Autocomplete { get; private set; }
+
+    /// <summary>Java ZK <c>setAutocomplete(boolean)</c>.</summary>
+    public void setAutocomplete(bool autocomplete) => Autocomplete = autocomplete;
+
+    /// <summary>The ZK event listeners by event name (Java ZK <c>addEventListener(String, EventListener)</c>; the ZK
+    /// event dispatch itself is not ported).</summary>
+    public Dictionary<string, object?> eventListeners { get; } = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: stores the listener per event name.</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is not null && listener is not null)
+        {
+            eventListeners[evt] = listener;
+        }
+    }
 }

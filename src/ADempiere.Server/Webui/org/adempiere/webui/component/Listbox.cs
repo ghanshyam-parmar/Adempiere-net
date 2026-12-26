@@ -53,6 +53,20 @@ public class Listbox
     {
     }
 
+    /// <summary>Java ZK <c>getMold()</c>.</summary>
+    public string? getMold() => Mold;
+
+    /// <summary>Java ZK <c>setMold(String)</c>.</summary>
+    public void setMold(string? mold) => Mold = mold;
+
+    private int rows;
+
+    /// <summary>Java ZK <c>getRows()</c>: the visible rows (0 for a select drop-down).</summary>
+    public int getRows() => rows;
+
+    /// <summary>Java ZK <c>setRows(int)</c>.</summary>
+    public void setRows(int rows) => this.rows = rows;
+
     /// <summary>Java <c>Listbox(KeyNamePair[] pairs)</c>.</summary>
     public Listbox(IEnumerable<KeyValuePair<string, object?>> pairs)
     {
@@ -361,4 +375,30 @@ public class Listbox
 
         return m_oldValue is not null;
     }
+
+    /// <summary>Java ZK <c>setMultiple(boolean)</c>: whether more than one item can be selected.</summary>
+    public void setMultiple(bool multiple) => this.multiple = multiple;
+
+    /// <summary>Java ZK <c>isMultiple()</c>.</summary>
+    public bool isMultiple() => multiple;
+
+    /// <summary>The component id (Java ZK <c>setId</c>/<c>getId</c>).</summary>
+    public string? Id { get; set; }
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
+
+    private bool multiple;
 }
