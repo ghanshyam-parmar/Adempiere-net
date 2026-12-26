@@ -12170,3 +12170,12 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WPAttributeInstance.mouseClicked; ServerContext.initialValue (getCurrentInstance creates an empty context);
   NavBarDesktop/NavBar2Desktop setPage/onEvent.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-26 (republish pid 16532 + Edge CDP verification + audit refresh at round 175)
+
+- build 0/0, 154 checks, WEB GATE GREEN; republished C:\ADempiereNetServer -> pid 16532; /health 200, /webclient/ 200.
+- Edge CDP after republish: menu 662; home 5 panels; accordion 4; header "GardenAdmin@GardenWorld.*"; Menu window 100 rows,
+  tabs "Menu | Menu", nav=1; editor 18 rows (5 checkboxes, 11 selects); Find Name LIKE Import% -> 33 rows and
+  "Find applied (1 restriction(s)) - 33 record(s)"; no page errors.
+- docs/CLIENT_PORT_AUDIT.md refreshed: method-parity gap now ~287 Java public/protected methods absent across 64 of 323 files
+  (was ~484/120 at round 157, ~573/159 at round 150 and ~944/178 at round 118).

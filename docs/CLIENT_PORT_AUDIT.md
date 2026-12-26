@@ -1,6 +1,6 @@
 # CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (status after round 160)
 
-Date: 2026-12-26 (updated after round 157: final republish pid 22672 + CDP pass)
+Date: 2026-12-26 (updated after round 175: republish pid 16532 + CDP pass)
 
 ## 1. Structure & naming (verified by script against `zkwebui/WEB-INF/src`)
 
@@ -72,6 +72,7 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 - `dotnet build -c Release --no-incremental -warnaserror` — 0 warnings / 0 errors.
 - `tools/gate-web.ps1` — 154 checks, WEB GATE GREEN.
+- Edge CDP (round 175 pass, pid 16532 after republish): menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu; nav=1; editor 18 rows (5 cb, 11 sel); Find Name LIKE Import% 33 of 33 with record count; no page errors.
 - Edge CDP (round 157 pass, pid 22672 after final republish): menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu; nav=1; editor 18 rows (5 cb, 11 sel); Find Name LIKE Import% 33 of 33 with record count; no page errors.
 - Edge CDP (round 150 pass, pid 9428 after republish): menu 662; home 5 panels; accordion 4; header GardenAdmin@GardenWorld.*; Menu window 100 rows; tabs Menu|Menu; nav=1; editor 18 rows (5 cb, 11 sel); Find Name LIKE Import% 33 of 33 with record count; no page errors.
 - Edge CDP (round 118 pass, pid 24868): menu 662; home 5 panels / 3 columns; accordion 4; header + 6 uibar buttons;
