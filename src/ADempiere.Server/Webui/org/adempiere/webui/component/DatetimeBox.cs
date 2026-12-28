@@ -51,7 +51,7 @@ public class DatetimeBox : Panel
     private readonly Dictionary<string, object?> eventListeners = [];
 
     /// <summary>Java <c>addEventListener(String evtnm, EventListener listener)</c>.</summary>
-    public bool addEventListener(string? evtnm, object? listener)
+    public new bool addEventListener(string? evtnm, object? listener)
     {
         if (evtnm is null || listener is null)
         {

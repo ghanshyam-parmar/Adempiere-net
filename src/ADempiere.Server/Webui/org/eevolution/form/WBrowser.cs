@@ -192,8 +192,38 @@ public class WBrowser : Browser, IFormController, ASyncProcess
         if (GetAD_Process_ID() > 0)
         {
             InitProcessInfo();
-            parameterPanel = new ProcessPanel(getWindowNo(), GetBrowseProcessInfo());
-            parameterPanel.initComponents();
+            //  FR [ 245 ] / FR [ 265 ]: the browse process parameters.
+            var browseProcessInfo = GetBrowseProcessInfo();
+            if (browseProcessInfo is not null)
+            {
+                parameterPanel = new ProcessPanel(getWindowNo(), browseProcessInfo, "100%", ProcessPanel.COLUMNS_2);
+                parameterPanel.SetShowDescription(false);
+                parameterPanel.SetShowButtons(false);
+                //  Create fields and editors.
+                parameterPanel.CreateFieldsAndEditors();
+                //  If it has no parameters don't show the collapsible panel.
+                if (parameterPanel.HasParameters() && parameterPanel.getPanel() is { } panel)
+                {
+                    panel.setWidth("100%");
+                    panel.setHeight("100%");
+                    panel.setStyle("overflow-y:auto");
+
+                    var south = new South();
+                    south.setBorder("none");
+                    south.setAutoscroll(true);
+                    south.setFlex(true);
+                    south.setCollapsible(true);
+                    south.setTitle(Msg.GetMsg(Env.GetCtx(), "Parameter"));
+                    south.appendChild(panel);
+                    south.setStyle("background-color: transparent");
+                    south.setStyle("border: none");
+                    south.setHeight("40%");
+
+                    detailPanel?.appendChild(south);
+                }
+
+                detailPanel?.setStyle("overflow-y:auto");
+            }
         }
     }
 
@@ -275,8 +305,8 @@ public class WBrowser : Browser, IFormController, ASyncProcess
     private void reloadDependents()
     {
         Env.SetContext(Env.GetCtx(), 0, "currWindowNo", getWindowNo().ToString(CultureInfo.InvariantCulture));
-        //  Java parameterPanel.refreshContext(): the ported ProcessPanel has no parameters yet (initComponents is a
-        //  stand-in), so there is no context to refresh.
+        //  Java parameterPanel.refreshContext().
+        parameterPanel?.RefreshContext();
     }
 
     /// <summary>Java <c>cmd_zoom()</c>: zooms to the window referenced by the browse with the selected-rows query.</summary>
@@ -766,8 +796,16 @@ public class WBrowser : Browser, IFormController, ASyncProcess
     /// result.</summary>
     public void unlockUI(ProcessInfo? pi)
     {
-        parameterPanel?.openResult(null);
-        _ = pi;
+        if (parameterPanel is not null)
+        {
+            if (pi is not null)
+            {
+                parameterPanel.SetProcessInfo(pi);
+            }
+
+            //  Java: parameterPanel.openResult() (the no-argument controller method).
+            parameterPanel.OpenResult();
+        }
     }
 
     /// <summary>Java <c>isUILocked()</c> - false in Java.</summary>

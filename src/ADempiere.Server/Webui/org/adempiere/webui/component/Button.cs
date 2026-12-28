@@ -35,6 +35,15 @@ public class Button
     /// <summary>Java <c>Button(String label)</c>.</summary>
     public Button(string label) => Label = label;
 
+    /// <summary>The focus state (Java ZK <c>setFocus(boolean)</c>/<c>getFocus()</c>).</summary>
+    public bool Focus { get; private set; }
+
+    /// <summary>Java ZK <c>setFocus(boolean)</c>.</summary>
+    public void setFocus(bool focus) => Focus = focus;
+
+    /// <summary>Java ZK <c>getFocus()</c>.</summary>
+    public bool getFocus() => Focus;
+
     /// <summary>Java <c>setName</c>.</summary>
     public void setName(string? name) => Name = name;
 

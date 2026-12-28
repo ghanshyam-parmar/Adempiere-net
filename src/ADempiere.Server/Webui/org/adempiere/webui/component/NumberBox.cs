@@ -60,7 +60,7 @@ public class NumberBox : HtmlBasedComponent
     /// <summary>Java <c>addEventListener(String, EventListener)</c> (ZK listeners not ported).</summary>
     public List<object?> EventListeners { get; } = [];
 
-    public bool addEventListener(string? evtnm, object? listener)
+    public new bool addEventListener(string? evtnm, object? listener)
     {
         EventListeners.Add(listener);
         return true;

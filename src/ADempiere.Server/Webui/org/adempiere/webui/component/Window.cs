@@ -63,6 +63,15 @@ public class Window
     /// <summary>Java ZK <c>setMaximizable(boolean)</c>.</summary>
     public void setMaximizable(bool maximizable) => Maximizable = maximizable;
 
+    /// <summary>The position (Java ZK <c>getPosition()</c>/<c>setPosition(String)</c>).</summary>
+    public string? Position { get; private set; }
+
+    /// <summary>Java ZK <c>setPosition(String)</c>.</summary>
+    public void setPosition(string? position) => Position = position;
+
+    /// <summary>Java ZK <c>getPosition()</c>.</summary>
+    public string? getPosition() => Position;
+
     /// <summary>Java ZK <c>isMaximizable()</c>.</summary>
     public bool isMaximizable() => Maximizable;
 
@@ -155,6 +164,13 @@ public class Window
     {
         Disposed = true;
     }
+
+    /// <summary>Java ZK <c>detach()</c>: removes the window from its parent (recorded; the port keeps no parent link).
+    /// </summary>
+    public void detach() => Detached = true;
+
+    /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
+    public bool Detached { get; private set; }
 
     /// <summary>The component uuid (Java ZK <c>getUuid()</c>): generated per instance, as ZK does.</summary>
     private readonly string uuid = Guid.NewGuid().ToString("N");

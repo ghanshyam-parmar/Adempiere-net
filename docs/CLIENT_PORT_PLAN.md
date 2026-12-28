@@ -12826,3 +12826,31 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `Adempiere.Controller.SmallViewEditable` from `ADempiere.Client.WinForms` to `ADempiere.Core` (the WinForms copies are
   removed; they contained no WinForms references) so the web `ProcessPanel` can extend the shared controller.
 - Full solution build 0/0.
+
+### 2026-12-28 (ProcessPanel port onto the shared ProcessController; process lock/unlock wiring)
+
+- `apps/ProcessPanel.cs` rewritten (164 -> 762 lines) onto `Compiere.Apps.ProcessController`: three Java constructors
+  (`(windowNo, pi)`, `(parent, windowNo, pi, width)`, `(windowNo, pi, width, columns)`); `initComponents` (columns from
+  `getColumns()`*2, message North with 120px description div, parameter grid in Center, saved-parameter combo + Delete +
+  OK/Cancel + report print-format/report-type combos on South); `getPanel`; `dispose`; `createEditor` via
+  WebEditorFactory; `formatEditor`/`configColumns` (labels/right-aligned divs, range `" - "` separators, popup menus,
+  new row when full, `qtyRow`); `setComponentVisibility`; `getComboItem`; `loadQuerySaved`; `lockUI`/`unlockUI`/
+  `isUILocked` (parent chain, embedded dispose, log message into the Center on error, openResult); `runProcess` via
+  `ServerProcessCtl`; `process()`/`process(saveName)` + `saveOrUpdateParameters`; `afterInit` (auto-start -> OK click);
+  `onEvent` (OK with onlyPanel/processed/reportType/printFormat + process, Cancel, Delete saved instance, saved-name
+  change -> loadParameters + Delete enable + OK focus); `saveParameters`/`validateParameters` overrides with
+  FillMandatory error dialogs; `getQtyRow`; `openResult(MQuery)` -> `AEnv.zoom(query)`; `ASyncProcess` members.
+- Supporting members added while porting: `Column.setWidth`, `Columns.appendChild`, `Grid.setInnerWidth`/`detach`,
+  `Combobox.getRawText`, `Button.setFocus`, `HtmlBasedComponent.detach/invalidate/removeChild/addEventListener` (the
+  existing EditorBox/DatetimeBox/NumberBox `addEventListener` and AdempiereWebUI `detach` now declare `new`),
+  `North.setAutoscroll/setSplittable`, `South.setTitle/setCollapsible/setAutoscroll/setFlex`, `Window.setPosition/
+  detach`, `BusyDialog.doHighlighted`, `IZKProcessDialog` extended with the Java IProcessDialog members.
+- `AEnv.zoom(MQuery)` added (Java body: AD_Table AD_Window_ID/PO_Window_ID + IsSOTrx query).
+- `ServerProcessCtl.Run()` now calls the parent ASyncProcess `LockUI`/`UnlockUI` around each exit path, as Java
+  `ProcessCtl.run()` does (needed for the web panel's unlock -> result flow).
+- `ProcessDialog` / `ProcessModalDialog` adapted to the real panel: Java constructor `(this, windowNo, pi, "70%"/"100%")`,
+  panel init/appendChild, `ProcessModalDialog.init()` ported (onlyPanel, createFieldsAndEditors, dialog sizing from
+  qtyRow, busy dialog/auto-start) and it now implements `ASyncProcess`; `WBrowser.statInit` now builds the
+  `(windowNo, pi, "100%", COLUMNS_2)` panel with hidden description/buttons, `createFieldsAndEditors`, collapsible
+  South parameter section, `refreshContext` on reload and `setProcessInfo` + `openResult()` on unlock.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives). C# in-scope lines 55,115 (~58%).

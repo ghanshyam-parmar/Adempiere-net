@@ -11,4 +11,10 @@ public class BusyDialog : Component.Window
     {
         shadow = false;
     }
+
+    /// <summary>The highlight request flag (Java ZK <c>doHighlighted()</c>; the port has no ZK page to show it on).</summary>
+    public bool Highlighted { get; private set; }
+
+    /// <summary>Java ZK <c>doHighlighted()</c>.</summary>
+    public void doHighlighted() => Highlighted = true;
 }

@@ -71,7 +71,7 @@ public class EditorBox : HtmlBasedComponent
     private readonly List<object?> m_propertyChangeListeners = [];
 
     /// <summary>Java <c>addEventListener(String evtnm, EventListener listener)</c>: registers a component event listener.</summary>
-    public bool addEventListener(string? evtnm, object? listener)
+    public new bool addEventListener(string? evtnm, object? listener)
     {
         if (evtnm is null || listener is null)
         {

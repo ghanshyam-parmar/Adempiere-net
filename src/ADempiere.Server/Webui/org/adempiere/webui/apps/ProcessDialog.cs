@@ -62,9 +62,10 @@ namespace org.adempiere.webui.apps;
                 processInfo.SetInterfaceType(Compiere.Process.ProcessInfo.INTERFACE_TYPE_ZK);
             }
 
-            processPanel = new ProcessPanel(windowNo, processInfo);
+            processPanel = new ProcessPanel(this, windowNo, processInfo!, "70%");
             processPanel.init();
-            Title = processPanel.getName();
+            appendChild(processPanel.getPanel());
+            Title = processPanel.GetName();
             valid = true;
             return valid;
         }
@@ -100,7 +101,7 @@ namespace org.adempiere.webui.apps;
         public object? getParentContainer() => this;
 
         /// <summary>Java <c>getParentProcess()</c>.</summary>
-        public object? getParentProcess() => aSyncProcess;
+        public object? getParentProcess() => aSyncProcess as Compiere.Util.ASyncProcess;
 
         /// <summary>Java <c>afterInit()</c>: processPanel.afterInit().</summary>
         public void afterInit() => processPanel?.afterInit();

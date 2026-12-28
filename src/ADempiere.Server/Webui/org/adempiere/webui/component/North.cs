@@ -14,4 +14,16 @@ public class North : HtmlBasedComponent
 
     /// <summary>Java ZK <c>setFlex(boolean)</c>.</summary>
     public void setFlex(bool flex) => Flex = flex;
+
+    /// <summary>Autoscroll (Java ZK <c>setAutoscroll(boolean)</c>).</summary>
+    public bool Autoscroll { get; private set; }
+
+    /// <summary>Java ZK <c>setAutoscroll(boolean)</c>.</summary>
+    public void setAutoscroll(bool autoscroll) => Autoscroll = autoscroll;
+
+    /// <summary>Splittable (Java ZK <c>setSplittable(boolean)</c>).</summary>
+    public bool Splittable { get; private set; }
+
+    /// <summary>Java ZK <c>setSplittable(boolean)</c>.</summary>
+    public void setSplittable(bool splittable) => Splittable = splittable;
 }

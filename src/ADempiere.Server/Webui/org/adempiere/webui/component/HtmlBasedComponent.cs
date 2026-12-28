@@ -86,4 +86,40 @@ public class HtmlBasedComponent
 
     /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
     public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>detach()</c>: removes the component from its parent (the port keeps no parent link, so the
+    /// call is recorded).</summary>
+    public void detach() => Detached = true;
+
+    /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
+    public bool Detached { get; private set; }
+
+    /// <summary>The number of <see cref="invalidate"/> calls (port-only; replaces the ZK browser re-render).</summary>
+    public int InvalidateCount { get; private set; }
+
+    /// <summary>Java ZK <c>invalidate()</c>: requests a re-render (recorded in <see cref="InvalidateCount"/>).</summary>
+    public void invalidate() => InvalidateCount++;
+
+    /// <summary>Java ZK <c>removeChild(Component)</c>.</summary>
+    public bool removeChild(object? child) => Children.Remove(child);
+
+    private readonly Dictionary<string, List<object?>> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: records the listener under the event name (the
+    /// ZK client dispatch is not ported).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is null || listener is null)
+        {
+            return;
+        }
+
+        if (!eventListeners.TryGetValue(evt, out var list))
+        {
+            list = [];
+            eventListeners[evt] = list;
+        }
+
+        list.Add(listener);
+    }
 }

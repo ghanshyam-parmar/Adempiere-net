@@ -60,7 +60,7 @@ public class AdempiereWebUI : Component.Window, IWebClient
     public new System.Collections.IList getChildren() => new System.Collections.ArrayList();
 
     /// <inheritdoc />
-    public void detach()
+    public new void detach()
     {
     }
 

@@ -8,4 +8,34 @@ public class South : HtmlBasedComponent
 
     /// <summary>Java ZK <c>setBorder(String)</c>.</summary>
     public void setBorder(string? border) => Border = border;
+
+    /// <summary>Title (Java ZK <c>getTitle()</c>/<c>setTitle(String)</c>).</summary>
+    public string? Title { get; private set; }
+
+    /// <summary>Java ZK <c>setTitle(String)</c>.</summary>
+    public void setTitle(string? title) => Title = title;
+
+    /// <summary>Java ZK <c>getTitle()</c>.</summary>
+    public string? getTitle() => Title;
+
+    /// <summary>Collapsible (Java ZK <c>isCollapsible()</c>/<c>setCollapsible(boolean)</c>).</summary>
+    public bool Collapsible { get; private set; }
+
+    /// <summary>Java ZK <c>setCollapsible(boolean)</c>.</summary>
+    public void setCollapsible(bool collapsible) => Collapsible = collapsible;
+
+    /// <summary>Java ZK <c>isCollapsible()</c>.</summary>
+    public bool isCollapsible() => Collapsible;
+
+    /// <summary>Autoscroll (Java ZK <c>setAutoscroll(boolean)</c>).</summary>
+    public bool Autoscroll { get; private set; }
+
+    /// <summary>Java ZK <c>setAutoscroll(boolean)</c>.</summary>
+    public void setAutoscroll(bool autoscroll) => Autoscroll = autoscroll;
+
+    /// <summary>Flex (Java ZK <c>setFlex(boolean)</c>).</summary>
+    public bool Flex { get; private set; }
+
+    /// <summary>Java ZK <c>setFlex(boolean)</c>.</summary>
+    public void setFlex(bool flex) => Flex = flex;
 }

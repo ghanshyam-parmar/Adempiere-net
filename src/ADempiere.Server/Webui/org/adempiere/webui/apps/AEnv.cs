@@ -129,6 +129,66 @@ namespace org.adempiere.webui.apps;
             }
         }
 
+        /// <summary>
+        /// Java <c>zoom(MQuery)</c>: opens the window of the query's table, choosing the PO window when the record is
+        /// not an SO transaction. The Java body is reproduced here now that the ported <see cref="Compiere.Model.MQuery"/>
+        /// carries its table name (previously a private helper in <c>ZkReportViewer</c>).
+        /// </summary>
+        /// <param name="query">the query, or <see langword="null"/>.</param>
+        public static void zoom(Compiere.Model.MQuery? query)
+        {
+            if (query is null || string.IsNullOrEmpty(query.GetTableName()))
+            {
+                return;
+            }
+
+            var tableName = query.GetTableName()!;
+            var adWindowId = 0;
+            var poWindowId = 0;
+            var sql = "SELECT AD_Window_ID, PO_Window_ID FROM AD_Table WHERE TableName=?";
+            try
+            {
+                using var pstmt = DB.PrepareStatement(sql, new object?[] { tableName });
+                using var rs = pstmt.ExecuteReader();
+                if (rs.Read())
+                {
+                    adWindowId = rs.IsDBNull(0) ? 0 : rs.GetInt32(0);
+                    poWindowId = rs.IsDBNull(1) ? 0 : rs.GetInt32(1);
+                }
+            }
+            catch (Exception e)
+            {
+                CLogger.GetCLogger(typeof(AEnv)).Log(Compiere.Util.LogLevel.Severe, sql, e);
+            }
+
+            if (adWindowId == 0)
+            {
+                return;
+            }
+
+            var isSOTrx = true;
+            if (poWindowId != 0)
+            {
+                try
+                {
+                    var value = DB.GetSQLValueStringEx(null,
+                        "SELECT IsSOTrx FROM " + tableName + " WHERE " + query.GetWhereClause(false));
+                    isSOTrx = value == null || value == "Y";
+                }
+                catch (Exception e)
+                {
+                    CLogger.GetCLogger(typeof(AEnv)).Log(Compiere.Util.LogLevel.Severe, "zoom - isSOTrx", e);
+                }
+
+                if (!isSOTrx)
+                {
+                    adWindowId = poWindowId;
+                }
+            }
+
+            zoom(adWindowId, query);
+        }
+
         /// <summary>Java <c>showWindow(Window win)</c>: the application desktop shows the window.</summary>
         public static void showWindow(object? win)
         {

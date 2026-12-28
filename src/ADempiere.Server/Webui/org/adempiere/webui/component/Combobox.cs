@@ -20,6 +20,13 @@ public class Combobox
     /// <summary>Java ZK <c>getSelectedIndex()</c>: -1 when nothing is selected.</summary>
     public int getSelectedIndex() => SelectedItem is null ? -1 : items.IndexOf(SelectedItem);
 
+    /// <summary>
+    /// Java ZK <c>getRawText()</c>: the text shown in the combo box's entry. In ZK that is the selected item's label
+    /// (or the free-typed text); the port has no free-typed text buffer, so it returns the selected label, or
+    /// <see langword="null"/> when nothing is selected.
+    /// </summary>
+    public string? getRawText() => SelectedItem?.getLabel();
+
     /// <summary>Java ZK <c>getItemAtIndex(int)</c>.</summary>
     public ComboItem? getItemAtIndex(int index) => index >= 0 && index < items.Count ? items[index] : null;
 

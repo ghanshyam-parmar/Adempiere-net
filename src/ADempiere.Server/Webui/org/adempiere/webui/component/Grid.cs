@@ -9,6 +9,15 @@ public class Grid
     /// <summary>The style (Java ZK getStyle/setStyle).</summary>
     public string? Style { get; private set; }
 
+    /// <summary>The inner width (Java ZK <c>getInnerWidth()</c>/<c>setInnerWidth(String)</c>).</summary>
+    public string? InnerWidth { get; private set; }
+
+    /// <summary>Java ZK <c>setInnerWidth(String)</c>.</summary>
+    public void setInnerWidth(string? innerWidth) => InnerWidth = innerWidth;
+
+    /// <summary>Java ZK <c>getInnerWidth()</c>.</summary>
+    public string? getInnerWidth() => InnerWidth;
+
     /// <summary>The rows (Java newRows).</summary>
     public Rows? Rows { get; private set; }
 
@@ -27,6 +36,13 @@ public class Grid
             Rows = rows;
         }
     }
+
+    /// <summary>Java ZK <c>detach()</c>: removes the grid from its parent (recorded; the port keeps no parent link).
+    /// </summary>
+    public void detach() => Detached = true;
+
+    /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
+    public bool Detached { get; private set; }
 
     /// <summary>Java oddRowSclass.</summary>
     private string? oddRowSclass;

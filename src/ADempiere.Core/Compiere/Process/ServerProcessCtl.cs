@@ -105,6 +105,9 @@ public class ServerProcessCtl
         Log.Fine("AD_PInstance_ID=" + m_processInstance.GetAD_PInstance_ID()
                  + ", Record_ID=" + m_processInstance.GetRecord_ID());
 
+        //  Lock (Java ProcessCtl.run calls lock()).
+        Lock();
+
         // Get process information: name, procedure name, class name, isReport, isDirectPrint.
         var procedureName = "";
         MProcess? process;
@@ -125,6 +128,7 @@ public class ServerProcessCtl
         {
             m_processInstance.SetSummary(Msg.ParseTranslation(Env.GetCtx(), "@AD_Process_ID@ @NotFound@")); m_processInstance.SetError(true);
             Log.Log(LogLevel.Severe, "AD_Process_ID=" + m_processInstance.GetAD_Process_ID() + " Not Found");
+            Unlock();
             return;
         }
 
@@ -147,6 +151,7 @@ public class ServerProcessCtl
         if (process.IsWorkflow())
         {
             StartWorkflow(process.AD_Workflow_ID);
+            Unlock();
             return;
         }
 
@@ -166,12 +171,14 @@ public class ServerProcessCtl
             // Run class.
             if (!StartProcess())
             {
+                Unlock();
                 return;
             }
 
             // No optional SQL procedure ... done.
             if (process.IsReport != "Y" && procedureName.Length == 0)
             {
+                Unlock();
                 return;
             }
 
@@ -179,6 +186,7 @@ public class ServerProcessCtl
             var reportViewId = process.Get_ValueAsInt(process.GetColumnIndex("AD_ReportView_ID"));
             if (process.IsReport == "Y" && reportViewId == 0 && !process.IsJasper())
             {
+                Unlock();
                 return;
             }
         }
@@ -189,6 +197,7 @@ public class ServerProcessCtl
             m_processInstance.SetReportingProcess(true);
             if (!StartDBProcess(procedureName))
             {
+                Unlock();
                 return;
             }
         }
@@ -198,6 +207,7 @@ public class ServerProcessCtl
             m_processInstance.SetReportingProcess(true);
             m_processInstance.SetClassName(ProcessConstants.JasperStarterClass);
             StartProcess();
+            Unlock();
             return;
         }
 
@@ -206,16 +216,37 @@ public class ServerProcessCtl
             m_processInstance.SetReportingProcess(true);
             var ok = Compiere.Print.ServerReportCtl.Start(m_parentProcess, m_processInstance);
             m_processInstance.SetSummary("Report", !ok);
+            Unlock();
         }
         else
         {
             if (procedureName.Length > 0 && !StartDBProcess(procedureName))
             {
+                Unlock();
                 return;
             }
 
             // Success - get result.
             ProcessInfoUtil.SetSummaryFromDB(m_processInstance);
+            Unlock();
+        }
+    }
+
+    /// <summary>Java <c>ProcessCtl.lock()</c>: tells the parent process that the UI is locked.</summary>
+    private void Lock()
+    {
+        if (m_parentProcess is not null)
+        {
+            m_parentProcess.LockUI(m_processInstance);
+        }
+    }
+
+    /// <summary>Java <c>ProcessCtl.unlock()</c>: tells the parent process that the UI is unlocked.</summary>
+    private void Unlock()
+    {
+        if (m_parentProcess is not null)
+        {
+            m_parentProcess.UnlockUI(m_processInstance);
         }
     }
 
