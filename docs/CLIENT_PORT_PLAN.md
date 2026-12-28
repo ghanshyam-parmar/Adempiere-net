@@ -12658,3 +12658,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
 - documented substitutions: ZK DOM/live event dispatch stand-ins; WAttachment file upload via provider hooks + LastDownload;
   WWFActivity Clients.showBusy no-op and synchronous onOK; WArchiveViewer nested ArchiveIframe/ArchiveMedia/Div.
+
+### 2026-12-26 (InfoPAttributeInstancePanel full port completes WPAttributeDialog's Select Existing)
+
+- `panel/InfoPAttributeInstancePanel.cs` rewritten (36-line stub -> full port of the 418-line Java class, WTableModelListener):
+  6-arg ctor(parent, title, M_Warehouse_ID, M_Locator_ID, M_Product_ID, C_BPartner_ID) + 2-arg compatibility ctor, init,
+  jbInit (Borderlayout, North Show All checkbox in a right-aligned Panel, Center WListbox, South ConfirmPanel, modal
+  attributes/width/height/maximized/contentStyle), s_layout (12 ColumnInfo: ASI id, Description, Lot, SerNo, GuaranteeDate,
+  Locator KeyNamePair, QtyOnHand/Reserved/Ordered, GoodForDays, ShelfLifeDays, ShelfLifeRemainingPct), s_sqlFrom /
+  where clauses (product=?, same warehouse, non-zero, min shelf life), dynInit (BP shelf-life SQL -> s_sqlMinLife,
+  prepareTable + ORDER BY + model listener + refresh), refresh (Show All vs warehouse/non-zero/min-life SQL + loadTable +
+  enableButtons), onEvent (OK/Cancel/Show All), tableChanged, enableButtons (selected row id/name/locator -> result
+  fields, OK button enabled), getM_AttributeSetInstance_ID/Name, getM_Locator_ID, wasCancelled (+ previous stub aliases).
+  WPAttributeDialog's createInfoPanel reflection now resolves the 6-arg Java ctor, so "Select Existing" can return a
+  chosen instance again.
+- `component/Window.cs`: additive ContentStyle/setContentStyle/getContentStyle, Maximized/setMaximized/isMaximized.
+- full solution build 0/0; parity scan 3 missing (same 3 Java-comment false positives).

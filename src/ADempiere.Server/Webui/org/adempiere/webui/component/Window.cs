@@ -126,6 +126,24 @@ public class Window
     /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
     public void setAttribute(string name, object? value) => attributes[name] = value;
 
+    /// <summary>Content style (Java ZK <c>getContentStyle</c>/<c>setContentStyle</c>).</summary>
+    public string? ContentStyle { get; private set; }
+
+    /// <summary>Java ZK <c>setContentStyle(String)</c>.</summary>
+    public void setContentStyle(string? style) => ContentStyle = style;
+
+    /// <summary>Java ZK <c>getContentStyle()</c>.</summary>
+    public string? getContentStyle() => ContentStyle;
+
+    /// <summary>Maximized (Java ZK <c>isMaximized</c>/<c>setMaximized</c>).</summary>
+    public bool Maximized { get; private set; }
+
+    /// <summary>Java ZK <c>setMaximized(boolean)</c>.</summary>
+    public void setMaximized(bool maximized) => Maximized = maximized;
+
+    /// <summary>Java ZK <c>isMaximized()</c>.</summary>
+    public bool isMaximized() => Maximized;
+
     /// <summary>Java <c>Window()</c>: setShadow(false).</summary>
     public Window()
     {
