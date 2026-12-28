@@ -10,6 +10,12 @@ public class ListItem
     /// <summary>The value.</summary>
     public object? Value { get; }
 
+    /// <summary>Java ZK <c>getLabel()</c>.</summary>
+    public string? getLabel() => Label;
+
+    /// <summary>Java ZK <c>getValue()</c>.</summary>
+    public object? getValue() => Value;
+
     /// <summary>The ZK children (Java <c>getChildren()</c>; the list cells).</summary>
     public List<object?> Children { get; } = [];
 

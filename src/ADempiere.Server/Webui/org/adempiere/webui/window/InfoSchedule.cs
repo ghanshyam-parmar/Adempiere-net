@@ -671,8 +671,8 @@ public class InfoSchedule : Component.Window
 
             ma.Set_ValueOfColumn("AssignDateFrom", TimeUtil.GetDayTime(start, slot.GetStartTime()));
             ma.Set_ValueOfColumn("Qty", 1m);
-            //	Java: new WAssignmentDialog(ma, false, m_createNew) — the ported dialog takes the assignment only.
-            WAssignmentDialog vad = new WAssignmentDialog(ma);
+        //	Java: new WAssignmentDialog(ma, false, m_createNew).
+        WAssignmentDialog vad = new WAssignmentDialog(ma, false, m_createNew);
             mAssignmentCallback(vad.getMResourceAssignment() ?? ma);
         }
         else

@@ -13131,3 +13131,31 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   contact/address selection adapter listeners.
 - component additions: `Tabs.setAttribute/getAttribute`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (NavBar2Desktop and WAssignmentDialog full class ports)
+
+- `desktop/NavBar2Desktop.cs` rewritten completely (88 -> 411 lines): `doCreatePart` (SidePanel/HeaderPanel, outer 300px
+  West "Menu" with onOpen -> P_MENU_COLLAPSED listener, Center with an inner Borderlayout whose 200px "Navigation" West
+  hosts the Accordion shortcutPanel with Favourites (DPFavourites) and Activities (DPActivities added to the dashboard
+  runnable) sections, inner Center window area + windowContainer.createPart, createHomeTab); `createHomeTab` (Home tab
+  via cleanAmp, Portallayout 100%, COUNT DISTINCT columns width, PA_DASHBOARDCONTENT query excluding the
+  activities/favourites ZUL paths (2 params), columns/panels with title/description/collapsible/border, HTML content
+  with embedded PAPanel.css + stripHtml, window menu link via MMenu, goal WGraph, unknown zul paths logged, empty panel
+  detach, registerWindow(homeTab), new DashboardRunnable + refresh + start); `onEvent` (menu click), `onServerPush`
+  counts + execute(this), `setPage`, `getComponent`, `logout`, `updateUI` (shortcutPanel index 1), `autoHideMenu`
+  (records request), openWindow/openForm/openProcessDialog/openTask/openWorkflow overrides. Reuses the portal/panel/html
+  stand-ins of the ported NavBarDesktop.
+- `window/WAssignmentDialog.cs` rewritten completely (31 -> ~430 lines): 3-arg constructor (title, modal attribute,
+  border, log, assignment, fResource Listbox from GetResources(), init, Zoom button visibility per allowZoom, Delete
+  visibility per allowDelete, setDisplay, AEnv.showWindow); `init` (mold select + onSelect listener, delete on click +
+  added to confirm panel left, confirmPanel onClick listener, mainPanel grid no-strip/transparent, rows for
+  resource/date+time (Div + margin style)/qty+UOM/name (100%)/description (multiline, rows 3)/spacer/confirmPanel);
+  `setDisplay` (select the resource item by id, check key mismatch, new-record first-row selection, date/time/qty/name/
+  description values, read-only when confirmed: Cancel visibility, resource/qty enable, date readonly); `cmd_save`
+  (AssignDateTo = AssignDateFrom + quantity minutes via MUOMConversion.ConvertToMinutes/TimeUtil.AddMinutess, Save);
+  `GetResources` (MRole access-SQL resource+UOM query, inactive '~' marker, KeyNamePair key/value map, sorted array);
+  `onEvent` (assignment field updates on each event, resource -> UOM label, Zoom -> InfoSchedule, Cancel, Delete ->
+  FDialog error on failure, Ok -> save + detach); `getMResourceAssignment`, `isCancelled`, `getDateAndTimeFrom`.
+- Supporting members: `X_S_ResourceAssignment` setters for AssignDateFrom/AssignDateTo/Qty/S_Resource_ID; `ListItem`
+  getLabel/getValue; `Timebox.setStyle/getStyle`; InfoSchedule now calls the 3-arg WAssignmentDialog as in Java.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).

@@ -49,12 +49,20 @@ public partial class X_S_ResourceAssignment : PO
     /// <summary>Column name AssignDateFrom (display type 16).</summary>
     public const string COLUMNNAME_AssignDateFrom = "AssignDateFrom";
 
-    public DateTime? AssignDateFrom => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_AssignDateFrom));
+    public DateTime? AssignDateFrom
+    {
+        get => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_AssignDateFrom));
+        set => Set_Value(COLUMNNAME_AssignDateFrom, value);
+    }
 
     /// <summary>Column name AssignDateTo (display type 16).</summary>
     public const string COLUMNNAME_AssignDateTo = "AssignDateTo";
 
-    public DateTime? AssignDateTo => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_AssignDateTo));
+    public DateTime? AssignDateTo
+    {
+        get => Get_ValueAsDateTime(GetColumnIndex(COLUMNNAME_AssignDateTo));
+        set => Set_Value(COLUMNNAME_AssignDateTo, value);
+    }
 
     /// <summary>Column name Created (display type 16).</summary>
     public const string COLUMNNAME_Created = "Created";
@@ -97,12 +105,20 @@ public partial class X_S_ResourceAssignment : PO
     /// <summary>Column name Qty (display type 29).</summary>
     public const string COLUMNNAME_Qty = "Qty";
 
-    public decimal? Qty => Get_ValueAsDecimal(GetColumnIndex(COLUMNNAME_Qty));
+    public decimal? Qty
+    {
+        get => Get_ValueAsDecimal(GetColumnIndex(COLUMNNAME_Qty));
+        set => Set_Value(COLUMNNAME_Qty, value);
+    }
 
     /// <summary>Column name S_Resource_ID (display type 19).</summary>
     public const string COLUMNNAME_S_Resource_ID = "S_Resource_ID";
 
-    public int S_Resource_ID => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_S_Resource_ID));
+    public int S_Resource_ID
+    {
+        get => Get_ValueAsInt(GetColumnIndex(COLUMNNAME_S_Resource_ID));
+        set => Set_Value(COLUMNNAME_S_Resource_ID, value);
+    }
 
     /// <summary>Column name S_ResourceAssignment_ID (display type 13).</summary>
     public const string COLUMNNAME_S_ResourceAssignment_ID = "S_ResourceAssignment_ID";

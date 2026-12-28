@@ -48,4 +48,13 @@ public class Timebox
 
     /// <summary>Java <c>setReadonly(boolean)</c>.</summary>
     public void setReadonly(bool readOnly) => this.readOnly = readOnly;
+
+    /// <summary>Style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
 }
