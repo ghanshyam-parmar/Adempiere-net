@@ -3,6 +3,14 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.adempiere.webui.component.Checkbox</c> (124 J): enabled/text (strips '&amp;')/selected helpers.</summary>
 public class Checkbox
 {
+    /// <summary>Java ZK <c>Checkbox()</c>.</summary>
+    public Checkbox()
+    {
+    }
+
+    /// <summary>Java <c>Checkbox(String label)</c>: creates a checkbox with the given text.</summary>
+    public Checkbox(string? label) => setText(label);
+
     /// <summary>Enabled (Java setEnabled -> setDisabled(!enabled)).</summary>
     public bool Enabled { get; set; } = true;
 

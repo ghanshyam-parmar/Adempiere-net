@@ -13439,3 +13439,27 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `WebuiSupport/Component/Image.cs` added (ZK Image stand-in: Src + HtmlBasedComponent state); `component/Label.cs`
   gained `addEventListener` (event map).
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (WDeleteEntity full class port)
+
+- `apps/form/WDeleteEntity.cs` rewritten completely (100 -> 447 lines): extends the moved
+  `Compiere.Apps.Forms.DeleteEntityControler`; IFormController + ValueChangeListener; nested `DeleteEntityForm : CustomForm`
+  overriding `setProcessInfo` (window number from ProcessInfo, dynInit, zkInit; documented Java compile gaps:
+  `p_WindowNo` added, undefined `validTable` call omitted, void `dynInit` called without boolean check); constructor
+  (IsSOTrx=Y in the form window context, dynInit + zkInit with severe log on failure); `zkInit` (labels via
+  `Msg.GetElement`, DryRun/IsTableBased checkboxes checked, ConfirmPanel + Refresh button action listener, onCheck
+  listener, north parameter grid with client/isTableBased/dryRun and table/definition/refresh rows, center tree with
+  treeCols/treeCol/treeCol2, south confirm panel in the layout grid); `dynInit` (client/table/definition comboboxes filled
+  from GetClients/GetTables/GetCleanDefinition with KeyNamePair values, first item selected, definition label/picker
+  hidden); `createNodes` (loadChilds, loop detection, nested treechildren for mandatory-link children); `onEvent`
+  (isTableBased toggle; Cancel dispose; Refresh loadValues/client check + FDialog.error + loadView; OK loadValues, client
+  + table check, add root items to delete stack, DeleteSelectedNodes with FDialog.error on failure, FDialog.info count,
+  loadView); `dispose`; `loadValues` (client/definition/table KeyNamePairs + dry-run flag); `loadView` (DeleteEntitiesModel
+  root item/children, old second root children removed, recursive createNodes); `getForm` (+ explicit IFormController);
+  `AddToNode` override + Java-cased `addToNode` alias; `valueChange`.
+- `Compiere/Apps/Form/DeleteEntityControler.cs` moved from ADempiere.Client.WinForms to ADempiere.Core (same namespace, so
+  the WinForms consumers keep compiling).
+- Component support: new ZK tree stand-ins `Tree`, `Treechildren`, `Treecols`, `Treecol`, `Treecell`; `Treeitem` gains
+  Value/getValue/setValue, ParentItem/getParentItem, setLabel (tree row + label cell) and Treechildren child support;
+  `Checkbox(string label)` constructor.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
