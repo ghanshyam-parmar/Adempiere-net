@@ -13489,3 +13489,23 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `Treeitem` gains Value/setLabel/Selected; `Treerow` gains draggable/droppable + Treecell label; new `Space` and `East`
   components; `Listbox(KeyNamePair[])` constructor; `Button.setSrc/getSrc`; Borderlayout East routing.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (SimpleFavoriteTreeModel full class port)
+
+- `component/SimpleFavoriteTreeModel.cs` rewritten completely (134 -> 350 lines): static `currFolderID` +
+  getSelectedFolderID/setSelectedFolderID (+ SelectedFolderID alias), static `listener`/`Listener`; own drop-listener
+  list; `initADTree(tree, id, windowNo)` -> private 5-arg initADTree (MTreeFavorite load, null-root guard, current folder
+  = root node id, createFrom, `ADTreeFavoriteOnDropListener.create(..., windowNo)`, draggable true + listener added,
+  tree page size -1 + renderer/model with severe log on failure); `createFrom`/`populate`; `render` (menu vs folder
+  icon Treecell, Treerow creation with draggable "favoriteItem", droppable "menu_item,favoriteItem" and
+  click/double-click/select/right-click/drop listeners when drop listeners exist, row clear on re-render, item
+  value/tooltip with translated node name); `getIconFile` (AEnv.getMenuIconFile of image indicator);
+  `onEvent` (drop/right-click forwarded to drop listeners; click/select on Treerow -> menu node: app desktop
+  `onMenuSelected(menuId)` + selected folder = parent id, folder: selected folder = node id; double-click on a folder ->
+  `WStringEditorDialog` rename dialog with modal mode and 0px/0px position (ZK MouseEvent coordinates not ported),
+  renameNode when not cancelled); `renameNode` (MTreeNode.SetName, MTreeFavoriteNode NodeName + SaveEx, path-based
+  parent; ZK contents-changed event replaced by model-driven tree rebuild); remove/add/add(parent,index) overrides;
+  addOnDropEventListener (own list + static listener); draggable/root/parent/find/child overrides.
+- Support: Core `MTreeNode.GetName`; Component `Window` Left/Top/setLeft/setTop/getLeft/getTop; `Treecell(label,image)`
+  with Image; `ADTreeFavoriteOnDropListener.create` accepts the windowNo argument (optional, stored on WindowNo).
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

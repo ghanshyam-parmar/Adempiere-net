@@ -144,6 +144,9 @@ public sealed class MTreeNode
     /// <summary>Sets the name.</summary>
     public void SetName(string? name) => m_name = name ?? "";
 
+    /// <summary>Returns the name (Java <c>getName</c>).</summary>
+    public string GetName() => m_name;
+
     /// <summary>The name.</summary>
     public string Name => m_name;
 

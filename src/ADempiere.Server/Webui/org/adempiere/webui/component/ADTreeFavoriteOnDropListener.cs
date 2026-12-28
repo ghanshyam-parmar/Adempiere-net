@@ -34,15 +34,19 @@ public class ADTreeFavoriteOnDropListener
     public object? mTreeFavorite { get; private set; }
 
     /// <summary>Creates the listener (Java static <c>create(Tree, SimpleFavoriteTreeModel, mTreeFavorite, ...)</c>).</summary>
-    public static ADTreeFavoriteOnDropListener create(object? tree, SimpleFavoriteTreeModel treeModel, object? mTreeFavorite)
+    public static ADTreeFavoriteOnDropListener create(object? tree, SimpleFavoriteTreeModel treeModel, object? mTreeFavorite, int windowNo = 0)
     {
         return new ADTreeFavoriteOnDropListener
         {
             Tree = tree,
             treeModel = treeModel,
             mTreeFavorite = mTreeFavorite,
+            WindowNo = windowNo,
         };
     }
+
+    /// <summary>The window number (Java ctor argument).</summary>
+    public int WindowNo { get; private set; }
 
     /// <summary>Java <c>onEvent(Event)</c>.</summary>
     public void onEvent(object? e)

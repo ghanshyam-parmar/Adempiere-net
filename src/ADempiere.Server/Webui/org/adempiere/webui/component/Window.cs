@@ -33,6 +33,24 @@ public class Window
     /// <summary>The title (Java getTitle/setTitle).</summary>
     public string? Title { get; set; }
 
+    /// <summary>The left position (Java ZK <c>getLeft()</c>/<c>setLeft(String)</c>).</summary>
+    public string? Left { get; private set; }
+
+    /// <summary>The top position (Java ZK <c>getTop()</c>/<c>setTop(String)</c>).</summary>
+    public string? Top { get; private set; }
+
+    /// <summary>Java ZK <c>setLeft(String)</c>.</summary>
+    public void setLeft(string? left) => Left = left;
+
+    /// <summary>Java ZK <c>getLeft()</c>.</summary>
+    public string? getLeft() => Left;
+
+    /// <summary>Java ZK <c>setTop(String)</c>.</summary>
+    public void setTop(string? top) => Top = top;
+
+    /// <summary>Java ZK <c>getTop()</c>.</summary>
+    public string? getTop() => Top;
+
     /// <summary>The id (Java getId).</summary>
     public string? Id { get; set; }
 

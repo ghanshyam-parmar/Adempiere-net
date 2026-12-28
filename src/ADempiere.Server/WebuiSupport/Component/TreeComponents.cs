@@ -297,6 +297,22 @@ public class Treecell : HtmlBasedComponent
     /// <summary>Java ZK <c>Treecell(String label)</c>.</summary>
     public Treecell(string? label) => Label = label;
 
+    /// <summary>Java ZK <c>Treecell(String label, String image)</c>: a cell with text and an image source.</summary>
+    public Treecell(string? label, string? image)
+    {
+        Label = label;
+        Image = image;
+    }
+
+    /// <summary>The cell image source (Java ZK <c>getImage()</c>/<c>setImage(String)</c>).</summary>
+    public string? Image { get; private set; }
+
+    /// <summary>Java ZK <c>getImage()</c>.</summary>
+    public string? getImage() => Image;
+
+    /// <summary>Java ZK <c>setImage(String)</c>.</summary>
+    public void setImage(string? image) => Image = image;
+
     /// <summary>Java ZK <c>getLabel()</c>.</summary>
     public string? getLabel() => Label;
 
