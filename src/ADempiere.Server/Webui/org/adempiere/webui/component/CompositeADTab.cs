@@ -1,4 +1,5 @@
 using Compiere.Model;
+using org.adempiere.webui.panel;
 
 namespace org.adempiere.webui.component;
 
@@ -21,24 +22,24 @@ public class CompositeADTab : AbstractADTab
     }
 
     /// <summary>Java <c>doCreatePart(Component parent)</c>: creates the tab body container.</summary>
-    protected object? doCreatePart(object? parent)
+    protected override object? doCreatePart(object? parent)
     {
         div = new object();
         return div;
     }
 
     /// <inheritdoc />
-    protected override void doAddTab(object? tab, object? tabPanel)
+    protected override void doAddTab(GridTab tab, IADTabPanel tabPanel)
     {
-        if (tabPanel is org.adempiere.webui.panel.ADTabPanel atp)
+        if (tabPanel is ADTabPanel atp)
         {
             atp.setVisible(false);
         }
 
-        if (tab is GridTab gTab)
+        if (tab is not null)
         {
-            var tabLabel = new ADTabListModel.ADTabLabel(gTab.GetName() ?? string.Empty, gTab.GetTabLevel(),
-                gTab.GetDescription() ?? string.Empty);
+            var tabLabel = new ADTabListModel.ADTabLabel(tab.GetName() ?? string.Empty, tab.GetTabLevel(),
+                tab.GetDescription() ?? string.Empty);
             tabLabelList.Add(tabLabel);
         }
 
@@ -53,7 +54,7 @@ public class CompositeADTab : AbstractADTab
     }
 
     /// <summary>Java <c>getSelectedTabpanel()</c>: the visible tab panel, or null.</summary>
-    public object? getSelectedTabpanel()
+    public override object? getSelectedTabpanel()
     {
         for (var i = 0; i < tabPanelList.Count; i++)
         {
@@ -67,7 +68,7 @@ public class CompositeADTab : AbstractADTab
     }
 
     /// <summary>Java <c>getSelectedIndex()</c>: index of the visible tab panel, or -1.</summary>
-    public int getSelectedIndex()
+    public override int getSelectedIndex()
     {
         for (var i = 0; i < tabPanelList.Count; i++)
         {
@@ -81,16 +82,16 @@ public class CompositeADTab : AbstractADTab
     }
 
     /// <summary>Java <c>addSelectionEventListener(EventListener listener)</c>.</summary>
-    public void addSelectionEventListener(object? listener) => tabList.addSelectionEventListener(listener);
+    public override void addSelectionEventListener(object? listener) => tabList.addSelectionEventListener(listener);
 
     /// <summary>Java <c>getTabSelectionComponent()</c>: the tab list.</summary>
-    public object? getTabSelectionComponent() => tabList;
+    public override object? getTabSelectionComponent() => tabList;
 
     /// <summary>Java <c>isUseExternalSelection()</c> - true.</summary>
-    public bool isUseExternalSelection() => true;
+    public override bool isUseExternalSelection() => true;
 
     /// <summary>Java <c>findADTabpanel(GridTab gTab)</c>: the tab panel whose grid tab is the given one.</summary>
-    public object? findADTabpanel(GridTab gTab)
+    public override object? findADTabpanel(GridTab gTab)
     {
         foreach (var tabpanel in tabPanelList)
         {
@@ -132,9 +133,8 @@ public class CompositeADTab : AbstractADTab
     }
 
     /// <summary>Java <c>setTabplacement</c>.</summary>
-    public void setTabplacement(int tabPlacement) => tabList.setTabplacement(tabPlacement);
+    public override void setTabplacement(int tabPlacement) => tabList.setTabplacement(tabPlacement);
 
     /// <summary>Java <c>getComponent</c>.</summary>
-    public object? getComponent() => this;
+    public override object? getComponent() => this;
 }
-

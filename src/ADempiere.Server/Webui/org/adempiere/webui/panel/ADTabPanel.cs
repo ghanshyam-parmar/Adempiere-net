@@ -97,11 +97,12 @@ public class ADTabPanel : IADTabPanel
     /// <summary>Java <c>getTitle()</c>.</summary>
     public string? getTitle() => m_title;
 
-    /// <summary>Java <c>getTabLevel()</c>.</summary>
-    public int getTabLevel() => 0;
+    /// <summary>Java <c>getTabLevel()</c>: the grid tab's tab level (0 when no grid tab is attached).</summary>
+    public int getTabLevel() => m_gridTab?.GetTabLevel() ?? 0;
 
-    /// <summary>Java <c>isCurrent()</c>.</summary>
-    public bool isCurrent() => m_current;
+    /// <summary>Java <c>isCurrent()</c>: the grid tab's current flag (or the ported activation flag when no grid tab is
+    /// attached).</summary>
+    public bool isCurrent() => m_gridTab is not null ? m_gridTab.IsCurrent() : m_current;
 
     /// <summary>Java <c>getDisplayLogic()</c>.</summary>
     public string? getDisplayLogic() => null;

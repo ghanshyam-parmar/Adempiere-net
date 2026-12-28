@@ -1,4 +1,5 @@
 using Compiere.Model;
+using org.adempiere.webui.panel;
 
 namespace org.adempiere.webui.component;
 
@@ -24,7 +25,7 @@ public interface IADTab
     bool isDisplay(int index);
 
     /// <summary>Java <c>addTab(GridTab, IADTabPanel)</c>.</summary>
-    void addTab(GridTab tab, object? tabPanel);
+    void addTab(GridTab tab, IADTabPanel tabPanel);
 
     /// <summary>Java <c>getTabCount</c>.</summary>
     int getTabCount();

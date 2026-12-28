@@ -13286,3 +13286,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `DB.IsSOTrx(tableName, whereClause)` added to Core (Java body: table without IsSOTrx column => true; SELECT IsSOTrx FROM
   table WHERE whereClause; *Line tables fall back to the header table's IsSOTrx via an IN subquery).
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (AbstractADTab full class port)
+
+- `component/AbstractADTab.cs` rewritten completely (79 -> 378 lines): now `AbstractADTab : AbstractUIPart, IADTab`;
+  `m_dependents` + `addTab(GridTab, IADTabPanel)` collecting `GetDependentOn()` (dedup); `isEnabledAt` true; private
+  `isReadOnly(IADTabPanel)`/`isDisplay(IADTabPanel)` from the grid tab flags; `updateSelectedIndex` (display check,
+  `canNavigateTo`, `prepareContext`, `doTabSelectionChanged`); `prepareContext` (parent list skipping WSortTab and
+  null grid tabs, clear all tab fields via `Env.SetContext(gf.GetWindowNo(), gf.GetColumnName(), "")`, re-apply parent
+  field values with `UpdateContext()`); `isReadOnly(int)`/`isDisplay(int)` with ADTabPanel + bounds; `canNavigateTo`
+  (tab-level/parent `isCurrent()` logic); `getPath()` (`getSelectedIndex()` + " > " path); `evaluate(DataStatusEvent)`
+  (null/no-column/dependent column -> `updateTabState()`); `getTabCount`; `getADTabpanel` (out-of-range
+  `IndexOutOfRangeException`); `setSelectedIndex` from `getSelectedIndex()`; `setADWindowPanel(AbstractADWindowPanel)`;
+  abstract IADTab members declared.
+- `component/IADTab.cs`: `addTab(GridTab, IADTabPanel)` signature aligned.
+- `component/CompositeADTab.cs`: `doCreatePart`, `getSelectedIndex`, `getComponent`, `getSelectedTabpanel`,
+  `addSelectionEventListener`, `getTabSelectionComponent`, `isUseExternalSelection`, `findADTabpanel`,
+  `setTabplacement` now override the base/interface members; `doAddTab(GridTab, IADTabPanel)`.
+- `panel/ADTabPanel.cs`: `getTabLevel()` -> grid tab level; `isCurrent()` -> grid tab `IsCurrent()`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
