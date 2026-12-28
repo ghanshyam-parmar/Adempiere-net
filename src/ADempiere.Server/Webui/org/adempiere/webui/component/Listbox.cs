@@ -491,6 +491,72 @@ public class Listbox
     /// <summary>Java ZK <c>isMultiple()</c>.</summary>
     public bool isMultiple() => multiple;
 
+    /// <summary>The item model (Java ZK <c>getModel()</c>).</summary>
+    private object? model;
+
+    /// <summary>The item renderer (Java ZK <c>getItemRenderer()</c>).</summary>
+    private object? itemRenderer;
+
+    /// <summary>The selection type (Java ZK <c>getSeltype()</c>).</summary>
+    private string? seltype;
+
+    /// <summary>Java ZK <c>getModel()</c>.</summary>
+    public object? getModel() => model;
+
+    /// <summary>Java ZK <c>setModel(Object)</c>: a ported <see cref="SimpleListModel"/> loads the items (label =
+    /// element text, value = element) and each item gets its owning listbox.</summary>
+    public void setModel(object? model)
+    {
+        this.model = model;
+        if (model is SimpleListModel simple)
+        {
+            Items.Clear();
+            foreach (var element in simple.getElements())
+            {
+                var item = new ListItem(element?.ToString(), element);
+                item.setListbox(this);
+                Items.Add(item);
+            }
+
+            selectedIndex = -1;
+        }
+    }
+
+    /// <summary>Java ZK <c>setItemRenderer(Object)</c>.</summary>
+    public void setItemRenderer(object? renderer) => itemRenderer = renderer;
+
+    /// <summary>Java ZK <c>getItemRenderer()</c>.</summary>
+    public object? getItemRenderer() => itemRenderer;
+
+    /// <summary>Java ZK <c>setSeltype(String)</c>: "multiple" enables multi-selection.</summary>
+    public void setSeltype(string? seltype)
+    {
+        this.seltype = seltype;
+        if (string.Equals(seltype, "multiple", StringComparison.Ordinal))
+        {
+            setMultiple(true);
+        }
+    }
+
+    /// <summary>Java ZK <c>getSeltype()</c>.</summary>
+    public string? getSeltype() => seltype;
+
+    /// <summary>Java ZK <c>getSelectedItems()</c>: in multi-selection mode the items marked selected, otherwise the
+    /// selected item when there is one.</summary>
+    public List<ListItem> getSelectedItems()
+    {
+        if (isMultiple())
+        {
+            return [.. Items.Where(item => item.isSelected())];
+        }
+
+        var selected = getSelectedItem();
+        return selected is not null ? [selected] : [];
+    }
+
+    /// <summary>Java ZK <c>getIndexOfItem(ListItem)</c>.</summary>
+    public int getIndexOfItem(ListItem? item) => item is null ? -1 : Items.IndexOf(item);
+
     /// <summary>The component id (Java ZK <c>setId</c>/<c>getId</c>).</summary>
     public string? Id { get; set; }
 

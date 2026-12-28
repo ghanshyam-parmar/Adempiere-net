@@ -120,7 +120,7 @@ public class SimpleListModel
     public void setMaxLength(int[]? maxLength) => this.maxLength = maxLength;
 
     /// <summary>Java <c>addElement(Object)</c>: append and fire the INTERVAL_ADDED event.</summary>
-    public void addElement(object? obj)
+    public virtual void addElement(object? obj)
     {
         list.Add(obj);
         var index = list.Count - 1;

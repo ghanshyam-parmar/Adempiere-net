@@ -44,6 +44,19 @@ public class ListHeader : IStyleComponent
     {
     }
 
+    /// <summary>The header children (Java ZK <c>getChildren()</c>): labels appended with <see cref="appendChild"/>.
+    /// </summary>
+    public List<object?> Children { get; } = [];
+
+    /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
+    public void appendChild(object? child) => Children.Add(child);
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => Children;
+
+    /// <summary>Java ZK <c>getFirstChild()</c>.</summary>
+    public object? getFirstChild() => Children.Count > 0 ? Children[0] : null;
+
     /// <summary>Java <c>ListHeader(String label)</c>.</summary>
     public ListHeader(string? label) => Label = label;
 

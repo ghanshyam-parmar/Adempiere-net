@@ -4,10 +4,10 @@ namespace org.adempiere.webui.component;
 public class Treerow : HtmlBasedComponent
 {
     /// <summary>The parent tree item (Java ZK <c>getParent()</c>).</summary>
-    public Treeitem? Parent { get; private set; }
+    public new Treeitem? Parent { get; private set; }
 
     /// <summary>Java ZK <c>getParent()</c>.</summary>
-    public Treeitem? getParent() => Parent;
+    public new Treeitem? getParent() => Parent;
 
     /// <summary>Java ZK <c>setParent(Treeitem)</c>: attaches this row to the tree item.</summary>
     public void setParent(Treeitem? parent)

@@ -47,7 +47,7 @@ public class WListbox : Listbox, IMiniTable, TableValueChangeListener
     private WListItemRenderer itemRenderer = new();
 
     /// <summary>Java <c>getItemRenderer()</c>: the list-column renderer (headers, column classes).</summary>
-    public WListItemRenderer getItemRenderer() => itemRenderer;
+    public new WListItemRenderer getItemRenderer() => itemRenderer;
 
     /// <summary>Java <c>WListbox()</c>.</summary>
     public WListbox()
@@ -105,10 +105,10 @@ public class WListbox : Listbox, IMiniTable, TableValueChangeListener
     }
 
     /// <summary>Java <c>setModel(ListModel)</c>.</summary>
-    public void setModel(object? model) => Model = model;
+    public new void setModel(object? model) => Model = model;
 
     /// <summary>Java <c>getModel()</c>.</summary>
-    public object? getModel() => Model;
+    public new object? getModel() => Model;
 
     /// <summary>Java <c>addColumn(String)</c>.</summary>
     public void addColumn(string header)

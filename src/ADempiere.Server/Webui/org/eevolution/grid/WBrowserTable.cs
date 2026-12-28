@@ -123,7 +123,7 @@ public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListe
     }
 
     /// <summary>Java <c>setModel(ListModel)</c>: stores the ListModelTable and registers as its table model listener.</summary>
-    public void setModel(object? newModel)
+    public new void setModel(object? newModel)
     {
         model = newModel as ListModelTable<object?>;
         if (model is not null)
@@ -133,7 +133,7 @@ public class WBrowserTable : Listbox, TableValueChangeListener, WTableModelListe
     }
 
     /// <summary>Java <c>getModel()</c>: the ListModelTable.</summary>
-    public ListModelTable<object?>? getModel() => model;
+    public new ListModelTable<object?>? getModel() => model;
 
     /// <summary>Java private <c>initialiseHeader()</c>: creates the list head through the renderer (the ListHead marker
     /// class has no children in the port, so only the renderer call and the renderer check remain).</summary>

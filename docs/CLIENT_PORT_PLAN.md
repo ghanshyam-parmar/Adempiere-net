@@ -13184,3 +13184,27 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Adempiere.Controller.FileImportController` moved from `ADempiere.Client.WinForms` to `ADempiere.Core` (WinForms-free).
 - component additions: `Window.invalidate()/InvalidateCount` (InfoSchedule's own members now declared `new`).
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (WSortTab full class port; SortTabController moved to Core)
+
+- `panel/WSortTab.cs` rewritten completely (205 -> 600 lines): constructor (log of sort order/sort yes-no column ids, height
+  100%); `init` (Available/Sequence labels + styles, lists height 100%/vflex, double-click listeners, seltype multiple,
+  Add/Remove buttons with images + action listeners, drag listeners and item-draggable, Up/Down buttons with images +
+  listeners, yes-list reorder drop listener, ListHead+ListHeader with the labels, four Spans with the list boxes and the
+  two Vboxes of buttons); `loadData` (clear models, controller LoadData, setIsChanged(false), read/write state of all
+  buttons/lists, item renderer + model on both lists); `setIsChanged` (toolbar enableSave/enableIgnore); full
+  `migrateValueAcrossLists` (selected updateable elements moved and re-selected in the target list, setIsChanged);
+  full `migrateValueWithinYesList` (up/down swapping with updateable checks, multi-index update, reselect, setIsChanged);
+  `registerAPanel`, `saveData` (toolbar save-enabled guard, controller SaveData(noModel, yesModel), SaveError FDialog),
+  `unregisterPanel`; `activate`/`createUI` (init + SortTabController anonymous subclass with the addItem hook routing to
+  yes/no models); all IADTabPanel members (dynamicDisplay, editRecord, getDisplayLogic, getGridTab, getTabLevel, getTitle,
+  isCurrent, query, query(3), refresh, switchRowPresentation, get_ValueAsString, afterSave, onEnterKey, get/set
+  GlobalToolbar, setUnselected/setSelected border+size, getGrid/getIncludedPanel/getHorizontalIncludedPanel/getWindowNo/
+  getListPanel/setIsEmbedded/isEmbedded/isGridView); nested NoListModel (sorted addElement), WebSortTabController,
+  DoubleClickListener, AcrossListener, WithinYesListener, YesListReorderListener, DragListener.
+- `Adempiere.Controller.SortTabController` moved from `ADempiere.Client` to `ADempiere.Core` (WinForms-free).
+- component additions: `Listbox.setModel/getModel/setItemRenderer/getItemRenderer/setSeltype/getSeltype/
+  getSelectedItems/getIndexOfItem`, `SimpleListModel.addElement` virtual, `ListHeader.Children/appendChild/
+  getChildren/getFirstChild`, new `component/Span`, `HtmlBasedComponent.Parent/setParent/getParent` (Treerow's own
+  Parent/getParent declared `new`), WListbox/WBrowserTable model/renderer members declared `new`.
+- build 0/0, 154 checks, web gate GREEN, parity scan **2** (Java-comment false positives only; WSortTab.addItem resolved).
