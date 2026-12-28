@@ -12854,3 +12854,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `(windowNo, pi, "100%", COLUMNS_2)` panel with hidden description/buttons, `createFieldsAndEditors`, collapsible
   South parameter section, `refreshContext` on reload and `setProcessInfo` + `openResult()` on unlock.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives). C# in-scope lines 55,115 (~58%).
+
+### 2026-12-28 (AboutWindow full port; CLogMgt.GetInfo)
+
+- `window/AboutWindow.cs` rewritten (92 -> 442 lines) as the Java ZK layout: `init` (500x490 centered window, closable/
+  sizable, onSize listener, Vbox + Tabbox 480x420, four tabs About/Credits/Info/Errors, OK button detaching the window);
+  `createAbout` (small logo, subtitle, version, 5 project links with separators); `createCredit` (Posterita credit,
+  Sponsors 8 links + Contributors 18 links, bold captions, bar separators); `createInfo` (Pre text of the info block);
+  `createTrace` (ErrorsOnly checkbox, SaveFile + SendEMail buttons, Listbox 480x310 with the CLogErrorBuffer column
+  headers at 100px, `updateLogTable`); `onEvent` (checkbox -> updateLogTable, Download -> downloadLog, SendEMail ->
+  cmd_errorEMail, SizeEvent -> doResize, onClick -> detach); `doResize`; `downloadLog` (trace.log text kept for the
+  download layer); `cmd_errorEMail` (WEMailDialog with the trace); public Razor data (`links`, `sponsors`,
+  `contributors`, `info`, `infoText`, `errors`).
+- `CLogMgt.GetInfo(StringBuilder?)` added in Core (Java `getInfo`: host, database, schema, context user/role/client/org/
+  date/printer, implementation vendor/version, AdempiereHome/Properties, language, client + multilanguage flag,
+  base language, runtime/OS/tmpdir, memory and active threads - JVM properties/heap counters mapped to .NET).
+- Component additions: `ToolBarButton.setHref/setHref/getTarget`, `Vbox.setPack/setAlign`, `Tab.setLabel`,
+  `Tabpanels.setWidth`, `Window.addEventListener`; new `event/SizeEvent` stand-in; WLogin Credits tab now lists the
+  Contributors links.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives). C# in-scope lines 55,590 (~59%).

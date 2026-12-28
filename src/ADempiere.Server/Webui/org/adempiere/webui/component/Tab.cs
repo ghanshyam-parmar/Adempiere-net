@@ -6,6 +6,12 @@ public class Tab
     /// <summary>The tab label (Java setLabel).</summary>
     public string? Label { get; set; }
 
+    /// <summary>Java ZK <c>setLabel(String)</c>.</summary>
+    public void setLabel(string? label) => Label = label;
+
+    /// <summary>Java ZK <c>getLabel()</c>.</summary>
+    public string? getLabel() => Label;
+
     /// <summary>The registered ZK event listeners by event name (Java <c>addEventListener</c>).</summary>
     public Dictionary<string, object?> eventListeners { get; } = [];
 

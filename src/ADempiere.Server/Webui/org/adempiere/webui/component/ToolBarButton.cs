@@ -88,6 +88,24 @@ public class ToolBarButton : ISclassComponent
 
     public void setImage(string? image) => Image = image;
 
+    /// <summary>Link target (Java ZK <c>getHref()</c>/<c>setHref(String)</c>).</summary>
+    public string? Href { get; private set; }
+
+    /// <summary>Java ZK <c>setHref(String)</c>.</summary>
+    public void setHref(string? href) => Href = href;
+
+    /// <summary>Java ZK <c>getHref()</c>.</summary>
+    public string? getHref() => Href;
+
+    /// <summary>Link target window (Java ZK <c>getTarget()</c>/<c>setTarget(String)</c>).</summary>
+    public string? Target { get; private set; }
+
+    /// <summary>Java ZK <c>setTarget(String)</c>.</summary>
+    public void setTarget(string? target) => Target = target;
+
+    /// <summary>Java ZK <c>getTarget()</c>.</summary>
+    public string? getTarget() => Target;
+
     /// <summary>ZK event listeners (Java <c>addEventListener(String, EventListener)</c>).</summary>
     public List<object?> Listeners { get; } = [];
 
@@ -108,7 +126,6 @@ public class ToolBarButton : ISclassComponent
     /// <summary>The tooltip text (Java getTooltiptext).</summary>
     public string? tooltipText { get; private set; }
 }
-
 
 
 

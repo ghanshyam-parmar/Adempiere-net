@@ -3,6 +3,15 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.adempiere.webui.component.Tabpanels</c> (37 J, ZK Tabpanels subclass).</summary>
 public class Tabpanels
 {
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
     /// <summary>The child tab panels (Java ZK <c>getChildren()</c>; each entry is a <see cref="Tabpanel"/>).</summary>
     public List<object?> Children { get; } = [];
 

@@ -196,6 +196,11 @@
                         {
                             <div><a href="@sponsor.href" target="_blank" rel="noopener">@sponsor.label</a></div>
                         }
+                        <div><b>Contributors</b></div>
+                        @foreach (var contributor in aboutWindow.contributors)
+                        {
+                            <div><a href="@contributor.href" target="_blank" rel="noopener">@contributor.label</a></div>
+                        }
                     </div>
                 }
                 else if (aboutTab == 2)

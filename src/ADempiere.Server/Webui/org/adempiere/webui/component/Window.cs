@@ -172,6 +172,18 @@ public class Window
     /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
     public bool Detached { get; private set; }
 
+    private readonly Dictionary<string, object?> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: records the listener under the event name (the
+    /// ZK client dispatch is not ported).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is not null && listener is not null)
+        {
+            eventListeners[evt] = listener;
+        }
+    }
+
     /// <summary>The component uuid (Java ZK <c>getUuid()</c>): generated per instance, as ZK does.</summary>
     private readonly string uuid = Guid.NewGuid().ToString("N");
 
