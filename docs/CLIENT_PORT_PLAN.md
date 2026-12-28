@@ -12893,3 +12893,21 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (tmp takeover); `ToolBarButton` attributes; `WGraph` 6-arg constructor (goal, zoom, chartSelection, hideTitle,
   renderTable, renderChart).
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (WCharge full port; Charge controller moved to Core)
+
+- `apps/form/WCharge.cs` rewritten (41 -> ~500 lines) extending the shared `Compiere.Apps.Forms.Charge` controller:
+  nested `EColumn` (SELECT/VALUE/NAME/EXPENSE with index/title/count), dough `initForm` + `staticInitialise` +
+  `zkInit` (Borderlayout: new-charge grid North, account panel Center, confirm grid + separator South),
+  `createAccountPanel` (account table with bold title, right-aligned "Create From Account" button), `createNewChargePanel`
+  (value/name textboxes with cols 10/20, expense checkbox checked by default, Create New button, span-3 bold title rows,
+  separators), `dynamicInitialise` (`FindChargeElementID`, `newListModelTable(GetData())` row-by-row model,
+  `setData(model, GetColumnNames())`, `SetColumnClass(m_tblData)`, `FindTaxCategoryID`), `onEvent` (ConfirmPanel OK id
+  or no element -> close, Create New -> `createNew`, Create From Account -> `createAccount`), `createNew`
+  (WrongValueException for missing value/name, CreateElementValue/CreateCharge + FDialog info/error),
+  `createAccount` (CreateAccount(m_tblData) + created/rejected FDialog), `createConfirmPanel`, `close`,
+  `getForm`/`IFormController.GetForm` (ADForm).
+- `Compiere.Apps.Forms.Charge` moved from `ADempiere.Client.WinForms` to `ADempiere.Core` (WinForms-free); its
+  `GetValueAt` helper now uses `IMiniTable.GetValueAt` (the earlier `MiniTable` cast gap is gone; WListbox implements it
+  explicitly).
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).

@@ -20,9 +20,8 @@ namespace Compiere.Apps.Forms;
 /// <see cref="System.Text.StringBuilder"/>.</item>
 /// <item><c>PreparedStatement</c>/<c>ResultSet</c>/<c>SQLException</c> → <see cref="DB.PrepareStatement(string,IReadOnlyList{object?},string?,int)"/>,
 /// <see cref="System.Data.Common.DbDataReader"/> and <see cref="Exception"/>, with the <see cref="JdbcRead"/> accessors.</item>
-/// <item><c>IMiniTable.getValueAt</c> is not declared by the ported <see cref="IMiniTable"/> (only
-/// <c>setValueAt</c>): <see cref="CreateAccount"/> reads cells through the concrete <see cref="MiniTable"/> cast, the same
-/// reported gap the ported <c>PaySelect</c> documents.</item>
+/// <item><c>IMiniTable.getValueAt</c> is the ported <see cref="IMiniTable.GetValueAt"/> (both the WinForms
+/// <c>MiniTable</c> and the web <c>WListbox</c> implement the interface explicitly).</item>
 /// <item><c>MElementValue.ACCOUNTTYPE_Expense</c>/<c>ACCOUNTSIGN_Natural</c> are the ported constants; the
 /// <c>MElementValue(ctx, value, name, description, accountType, accountSign, isDocControlled, isSummary, trxName)</c>
 /// constructor is the ported one.</item>
@@ -397,13 +396,12 @@ public class Charge
     }
 
     /// <summary>
-    /// Reads a cell of the mini table: the ported <see cref="IMiniTable"/> declares only the setter, so the getter is taken
-    /// from the concrete <see cref="MiniTable"/> (reported gap of the grid interface).
+    /// Reads a cell of the mini table through <see cref="IMiniTable.GetValueAt"/> (Java <c>IMiniTable.getValueAt</c>).
     /// </summary>
     /// <param name="dataTable">the table.</param>
     /// <param name="row">the row.</param>
     /// <param name="column">the column.</param>
-    /// <returns>the value, or <see langword="null"/> for a non-<see cref="MiniTable"/> implementation.</returns>
+    /// <returns>the value.</returns>
     private static object? GetValueAt(IMiniTable dataTable, int row, int column)
-        => dataTable is MiniTable table ? table.GetValueAt(row, column) : null;
+        => dataTable.GetValueAt(row, column);
 }
