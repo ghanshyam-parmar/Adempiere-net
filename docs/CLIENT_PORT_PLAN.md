@@ -13106,3 +13106,28 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `hasZoom`; empty `saveSelectionDetail`; `hasOutstandingChanges`/`setFieldOldValues` over the four tracked fields.
 - component additions while porting: `Button.setAttribute/getAttribute`, `Div.setAlign/getAlign`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoBPartnerPanel full class port)
+
+- `panel/InfoBPartnerPanel.cs` rewritten completely (225 -> 789 lines): deprecated 8-arg constructor, the port 3-arg
+  constructor for `showBPartner`, and the Java 9-arg constructor (title, m_isSOTrx/m_isSOMatch, IsSummary/IsActive
+  where clause, `s_Layout` 8 columns incl. the credit-available expression, `s_From`/`s_Order`, totals, statInit,
+  initInfo, auto query); `initComponents` (six labels/textboxes with maxlength 40 + zk_component_ID + onChange listeners,
+  SearchAND checkbox with text/name/tooltip/selected true/attribute, only-customers/vendors checkbox with label per
+  m_isSOTrx and selected m_isSOMatch); `statInit` (two criteria rows, statusBar east hiding, Contact table layout
+  (AD_User columns with greeting/location subqueries) + prepareTable + multi-selection false + autoSize + model
+  listener adapter + attribute, Location table layout (C_BPartner_Location columns incl. address) + prepareTable on
+  l with location join + ADDRESS_INDEX=5 + model listener, detail Tabbox with Tabpanels/Tabs (Contact/Location tabs with
+  onSelect listeners and their table panels) + Subordinate_Tabs attribute, Borderlayout in the collapsible south with
+  title/tooltip ContactAndAddress, criteria grid, setSizes, contact/address table action listeners); `initInfo()` ->
+  `initInfo(0,"",true)`; `initInfo(recordId, value, reset)` (clear, record id, regex numeric -> Value else Name, context
+  C_BPartner_ID fallback); `recordSelected`/`noRecordSelected` (partner id, refresh, south open/close); `onEvent` (Tab
+  target -> refresh, else base); `refresh` (lead key, Contact vs Location tab query loading contactTbl/addressTbl,
+  MLocation.GetBPLocation text into the Address column, autoSize); `getSQLWhere` (ID/value/name/contact/email/phone/postal
+  conditions joined AND/OR by SearchAND, only-customers/vendors static clause); `setParameters` (binds ID + six texts via
+  SqlParameterBinder); `saveSelectionDetail` (AD_User_ID/address lead keys resolved, C_BPartner_ID/AD_User_ID/
+  C_BPartner_Location_ID context); `showHistory` (InvoiceHistory + setVisible) / `hasHistory`; `zoom`/`hasZoom`;
+  `hasOutstandingChanges`/`setFieldOldValues` over all eight tracked fields; `clearParameters`; nested table-model and
+  contact/address selection adapter listeners.
+- component additions: `Tabs.setAttribute/getAttribute`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
