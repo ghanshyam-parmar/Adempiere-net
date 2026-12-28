@@ -33,6 +33,15 @@ public class Window
     /// <summary>The title (Java getTitle/setTitle).</summary>
     public string? Title { get; set; }
 
+    /// <summary>The tooltip text (Java ZK <c>getTooltiptext()</c>/<c>setTooltiptext(String)</c>).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? tooltiptext) => Tooltiptext = tooltiptext;
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
     /// <summary>The left position (Java ZK <c>getLeft()</c>/<c>setLeft(String)</c>).</summary>
     public string? Left { get; private set; }
 

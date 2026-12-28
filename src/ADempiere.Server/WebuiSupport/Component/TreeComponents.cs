@@ -7,6 +7,27 @@ namespace org.adempiere.webui.component;
 /// </summary>
 public class Tree : HtmlBasedComponent
 {
+    /// <summary>Java ZK <c>isMultiple()</c>/<c>setMultiple(boolean)</c>.</summary>
+    public bool Multiple { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setMultiple(boolean)</c>.</summary>
+    public void setMultiple(bool multiple) => Multiple = multiple;
+
+    /// <summary>Java ZK <c>isMultiple()</c>.</summary>
+    public bool isMultiple() => Multiple;
+
+    /// <summary>Java ZK <c>isFixedLayout()</c>/<c>setFixedLayout(boolean)</c>.</summary>
+    public bool FixedLayout { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setFixedLayout(boolean)</c>.</summary>
+    public void setFixedLayout(bool fixedLayout) => FixedLayout = fixedLayout;
+
+    /// <summary>Java ZK <c>isFixedLayout()</c>.</summary>
+    public bool isFixedLayout() => FixedLayout;
+
+    /// <summary>Java ZK <c>setClass(String)</c>: maps to the CSS class.</summary>
+    public void setClass(string? cssClass) => setSclass(cssClass);
+
     private object? model;
 
     private object? treeitemRenderer;

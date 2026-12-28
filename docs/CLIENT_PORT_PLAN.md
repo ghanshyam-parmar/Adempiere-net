@@ -13509,3 +13509,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Support: Core `MTreeNode.GetName`; Component `Window` Left/Top/setLeft/setTop/getLeft/getTop; `Treecell(label,image)`
   with Image; `ADTreeFavoriteOnDropListener.create` accepts the windowNo argument (optional, stored on WindowNo).
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (DPRecentItems full class port)
+
+- `dashboard/DPRecentItems.cs` rewritten completely (67 -> 290 lines): message constants; `tree` (typed Component.Tree),
+  SimpleTreeModel/root, Vbox recent-items box, toolbar buttons; constructor -> `initCoponents` (translated tooltips,
+  Panel + Panelchildren + Vbox, horizontal toolbar 18px with trash-can ToolBarButton (DASHBOARD_DELETE_IMAGE, droppable
+  "deleteRecentItems", onDrop listener, margin style) and refresh ToolBarButton (DASHBOARD_REFRESH_IMAGE, onClick); refresh);
+  `initTree` (create tree single-selection/100% width/no fixed layout/border none/"menu-tree" class/renderer, clear and
+  remove first child, root SimpleTreeNode + SimpleTreeModel, tree.setModel); `refresh()` (rebuild tree, DeleteExtraItems,
+  GetFromUserAndRole, null-label rows deleted with force, one node per item under the root, setModel to force redraw);
+  `onEvent` (row click -> window change opens window with MQuery.GetEqualQuery(TableName+"_ID", Record_ID) or menu option
+  -> onMenuSelected; refresh button click -> refresh; DropEvent on trash can -> remove the path node from the model,
+  Delete(false), refresh; Java getRoot() compile bug corrected to tModel.getRoot()); `refresh(ServerPushTemplate)`;
+  `updateUI` (refresh + bxRecentItems.invalidate); `render` (Treecell label + menu action icon via MMenu.GetFromId/Action,
+  Treerow creation with click/double-click listeners, draggable "deleteRecentItems", translated tooltip, item value).
+- Component support: `Window` tooltip (getTooltiptext/setTooltiptext); `ToolBar` height/tooltip + orientation/default
+  constructors; `ToolBarButton(label, image)` ctor + Droppable/Style/tooltip getter; `Tree` multiple/fixed-layout/setClass;
+  new `Panelchildren` component.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

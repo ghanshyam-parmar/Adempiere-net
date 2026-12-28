@@ -78,6 +78,31 @@ public class ToolBarButton : ISclassComponent
         Name = name;
     }
 
+    /// <summary>Java ZK <c>Toolbarbutton(String label, String image)</c>.</summary>
+    public ToolBarButton(string? label, string? image)
+    {
+        Label = label;
+        Image = image;
+    }
+
+    /// <summary>The droppable type (Java ZK <c>getDroppable()</c>/<c>setDroppable(String)</c>).</summary>
+    public string? Droppable { get; private set; }
+
+    /// <summary>Java ZK <c>setDroppable(String)</c>.</summary>
+    public void setDroppable(string? droppable) => Droppable = droppable;
+
+    /// <summary>Java ZK <c>getDroppable()</c>.</summary>
+    public string? getDroppable() => Droppable;
+
+    /// <summary>The style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
     /// <summary>Java <c>getName()</c>.</summary>
     public string? getName() => Name;
 
@@ -135,6 +160,9 @@ public class ToolBarButton : ISclassComponent
     /// <summary>The tooltip text (Java getTooltiptext).</summary>
     public string? tooltipText { get; private set; }
 
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => tooltipText;
+
     /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
     private readonly Dictionary<string, object?> attributes = [];
 
@@ -144,4 +172,3 @@ public class ToolBarButton : ISclassComponent
     /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
     public void setAttribute(string name, object? value) => attributes[name] = value;
 }
-

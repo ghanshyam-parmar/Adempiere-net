@@ -12,6 +12,35 @@ public class ToolBar
     /// <summary>The style (Java ZK getStyle/setStyle).</summary>
     public string? Style { get; private set; }
 
+    /// <summary>The height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>The tooltip (Java ZK <c>getTooltiptext()</c>/<c>setTooltiptext(String)</c>).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>Toolbar(String orient)</c>.</summary>
+    public ToolBar(string? orient)
+    {
+        Orient = orient;
+    }
+
+    /// <summary>Java ZK <c>Toolbar()</c>.</summary>
+    public ToolBar()
+    {
+    }
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
+    /// <summary>Java ZK <c>getHeight()</c>.</summary>
+    public string? getHeight() => Height;
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? tooltiptext) => Tooltiptext = tooltiptext;
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
     /// <summary>Java ZK <c>getOrient()</c>.</summary>
     public string? getOrient() => Orient;
 
