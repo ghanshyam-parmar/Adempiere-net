@@ -12720,3 +12720,30 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - documented substitutions: ZK DOM/event dispatch stand-ins; WPaySelect/WPayPrint/WMatch embed their WinForms-only bases;
   FDialog returns default for asks; PDF merge in cmd_print throws (documented gap in AEnv.mergePdf); LoginPanel ZK table
   markup -> stand-ins and OpenID/token hooks recorded; WBPartner document number without consuming the sequence.
+
+### 2026-12-28 (WPayment full port onto Core PaymentFormController)
+
+- Core move: `Adempiere.Controller.PaymentFormController` (1078 lines: init, payment amount/date, EMU currencies, payment
+  rules/terms, BP accounts, credit cards, bank accounts/cash books, converted amounts, checkMandatory, saveChanges,
+  processOnline, whichPanel, error/doc number) and `Adempiere.Controller.Ed.CPaymentEditor` moved from WinForms to Core
+  (`src\ADempiere.Core\Adempiere\Controller\PaymentFormController.cs`, `...\Controller\Ed\CPaymentEditor.cs`); WinForms
+  copies removed, full solution still builds.
+- `apps/form/WPayment.cs` rewritten (402 -> ~1080 lines), `WPayment : Component.Window, CPaymentEditor`:
+  - ctor(int windowNo, GridTab mTab, WButtonEditor button): builds controller from button.getValues(), title
+    "Payment", mode modal, zkInit + dynInit(button), border normal, initOK / error handling.
+  - zkInit: main panel/borderlayout/North payment-rule combo row, five rule panels (kPanel credit card: type/name/number/
+    exp/amount/approval/online/status; tPanel direct debit/credit: account/amount/online/status; sPanel cheque: bank
+    account/currency (EMU)/amount/routing/account no/check no/online/status; pPanel payment term; bPanel cash: cash
+    book/currency/date acct/amount), centre + south confirm panel, action listeners.
+  - dynInit: controller.Init + error, amount fields, date, EMU currencies + conversion listeners, payment rules combo
+    (selected or first), payment terms, BP accounts, credit cards, bank accounts, cash books.
+  - onEvent (OK/Enter with PaymentCreateConfirmation -> saveChanges -> dispose; Cancel/onCancel; payment combo selection;
+    currency conversion; online buttons lockUI + runProcessOnline), lockUI/showBusyDialog/runProcessOnline/unlockUI/
+    hideBusyDialog/updateUI, onPaymentComboSelection, show(panel id + window sizes), saveChanges (error/doc number
+    FDialog), processOnline.
+  - all CPaymentEditor members implemented explicitly (GetPaymentRule/GetBankAccount/GetCashBook/GetDateAcct/
+    GetPaymentAmount/GetCreditCardType/GetBPBankAccount/GetPaymentTerm/GetCreditCardNumber/Expiry/Name/
+    GetCheckAccountNumber/Routing/Number/SetMandatory/SetError) forwarding to the Java-named camelCase members.
+- full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
+- substitutions: ZK DOM/event stand-ins (ZkEvent/raw target/id string), Space -> Separator, AuEcho -> synchronous
+  runProcessOnline, BusyDialog marker, FDialog.ask default false.
