@@ -13463,3 +13463,29 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Value/getValue/setValue, ParentItem/getParentItem, setLabel (tree row + label cell) and Treechildren child support;
   `Checkbox(string label)` constructor.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (WTreeMaintenance full class port + tree model support)
+
+- `apps/form/WTreeMaintenance.cs` rewritten completely (20 -> 413 lines): extends the moved
+  `Compiere.Apps.Forms.TreeMaintenance` controller, IFormController; constructor (preInit, jbInit, action_loadTree,
+  `LayoutUtils.sendDeferLayoutEvent(mainLayout, 100)`, severe log on failure); `preInit` (tree selector listbox from
+  GetTreeData with select mold/action listener/first item, center tree with onSelect listener); `jbInit` (button
+  images/tooltips/listeners, form/layout sizes/styles, translated labels, north panel with tree label/selector,
+  all-nodes checkbox, info label and Add-All/Add/Delete/Delete-All buttons with spacers, center tree flex/autoscroll,
+  east 45% listbox vflex/fixed layout/onSelect); `dispose`; `onEvent` (tree selector -> reload + defer layout; add/delete
+  buttons via SimpleListModel selected element; delete-all; list/tree selection); `action_loadTree` (selected KeyNamePair,
+  reset list for key <= 0, MTree + all-nodes checkbox/button state, SimpleListModel from GetTreeItemData with
+  renderer/model, tree model/columns/foot/children reset, SimpleTreeModel.initADTree); `onListSelection` (find/select tree
+  item via getPath/renderItemByPath, Add enabled only when absent); `onTreeSelection` (select matching list item by
+  MTreeNode id); `action_treeAdd` (update existing node name/allows-children/image-indicator + nodeUpdated + tooltip, or
+  add new MTreeNode-backed node and rebuild items; AddNode); `action_treeDelete` (remove model node + rebuild items;
+  DeleteNode); `action_treeAddAll`; `action_treeDeleteAll` (FDialog.ask); `getForm` (+ explicit IFormController).
+- `Compiere/Apps/Form/TreeMaintenance.cs` moved from ADempiere.Client.WinForms to ADempiere.Core (same namespace).
+- `component/SimpleTreeModel.cs` rewritten (full Java class): logger, getPath (child-index path), isLeaf, getChildCount,
+  addNode(parent,newNode,index), find by MTreeNode node id, Java render (Treerow/Treecell/draggable/droppable/onDrop),
+  completed initADTree (where-clause parse, Treecols default, page size -1, renderer/model, failure log), onEvent drop.
+- Tree component support: `Tree` gains model/treeitemRenderer/pageSize, getTreecols/getTreefoot/getTreechildren,
+  getSelectedItem, renderItemByPath (rebuilds items from the model when stale), model-based item materialisation;
+  `Treeitem` gains Value/setLabel/Selected; `Treerow` gains draggable/droppable + Treecell label; new `Space` and `East`
+  components; `Listbox(KeyNamePair[])` constructor; `Button.setSrc/getSrc`; Borderlayout East routing.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

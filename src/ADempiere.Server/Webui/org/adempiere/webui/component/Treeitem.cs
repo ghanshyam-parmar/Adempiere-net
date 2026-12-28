@@ -10,6 +10,14 @@ public class Treeitem : HtmlBasedComponent
     /// <summary>The parent tree item (Java ZK <c>getParentItem()</c>).</summary>
     public Treeitem? ParentItem { get; set; }
 
+    private bool selected;
+
+    /// <summary>Java ZK <c>isSelected()</c>.</summary>
+    public bool isSelected() => selected;
+
+    /// <summary>Java ZK <c>setSelected(boolean)</c>.</summary>
+    public void setSelected(bool value) => selected = value;
+
     /// <summary>Java ZK <c>getValue()</c>.</summary>
     public object? getValue() => Value;
 

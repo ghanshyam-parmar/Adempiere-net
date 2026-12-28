@@ -7,6 +7,196 @@ namespace org.adempiere.webui.component;
 /// </summary>
 public class Tree : HtmlBasedComponent
 {
+    private object? model;
+
+    private object? treeitemRenderer;
+
+    private int pageSize;
+
+    /// <summary>Java ZK <c>getModel()</c>: the tree model set through <see cref="setModel"/>.</summary>
+    public object? getModel() => model;
+
+    /// <summary>
+    /// Java ZK <c>setModel(Object)</c>: stores the model and builds the tree items for a
+    /// <see cref="SimpleTreeModel"/> (the ZK lazy rendering is ported by materialising the root's children as
+    /// <see cref="Treeitem"/> rows with their nested children; the header columns are kept).
+    /// </summary>
+    public void setModel(object? model)
+    {
+        this.model = model;
+        RebuildFromModel();
+    }
+
+    /// <summary>Java ZK <c>getTreeitemRenderer()</c>/<c>setTreeitemRenderer(TreeitemRenderer)</c>.</summary>
+    public object? getTreeitemRenderer() => treeitemRenderer;
+
+    /// <summary>Java ZK <c>setTreeitemRenderer(TreeitemRenderer)</c>.</summary>
+    public void setTreeitemRenderer(object? treeitemRenderer) => this.treeitemRenderer = treeitemRenderer;
+
+    /// <summary>Java ZK <c>setPageSize(int)</c>.</summary>
+    public void setPageSize(int pageSize) => this.pageSize = pageSize;
+
+    /// <summary>Java ZK <c>getPageSize()</c>.</summary>
+    public int getPageSize() => pageSize;
+
+    /// <summary>Java ZK <c>getTreecols()</c>: the tree header columns child, or null.</summary>
+    public Treecols? getTreecols()
+    {
+        foreach (var child in Children)
+        {
+            if (child is Treecols cols)
+            {
+                return cols;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Java ZK <c>getTreefoot()</c>: the tree foot child (not ported; always null).</summary>
+    public object? getTreefoot() => null;
+
+    /// <summary>Java ZK <c>getTreechildren()</c>: the root treechildren child, or null.</summary>
+    public Treechildren? getTreechildren()
+    {
+        foreach (var child in Children)
+        {
+            if (child is Treechildren children)
+            {
+                return children;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Java ZK <c>getSelectedItem()</c>: the first selected tree item in the tree, or null.</summary>
+    public Treeitem? getSelectedItem()
+    {
+        foreach (var item in getItems())
+        {
+            var selected = FindSelected(item);
+            if (selected != null)
+            {
+                return selected;
+            }
+        }
+
+        return null;
+    }
+
+    private static Treeitem? FindSelected(Treeitem item)
+    {
+        if (item.isSelected())
+        {
+            return item;
+        }
+
+        foreach (var child in item.Children)
+        {
+            if (child is Treechildren children)
+            {
+                foreach (var childItem in children.getItems())
+                {
+                    var selected = FindSelected(childItem);
+                    if (selected != null)
+                    {
+                        return selected;
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Java ZK <c>renderItemByPath(int[] path)</c>: the tree item at the child-index path from the roots; when the
+    /// items are stale with respect to the current model they are rebuilt from the model first.
+    /// </summary>
+    public Treeitem? renderItemByPath(int[]? path)
+    {
+        if (path == null || path.Length == 0)
+        {
+            return null;
+        }
+
+        var item = GetItemAtPath(path);
+        if (item == null && model != null)
+        {
+            RebuildFromModel();
+            item = GetItemAtPath(path);
+        }
+
+        return item;
+    }
+
+    private Treeitem? GetItemAtPath(int[] path)
+    {
+        var roots = getItems();
+        if (path[0] < 0 || path[0] >= roots.Count)
+        {
+            return null;
+        }
+
+        var current = roots[path[0]];
+        for (var i = 1; i < path.Length; i++)
+        {
+            Treechildren? children = null;
+            foreach (var child in current.Children)
+            {
+                if (child is Treechildren tc)
+                {
+                    children = tc;
+                    break;
+                }
+            }
+
+            if (children == null)
+            {
+                return null;
+            }
+
+            var items = children.getItems();
+            if (path[i] < 0 || path[i] >= items.Count)
+            {
+                return null;
+            }
+
+            current = items[path[i]];
+        }
+
+        return current;
+    }
+
+    private void RebuildFromModel()
+    {
+        Children.RemoveAll(child => child is Treechildren);
+        if (model is SimpleTreeModel treeModel && treeModel.getRoot() is SimpleTreeNode root)
+        {
+            var rootChildren = new Treechildren();
+            BuildItems(rootChildren, root.Children);
+            Children.Add(rootChildren);
+        }
+    }
+
+    private static void BuildItems(Treechildren parent, IEnumerable<SimpleTreeNode> nodes)
+    {
+        foreach (var node in nodes)
+        {
+            var item = new Treeitem();
+            item.setValue(node);
+            item.setLabel(node.Name ?? node.Data?.ToString() ?? string.Empty);
+            parent.appendChild(item);
+            if (node.Children.Count > 0)
+            {
+                var childChildren = new Treechildren();
+                item.appendChild(childChildren);
+                BuildItems(childChildren, node.Children);
+            }
+        }
+    }
+
     /// <summary>Java ZK <c>getItems()</c>: the root tree items (items directly under the tree or under a root
     /// <see cref="Treechildren"/>).</summary>
     public List<Treeitem> getItems()

@@ -91,6 +91,19 @@ public class Listbox : ISclassComponent
         }
     }
 
+    /// <summary>Java <c>Listbox(KeyNamePair[] pairs)</c>: appends one item per pair (label = pair name, value = the
+    /// integer key, so <c>getSelectedItem().toKeyNamePair()</c> returns the pair again).</summary>
+    public Listbox(Compiere.Util.KeyNamePair[]? pairs)
+    {
+        if (pairs != null && pairs.Length > 0)
+        {
+            foreach (var pair in pairs)
+            {
+                appendItem(pair.Name, pair.Key);
+            }
+        }
+    }
+
     /// <summary>Java <c>setEnabled</c>.</summary>
     public void setEnabled(bool enabled) => Enabled = enabled;
 

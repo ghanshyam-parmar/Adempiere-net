@@ -101,6 +101,12 @@ public class Button
     /// <summary>Java ZK <c>setImage(String)</c>.</summary>
     public void setImage(string? image) => Image = image;
 
+    /// <summary>Java ZK <c>setSrc(String)</c> (Toolbarbutton): the image source, mapped to <see cref="Image"/>.</summary>
+    public void setSrc(string? src) => Image = src;
+
+    /// <summary>Java ZK <c>getSrc()</c>.</summary>
+    public string? getSrc() => Image;
+
     public bool pressed { get; private set; }
 
     /// <summary>Java <c>setPressed(boolean)</c>.</summary>

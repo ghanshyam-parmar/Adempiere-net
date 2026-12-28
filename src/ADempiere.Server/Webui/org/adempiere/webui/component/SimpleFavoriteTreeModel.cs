@@ -37,7 +37,7 @@ public class SimpleFavoriteTreeModel : SimpleTreeModel
     public override void addNode(SimpleTreeNode newNode) => base.addNode(newNode);
 
     /// <summary>Java <c>addNode(SimpleTreeNode newParent, SimpleTreeNode newNode, int index)</c>.</summary>
-    public void addNode(SimpleTreeNode newParent, SimpleTreeNode newNode, int index)
+    public override void addNode(SimpleTreeNode newParent, SimpleTreeNode newNode, int index)
     {
         if (index < 0 || index > newParent.Children.Count)
         {

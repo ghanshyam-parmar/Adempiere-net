@@ -170,6 +170,10 @@ public class Borderlayout : ISclassComponent
                 West = west;
                 Children.Add(c);
                 break;
+            case East east:
+                East = east;
+                Children.Add(c);
+                break;
         }
     }
 }

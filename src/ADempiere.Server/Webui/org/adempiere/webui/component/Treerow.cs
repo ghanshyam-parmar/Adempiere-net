@@ -28,8 +28,31 @@ public class Treerow : HtmlBasedComponent
             {
                 return label.getValue();
             }
+
+            if (child is Treecell cell)
+            {
+                return cell.getLabel();
+            }
         }
 
         return null;
     }
+
+    /// <summary>The draggable type/flag (Java ZK <c>setDraggable(String)</c>/<c>getDraggable()</c>).</summary>
+    public string? Draggable { get; private set; }
+
+    /// <summary>Java ZK <c>setDraggable(String)</c>.</summary>
+    public void setDraggable(string? draggable) => Draggable = draggable;
+
+    /// <summary>Java ZK <c>getDraggable()</c>.</summary>
+    public string? getDraggable() => Draggable;
+
+    /// <summary>The droppable type(s) (Java ZK <c>setDroppable(String)</c>/<c>getDroppable()</c>).</summary>
+    public string? Droppable { get; private set; }
+
+    /// <summary>Java ZK <c>setDroppable(String)</c>.</summary>
+    public void setDroppable(string? droppable) => Droppable = droppable;
+
+    /// <summary>Java ZK <c>getDroppable()</c>.</summary>
+    public string? getDroppable() => Droppable;
 }
