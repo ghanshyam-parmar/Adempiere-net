@@ -1,4 +1,5 @@
 using Component = org.adempiere.webui.component;
+using Compiere.MiniGrid;
 using Compiere.Model;
 
 namespace org.adempiere.webui.panel;
@@ -7,7 +8,7 @@ namespace org.adempiere.webui.panel;
 /// Port of <c>org.adempiere.webui.panel.ADTabPanel</c> (1995 J, partial): the tab panel the Blazor ADTabpanel component is the
 /// counterpart of (windowNo, grid, gridTab, title, query, activate, refresh).
 /// </summary>
-public class ADTabPanel : IADTabPanel
+public class ADTabPanel : IADTabPanel, DataStatusListener
 {
     /// <summary>The window number (Java public int windowNo).</summary>
     public int windowNo;
@@ -577,6 +578,9 @@ public class ADTabPanel : IADTabPanel
             }
         }
     }
+
+    /// <summary><see cref="DataStatusListener"/> explicit member (Java <c>dataStatusChanged(DataStatusEvent)</c>).</summary>
+    void DataStatusListener.DataStatusChanged(DataStatusEvent e) => dataStatusChanged(e);
 
     /// <summary>Java <c>vetoableChange(PropertyChangeEvent e)</c>: on GridTable.PROPERTY (row save) asks for confirmation
     /// when auto-commit is off or a commit warning exists; a denied save vetoes the change.</summary>

@@ -13393,3 +13393,27 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   IFormController -> ApplicationException; IFormController form gets `setICustomForm(customForm)`; initialisation
   failures logged severe and wrapped). `Component.Window` gained `ContentSclass`/`setContentSclass`/`getContentSclass`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (WQuickEntrySheet full class port)
+
+- `apps/form/WQuickEntrySheet.cs` rewritten completely (47 -> 443 lines): Java 6-arg constructor (attach data-status
+  listeners to this and the tab panel, enable events, setADTabPanel/setADWindowPanel, addKeyListener, quick-entry flag,
+  keep form grid tab, restore tab grid tab + query with only-current-rows/days and role MaxQueryRecords, own transaction
+  `Trx.get(Trx.createTrxName("QuickEntry"), true)` + MTable trx name, gridPanel.init, CtrlKeys "^q^#enter" Keylistener,
+  initForm, 70%x80%) plus the 4-arg compatibility overload; `initForm`; `createNewRow` (dataIgnore, insert record ->
+  createNewLine else rollback/close/clear trx and AdempiereException); `initZk` (99% border layout: north grid, center
+  grid panel, south confirm panel + separator + status bar; Delete/Save/Ignore buttons enabled from read-only; click
+  listeners; Cancel onCancel listener + Keylistener; addComponentsLeft; title/name, maximizable/maximized/closable,
+  position center); `onEvent` (Ctrl+Enter dispose / Ctrl+Q ignore via Keylistener key code; OK/Cancel/Save/Delete/
+  Refresh/Ignore button targets); `onSave` (row-changed check, dataSave(true), retrieveErrorString -> status line, toolbar
+  current panel afterSave(true), needSave, toolbar update for non-new, trx commit); `onRefresh`; `onIgnore` (rollback,
+  dataIgnore, createNewLine when empty, addKeyListener, updateListIndex, toolbar); `onDelete` (row >= 0, FDialog.ask
+  "DeleteRecord?", dataDelete + dataRefresh(true), createNewLine when empty, updateListIndex); `dispose` (onIgnore,
+  quick-entry flags off on both tabs, listeners removed, list panel key listener, tab grid tab restored, rollback/close
+  trx, clear MTable trx); `dataStatusChanged(DataStatusEvent)` (window-panel forwarding, status DB/line composition with
+  " - " newline replacement, show-popup rule, error/warning confirmation + FDialog.warn, toolbar from isNew);
+  `updateToolbar`; explicit DataStatusListener member.
+- `panel/ADTabPanel.cs`: implements `DataStatusListener` (explicit member forwarding to `dataStatusChanged`).
+- `panel/AbstractADWindowPanel.onQuickEntry`: passes the tab panel's GridPanel, current grid tab, days/rows and the
+  typed grid tab cast.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

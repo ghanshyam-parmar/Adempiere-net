@@ -1549,12 +1549,19 @@ public abstract class AbstractADWindowPanel
     {
         logger.Fine("Invoke Quick Entry Form");
         var tabPanel = (toolbar as Component.CWindowToolbar)?.getCurrentPanel() as ADTabPanel;
-        var currentGrid = tabPanel?.getGridTab() ?? getActiveGridTab();
+        var currentGrid = (tabPanel?.getGridTab() as GridTab) ?? getActiveGridTab();
         if (tabPanel is null || currentGrid is null)
         {
             return;
         }
 
-        _ = new org.adempiere.webui.apps.form.WQuickEntrySheet(tabPanel.getListPanel(), currentGrid, tabPanel, this);
+        var quickGridPanel = tabPanel.getListPanel() as Component.GridPanel;
+        if (quickGridPanel is null)
+        {
+            return;
+        }
+
+        _ = new org.adempiere.webui.apps.form.WQuickEntrySheet(quickGridPanel, currentGrid, tabPanel, this,
+            m_onlyCurrentDays, m_onlyCurrentRows);
     }
 }
