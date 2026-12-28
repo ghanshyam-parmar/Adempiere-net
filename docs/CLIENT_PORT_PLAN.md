@@ -13227,3 +13227,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `getSelectedIndex` (index of the selected value, 0 when none); `getNumberOfOptions` (item count).
 - component addition: `Grid.setId/getId`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (WRecordAccessDialog full class port)
+
+- `window/WRecordAccessDialog.cs` rewritten completely (26 -> 366 lines): constructor (title RecordAccessDialog, modal
+  attribute, border normal, 600px, sizable, log table/record, dynInit + jbInit, AEnv.showWindow); `dynInit` (role list
+  via MRole access SQL + DB.GetKeyNamePairs with the Java empty first pair prepended, Listbox pairs ctor + select mold;
+  AD_Record_Access rows of the table/record/client loaded as MRecordAccess reader instances; setLine(0, false));
+  `jbInit` (ToolbarButtons Delete/New/Previous/Next with images/tooltips, checkbox labels, grid with New/role+flags/Delete
+  row, Down/row label row, spans-7 row with right-aligned ConfirmPanel Div, click listeners + confirmPanel action
+  listener); `setLine(rowDelta, newRecord)` (empty/new/navigation cases with clamping, "+row/max" label, up/down
+  disabled state); `setLine(MRecordAccess ra)` (role/flags from the entry or defaults, delete disabled when null, find the
+  role list item and select it, m_currentData); `onEvent` (Up/Down/New navigation, Delete, OK save-or-return, dispose);
+  `cmd_save` (selected role, creates/updates MRecordAccess with IsActive/IsExclude/IsReadOnly/IsDependentEntities, Save);
+  `cmd_delete` (Delete(true) and remove the row).
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
