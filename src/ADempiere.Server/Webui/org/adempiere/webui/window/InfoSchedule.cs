@@ -125,7 +125,7 @@ public class InfoSchedule : Component.Window
     private ConfirmPanel confirmPanel = new ConfirmPanel(true);
 
     /// <summary>Number of <c>invalidate()</c> calls (Java ZK re-render request; the port records it).</summary>
-    public int InvalidateCount { get; private set; }
+    public new int InvalidateCount { get; private set; }
 
     /// <summary>
     /// Constructor (Java <c>InfoSchedule(MResourceAssignment, boolean)</c>): sets the window title/mode/size/border,
@@ -475,7 +475,7 @@ public class InfoSchedule : Component.Window
     }	//	dispose
 
     /// <summary>Java ZK <c>invalidate()</c>: ZK re-renders the window; the port records the request.</summary>
-    public void invalidate() => InvalidateCount++;
+    public new void invalidate() => InvalidateCount++;
 
     /*************************************************************************/
 

@@ -174,6 +174,12 @@ public class Window
         Disposed = true;
     }
 
+    /// <summary>The number of <see cref="invalidate"/> calls (port-only; replaces the ZK browser re-render).</summary>
+    public int InvalidateCount { get; private set; }
+
+    /// <summary>Java ZK <c>invalidate()</c>: requests a re-render (recorded in <see cref="InvalidateCount"/>).</summary>
+    public void invalidate() => InvalidateCount++;
+
     /// <summary>Java ZK <c>detach()</c>: removes the window from its parent (recorded; the port keeps no parent link).
     /// </summary>
     public void detach() => Detached = true;

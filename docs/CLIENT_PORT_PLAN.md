@@ -13159,3 +13159,28 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Supporting members: `X_S_ResourceAssignment` setters for AssignDateFrom/AssignDateTo/Qty/S_Resource_ID; `ListItem`
   getLabel/getValue; `Timebox.setStyle/getStyle`; InfoSchedule now calls the 3-arg WAssignmentDialog as in Java.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (WFileImport full class port; FileImportController moved to Core)
+
+- `apps/form/WFileImport.cs` rewritten completely (48 -> 518 lines) extending the shared
+  `Adempiere.Controller.FileImportController` and implementing IFormController: `initForm` (jbInit, dynInit, Borderlayout
+  North/Center/South with the CustomForm 100% closable/normal); `jbInit` (loadData image + click listener, charset
+  Listbox from the runtime encodings with UTF-8 initial, File button label/tooltip/listener, charset select mold/rows 0/
+  tooltip, info label, format label, pickFormat select, next/previous buttons with labels/tooltips/listeners, record
+  label, north toolbar order, rawData textbox width/cols 80/rows MAX_SHOWN_LINES/height 40%, preview panel 100%/58%/
+  overflow, center panel 100% with rawData + separator + preview, loadData hidden, confirm panel onClick listener);
+  `dynInit` (s_none + AD_ImpFormat names via MRole access SQL, selected index 0 + onSelect, charset selection from the
+  list items, charset onSelect, OK disabled); `onEvent` (file -> load file + fillView, charset -> SetCharset +
+  reload + record-1 + applyFormat, format -> load format + fillView, next/previous -> applyFormat, Ok -> SetBusy +
+  process + SetBusy, loadData -> ReadFromConnection, Cancel -> close active window; OK enabled by data/row counts);
+  `cmd_loadFile` (Media from Fileupload.Get(this); binary stream or reader + selected charset -> ReaderInputStream;
+  button label; Cmd_reloadFile(stream)); `cmd_loadFormat` (clear preview, format name/s_none, LoadFormat, formatName
+  error, per-row Label + Hbox 100%/30-70%/padding with right-aligned label and Textbox margin, record -1, loadData
+  visible when from connection, clearPreview); `cmd_applyFormat` (row/data guard, record+/-1 + clamping, record label,
+  ParseLine, field texts); `cmd_processData` (Cmd_process, clearView, FDialog error/info); SetBusy/ClearView/
+  ClearPreview/FillView/FillInfoView/AddLine overrides with Java camelCase aliases; rawDataText property; getForm +
+  explicit IFormController.GetForm; GetAvailableCharsets (runtime encodings de-duplicated); nested `Media` and
+  `Fileupload` stand-ins (media name/binary/stream/reader; setMedia supplies the ZK upload result).
+- `Adempiere.Controller.FileImportController` moved from `ADempiere.Client.WinForms` to `ADempiere.Core` (WinForms-free).
+- component additions: `Window.invalidate()/InvalidateCount` (InfoSchedule's own members now declared `new`).
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
