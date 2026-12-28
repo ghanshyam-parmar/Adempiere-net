@@ -3,8 +3,41 @@ namespace org.adempiere.webui.component;
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.Borderlayout</c> (84 J): the five append methods returning the layout (ZK Borderlayout).
 /// </summary>
-public class Borderlayout
+public class Borderlayout : ISclassComponent
 {
+    /// <summary>The CSS class (Java ZK <c>getSclass()</c>/<c>setSclass(String)</c>; ISclassComponent).</summary>
+    private string? sclass;
+
+    /// <summary>Java ZK <c>getSclass()</c>.</summary>
+    public string? getSclass() => sclass;
+
+    /// <summary>Java ZK <c>setSclass(String)</c>.</summary>
+    public void setSclass(string? value) => sclass = value;
+
+    /// <summary>Visible (Java ZK <c>isVisible()</c>/<c>setVisible(boolean)</c>).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>The parent component (Java ZK <c>getParent()</c>).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>.</summary>
+    public void setParent(object? parent) => Parent = parent;
+
+    /// <summary>The children (Java ZK <c>getChildren()</c>): the appended region components.</summary>
+    public List<object?> Children { get; } = [];
+
+    /// <summary>Java ZK <c>getChildren()</c>.</summary>
+    public List<object?> getChildren() => Children;
+
     /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
     public string? Width { get; private set; }
 
@@ -42,6 +75,7 @@ public class Borderlayout
     public Borderlayout appendNorth(object? c)
     {
         North = c;
+        Children.Add(c);
         return this;
     }
 
@@ -49,6 +83,7 @@ public class Borderlayout
     public Borderlayout appendWest(object? c)
     {
         West = c;
+        Children.Add(c);
         return this;
     }
 
@@ -93,6 +128,7 @@ public class Borderlayout
     public Borderlayout appendSouth(object? c)
     {
         South = c;
+        Children.Add(c);
         return this;
     }
 
@@ -100,6 +136,7 @@ public class Borderlayout
     public Borderlayout appendEast(object? c)
     {
         East = c;
+        Children.Add(c);
         return this;
     }
 
@@ -107,6 +144,7 @@ public class Borderlayout
     public Borderlayout appendCenter(object? c)
     {
         Center = c;
+        Children.Add(c);
         return this;
     }
 
@@ -118,15 +156,19 @@ public class Borderlayout
         {
             case North north:
                 North = north;
+                Children.Add(c);
                 break;
             case South south:
                 South = south;
+                Children.Add(c);
                 break;
             case Center center:
                 Center = center;
+                Children.Add(c);
                 break;
             case West west:
                 West = west;
+                Children.Add(c);
                 break;
         }
     }

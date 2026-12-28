@@ -13305,3 +13305,24 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `setTabplacement` now override the base/interface members; `doAddTab(GridTab, IADTabPanel)`.
 - `panel/ADTabPanel.cs`: `getTabLevel()` -> grid tab level; `isCurrent()` -> grid tab `IsCurrent()`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (ListPanel full class port)
+
+- `component/ListPanel.cs` rewritten completely (87 -> 416 lines): constructors (`ListPanel()` -> `ListPanel(0)`; listbox +
+  south region; page size from `MSysConfig.GetIntValue("ZK_PAGING_SIZE", 100)`); `init(GridTab)` (table model/columns/fields,
+  `setupColumns`, `render`, `updateListIndex(true)`); `isInit`; `activate` (re-init on another grid tab, otherwise
+  renderer.stopEditing + selection sync + updateComponent); `refresh` (re-init or setModel + updateListIndex(true));
+  `updateListIndex()`/`updateListIndex(bool)` (grid current row, page size total/active page/list page sync, stopEditing and
+  updateComponent for old/new rows, selection set); `setPageSize`, `clear` (children), `showGrid`; `setupColumns` (sizable
+  ListHead, auto-sort ListHeader per displayed/displayedGrid field, width = 100 numeric / displayLength*9 with header*9
+  minimum clamped to 100..300px); `render` (adtab-grid-panel/adtab-grid sclass, vflex/fixed layout, onSelect listener,
+  updateModel, center region, detailed paging bar in south + onPaging listener + renderer.setPaging + parent invalidate, or
+  hide south when pageSize 0); `updateModel` (GridTableListModel with page size, stopEditing, GridTabListItemRenderer,
+  setItemRenderer/setModel); `deactivate`; `onEvent` (listbox selection -> onSelectedRowChange; paging change ->
+  clearSelection/setPage/select 0/onSelectedRowChange(0)); `onSelectedRowChange` (updateModelIndex or initialize check);
+  `updateModelIndex` (page offset, stopEditing(true), gridTab.Navigate); `getListbox`; `dynamicDisplay` (open tab, selective
+  guard, noData read-only, IsEditable(true) + dynamicDisplay per editor); `setWindowNo`.
+- Component support: `HtmlBasedComponent` and `Listbox` now implement `ISclassComponent` (sclass); `Borderlayout` implements
+  `ISclassComponent`, adds visibility/parent/children tracking (`getChildren` for clear); `Paging` gains
+  `getTotalSize/setTotalSize`, `setDetailed/isDetailed`; `GridPanel.isVisible` marked `new`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

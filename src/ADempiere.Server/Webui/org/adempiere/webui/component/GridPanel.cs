@@ -44,7 +44,7 @@ public class GridPanel : Borderlayout
     private bool visible = true;
 
     /// <summary>Java <c>isVisible()</c>.</summary>
-    public bool isVisible() => visible;
+    public new bool isVisible() => visible;
 
     /// <summary>The ADTabPanel (Java setADTabPanel/getADTabPanel).</summary>
     public object? ADTabPanel { get; private set; }

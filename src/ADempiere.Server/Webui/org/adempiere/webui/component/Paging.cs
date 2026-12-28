@@ -20,4 +20,22 @@ public class Paging : HtmlBasedComponent
 
     /// <summary>Java ZK <c>getPageSize()</c>.</summary>
     public int getPageSize() => PageSize;
+
+    /// <summary>The total number of rows (Java ZK <c>getTotalSize()</c>/<c>setTotalSize(int)</c>).</summary>
+    public int TotalSize { get; private set; }
+
+    /// <summary>Java ZK <c>getTotalSize()</c>.</summary>
+    public int getTotalSize() => TotalSize;
+
+    /// <summary>Java ZK <c>setTotalSize(int)</c>.</summary>
+    public void setTotalSize(int totalSize) => TotalSize = totalSize;
+
+    /// <summary>Whether the detailed pager is shown (Java ZK <c>isDetailed()</c>/<c>setDetailed(boolean)</c>).</summary>
+    public bool Detailed { get; private set; }
+
+    /// <summary>Java ZK <c>setDetailed(boolean)</c>.</summary>
+    public void setDetailed(bool detailed) => Detailed = detailed;
+
+    /// <summary>Java ZK <c>isDetailed()</c>.</summary>
+    public bool isDetailed() => Detailed;
 }

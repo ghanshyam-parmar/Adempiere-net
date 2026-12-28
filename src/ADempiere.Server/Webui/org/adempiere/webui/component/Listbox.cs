@@ -1,8 +1,17 @@
 namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.Listbox</c> (394 J, partial): the listbox state - mold, size, items, selection, value.</summary>
-public class Listbox
+public class Listbox : ISclassComponent
 {
+    /// <summary>The CSS class (Java ZK <c>getSclass()</c>/<c>setSclass(String)</c>; ISclassComponent).</summary>
+    private string? sclass;
+
+    /// <summary>Java ZK <c>getSclass()</c>.</summary>
+    public string? getSclass() => sclass;
+
+    /// <summary>Java ZK <c>setSclass(String)</c>.</summary>
+    public void setSclass(string? value) => sclass = value;
+
     /// <summary>Mold (Java setMold).</summary>
     public string? Mold { get; set; }
 

@@ -4,7 +4,7 @@ namespace org.adempiere.webui.component;
 /// Minimal stand-in for the ZK <c>org.zkoss.zk.ui.HtmlBasedComponent</c> the ported ZK widgets share: the child list and
 /// the size / style / visibility state. The ZK DOM and rendering are not ported; the state is kept for the forms.
 /// </summary>
-public class HtmlBasedComponent
+public class HtmlBasedComponent : ISclassComponent
 {
     /// <summary>The children (Java ZK <c>getChildren()</c>).</summary>
     public List<object?> Children { get; } = [];
