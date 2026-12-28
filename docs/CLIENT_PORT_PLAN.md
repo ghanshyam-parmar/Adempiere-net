@@ -13326,3 +13326,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `ISclassComponent`, adds visibility/parent/children tracking (`getChildren` for clear); `Paging` gains
   `getTotalSize/setTotalSize`, `setDetailed/isDetailed`; `GridPanel.isVisible` marked `new`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (FDialog full class port)
+
+- `window/FDialog.cs` rewritten completely (63 -> 192 lines): `constructMessage` (translated AD_Message via
+  `Msg.GetMsg`, optional detail after `<br><br>`, newlines -> `<br>`); `warn(int, string, string)` ->
+  `warn(windowNo, null, adMessage, null, title)`; `warn(int, Component, string, string)` -> 5-arg; full 5-arg `warn`
+  (logger info, title = explicit or `AEnv.getDialogHeader`, `Messagebox.showDialog(..., OK, EXCLAMATION)`, interrupted
+  status restored); `warn(int, string)`; `error(int, Component, string)`; `error(int, string)`; `error(int, string,
+  string)`; 4-arg `error` (logger info, `CLogMgt.IsLevelFinest` -> `Trace.PrintStack`, `Messagebox.showDialog(...,
+  OK, ERROR)`); `ask(int, Component, string, string)` (OK|CANCEL with QUESTION icon, true when response == OK or on
+  interruption as Java); 3-arg `ask`; `info(int, Component, string)`; 4-arg `info` (stack print, OK + INFORMATION).
+  `LastMessage`/`LastTitle` kept as port recorders of the constructed message and resolved title.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
