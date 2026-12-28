@@ -186,6 +186,25 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
   `panel/WSortTab.cs` (205 vs 647), `window/AboutWindow.cs` (92 vs 533), `panel/InfoGeneralPanel.cs` (65 vs 506),
   `apps/graph/WGraph.cs` (147 vs 584).
 
+### 2026-12-28 continued (commit 76bae7b: ProcessPanel)
+
+- `apps/ProcessPanel.cs` ported onto the shared Core `ProcessController` (164 -> 762 lines): all three Java
+  constructors, grid layout with description North / parameters Center / buttons South, `formatEditor` +
+  `configColumns` + `qtyRow`, `setComponentVisibility`, `getComboItem`, `loadQuerySaved`, lock/unlock flow,
+  `runProcess` via `ServerProcessCtl`, `process`/`saveOrUpdateParameters`, `afterInit`, `onEvent`, parameter
+  save/validation overrides, report print-format and report-type combos, `openResult(MQuery)` -> `AEnv.zoom`.
+- Supporting ports: `AEnv.zoom(MQuery)`; `ServerProcessCtl.Run` `LockUI`/`UnlockUI` wiring; `ProcessDialog`,
+  `ProcessModalDialog` (now implements `ASyncProcess`) and `WBrowser` adapted to the real panel; component additions
+  (columns width, combobox raw text, focus, detach/invalidate/removeChild/listeners, South/North/Window members).
+- Size after ProcessPanel: **55,115 C# lines** vs 94,260 Java (~58%). Largest remaining gaps: `window/FindWindow.cs`
+  (302 vs 2234), `panel/InfoProductPanel.cs` (248 vs 2126), `acct/WAcctViewer.cs` (58 vs 1516), `panel/ADTabPanel.cs`
+  (607 vs 1995), `panel/InfoPanel.cs` (1040 vs 2122), `panel/AbstractADWindowPanel.cs` (1560 vs 2551),
+  `editor/WSearchEditor.cs` (310 vs 1206), `component/GridPanel.cs` (469 vs 1184), `component/GridTabRowRenderer.cs`
+  (222 vs 879), `component/ADTreeFavoriteOnDropListener.cs` (81 vs 709), `panel/InfoBPartnerPanel.cs` (254 vs 864),
+  `panel/InfoCashLinePanel.cs` (223 vs 710), `desktop/DefaultDesktop.cs` (59 vs 527), `panel/InfoInvoicePanel.cs`
+  (188 vs 652), `panel/WSortTab.cs` (205 vs 647), `window/AboutWindow.cs` (92 vs 533),
+  `panel/InfoGeneralPanel.cs` (65 vs 506), `apps/graph/WGraph.cs` (147 vs 584).
+
 ## 3. Visible Razor wiring (what the browser shows)
 
 - Header: Java HeaderPanel/UserPanel — `user@client.org` label, Context / Preference / role / Change Role / Log Out, logo → About dialog (4 tabs).
