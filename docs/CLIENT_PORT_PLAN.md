@@ -13257,3 +13257,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `save` (createMedia -> Filedownload target recorded); isCancel/isChange/getData; nested `Iframe`, `Media`, `AMedia`,
   `Fileupload` stand-ins.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (WPAttributeInstance full class port)
+
+- `window/WPAttributeInstance.cs` rewritten completely (43 -> 309 lines): 5-arg Java constructor (title with PAttributeInstance
+  prefix, modal attribute, border, 500x550, init, showCenterScreen) + the one-arg port constructor; `init` (stored ids,
+  initUI, dynInit); `initUI` (ShowAll checkbox + onCheck listener, North with end-packed Hbox, Center flex + WListbox,
+  South ConfirmPanel + action listener); `s_layout` 12 storage columns (instance id, description, lot, serial, guarantee
+  date, locator KeyNamePair key pair column, three quantities, GoodForDays / ShelfLifeDays / ShelfLifeRemainingPct SQL);
+  `s_sqlFrom`/`s_sqlWhere`/`s_sqlWhereWithoutWarehouse` + non-zero/min-life fragments; `dynInit` (partner shelf-life
+  minima query with the BP/BP-Product overwrite logic, min-life SQL fragments, table prepareTable with the warehouse
+  variant, ORDER BY guarantee date/qty, select listener, refresh); `refresh` (non-zero and min-life filters when ShowAll
+  is off, parameterized query with product/(warehouse), loadTable, enableButtons); `onEvent` (Ok detach, Cancel detach +
+  clear selection id/name, ShowAll refresh, table select enableButtons); `enableButtons` (selected row key, instance
+  name, locator from the KeyNamePair cell, Ok enable); `mouseClicked` (commented out in Java); getters
+  getM_AttributeSetInstance_ID/getM_AttributeSetInstanceName/getM_Locator_ID.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
