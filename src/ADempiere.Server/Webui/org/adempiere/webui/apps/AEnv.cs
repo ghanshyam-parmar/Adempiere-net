@@ -43,11 +43,15 @@ namespace org.adempiere.webui.apps;
         {
         }
     
-        /// <summary>Java <c>canAccessInfo(String infoWindowName)</c>: the role's AD_Role.ALLOW_INFO_&lt;name&gt; flag.</summary>
+        /// <summary>Java <c>canAccessInfo(String infoWindowName)</c>: the role's AD_Role.ALLOW_INFO_&lt;name&gt; flag.
+        /// The Java callers pass the AD_Role column suffix (PRODUCT, BPARTNER, CASHJOURNAL, ...); the web UI also
+        /// passes the info-window name (InfoProduct, InfoCashLine, ...), so those names are mapped to the matching
+        /// AD_Role.Allow_Info_* column token here (e.g. InfoCashLine -> CASHJOURNAL, InfoBPartner -> BPARTNER).</summary>
         public static bool canAccessInfo(string infoWindowName)
         {
+            var token = InfoAccessToken(infoWindowName);
             var sql = "SELECT COUNT(AD_Role_ID) AS ROWCOUNT FROM AD_Role WHERE AD_Role_ID=" + Env.GetAD_Role_ID(Env.GetCtx())
-                + " AND ALLOW_INFO_" + infoWindowName + "='Y'";
+                + " AND ALLOW_INFO_" + token + "='Y'";
             try
             {
                 return DB.GetSQLValue(null, sql) > 0;
@@ -57,6 +61,28 @@ namespace org.adempiere.webui.apps;
                 Console.Error.WriteLine("[AEnv] canAccessInfo: " + exception.Message);
                 return false;
             }
+        }
+
+        /// <summary>Maps an info-window name (InfoProduct/InfoBPartner/.../InfoCashLine/InfoAssignment) onto the
+        /// AD_Role.Allow_Info_* column token used by <see cref="canAccessInfo"/>; a token is returned unchanged.</summary>
+        public static string InfoAccessToken(string? infoWindowName)
+        {
+            var name = infoWindowName ?? string.Empty;
+            return name switch
+            {
+                "InfoProduct" => "PRODUCT",
+                "InfoBPartner" => "BPARTNER",
+                "InfoAsset" => "ASSET",
+                "InfoAccount" => "ACCOUNT",
+                "InfoSchedule" => "SCHEDULE",
+                "InfoOrder" => "ORDER",
+                "InfoInvoice" => "INVOICE",
+                "InfoInOut" => "INOUT",
+                "InfoPayment" => "PAYMENT",
+                "InfoCashLine" => "CASHJOURNAL",
+                "InfoAssignment" => "RESOURCE",
+                _ => name,
+            };
         }
 
         /// <summary>Java <c>actionZoom(Lookup, Object)</c>: build the zoom query and zoom to the lookup's window.</summary>

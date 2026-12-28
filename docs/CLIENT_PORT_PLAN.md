@@ -12764,3 +12764,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
 - substitutions: ZK DOM/event stand-ins (ZkEvent/raw target/id string); QueueLoader.getQueueManager -> new DefaultNotifier()
   fluent chain (same as WinForms EMailDialog); MClient.getSMTPHost via MEMailConfig; attachment = FileInfo.
+
+### 2026-12-28 (AEnv.canAccessInfo: map info-window names to AD_Role.Allow_Info_* tokens)
+
+- `apps/AEnv.cs`: the dashboard "Views" buttons pass the info-window name (e.g. InfoCashLine) to
+  `AEnv.canAccessInfo`, but Java `canAccessInfo` expects the AD_Role column suffix (CASHJOURNAL, BPARTNER, ...); the SQL
+  built `ALLOW_INFO_InfoCashLine` -> DB error `column "allow_info_infocashline" does not exist` (log 2026-12-28_3).
+  Added `InfoAccessToken` mapping (InfoProduct->PRODUCT, InfoBPartner->BPARTNER, InfoAsset->ASSET, InfoAccount->ACCOUNT,
+  InfoSchedule->SCHEDULE, InfoOrder->ORDER, InfoInvoice->INVOICE, InfoInOut->INOUT, InfoPayment->PAYMENT,
+  InfoCashLine->CASHJOURNAL, InfoAssignment->RESOURCE; unknown names unchanged) used by `canAccessInfo`.
+- build 0/0, 154 checks, web gate GREEN.
