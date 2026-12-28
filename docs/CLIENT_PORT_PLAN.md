@@ -13091,3 +13091,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `DB.To_Char(columnName, displayType, adLanguage)` added to Core (Java TO_CHAR delegating to the database adapter;
   throws on missing required parameters).
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoAssignmentPanel full class port)
+
+- `panel/InfoAssignmentPanel.cs` rewritten completely (103 -> ~420 lines): Java deprecated 4-arg, 5-arg and 7-arg
+  constructors plus the port `(windowNo, recordId, value)` constructor used by `InfoPanel.showAssignment`; `s_Where`
+  joins (resource/resource type/UOM), 8-column `s_Layout` (assignment id, resource type, resource, AssignDateFrom, Qty,
+  UOMSymbol, AssignDateTo, IsConfirmed); `statInit` (S_ResourceType_ID and S_Resource_ID TableDir editors with component
+  onChange listeners/attributes, New button image + onClick listener + attribute, from/to date boxes with width/
+  attributes/onChange/locale format, two criteria rows with labels/editor components/right-aligned Divs/new button);
+  `initInfo(recordId, value, whereClause)` (record id, S_ResourceAssignment_ID/S_ResourceType_ID/S_Resource_ID contexts);
+  `getSQLWhere` (ID/resource type/resource inline, AssignDateFrom >= and AssignDateTo <= with DB.To_Date(ts, false));
+  empty `setParameters`; `zoom` (window 236, key column stripped of table name, table name from column minus _ID);
+  `hasZoom`; empty `saveSelectionDetail`; `hasOutstandingChanges`/`setFieldOldValues` over the four tracked fields.
+- component additions while porting: `Button.setAttribute/getAttribute`, `Div.setAlign/getAlign`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
