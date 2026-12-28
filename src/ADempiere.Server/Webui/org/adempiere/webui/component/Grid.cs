@@ -3,6 +3,15 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.adempiere.webui.component.Grid</c> (179 J, partial): no-strip, newRows, odd-row sclass.</summary>
 public class Grid
 {
+    /// <summary>The component id (Java ZK <c>getId()</c>/<c>setId(String)</c>).</summary>
+    public string? Id { get; private set; }
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
     /// <summary>Whether no-strip was set (Java makeNoStrip).</summary>
     public bool noStrip { get; private set; }
 

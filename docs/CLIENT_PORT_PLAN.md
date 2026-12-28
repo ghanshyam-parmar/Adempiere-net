@@ -13208,3 +13208,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   getChildren/getFirstChild`, new `component/Span`, `HtmlBasedComponent.Parent/setParent/getParent` (Treerow's own
   Parent/getParent declared `new`), WListbox/WBrowserTable model/renderer members declared `new`.
 - build 0/0, 154 checks, web gate GREEN, parity scan **2** (Java-comment false positives only; WSortTab.addItem resolved).
+
+### 2026-12-28 (WDocActionPanel full class port)
+
+- `panel/WDocActionPanel.cs` rewritten completely (32 -> 341 lines): constructor (grid tab, DocStatus/DocAction from the
+  tab, BaseTable_ID from the window context, readReference, initComponents, dynInit, init, modal attribute);
+  `dynInit` (Processing/OrderType/IsSOTrx, DocStatus null guard, current selected action index, workflow active check via
+  MWFActivity.GetActiveInfo -> FDialog WFActiveForRecord, checkStatus SQL -> DocumentStatusChanged, DocumentEngine
+  GetValidActions with the docAction holder + options array, MTable.GetPO + DocOptions.CustomizeValidActions,
+  C_DocType_ID/C_DocTypeTarget_ID + DocumentEngine.CheckActionAccess, fills the action list with the first item selected
+  by default, selects the current DocAction and shows its description, "--" -> ACTION_Close); `checkStatus` (SELECT 2
+  from table with DocStatus); `initComponents` (labels ids/value, action listbox id/rows 0/mold select/width 100px/onSelect
+  listener, confirm panel + onClick listener); `init` (400px grid grd, rows with the action panel (right aligned),
+  description label, Space spacer, confirm panel, title DocAction, width 410px, border normal, Keylistener #enter +
+  onCTRL_KEY listener, onCancel listener); `isStartProcess`; `onEvent` (OK/Enter -> m_OKpressed true + setValue +
+  detach, Cancel/onCancel -> false + detach, list select -> description label); `setValue` (saves the selected action to
+  the grid tab DocAction); `readReference` (DocumentEngine.ReadReferenceList into value/name/description arrays);
+  `getSelectedIndex` (index of the selected value, 0 when none); `getNumberOfOptions` (item count).
+- component addition: `Grid.setId/getId`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
