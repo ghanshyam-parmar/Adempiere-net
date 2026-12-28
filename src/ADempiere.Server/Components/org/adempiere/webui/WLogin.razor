@@ -20,7 +20,7 @@
     .uibar b { font-size: 16px; letter-spacing: .3px; }
     .uibar .spacer { flex: 1; }
     .uilayout { display: flex; min-height: 70vh; }
-    .uimenu { width: 320px; overflow: auto; background: #fff; border-right: 1px solid #c6ced6; padding: 8px; }
+    .uimenu { width: 300px; overflow: auto; background: #fff; border-right: 1px solid #c6ced6; padding: 8px; }
     .uimenu details { margin: 1px 0 1px 8px; }
     .uimenu summary { cursor: pointer; font-weight: 600; }
     .uimenu a.mitem { display: block; padding: 2px 6px; margin-left: 10px; color: #1a4d73; text-decoration: none; }
@@ -74,6 +74,30 @@
     .accordion-body { padding: 3px 0 4px 6px; border-left: 2px solid #b1cbd5; }
     .accordion-item { padding: 1px 4px; }
     .accordion-note { color: #667; padding: 1px 4px; }
+    /* Java NavBarDesktop.createHomeTab: PortalLayout / Portalchildren columns (width 100/noOfCols %, padding 5px),
+       Panel with title/description/collapsible/border "normal" + Panelchildren content */
+    .dashhome { display: flex; align-items: flex-start; gap: 0; width: 100%; box-sizing: border-box; }
+    .dashcol { padding: 5px; box-sizing: border-box; min-width: 0; }
+    .dashpanelitem { background: #fff; border: 1px solid #a8b5c0; border-radius: 3px; margin-bottom: 10px; overflow: hidden; }
+    .dashpanel-title { background: linear-gradient(#eef3f8, #dbe5ee); border-bottom: 1px solid #a8b5c0; padding: 4px 8px;
+        font-weight: 600; color: #1a4d73; font-size: 13px; }
+    .dashpanel-body { padding: 6px 8px; }
+    .dashviews { display: flex; flex-wrap: wrap; gap: 4px; }
+    .dashunported { padding: 6px 8px; color: #667; }
+    .dashpanel { background: #fff; border: 1px solid #a8b5c0; border-radius: 3px; padding: 8px 12px; margin: 6px 0; }
+    .header-message { border-left: 4px solid #2d6da3; }
+    .header-user { font-weight: 600; }
+    .prefdialog, .infodialog { position: fixed; top: 60px; left: 50%; transform: translateX(-50%); width: 480px;
+        max-height: 80vh; overflow: auto; background: #fff; border: 1px solid #2d6da3; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+        z-index: 50; padding: 10px 14px; }
+    .erow { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+    .erow label { flex: 0 0 160px; }
+    .findrow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .lookupfilter { margin: 3px 0 3px 8px; }
+    .menu-children { margin-left: 10px; }
+    .plog { font-family: Consolas, monospace; font-size: 12px; white-space: pre-wrap; }
+    .statusbar { margin-top: 4px; padding: 4px 6px; background: #eef4fa; border: 1px solid #b1cbd5; border-radius: 3px;
+        display: flex; justify-content: space-between; gap: 8px; }
     @@media print { .uibar, .uimenu, .wtoolbar, .wtabs, .findbar, .attachpanel, .dashpanel, .prefdialog, .pager, .editor { display: none !important; } }
 </style>
 
@@ -992,4 +1016,3 @@ else
         windowId = 0;
     }
 }
-

@@ -12774,3 +12774,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   InfoSchedule->SCHEDULE, InfoOrder->ORDER, InfoInvoice->INVOICE, InfoInOut->INOUT, InfoPayment->PAYMENT,
   InfoCashLine->CASHJOURNAL, InfoAssignment->RESOURCE; unknown names unchanged) used by `canAccessInfo`.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-28 (Home dashboard + accordion layout: missing portal CSS)
+
+- `Components/.../WLogin.razor`: the Home tab / dashboard portal columns had no CSS at all for `.dashhome`, `.dashcol`,
+  `.dashpanelitem`, `.dashviews`, `.dashunported` (plus `.dashpanel`, `.prefdialog`/`.infodialog`, `.erow`, `.findrow`,
+  `.lookupfilter`, `.menu-children`, `.plog`, `.statusbar`, `.header-user`, `.header-message`), so the three
+  PA_DASHBOARDCONTENT portal columns stacked vertically and panels lacked borders/titles. Added Java-like layout rules:
+  `.dashhome` flex row, `.dashcol` padding 5px (width 100/noOfCols%), `.dashpanelitem` bordered panel with
+  `.dashpanel-title` header bar + `.dashpanel-body` padding, `.dashviews` wrapping buttons; West Navigation width set to
+  the Java 300px.
+- `Components/.../desktop/NavBarDesktop.razor`: panel now renders its Java `Panel` title header (`dashpanel-title`, with
+  the description tooltip) and a `Panelchildren`-like body wrapper (`dashpanel-body`) instead of a bare `<h4>`.
+- build 0/0, 154 checks, web gate GREEN.

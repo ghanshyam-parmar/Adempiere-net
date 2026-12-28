@@ -17,7 +17,8 @@
             @foreach (var item in column)
             {
                 <div class="dashpanelitem">
-                    <h4 title="@item.Description">@item.Name</h4>
+                    <div class="dashpanel-title" title="@item.Description">@item.Name</div>
+                    <div class="dashpanel-body">
                     @switch (item.Kind)
                     {
                         case "activities":
@@ -64,6 +65,7 @@
                             <div class="dashunported">@item.ZulPath</div>
                             break;
                     }
+                    </div>
                 </div>
             }
         </div>
