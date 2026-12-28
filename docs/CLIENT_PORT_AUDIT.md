@@ -163,6 +163,29 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
   `panel/WSortTab.cs` (205 vs 647), `window/AboutWindow.cs` (92 vs 533), `panel/InfoGeneralPanel.cs` (65 vs 506),
   `apps/graph/WGraph.cs` (147 vs 584).
 
+### 2026-12-28 continued (commits 91d6057, 0ee9768, 616ae3b, 5edf525, b989868, afd4d17)
+
+- `apps/form/WPayment.cs` full port onto Core `PaymentFormController` (moved from WinForms with `CPaymentEditor`):
+  zkInit layout for all five payment-rule panels, dynInit combos, onEvent, saveChanges, processOnline, lockUI/unlockUI,
+  CPaymentEditor explicit members.
+- `window/WEMailDialog.cs` full port (layout grid, AD_User lookups, set/get fields, attachment, DefaultNotifier queue
+  send on OK, valueChange); `Textbox` Visible members; VisibleTextbox nested classes simplified.
+- `ValuePreference.cs` full port (start factory, ctor, init grid, dynInit scope rules, explanation, AD_Preference
+  delete/insert, context key).
+- Browser UI fixes: `AEnv.canAccessInfo` now maps Info* view names to AD_Role.Allow_Info_* tokens (fixes
+  `allow_info_infocashline` SQL error when clicking Views); dashboard portal CSS (`.dashhome/.dashcol/.dashpanelitem`
+  etc.) + Java-like panel title/body in `NavBarDesktop.razor`; whole-page layout pass (app shell, window tabs, toolbar,
+  grid, editor, find/attach panels, accordion, login box, process dialog); removed non-Java `<h2>` window heading.
+- Size after this batch: **54,134 C# lines** in the 331 in-scope files vs 94,260 Java lines (~57%). Largest remaining
+  gaps: `window/FindWindow.cs` (302 vs 2234), `panel/InfoProductPanel.cs` (248 vs 2126), `acct/WAcctViewer.cs` (58 vs
+  1516), `panel/ADTabPanel.cs` (607 vs 1995), `panel/InfoPanel.cs` (1040 vs 2122), `panel/AbstractADWindowPanel.cs`
+  (1560 vs 2551), `editor/WSearchEditor.cs` (310 vs 1206), `component/GridPanel.cs` (469 vs 1184),
+  `component/GridTabRowRenderer.cs` (222 vs 879), `component/ADTreeFavoriteOnDropListener.cs` (81 vs 709),
+  `panel/InfoBPartnerPanel.cs` (254 vs 864), `apps/ProcessPanel.cs` (164 vs 744), `panel/InfoCashLinePanel.cs`
+  (223 vs 710), `desktop/DefaultDesktop.cs` (59 vs 527), `panel/InfoInvoicePanel.cs` (188 vs 652),
+  `panel/WSortTab.cs` (205 vs 647), `window/AboutWindow.cs` (92 vs 533), `panel/InfoGeneralPanel.cs` (65 vs 506),
+  `apps/graph/WGraph.cs` (147 vs 584).
+
 ## 3. Visible Razor wiring (what the browser shows)
 
 - Header: Java HeaderPanel/UserPanel — `user@client.org` label, Context / Preference / role / Change Role / Log Out, logo → About dialog (4 tabs).
