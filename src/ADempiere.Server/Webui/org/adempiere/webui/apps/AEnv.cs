@@ -13,34 +13,109 @@ namespace org.adempiere.webui.apps;
         /// <summary>Java <c>showCenterScreen(Window)</c>.</summary>
         public static void showCenterScreen(object? window)
         {
+            if (SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+            {
+                desktop.showWindow(window, "center");
+            }
         }
 
         /// <summary>Java <c>positionCenterScreen(Window)</c>.</summary>
         public static void positionCenterScreen(object? window)
         {
+            showCenterScreen(window);
         }
 
         /// <summary>Java <c>showScreen(Window, String)</c>.</summary>
         public static void showScreen(object? window, string? position)
         {
+            if (SessionManager.getAppDesktop() is org.adempiere.webui.desktop.IDesktop desktop)
+            {
+                desktop.showWindow(window, position);
+            }
         }
 
         /// <summary>Java <c>getMnemonic(String)</c>.</summary>
-        public static char getMnemonic(string? text) => text is { Length: > 0 } ? text[0] : '\0';
+        public static char getMnemonic(string? text)
+        {
+            if (text is null)
+            {
+                return '\0';
+            }
+
+            var pos = text.IndexOf('&');
+            if (pos != -1 && pos + 1 < text.Length)  //  We have a mnemonic.
+            {
+                return text[pos + 1];
+            }
+
+            return '\0';
+        }
 
         /// <summary>Java <c>zoom(int AD_Table_ID, int Record_ID)</c>.</summary>
         public static void zoom(int adTableId, int recordId)
         {
+            string? tableName = null;
+            var adWindowId = 0;
+            var poWindowId = 0;
+            var sql = "SELECT TableName, AD_Window_ID, PO_Window_ID FROM AD_Table WHERE AD_Table_ID=?";
+            try
+            {
+                using var pstmt = DB.PrepareStatement(sql, new object?[] { adTableId });
+                using var rs = pstmt.ExecuteReader();
+                if (rs.Read())
+                {
+                    tableName = rs.IsDBNull(0) ? null : rs.GetString(0);
+                    adWindowId = rs.IsDBNull(1) ? 0 : rs.GetInt32(1);
+                    poWindowId = rs.IsDBNull(2) ? 0 : rs.GetInt32(2);
+                }
+            }
+            catch (Exception e)
+            {
+                CLogger.GetCLogger(typeof(AEnv)).Log(Compiere.Util.LogLevel.Severe, sql, e);
+            }
+
+            //  Nothing to Zoom to.
+            if (tableName is null || adWindowId == 0)
+            {
+                return;
+            }
+
+            //  PO Zoom ?
+            var isSOTrx = true;
+            if (poWindowId != 0)
+            {
+                var whereClause = tableName + "_ID=" + recordId;
+                isSOTrx = DB.IsSOTrx(tableName, whereClause);
+                if (!isSOTrx)
+                {
+                    adWindowId = poWindowId;
+                }
+            }
+
+            CLogger.GetCLogger(typeof(AEnv)).Config(tableName + " - Record_ID=" + recordId + " (IsSOTrx=" + isSOTrx + ")");
+            zoom(adWindowId, Compiere.Model.MQuery.GetEqualQuery(tableName + "_ID", recordId));
         }
 
         /// <summary>Java <c>exit(int status)</c>.</summary>
         public static void exit(int status)
         {
+            endSession();
+            _ = status;
         }
 
         /// <summary>Java <c>logout()</c>.</summary>
         public static void logout()
         {
+            endSession();
+        }
+
+        /// <summary>The shared part of Java <c>Env.exitEnv</c>/<c>Env.logout</c>: ends the AD_Session and resets the
+        /// caches (the ported <see cref="Env"/> has no <c>exitEnv</c>/<c>logout</c>/<c>reset</c>, so the session logout
+        /// and the cache reset are called directly).</summary>
+        private static void endSession()
+        {
+            Compiere.Model.MSession.Get(Env.GetCtx(), false)?.Logout();
+            CacheMgt.Get().Reset();
         }
     
         /// <summary>Java <c>canAccessInfo(String infoWindowName)</c>: the role's AD_Role.ALLOW_INFO_&lt;name&gt; flag.
@@ -355,7 +430,15 @@ namespace org.adempiere.webui.apps;
 
         /// <summary>Java <c>showCenterWindow(Window parent, Window window)</c>: attaches the window to the parent and shows
         /// it centered (the port has no ZK appendChild).</summary>
-        public static void showCenterWindow(object? parent, object? window) => showScreen(window, "parent,center");
+        public static void showCenterWindow(object? parent, object? window)
+        {
+            if (parent is Component.Window parentWindow && window is not null)
+            {
+                parentWindow.appendChild(window);
+            }
+
+            showScreen(window, "parent,center");
+        }
 
         /// <summary>Java <c>startWorkflowProcess(int AD_Table_ID, int Record_ID)</c>: zooms to the Workflow Process window
         /// restricted to the table + record.</summary>

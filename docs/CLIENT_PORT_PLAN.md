@@ -13273,3 +13273,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   name, locator from the KeyNamePair cell, Ok enable); `mouseClicked` (commented out in Java); getters
   getM_AttributeSetInstance_ID/getM_AttributeSetInstanceName/getM_Locator_ID.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (AEnv behaviour fill: show/position/zoom/exit/logout; DB.IsSOTrx)
+
+- `apps/AEnv.cs` stubbed Java bodies completed: `showCenterScreen` (desktop.showWindow(window, "center")),
+  `positionCenterScreen` -> showCenterScreen, `showScreen` (desktop.showWindow(window, position)), `showCenterWindow`
+  (parent.appendChild(window) then showScreen(window, "parent,center")), `getMnemonic` (find '&' and return the next
+  character, 0 when absent), `zoom(int AD_Table_ID, int Record_ID)` (AD_Table TableName/AD_Window_ID/PO_Window_ID query,
+  PO window when DB.IsSOTrx is false for TableName_ID=Record_ID, then zoom(AD_Window_ID, MQuery.GetEqualQuery)), `exit`
+  and `logout` (shared endSession: MSession.Get(ctx,false).Logout + CacheMgt.Reset - Java Env.exitEnv/logout/reset are not
+  ported; documented).
+- `DB.IsSOTrx(tableName, whereClause)` added to Core (Java body: table without IsSOTrx column => true; SELECT IsSOTrx FROM
+  table WHERE whereClause; *Line tables fall back to the header table's IsSOTrx via an IN subquery).
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

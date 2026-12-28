@@ -97,6 +97,78 @@ public static class DB
     /// <summary>Reports configured database kind.</summary>
     public static bool IsPostgreSQL() => GetConnectionProvider()?.IsPostgreSQL ?? false;
 
+    /// <summary>
+    /// Java <c>isSOTrx(String TableName, String whereClause)</c>: whether the record is a sales transaction. A table
+    /// without an <c>IsSOTrx</c> column is treated as SO (true); for a <c>*Line</c> table the header table's flag is
+    /// read through the line's header key.
+    /// </summary>
+    /// <param name="tableName">the table name.</param>
+    /// <param name="whereClause">the WHERE clause selecting the record.</param>
+    /// <returns>true for an SO transaction.</returns>
+    public static bool IsSOTrx(string? tableName, string? whereClause)
+    {
+        if (string.IsNullOrEmpty(tableName))
+        {
+            CLogger.GetCLogger(typeof(DB)).Severe("No TableName");
+            return true;
+        }
+
+        if (string.IsNullOrEmpty(whereClause))
+        {
+            CLogger.GetCLogger(typeof(DB)).Severe("No Where Clause");
+            return true;
+        }
+
+        var isSOTrx = true;
+        var noIsSOTrxColumn = false;
+        if (Compiere.Model.MTable.Get(Env.GetCtx(), tableName)?.GetColumn("IsSOTrx") is null)
+        {
+            noIsSOTrxColumn = true;
+        }
+        else
+        {
+            var sql = "SELECT IsSOTrx FROM " + tableName + " WHERE " + whereClause;
+            try
+            {
+                var value = GetSQLValueStringEx(null, sql);
+                isSOTrx = "Y".Equals(value);
+            }
+            catch (Exception)
+            {
+                noIsSOTrxColumn = true;
+            }
+        }
+
+        if (noIsSOTrxColumn && tableName.EndsWith("Line", StringComparison.Ordinal))
+        {
+            noIsSOTrxColumn = false;
+            var hdr = tableName[..tableName.IndexOf("Line", StringComparison.Ordinal)];
+            if (Compiere.Model.MTable.Get(Env.GetCtx(), hdr)?.GetColumn("IsSOTrx") is null)
+            {
+                noIsSOTrxColumn = true;
+            }
+            else
+            {
+                //  Use IN instead of EXISTS as the subquery should be highly selective.
+                var sql = "SELECT IsSOTrx FROM " + hdr
+                    + " h WHERE h." + hdr + "_ID IN (SELECT l." + hdr + "_ID FROM " + tableName
+                    + " l WHERE " + whereClause + ")";
+                try
+                {
+                    var value = GetSQLValueStringEx(null, sql);
+                    isSOTrx = "Y".Equals(value);
+                }
+                catch (Exception)
+                {
+                    noIsSOTrxColumn = true;
+                }
+            }
+        }
+
+        _ = noIsSOTrxColumn;
+        return isSOTrx;
+    }
+
     /// <summary>Returns configured database information, or <c>No Database</c>.</summary>
     public static string GetDatabaseInfo() => GetConnectionProvider()?.GetDatabaseInfo() ?? "No Database";
 
