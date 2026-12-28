@@ -13357,3 +13357,25 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `Clients.showBusy(null, false)`.
 - `WebuiSupport/Util/Clients.cs` added: `org.zkoss.zk.ui.util.Clients` stand-in recording `showBusy(message, busy)`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (WSearchEditorAutoComplete + AutoCompleter full port)
+
+- `editor/WSearchEditorAutoComplete.cs` rewritten completely (99 -> 327 lines): constructor collecting the lookup
+  table's identifier/selection text columns (`IsText(GetAD_Reference_ID()) && (IsIdentifier() || IsSelectionColumn())`,
+  virtual columns use `GetColumnSQL()`), `searchColumns`/`searchColumnsSQL`, popup minimum chars from
+  `POWrapper.Create<I_AD_Table>(table).ACTriggerLength`; `updateListData` (clear list/dict/description, re-validate the
+  current user object, parameterized SQL, truncation after `m_maxItems` with `ITEM_More`, DBException wrapping,
+  empty -> red style/false, single-equal -> false, exact first match -> setUserObject/true, else default style/true);
+  `getSelectSQL` (strip diacritics + %-wrap, IsActive parameter, per-column UPPER(unaccent_string()) LIKE with
+  `sql_select`/`sql_where`, ZZ_DisplayName full identifier search, no-search-columns 1=2, dynamic validation of the lookup
+  info with WHERE/AND placement and ORDER BY preservation, wrapped `SELECT * FROM (` ... `) table WHERE ...`);
+  `fetchUserObject`; `setUserObject` (text restore, ValueNamePair/KeyNamePair value forwarding); `onEvent`.
+- `component/AutoCompleter.cs` expanded to the full Java class (70 -> 201 lines): text/style/tooltip/visibility/
+  dict/description/list state, `getText/setText/getStyle/setStyle/getTooltiptext/setTooltiptext/isVisible/setVisible/
+  removeAllItems/getItems/setDict/getDict/setDescription/getDescription`, `setUserObject` (red style when null user
+  object with text, tooltip), `showPopupDelayed` (minimum chars -> hide, else delayed-popup request), `onChanging`
+  (popup delay, search text, updateListData; string/ValueChangeEvent/ZkEvent input), `getSearchText/setSearchText`,
+  `convertUserObjectForTextField`, diacritic-insensitive `isMatching`, abstract hooks `getSelectSQL/fetchUserObject/
+  updateListData`, virtual `onEvent` dispatching onChanging/onChange.
+- `Compiere.Model.MColumn`: added `IsIdentifier()` and `IsSelectionColumn()` flag methods.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

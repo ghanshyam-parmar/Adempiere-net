@@ -149,6 +149,12 @@ public class MColumn : PO
     /// <summary>Whether the column allows copy.</summary>
     public bool IsAllowCopy() => Get_ValueAsString(COLUMNNAME_IsAllowCopy) == "Y";
 
+    /// <summary>Whether the column is part of the identifier (Java <c>isIdentifier()</c>).</summary>
+    public bool IsIdentifier() => Get_ValueAsString("IsIdentifier") == "Y";
+
+    /// <summary>Whether the column is a selection column (Java <c>isSelectionColumn()</c>).</summary>
+    public bool IsSelectionColumn() => Get_ValueAsString("IsSelectionColumn") == "Y";
+
     /// <summary>The virtual column SQL.</summary>
     public string? GetColumnSQL() => Get_ValueAsString(COLUMNNAME_ColumnSQL);
 
