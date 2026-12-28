@@ -169,6 +169,23 @@ public class Label : ISclassComponent
     /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
     public void setTooltiptext(string? text) => Tooltiptext = text;
 
+    /// <summary>The registered event listeners by event name (Java ZK <c>addEventListener(String, EventListener)</c>).
+    /// </summary>
+    private readonly Dictionary<string, object?> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: records the listener under the event name (the
+    /// ZK client dispatch is not ported).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is not null && listener is not null)
+        {
+            eventListeners[evt] = listener;
+        }
+    }
+
+    /// <summary>The registered event listeners by event name.</summary>
+    public Dictionary<string, object?> EventListeners => eventListeners;
+
     /// <summary>The tooltip text (Java ZK <c>getTooltiptext()</c>).</summary>
     public string? Tooltiptext { get; private set; }
 

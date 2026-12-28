@@ -13417,3 +13417,25 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `panel/AbstractADWindowPanel.onQuickEntry`: passes the tab panel's GridPanel, current grid tab, days/rows and the
   typed grid tab cast.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (StatusBarPanel full class port)
+
+- `panel/StatusBarPanel.cs` rewritten completely (96 -> 287 lines): Java constructors (`StatusBarPanel()` ->
+  `StatusBarPanel(false)`, embedded flag + init); `init` (status DB label "  ", status line label, 100% hbox with the
+  error image from `AEnv.getImage("errormsg.png")` hidden, widths 5%,80%,10% embedded / 5%,50%,40% otherwise, west Div
+  with the status line in a centered "status" Vbox, east Div 100% right-aligned with optional info line + status DB
+  label in a centered "status" Vbox, sclasses status-db/status-info/status, click listener on status DB);
+  `setStatusDB(text)` / `setStatusDB(text, DataStatusEvent)` (empty or padded " text ", records m_text/m_dse);
+  `setStatusLine(text)` / `(text, error)` / `(text, error, showPopup)` (text + tooltip; error -> message-error sclass,
+  message-error-text, image visible, height 50px, north 83px; else message-info sclass, image hidden, height 25px,
+  north 68px); `createPopup`/`showPopup` (commented out in Java, kept as empty bodies); `addStatusComponent` (east
+  child); `setInfo` (info line value/tooltip/visibility when not embedded); `onEvent` (status-DB click with a creator +
+  role `IsShowPreference` -> `WRecordInfo("Who" + m_text, m_dse)`; popup click hides); `onPageDetached` (popup detach);
+  `setEastVisibility`; `setNorth(North)`. Port-compatibility properties statusDB/statusLine/Error/infoText/infoVisible/
+  eastVisible/north/StatusComponents.
+- `WebuiSupport/IStatusBar.cs` added: `Compiere.Apps.IStatusBar` with the Java camelCase methods
+  (setStatusDB x2/setStatusLine x2/setInfo), implemented by StatusBarPanel (the Server does not reference the
+  ADempiere.Client assembly's PascalCase IStatusBar).
+- `WebuiSupport/Component/Image.cs` added (ZK Image stand-in: Src + HtmlBasedComponent state); `component/Label.cs`
+  gained `addEventListener` (event map).
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
