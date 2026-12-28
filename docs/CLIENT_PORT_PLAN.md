@@ -13035,3 +13035,21 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   label, then base.onEvent); `zoom` (C_Order window + query), `hasZoom`; `hasOutstandingChanges` and `setFieldOldValues`
   over all ten tracked fields.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoPaymentPanel full class port)
+
+- `panel/InfoPaymentPanel.cs` rewritten completely (193 -> 554 lines): the Java 5-arg and 7-arg constructors
+  (`protected internal` = Java package access) plus the 3-arg port constructor used by `InfoPanel.showPayment`; the
+  13-column `s_Layout` (payment id, bank account name/no, partner, DateTrx, DocumentNo, IsReceipt, currency, PayAmt,
+  converted amount, discount, write-off, IsAllocated, docstatus); `statInit` (document textbox, date boxes with locale
+  format, amount boxes with Decimalbox width/format/right-align, OnlyReceipt/OnlyPayment checkboxes with name/onCheck
+  listeners/attributes, C_BPartner_ID and C_BankAccount_ID search editors via MLookupFactory + MColumn.GetColumn_ID,
+  three criteria rows with labels/editor components/Hboxes, setSizes); `initInfo()` + `initInfo(recordId, value)`
+  (MPayment IsReceipt flags for the record or C_Payment_ID context, BPartner/bank-account context, document value
+  fallback with Trx); `onEvent` (OnlyReceipt/OnlyPayment exclusivity, then base); `getSQLWhere` (ID/DocumentNo/BPartner/
+  BankAccount/DateTrx range/PayAmt range/receipt-payment static clauses + both-selected severe log); `setParameters`
+  (binds all values through SqlParameterBinder); `zoom` (C_Payment window + query, receipt flag picks the window),
+  `hasZoom`; `hasOutstandingChanges`/`setFieldOldValues` over all nine tracked fields.
+- `component/Checkbox`: added `addEventListener(String, EventListener)` recording the listener (ON_CHECK also feeds the
+  ActionListeners list).
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).

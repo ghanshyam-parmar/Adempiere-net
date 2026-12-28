@@ -64,6 +64,31 @@ public class Checkbox
     /// <summary>Action listeners (Java addEventListener(Events.ON_CHECK, listener)).</summary>
     public List<object?> ActionListeners { get; } = [];
 
+    /// <summary>The registered ZK event listeners by event name (Java ZK <c>addEventListener</c>).</summary>
+    private readonly Dictionary<string, List<object?>> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: records the listener under the event name
+    /// (the ON_CHECK listeners are the <see cref="ActionListeners"/>).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is null || listener is null)
+        {
+            return;
+        }
+
+        if (!eventListeners.TryGetValue(evt, out var list))
+        {
+            list = [];
+            eventListeners[evt] = list;
+        }
+
+        list.Add(listener);
+        if (evt == "onCheck" && !ActionListeners.Contains(listener))
+        {
+            ActionListeners.Add(listener);
+        }
+    }
+
     /// <summary>Java <c>getValue()</c>: Boolean.valueOf(isSelected()).</summary>
     public object getValue() => isSelected();
 
