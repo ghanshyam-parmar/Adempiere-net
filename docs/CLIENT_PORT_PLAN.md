@@ -13067,3 +13067,27 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   SqlParameterBinder); `zoom` (M_InOut window + query), `hasZoom`; `hasOutstandingChanges`/`setFieldOldValues` over
   the eight tracked fields.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoAssetPanel and InfoCashLinePanel full class ports)
+
+- `panel/InfoAssetPanel.cs` rewritten completely (84 -> ~380 lines): 5-arg and 7-arg Java constructors plus the 3-arg
+  port constructor; `s_From` (asset with product/partner/user joins), 9-column `s_Layout`; title/where (IsActive +
+  where clause)/layout/from/order/auto query; `statInit` (value/name textboxes + labels, C_BPartner_ID and M_Product_ID
+  search editors on A_Asset columns, two criteria rows); `initInfo(recordId, value, whereClause)` (record id, value ->
+  fieldValue, A_Asset_ID/C_BPartner_ID/M_Product_ID window-context fallbacks); `getSQLWhere`; `setParameters` (binds
+  ID/value/name; partner/product inlined as in Java); `saveSelectionDetail` override (A_Asset_ID context);
+  `zoom(int recordId)` overload; `hasZoom`.
+- `panel/InfoCashLinePanel.cs` rewritten completely (201 -> ~600 lines): deprecated 4-arg, 5-arg and 7-arg Java
+  constructors plus the 3-arg port constructor; 13-column `s_Layout` (cash book/cash/statement date/line/amount/
+  invoice/payment SQL with DB.To_Char/currency format/bank account/charge/discount/write-off/description); `statInit`
+  (date boxes with format, amount boxes with Decimalbox format/right-align, C_Cash_ID + C_Invoice_ID + C_Payment_ID
+  search editors, C_CashBook_ID + C_BankAccount_ID + C_Charge_ID TableDir editors with component onChange listeners,
+  attributes and 100% width, AbsoluteAmt checkbox, four criteria rows); `initInfo()` -> `initInfo(0,"",true)` rename
+  and clearParameters; `initInfo(recordId, value, reset)` (clear + record id + C_CashLine_ID/C_Cash_ID/C_Invoice_ID/
+  C_Payment_ID/C_CashBook_ID/C_BankAccount_ID/C_Charge_ID context fallbacks); `zoom` (C_Cash window with zoom table/column/
+  value + restriction); `getSQLWhere` (cash/cash book/bank account/charge/invoice-or-payment/statement date range/
+  amount range with ABS and equality); `setParameters` (all values, absolute amounts, equality single parameter);
+  `hasOutstandingChanges`/`setFieldOldValues` over all eleven tracked fields; `clearParameters`; `hasZoom`.
+- `DB.To_Char(columnName, displayType, adLanguage)` added to Core (Java TO_CHAR delegating to the database adapter;
+  throws on missing required parameters).
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).

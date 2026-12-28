@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using System.Data.Common;
 using Adempiere.Exceptions;
 using Compiere.Model;
@@ -506,6 +506,24 @@ public static class DB
 
     /// <summary>Quotes a string as an SQL literal (Java's <c>DB.TO_STRING</c>).</summary>
     public static string To_String(string? value) => "'" + (value ?? "").Replace("'", "''", StringComparison.Ordinal) + "'";
+
+    /// <summary>
+    /// Java <c>TO_CHAR(String columnName, int displayType, String AD_Language)</c>: the SQL expression formatting the
+    /// column for the display type and language (delegates to the configured database adapter).
+    /// </summary>
+    /// <param name="columnName">the SQL column expression.</param>
+    /// <param name="displayType">the AD_Reference display type.</param>
+    /// <param name="adLanguage">the 6-character language setting.</param>
+    /// <returns>the TO_CHAR SQL expression.</returns>
+    public static string To_Char(string? columnName, int displayType, string? adLanguage)
+    {
+        if (columnName is null || adLanguage is null || columnName.Length == 0)
+        {
+            throw new ArgumentException("Required parameter missing");
+        }
+
+        return Compiere.Db.Core.CConnection.Get().GetDatabase()!.TO_CHAR(columnName, displayType, adLanguage);
+    }
 
     /// <summary>Formats a timestamp as an SQL literal (Java's <c>DB.TO_DATE</c>).</summary>
     public static string To_Date(DateTime value, bool dayOnly)
