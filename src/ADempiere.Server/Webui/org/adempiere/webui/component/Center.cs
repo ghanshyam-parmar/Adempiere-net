@@ -3,6 +3,15 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.zkoss.zkex.zul.Center</c> stand-in: the center region of a <see cref="Borderlayout"/>.</summary>
 public class Center : HtmlBasedComponent
 {
+    /// <summary>Title (Java ZK <c>getTitle()</c>/<c>setTitle(String)</c>).</summary>
+    public string? Title { get; private set; }
+
+    /// <summary>Java ZK <c>setTitle(String)</c>.</summary>
+    public void setTitle(string? title) => Title = title;
+
+    /// <summary>Java ZK <c>getTitle()</c>.</summary>
+    public string? getTitle() => Title;
+
     /// <summary>Border (Java ZK <c>setBorder(String)</c>).</summary>
     public string? Border { get; private set; }
 

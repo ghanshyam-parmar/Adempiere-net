@@ -12929,3 +12929,25 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - JFreeChart image rendering (GraphBuilder.createChart, JFreeChart/ChartRenderingInfo/BufferedImage/EncoderUtil/AImage/
   Imagemap/Area) remains the documented gap: the request is recorded in `chartRenderRequested` and logged.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (NavBarDesktop full port; Accordion, Div/Treeitem/Treerow/DropEvent stand-ins)
+
+- `desktop/NavBarDesktop.cs` rewritten (95 -> ~570 lines): `doCreatePart` (SidePanel/HeaderPanel, menu listener,
+  Borderlayout, dashboard runnable, North header, 300px collapsible West "Navigation" with P_MENU_COLLAPSED preference
+  and onOpen listener, Accordion 100%/100% with Application Menu = SidePanel, Favourites = DPFavourites in a Div with
+  the header droppable set to FAVOURITE_DROPPABLE + onDrop listener, Activities = DPActivities added to the dashboard
+  runnable, Views = DPViews in a Div, selected index 0, Center window area, windowContainer.createPart,
+  createHomeTab); `createHomeTab` (Home tab, Portallayout 100%, COUNT DISTINCT columns -> width, PA_DASHBOARDCONTENT
+  query excluding the activities/favourites/views zul paths, Portalchildren per column, panel title/description/
+  collapsible/border, HTML content with embedded PAPanel.css + stripHtml, window menu link via MMenu, goal MGoal +
+  WGraph, unknown ZulFilePath logged, empty panel detach, registerWindow(homeTab), dashboard refresh/start);
+  `onEvent` (menu click + favourites DropEvent -> Treerow parent Treeitem -> DPFavourites.addItem); `onServerPush`
+  counts + execute(this); `setPage`; `getComponent`; `logout`; `updateUI` (Activities label/tooltip with counts);
+  `autoHideMenu` (records the request); openWindow/openForm/openBrowse/openProcessDialog/openTask/openWorkflow
+  overrides calling autoHideMenu + base.
+- `Accordion.cs` ported faithfully: North/south Vboxes, Center, add(component,label) with header Div + ToolBarButton,
+  setLabel (button label + selected center title), onEvent (click -> section by label), setSelectedIndex/render
+  (headers above/below, center title+component), setTooltiptext, getHeader -> Div.
+- New stand-ins: `component/Div` (droppable/class/first child), `component/Treeitem`, `component/Treerow`,
+  `event/DropEvent`; `Center.setTitle`, `South.setSplittable`, `ToolBarButton.setWidth`, `Borderlayout.invalidate`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).

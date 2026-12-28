@@ -38,4 +38,10 @@ public class South : HtmlBasedComponent
 
     /// <summary>Java ZK <c>setFlex(boolean)</c>.</summary>
     public void setFlex(bool flex) => Flex = flex;
+
+    /// <summary>Splittable (Java ZK <c>setSplittable(boolean)</c>).</summary>
+    public bool Splittable { get; private set; }
+
+    /// <summary>Java ZK <c>setSplittable(boolean)</c>.</summary>
+    public void setSplittable(bool splittable) => Splittable = splittable;
 }

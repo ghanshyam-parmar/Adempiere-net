@@ -10,6 +10,15 @@ public class ToolBarButton : ISclassComponent
     /// <summary>The label.</summary>
     public string? Label { get; set; }
 
+    /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
     /// <summary>disabled (Java setDisabled).</summary>
     public bool disabled { get; set; }
 
@@ -135,5 +144,4 @@ public class ToolBarButton : ISclassComponent
     /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
     public void setAttribute(string name, object? value) => attributes[name] = value;
 }
-
 

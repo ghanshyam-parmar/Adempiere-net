@@ -83,6 +83,12 @@ public class Borderlayout
     /// <summary>The ZK desktop stand-in (null in the port).</summary>
     public object? Desktop { get; private set; }
 
+    /// <summary>The number of <see cref="invalidate"/> calls (port-only; replaces the ZK browser re-render).</summary>
+    public int InvalidateCount { get; private set; }
+
+    /// <summary>Java ZK <c>invalidate()</c>: requests a re-render (recorded in <see cref="InvalidateCount"/>).</summary>
+    public void invalidate() => InvalidateCount++;
+
     /// <summary>Java <c>appendSouth(Component)</c>.</summary>
     public Borderlayout appendSouth(object? c)
     {
