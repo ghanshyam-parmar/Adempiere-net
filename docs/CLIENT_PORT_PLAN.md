@@ -13339,3 +13339,21 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   interruption as Java); 3-arg `ask`; `info(int, Component, string)`; 4-arg `info` (stack print, OK + INFORMATION).
   `LastMessage`/`LastTitle` kept as port recorders of the constructed message and resolved title.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (InvoicePrint full class port)
+
+- `process/InvoicePrint.cs` rewritten completely (16 -> 449 lines): `Prepare` (all 7 parameters: DateInvoiced range,
+  EMailPDF, R_MailText_ID, C_BPartner_ID, C_Invoice_ID, DocumentNo range; empty DocumentNo ranges -> null; unknown
+  parameter logged); `DoIt` (template required when EMailPDF; `MMailText` load + id check; broad-selection error; `MClient`
+  + document dir; full invoice SQL with COALESCE print-format priority, copies, user, document no, partner; C_Invoice_ID or
+  partner/date/document-no/EMailPDF-DocStatus filters; parameterized client/org query; per-row dedupe by invoice id,
+  language selection via multi-lingual flag, copies default 1, `MUser`, email-address check, print-format check,
+  `MPrintFormat.Get` + language/translation language, `MQuery("C_Invoice_Header_v")`, `PrintInfo` + copies,
+  `ReportEngine`; email branch: mail header text, user/partner/PO context, mail text, PDF target file
+  (`MInvoice.getPDFFileName` when not client), `re.GetPDF(invoice)`, `DefaultNotifier` queue chain + `AddToQueue`;
+  print branch: `re.GetPDF()` added to the PDF list; `UPDATE C_Invoice SET DatePrinted=SysDate, IsPrinted='Y'`;
+  result `@Sent@=count - @Errors@=errors` / `@Printed@=count`); after the loop: merged PDFs via `AEnv.mergePdf` + temp file
+  or the single PDF opened in `SimplePDFViewer` with `Window.MODE_HIGHLIGHTED` shown centered on the app desktop, with
+  `Clients.showBusy(null, false)`.
+- `WebuiSupport/Util/Clients.cs` added: `org.zkoss.zk.ui.util.Clients` stand-in recording `showBusy(message, busy)`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
