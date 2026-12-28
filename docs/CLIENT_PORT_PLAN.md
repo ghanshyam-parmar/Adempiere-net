@@ -12819,3 +12819,10 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - substitutions: ZK Div -> Panel style text-align right; checkbox ON_CHECK listener -> addActionListener list; ZK
   dispatch via onEvent(ZkEvent/target/id); PREFERENCETYPE_Client "C" inline (constant not on ported MRole);
   CLogMgt.IsLevelFine -> IsLevelFinest; GridField getters -> ported PascalCase accessors.
+
+### 2026-12-28 (controller move: ProcessController, SmallViewController, SmallViewEditable to Core)
+
+- Moved `Compiere.Apps.ProcessController`, `Adempiere.Controller.SmallViewController` and
+  `Adempiere.Controller.SmallViewEditable` from `ADempiere.Client.WinForms` to `ADempiere.Core` (the WinForms copies are
+  removed; they contained no WinForms references) so the web `ProcessPanel` can extend the shared controller.
+- Full solution build 0/0.
