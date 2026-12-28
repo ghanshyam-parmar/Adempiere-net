@@ -1,6 +1,7 @@
-# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (final status, 2026-12-26)
+# CLIENT_PORT_AUDIT — strict Java-faithful port of zkwebui (final status, 2026-12-28)
 
-Date: 2026-12-26 (latest: parity scan clean except 3 Java-comment false positives; build 0/0; gate GREEN; republish pid 15628)
+Date: 2026-12-28 (latest: parity scan clean except 2 Java-comment false positives; build 0/0; gate GREEN; republish pid 27056;
+in-scope C# 70,385 lines vs 94,260 Java lines, ~74.7%)
 
 ## 1. Structure & naming (verified by script against `zkwebui/WEB-INF/src`)
 
@@ -248,10 +249,10 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 ## 5. Known remaining gaps
 
-- Method parity scan (`public`/`protected` Java methods, regex over text): **3 absent across 3 files, all scan false positives**
-  (was 96/17 before the final campaign, 21/6 after WGenForm): `ValuePreference.addMenu` (commented out in Java),
-  `WCreateFromShipmentUI.loadShipment` (commented-out Java block), `WSortTab.addItem` (anonymous inner-class method).
-  All other Java public/protected names are present in the 331 in-scope C# files.
+- Method parity scan (`public`/`protected` Java methods, regex over text): **2 absent across 2 files, both scan false positives**
+  (was 96/17 before the campaign, 21/6 after WGenForm, 3/3 before this campaign; `WSortTab.addItem` was resolved when WSortTab
+  was fully ported): `ValuePreference.addMenu` (commented out in Java) and `WCreateFromShipmentUI.loadShipment`
+  (commented-out Java block). All other Java public/protected names are present in the 331 in-scope C# files.
 - Behaviour depth is uneven outside the filled classes: many Webui classes are still POCO stand-ins with only state
   properties, and ZK widget rendering / event dispatch is substituted by stand-ins (component classes keep state; Blazor
   Razor components render the served SPA). `WBrowser`/`WBOMDrop` are event-driven by direct method calls, not ZK events.
@@ -264,3 +265,46 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 - Behaviour bodies follow Java where the port's API allows; ZK rendering/event plumbing is substituted by Blazor/Razor.
 - The served `/webclient/` is the Blazor SPA over `/api/v1/*`; the Webui component classes are currently POCO stand-ins (not on
   the SPA's call path), so these fills improve port fidelity/parity, not the visible SPA (appearance would need the ZK/theme port).
+
+## 6. 2026-12-28 campaign (rounds 207-220) — full-class ports and final verification
+
+- Full-class ports landed in this campaign (each committed with build 0/0, 154 checks, gate GREEN, parity scan unchanged):
+  `WDocActionPanel`, `WRecordAccessDialog`, `WMediaDialog`, `WPAttributeInstance`, `AEnv` behaviour fill (+ `DB.IsSOTrx`),
+  `AbstractADTab` (with `IADTab`/`CompositeADTab`/`ADTabPanel` alignment), `ListPanel` (+ `ISclassComponent` on
+  `HtmlBasedComponent`/`Listbox`/`Borderlayout`, `Paging` total/detailed), `FDialog`, `InvoicePrint` (+ `Clients` stand-in),
+  `WSearchEditorAutoComplete` + `AutoCompleter` (+ `MColumn.IsIdentifier/IsSelectionColumn`), `ADForm` (window registration,
+  class-name translation, `openForm`; `Window.ContentSclass`), `StatusBarPanel` (+ `Compiere.Apps.IStatusBar`, `Image`,
+  `Label.addEventListener`), `WDeleteEntity` (controller moved to Core; ZK tree stand-ins `Tree`/`Treechildren`/`Treecols`/
+  `Treecol`/`Treecell`, `Treeitem` value/label/parent, `Checkbox(label)`), `WTreeMaintenance` (controller moved to Core;
+  `SimpleTreeModel` completed: getPath/isLeaf/getChildCount, MTreeNode-id find, render, initADTree; Tree model
+  materialisation/renderItemByPath/selection; `Listbox(KeyNamePair[])`, `Button.setSrc`, `Space`/`East`),
+  `SimpleFavoriteTreeModel` (`MTreeNode.GetName`, `Window` Left/Top, `Treecell(label,image)`, favorites drop listener
+  windowNo), `DPRecentItems` (`Window` tooltip, `ToolBar` height/tooltip/ctors, `ToolBarButton(label,image)`+droppable/style,
+  `Tree` multiple/fixedLayout/setClass, `Panelchildren`).
+- Final verification (commit b420c9a, docs refresh on top):
+  - `dotnet build ADempiere.sln -c Release --no-incremental -warnaserror` — **0 warnings / 0 errors**.
+  - `tools/gate-web.ps1` — **154 passed / 0 failed, WEB GATE GREEN** (login stage 0 200/42 languages, stage 2 token ok,
+    `/api/v1/menu` 19 top-level items; DB-backed lookup path unchanged and previously verified in e1093dd, canAccessInfo fix
+    616ae3b).
+  - Parity scan — **2 missing across 2 files** (both Java-comment false positives listed in section 5); 331/331 files,
+    paths/namespaces/file names aligned, 0 old namespaces, 0 bundles.
+  - In-scope C# lines **70,385** vs Java **94,260** (~74.7%) after the campaign (started the campaign at ~64.7k / ~69%).
+  - Republished `C:\ADempiereNetServer` and restarted the hidden server (pid 27056): `/health` 200, `/webclient/` 200.
+  - Edge CDP was unavailable in this environment during the campaign (no listening remote-debug port / Edge not running),
+    so the browser pass could not be re-run; the earlier CDP passes (login, 662 menu items, home panels, Menu window 100
+    rows, tabs, editor 18 rows, Find 33/33, DB lookup search) remain the last browser evidence and the Razor SPA source was
+    not changed by these Webui port commits.
+- Remaining gaps at the cap (unchanged in kind, reduced in count): behaviour depth is still uneven — the largest remaining
+  partial classes by Java-vs-C# line gap are `FindWindow` (2234→302), `InfoProductPanel` (2126→260), `WAcctViewer`
+  (1516→58), `ADTabPanel` (1995→612), `AbstractADWindowPanel` (2551→1567), `WSearchEditor` (1206→310), `GridPanel`
+  (1184→469), `GridTabRowRenderer` (879→222), `ADTreeFavoriteOnDropListener` (709→85), `InfoPanel` (2122→1684),
+  `WListbox` (1456→1039), `AdempiereWebUI` (475→80), `NumberBox` (500→129), `DynamicDashBoard` (553→194), `CWindowToolbar`
+  (710→360), `WPAttributeEditor` (457→108), `NewPassPanel` (361→32), `WLocatorEditor` (526→220), `WEditor` (752→449),
+  `ZkJRViewer` (335→39, JasperPrint not ported), `GridTabListItemRenderer` (376→83), `WCreateFromStatementUI` (332→47),
+  `WStocktake` (285→23), `TabbedDesktop` (353→92), `WMerge` (299→40), `WTrxMaterial` (285→28), `ConfirmPanel` (574→321),
+  `ListModelTable` (396→148), `SMJReportViewer` (285→41), `TreeSearchPanel` (289→46), `ADWindowPanel` (289→48),
+  `AEnv` (793→553), `UserPanel` (255→16), `WReport` (273→39). ZK DOM rendering/event dispatch is substituted by the ported
+  component stand-ins and the Blazor SPA; some classes (e.g. WTrxMaterial/WStocktake forms) still depend on WinForms-only
+  controllers (TrxMaterial/Stocktake not yet moved to Core).
+- The goal is **not** marked complete at this cap: the whole-tree strict objective (every class at full Java behaviour depth,
+  browser re-verification) is not fully achieved; this audit records the honest final state.
