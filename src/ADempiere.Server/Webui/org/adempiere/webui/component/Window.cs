@@ -153,6 +153,15 @@ public class Window
     /// <summary>Java ZK <c>getContentStyle()</c>.</summary>
     public string? getContentStyle() => ContentStyle;
 
+    /// <summary>The content CSS class (Java ZK <c>getContentSclass()</c>/<c>setContentSclass(String)</c>).</summary>
+    public string? ContentSclass { get; private set; }
+
+    /// <summary>Java ZK <c>setContentSclass(String)</c>.</summary>
+    public void setContentSclass(string? contentSclass) => ContentSclass = contentSclass;
+
+    /// <summary>Java ZK <c>getContentSclass()</c>.</summary>
+    public string? getContentSclass() => ContentSclass;
+
     /// <summary>Maximized (Java ZK <c>isMaximized</c>/<c>setMaximized</c>).</summary>
     public bool Maximized { get; private set; }
 

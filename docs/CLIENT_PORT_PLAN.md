@@ -13379,3 +13379,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   updateListData`, virtual `onEvent` dispatching onChanging/onChange.
 - `Compiere.Model.MColumn`: added `IsIdentifier()` and `IsSelectionColumn()` flag methods.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (ADForm full class port)
+
+- `panel/ADForm.cs` rewritten completely (144 -> 359 lines): logger; Java constructor (desktop `registerWindow(this)` ->
+  `m_WindowNo` when a desktop is registered, 100% width/height, absolute style, content class "adform-content");
+  `getWindowNo`, `getAdFormId`; `init(adFormId, name)` (id <= 0 -> ArgumentException "Form Id is invalid", title/name,
+  `initForm`); `getFormName` from the stored name; `translateFormClassName` (package prefix replacement
+  org.compiere/org.adempiere/org.eevolution -> org.adempiere.webui., tail, V->W prefix, W prefix, then class-name-only
+  variants, each candidate accepted only when it is a form class); `isZkFormClass` (IFormController or component Window);
+  `openForm(adFormID)` (MForm class name + translated Name; missing form -> ApplicationException; static
+  `ADClassNameMap.get` then dynamic translation; missing web class / inaccessible class / neither ADForm nor
+  IFormController -> ApplicationException; IFormController form gets `setICustomForm(customForm)`; initialisation
+  failures logged severe and wrapped). `Component.Window` gained `ContentSclass`/`setContentSclass`/`getContentSclass`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
