@@ -1,10 +1,14 @@
 namespace org.adempiere.webui.component;
 
-/// <summary>Port of <c>ListCell</c> (34 J, ZK Listcell subclass with the String/empty constructors).</summary>
-public class ListCell
+/// <summary>Port of <c>ListCell</c> (34 J, ZK Listcell subclass with the String/empty constructors): label, value,
+/// style, column index, attributes and the ZK event-listener registry used by <see cref="WListItemRenderer"/>.</summary>
+public class ListCell : IStyleComponent
 {
     /// <summary>The cell text (Java super(str)).</summary>
     public string? Value { get; }
+
+    /// <summary>The label (Java ZK <c>getLabel()</c>/<c>setLabel(String)</c>).</summary>
+    public string? Label { get; private set; }
 
     /// <summary>The cell data value (Java ZK <c>Listcell.getValue()</c> from the ListModelTable).</summary>
     private object? cellValue;
@@ -28,6 +32,7 @@ public class ListCell
     public ListCell(string? value)
     {
         Value = value;
+        Label = value;
     }
 
     /// <summary>Java <c>ListCell()</c>.</summary>
@@ -70,4 +75,55 @@ public class ListCell
 
     /// <summary>Java ZK <c>appendChild(Component)</c> (the attached popup).</summary>
     public void appendChild(object? child) => Children.Add(child);
+
+    /// <summary>Java ZK <c>getLabel()</c>.</summary>
+    public string? getLabel() => Label;
+
+    /// <summary>Java ZK <c>setLabel(String)</c>.</summary>
+    public void setLabel(string? label) => Label = label;
+
+    /// <summary>Java ZK <c>applyProperties()</c> (no-op in the port).</summary>
+    public void applyProperties()
+    {
+    }
+
+    /// <summary><see cref="IStyleComponent"/> bridge (Java ZK <c>getStyle()</c>).</summary>
+    public string? GetStyle() => Style;
+
+    /// <summary><see cref="IStyleComponent"/> bridge (Java ZK <c>setStyle(String)</c>).</summary>
+    public void SetStyle(string? style) => Style = style;
+
+    /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
+
+    /// <summary>The registered ZK event listeners by event name (Java ZK <c>addEventListener</c>).</summary>
+    private readonly Dictionary<string, List<object?>> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: records the listener under the event name (the ZK
+    /// client dispatch is not ported).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is null || listener is null)
+        {
+            return;
+        }
+
+        if (!eventListeners.TryGetValue(evt, out var list))
+        {
+            list = [];
+            eventListeners[evt] = list;
+        }
+
+        list.Add(listener);
+    }
+
+    /// <summary>The listeners registered for an event name (helper for the port's event dispatch).</summary>
+    public IReadOnlyList<object?> getEventListeners(string evt)
+        => eventListeners.TryGetValue(evt, out var list) ? list : [];
 }

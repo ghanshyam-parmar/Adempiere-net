@@ -1,6 +1,7 @@
 namespace org.adempiere.webui.component;
 
-/// <summary>Port of <c>org.adempiere.webui.component.ListItem</c> usage: a list item (label + value).</summary>
+/// <summary>Port of <c>org.adempiere.webui.component.ListItem</c> usage: a list item (label + value, cells, index,
+/// selection, style and owning listbox).</summary>
 public class ListItem
 {
     /// <summary>The label.</summary>
@@ -42,7 +43,7 @@ public class ListItem
     public void appendChild(object? child) => Children.Add(child);
 
     /// <summary>Java ZK <c>getIndex()</c>.</summary>
-    public int getIndex() => Index;
+    public int getIndex() => Index >= 0 ? Index : listbox is Listbox owner ? owner.Items.IndexOf(this) : -1;
 
     /// <summary>Sets the row index.</summary>
     public void setIndex(int index) => Index = index;
@@ -52,6 +53,33 @@ public class ListItem
 
     /// <summary>Java ZK <c>setSelected(boolean)</c>.</summary>
     public void setSelected(bool selected) => Selected = selected;
+
+    /// <summary>The item style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>The owning listbox (Java ZK <c>getListbox()</c>).</summary>
+    private object? listbox;
+
+    /// <summary>Java ZK <c>getListbox()</c>: the listbox this item belongs to.</summary>
+    public object? getListbox() => listbox;
+
+    /// <summary>Sets the owning listbox (port helper for <c>getListbox()</c>).</summary>
+    public void setListbox(object? owner) => listbox = owner;
+
+    /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
 
     private readonly List<object?> m_propertyChangeListeners = [];
 

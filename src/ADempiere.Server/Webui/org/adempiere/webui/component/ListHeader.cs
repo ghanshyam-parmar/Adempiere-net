@@ -1,7 +1,8 @@
 namespace org.adempiere.webui.component;
 
-/// <summary>Port of <c>ListHeader</c> (35 J, ZK Listheader subclass).</summary>
-public class ListHeader
+/// <summary>Port of <c>ListHeader</c> (35 J, ZK Listheader subclass): header text, width, style and sort comparators
+/// (used by <see cref="WListItemRenderer.renderListHead"/>).</summary>
+public class ListHeader : IStyleComponent
 {
     /// <summary>Java ZK <c>setAlign(String)</c>: "right" for decimal columns.</summary>
     public string? Align { get; private set; }
@@ -20,4 +21,71 @@ public class ListHeader
 
     /// <summary>Java ZK <c>getSort()</c>.</summary>
     public string? getSort() => Sort;
+
+    /// <summary>The header text (Java ZK <c>getLabel()</c>).</summary>
+    public string? Label { get; private set; }
+
+    /// <summary>The width (Java ZK <c>getWidth()</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>The style (Java ZK <c>getStyle()</c>).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>The ascending comparator (Java ZK <c>setSortAscending(Comparator)</c>).</summary>
+    public object? SortAscending { get; private set; }
+
+    /// <summary>The descending comparator (Java ZK <c>setSortDescending(Comparator)</c>).</summary>
+    public object? SortDescending { get; private set; }
+
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>Listheader()</c>.</summary>
+    public ListHeader()
+    {
+    }
+
+    /// <summary>Java <c>ListHeader(String label)</c>.</summary>
+    public ListHeader(string? label) => Label = label;
+
+    /// <summary>Java ZK <c>getLabel()</c>.</summary>
+    public string? getLabel() => Label;
+
+    /// <summary>Java ZK <c>setLabel(String)</c>.</summary>
+    public void setLabel(string? label) => Label = label;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary><see cref="IStyleComponent"/> bridge.</summary>
+    public string? GetStyle() => Style;
+
+    /// <summary><see cref="IStyleComponent"/> bridge.</summary>
+    public void SetStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>setSortAscending(Comparator)</c>.</summary>
+    public void setSortAscending(object? comparator) => SortAscending = comparator;
+
+    /// <summary>Java ZK <c>getSortAscending()</c>.</summary>
+    public object? getSortAscending() => SortAscending;
+
+    /// <summary>Java ZK <c>setSortDescending(Comparator)</c>.</summary>
+    public void setSortDescending(object? comparator) => SortDescending = comparator;
+
+    /// <summary>Java ZK <c>getSortDescending()</c>.</summary>
+    public object? getSortDescending() => SortDescending;
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
 }

@@ -27,6 +27,15 @@ public class Row
     /// <summary>Java ZK <c>setSpans(String)</c>.</summary>
     public void setSpans(string? spans) => Spans = spans;
 
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
     /// <summary>The row id (Java ZK setId/getId): used for the dynamic dashboard record id.</summary>
     public string? Id { get; set; }
 

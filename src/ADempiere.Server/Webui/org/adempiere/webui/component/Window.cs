@@ -156,6 +156,18 @@ public class Window
         Disposed = true;
     }
 
+    /// <summary>The component uuid (Java ZK <c>getUuid()</c>): generated per instance, as ZK does.</summary>
+    private readonly string uuid = Guid.NewGuid().ToString("N");
+
+    /// <summary>Java ZK <c>getUuid()</c>.</summary>
+    public string getUuid() => uuid;
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
     /// <summary>Whether Dispose was called.</summary>
     public bool Disposed { get; private set; }
 }

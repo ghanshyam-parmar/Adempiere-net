@@ -5,6 +5,33 @@ public class Combobox
 {
     private readonly List<ComboItem> items = [];
 
+    /// <summary>The component id (Java ZK <c>getId()</c>/<c>setId(String)</c>).</summary>
+    public string? Id { get; set; }
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
+    /// <summary>Java ZK <c>getItems()</c>: the mutable item list (the caller clears it and resets the selection, as ZK does).</summary>
+    public List<ComboItem> getItems() => items;
+
+    /// <summary>Java ZK <c>getSelectedIndex()</c>: -1 when nothing is selected.</summary>
+    public int getSelectedIndex() => SelectedItem is null ? -1 : items.IndexOf(SelectedItem);
+
+    /// <summary>Java ZK <c>getItemAtIndex(int)</c>.</summary>
+    public ComboItem? getItemAtIndex(int index) => index >= 0 && index < items.Count ? items[index] : null;
+
+    /// <summary>Java ZK <c>appendChild(Comboitem)</c>.</summary>
+    public void appendChild(ComboItem? item)
+    {
+        if (item is not null)
+        {
+            items.Add(item);
+        }
+    }
+
     /// <summary>Enabled (Java setEnabled -> setDisabled(!enabled)).</summary>
     public bool Enabled { get; set; } = true;
 
@@ -154,4 +181,25 @@ public class Combobox
 
     /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
     public void setAttribute(string name, object? value) => attributes[name] = value;
+
+    /// <summary>The registered ZK event listeners by event name (Java ZK <c>addEventListener</c>).</summary>
+    private readonly Dictionary<string, List<object?>> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: records the listener under the event name (the ZK
+    /// client dispatch is not ported).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is null || listener is null)
+        {
+            return;
+        }
+
+        if (!eventListeners.TryGetValue(evt, out var list))
+        {
+            list = [];
+            eventListeners[evt] = list;
+        }
+
+        list.Add(listener);
+    }
 }

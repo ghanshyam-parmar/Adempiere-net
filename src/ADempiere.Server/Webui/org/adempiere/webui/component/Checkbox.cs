@@ -84,4 +84,22 @@ public class Checkbox
 
         return !m_oldValue.Equals(current);
     }
+
+    /// <summary>The name (Java ZK <c>getName()</c>/<c>setName(String)</c>; used by the payment-select AutoQuery box).</summary>
+    public string? Name { get; set; }
+
+    /// <summary>Java ZK <c>getName()</c>.</summary>
+    public string? getName() => Name;
+
+    /// <summary>Java ZK <c>setName(String)</c>.</summary>
+    public void setName(string? name) => Name = name;
+
+    /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
 }

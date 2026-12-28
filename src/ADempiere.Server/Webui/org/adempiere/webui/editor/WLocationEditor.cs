@@ -18,6 +18,17 @@ public class WLocationEditor : WEditor
         component = new Component.Locationbox();
     }
 
+    /// <summary>Java <c>WLocationEditor(String columnName, boolean mandatory, boolean readOnly, boolean updateable,
+    /// MLocationLookup lookup)</c>: the form-field constructor (no grid field). The lookup is accepted for signature
+    /// compatibility; the ported location box loads the MLocation on setValue.</summary>
+    public WLocationEditor(string? columnName, bool mandatory, bool readOnly, bool updateable,
+        Compiere.Model.Lookup.Lookup? lookup)
+        : base(new Component.Locationbox(), columnName, null, null, mandatory, readOnly, updateable)
+    {
+        component = (Component.Locationbox?)m_component ?? new Component.Locationbox();
+        _ = lookup;
+    }
+
     /// <summary>Java <c>getDisplay()</c>: the component text.</summary>
     public override string getDisplay() => getComponent()?.Text ?? string.Empty;
 
@@ -89,4 +100,3 @@ public class WLocationEditor : WEditor
         }
     }
 }
-

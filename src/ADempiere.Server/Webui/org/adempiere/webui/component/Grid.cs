@@ -56,6 +56,24 @@ public class Grid
     /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
     public void setWidth(string? width) => Width = width;
 
+    /// <summary>The height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>Java ZK <c>getHeight()</c>.</summary>
+    public string? getHeight() => Height;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>.</summary>
+    public void setHeight(string? height) => Height = height;
+
+    /// <summary>Fixed layout (Java ZK <c>getFixedLayout()</c>/<c>setFixedLayout(boolean)</c>).</summary>
+    public bool FixedLayout { get; private set; }
+
+    /// <summary>Java ZK <c>getFixedLayout()</c>.</summary>
+    public bool getFixedLayout() => FixedLayout;
+
+    /// <summary>Java ZK <c>setFixedLayout(boolean)</c>.</summary>
+    public void setFixedLayout(bool fixedLayout) => FixedLayout = fixedLayout;
+
     /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
     public void setStyle(string? style) => Style = style;
 

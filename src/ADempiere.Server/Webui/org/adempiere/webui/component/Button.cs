@@ -59,6 +59,18 @@ public class Button
     /// <summary>Java ZK <c>getId()</c>: the action command / name of the button.</summary>
     public string? getId() => Name;
 
+    /// <summary>Java ZK <c>setId(String)</c>: the port carries the id in <see cref="Name"/>.</summary>
+    public void setId(string? id) => Name = id;
+
+    /// <summary>The CSS class (Java ZK <c>getSclass()</c>/<c>setSclass(String)</c>).</summary>
+    public string? Sclass { get; private set; }
+
+    /// <summary>Java ZK <c>getSclass()</c>.</summary>
+    public string? getSclass() => Sclass;
+
+    /// <summary>Java ZK <c>setSclass(String)</c>.</summary>
+    public void setSclass(string? sclass) => Sclass = sclass;
+
     /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>.</summary>
     public void addEventListener(string? evt, object? listener)
     {

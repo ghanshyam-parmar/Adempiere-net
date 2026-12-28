@@ -12674,3 +12674,49 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   chosen instance again.
 - `component/Window.cs`: additive ContentStyle/setContentStyle/getContentStyle, Maximized/setMaximized/isMaximized.
 - full solution build 0/0; parity scan 3 missing (same 3 Java-comment false positives).
+
+### 2026-12-28 (WListItemRenderer, WPaySelect, WPayPrint, WAttributeGrid, WMatch+Match, InfoSchedule, LoginPanel, RolePanel, WBPartner full ports)
+
+- `component/WListItemRenderer.cs` rewritten (256-line partial -> 885 lines): full 955-line Java renderer: m_listeners/
+  m_selectedItems/m_tableColumns/m_headers/listBox/hiddenColumns/columnAttributesMap, getColumn, render (public + private
+  ListItem), getCellComponent (Boolean/Number/Timestamp/String/Combobox/Button/IDColumn/fallback), updateColumn, addColumn,
+  getNoColumns, setRO, getListHeaderComponent (width/class/sort rules), setListHeader, getHeaders, getColumnComparator,
+  ColumnComparator (Core MSort asc/desc), renderListHead, onEvent (cell editors + IDColumn onSelect), isWithinListCell,
+  getRowPosition, findListcell, getColumnPosition, clearColumns, clearSelection, listeners, getControls, newListcell,
+  newListitem, setColumnHeader, setColumnClass, isColumnVisible, setColumnVisibility (saves/restores widths), CellListener.
+- `component/WListbox.cs`: implements TableValueChangeListener (renderer registered in ctor, TablevalueChange forwards to
+  tableValueChange); setData mirrors Java (WListItemRenderer(columnNames) only when column names non-empty, model column
+  count, head re-render, autosize/totals/repaint); renderAll renders through the renderer; addColumn(ColumnInfo) /
+  clearColumns / setColumnClass update the renderer; setCheckmark/isCheckmark; repaint runs initialiseHeader;
+  recreateListHead. ListHead/ListHeader/ListCell/ListItem/Combobox/Datebox/AutoComplete additive members.
+- `apps/form/WPaySelect.cs` rewritten (79 -> 1172 lines): full Java port + embedded `Compiere.Apps.Forms.PaySelect` base
+  model (fields/BankInfo/SQL load/calculate/generate): zkInit, dynInit, loadBankInfo, loadTableInfo, dispose, onEvent,
+  tableChanged, calculateSelection, generatePaySelect (process 155 via ProcessInfo + ProcessModalDialog -> AEnv.showWindow),
+  lockUI/unlockUI/executeASync/isUILocked, getForm/GetForm, valueChange, setFieldOldValues; interfaces IFormController,
+  WTableModelListener, ValueChangeListener, ASyncProcess.
+- `apps/form/WPayPrint.cs` rewritten (33 -> 926 lines): full Java port + embedded PayPrint base: ctor, zkInit, dynInit,
+  dispose, setPaySelection, onEvent, loadPaySelectInfo/loadPaymentRule/loadPaymentRuleInfo, cmd_export, cmd_EFT, addPDFFile,
+  cmd_print, getChecks, getForm/GetForm, valueChange, createPaymentExport, createTempFile; LastDownload hook.
+- `apps/form/WAttributeGrid.cs` rewritten (15 -> 583 lines): WAttributeGrid : ADForm — initForm (tabbox/tabs/tabpanels,
+  selection grid, attribute combos, price-list/warehouse pickers, mode combo, gridView, confirm panel), fillPicks (MRole
+  access SQL + KeyNamePair), onEvent, gridOK, createPO, updatePrices, createGrid, getGridElement, addProduct,
+  onClose/dispose; preserved Java MODE_VIEW=PO=PRICE=0 quirk.
+- `apps/form/WMatch.cs` rewritten (24 -> 1235 lines): WMatch + embedded `Compiere.Apps.Forms.Match` base (517 J: cmd_matchFrom,
+  cmd_search, cmd_process, cmd_searchTo, tableInit, tableLoad, createMatchRecord, MMatchPO.Consolidate) — ctor, zkInit,
+  dynInit (8-column layout + listeners + match-to model sync), dispose, onEvent, cmd_matchTo, cmd_searchTo,
+  getMatchToLabel, tableChanged, getForm/GetForm.
+- `window/InfoSchedule.cs` rewritten (56 -> 626 lines): both ctors, init, dynInit, fillResourceType, fillResource,
+  displayCalendar, dispose, mAssignmentCallback, getMResourceAssignment, onEvent (Ok/Cancel/resource type/resource/date
+  before-after/New), adjustDate, doAdd slot search, isCreateNew, dateCallback.
+- `panel/LoginPanel.cs` rewritten (24 -> 806 lines) and `panel/RolePanel.cs` (31 -> 567 lines): full login form and role
+  selection panel (fields, language list, remember-me, forgot password, validateLogin, onEvent, user preferences,
+  role list/login/cancel), with ZK Table/Tr/Td -> ported Panel/Grid stand-ins.
+- `grid/WBPartner.cs` rewritten (37 -> 529 lines): ctor (MRole.CanUpdate read-only), jbInit, initBPartner (greeting/BP-group
+  lists, value, name/name2/tax, contact, title, email, WLocationEditor with MLocationLookup, phones/fax), createLine,
+  fillGreeting/fillBPGroup (role access SQL + optional (-1,"") pair), getGreeting/getBPGroup, loadBPartner (partner values
+  + location + user), actionSave (template partner, AD_Sequence document number substitute, greeting/BP group, location,
+  user), getC_BPartner_ID, onEvent, valueChange. `WLocationEditor` form ctor added; `VerticalBox : HtmlBasedComponent`.
+- full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
+- documented substitutions: ZK DOM/event dispatch stand-ins; WPaySelect/WPayPrint/WMatch embed their WinForms-only bases;
+  FDialog returns default for asks; PDF merge in cmd_print throws (documented gap in AEnv.mergePdf); LoginPanel ZK table
+  markup -> stand-ins and OpenID/token hooks recorded; WBPartner document number without consuming the sequence.

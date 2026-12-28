@@ -84,4 +84,34 @@ public class Datebox
 
     /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
     public void setAttribute(string name, object? value) => attributes[name] = value;
+
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>; used by the payment-select PayDate editor).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>The registered ZK event listeners by event name (Java ZK <c>addEventListener</c>).</summary>
+    private readonly Dictionary<string, List<object?>> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: records the listener under the event name (the ZK
+    /// client dispatch is not ported).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is null || listener is null)
+        {
+            return;
+        }
+
+        if (!eventListeners.TryGetValue(evt, out var list))
+        {
+            list = [];
+            eventListeners[evt] = list;
+        }
+
+        list.Add(listener);
+    }
 }

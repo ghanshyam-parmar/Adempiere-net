@@ -68,7 +68,7 @@ public class AutoComplete : Combobox
     public Dictionary<string, object?> eventListeners { get; } = [];
 
     /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: stores the listener per event name.</summary>
-    public void addEventListener(string? evt, object? listener)
+    public new void addEventListener(string? evt, object? listener)
     {
         if (evt is not null && listener is not null)
         {

@@ -8,8 +8,9 @@ using org.adempiere.webui.@event;
 namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.WListbox</c> (1456 J, partial): the grid/listbox model wrapper (key column,
-/// a ListModelTable data model, cell get/set, column helpers). ZK rendering / TableValueChangeListener plumbing not ported yet.</summary>
-public class WListbox : Listbox, IMiniTable
+/// a ListModelTable data model, cell get/set, column helpers), the <see cref="WListItemRenderer"/> wiring (setData, renderAll,
+/// list-head creation, table-value change listener). The browser DOM is not built.</summary>
+public class WListbox : Listbox, IMiniTable, TableValueChangeListener
 {
     /// <summary>Logger (Java <c>CLogger.getCLogger(MiniTable.class)</c>).</summary>
     private static readonly CLogger Log = CLogger.GetCLogger(typeof(IMiniTable));
@@ -43,7 +44,7 @@ public class WListbox : Listbox, IMiniTable
     public object? Model { get; private set; }
 
     /// <summary>The item renderer (Java <c>getItemRenderer()</c>).</summary>
-    private readonly WListItemRenderer itemRenderer = new();
+    private WListItemRenderer itemRenderer = new();
 
     /// <summary>Java <c>getItemRenderer()</c>: the list-column renderer (headers, column classes).</summary>
     public WListItemRenderer getItemRenderer() => itemRenderer;
@@ -51,7 +52,8 @@ public class WListbox : Listbox, IMiniTable
     /// <summary>Java <c>WListbox()</c>.</summary>
     public WListbox()
     {
-        //	Java: new WListItemRenderer() + setModel(new ListModelTable()); the ZK renderer plumbing is not ported.
+        //	Java: new WListItemRenderer() + rowRenderer.addTableValueChangeListener(this) + setModel(new ListModelTable())
+        itemRenderer.addTableValueChangeListener(this);
         Model = new ListModelTable<object?>();
     }
 
@@ -64,12 +66,42 @@ public class WListbox : Listbox, IMiniTable
     /// <summary>Java <c>setData(ListModelTable, List&lt;String&gt;)</c>.</summary>
     public void setData(object model, IEnumerable<string> columnNames)
     {
-        Model = model;
-        itemRenderer.clearColumns();
-        foreach (var name in columnNames)
+        WListItemRenderer? rowRenderer = null;
+        var names = columnNames?.ToList() ?? [];
+        if (names.Count > 0)
         {
-            addColumn(name);
+            //	instantiate our custom row renderer and listen to its component changes
+            rowRenderer = new WListItemRenderer(names);
+            rowRenderer.addTableValueChangeListener(this);
         }
+
+        //	assign the model and renderer
+        Model = model;
+        if (rowRenderer != null)
+        {
+            if (Model is ListModelTable<object?> tableModel)
+            {
+                tableModel.setNoColumns(names.Count);
+            }
+
+            itemRenderer = rowRenderer;
+
+            //	recreate listhead if needed
+            var head = getListHead();
+            if (head != null)
+            {
+                head.Children.Clear();
+                rowRenderer.renderListHead(head);
+            }
+        }
+
+        autoSize();
+        if (getShowTotals() && getLayout() is ColumnInfo[] layout)
+        {
+            addTotals(layout);
+        }
+
+        repaint();
     }
 
     /// <summary>Java <c>setModel(ListModel)</c>.</summary>
@@ -93,21 +125,28 @@ public class WListbox : Listbox, IMiniTable
         var columns = getColumnCount();
         for (var row = 0; row < getRowCount(); row++)
         {
-            var item = new ListItem();
+            var item = itemRenderer.newListitem(this);
             item.setIndex(row);
             item.setSelected(getValueAt(row, 0) is IDColumn id && id.IsSelected());
+            var rowData = new List<object?>(columns);
             for (var col = 0; col < columns; col++)
             {
-                var cell = new ListCell();
-                cell.setValue(getValueAt(row, col));
-                cell.setColumnIndex(col);
-                cell.setParent(item);
-                item.appendChild(cell);
+                rowData.Add(getValueAt(row, col));
             }
 
+            itemRenderer.render(item, rowData);
             Items.Add(item);
         }
     }
+
+    /// <summary>Check-mark selection mode (Java ZK <c>isCheckmark()</c>).</summary>
+    private bool checkmark;
+
+    /// <summary>Java ZK <c>isCheckmark()</c>.</summary>
+    public bool isCheckmark() => checkmark;
+
+    /// <summary>Java ZK <c>setCheckmark(boolean)</c>.</summary>
+    public void setCheckmark(bool checkmark) => this.checkmark = checkmark;
 
     /// <summary>Java <c>clear()</c>.</summary>
     public void clear() => Items.Clear();
@@ -360,9 +399,8 @@ public class WListbox : Listbox, IMiniTable
     public void setColumnClass(int index, Type? classType, bool readOnly, string? header)
     {
         setColumnReadOnly(index, readOnly);
-        _ = header; // renderer.setColumnHeader/setColumnClass are not ported
+        itemRenderer.setColumnHeader(index, header);
         itemRenderer.setColumnClass(index, classType);
-        itemRenderer.setRO(index, readOnly);
         if (classType is null)
         {
             return;
@@ -383,6 +421,7 @@ public class WListbox : Listbox, IMiniTable
     public void setColumnClass(int index, Type? classType, bool readOnly)
     {
         setColumnReadOnly(index, readOnly);
+        itemRenderer.setColumnClass(index, classType);
         if (classType is not null)
         {
             m_modelHeaderClass.Add(classType);
@@ -467,12 +506,39 @@ public class WListbox : Listbox, IMiniTable
         }
     }
 
-    /// <summary>Java <c>repaint()</c>: re-sets the model so the list re-renders.</summary>
-    public void repaint() => setModel(getModel());
+    /// <summary>Java <c>repaint()</c>: creates the list head (once) and re-sets the model so the list re-renders.</summary>
+    public void repaint()
+    {
+        //	create the head
+        initialiseHeader();
 
-    /// <summary>Java <c>recreateListHead()</c>: clears and re-renders the list head (the ZK list head is not ported).</summary>
+        //	this causes re-rendering of the Listbox
+        setModel(getModel());
+    }
+
+    /// <summary>Java private <c>initialiseHeader()</c>: creates the list head and renders the renderer's headers once.</summary>
+    private void initialiseHeader()
+    {
+        var head = getListHead();
+        if (head != null)
+        {
+            return;
+        }
+
+        head = new ListHead();
+        itemRenderer.renderListHead(head);
+        appendChild(head);
+    }
+
+    /// <summary>Java <c>recreateListHead()</c>: clears and re-renders the list head.</summary>
     public void recreateListHead()
     {
+        var head = getListHead();
+        if (head != null)
+        {
+            head.Children.Clear();
+            itemRenderer.renderListHead(head);
+        }
     }
 
     /// <summary>Java <c>addTotals(ColumnInfo[] layout)</c>: sums the BigDecimal/Double columns and appends a total row
@@ -622,20 +688,20 @@ public class WListbox : Listbox, IMiniTable
         }
     }
 
-    /// <summary>Java private <c>clearColumns()</c>: clears the renderer's columns (not ported) and the model's column count.</summary>
+    /// <summary>Java private <c>clearColumns()</c>: clears the renderer's columns and the model's column count.</summary>
     private void clearColumns()
     {
+        itemRenderer.clearColumns();
         if (Model is ListModelTable<object?> model)
         {
             model.setNoColumns(0);
         }
     }
 
-    /// <summary>Java <c>addColumn(ColumnInfo)</c>: adds the column to the renderer (not ported) and increments the model's
-    /// column count.</summary>
+    /// <summary>Java <c>addColumn(ColumnInfo)</c>: adds the column to the renderer and increments the model's column count.</summary>
     public void addColumn(ColumnInfo info)
     {
-        _ = info;
+        itemRenderer.addColumn(info);
         if (Model is ListModelTable<object?> model)
         {
             model.addColumn();
@@ -967,4 +1033,7 @@ public class WListbox : Listbox, IMiniTable
 
     /// <inheritdoc />
     void IMiniTable.SetRowChecked(int row, bool value) => setRowChecked(row, value);
+
+    /// <summary><see cref="TableValueChangeListener"/> (Java <c>tableValueChange</c>).</summary>
+    void TableValueChangeListener.TablevalueChange(TableValueChangeEvent e) => tableValueChange(e);
 }

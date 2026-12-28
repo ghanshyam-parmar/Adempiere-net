@@ -1,11 +1,31 @@
+using org.adempiere.webui;
+
 namespace org.adempiere.webui.component;
 
 /// <summary>
 /// Port of <c>org.adempiere.webui.component.ConfirmPanel</c> (574 J, partial): the button-name constants, CreateButton and the
 /// left/center/right button collections of the dialog button bar.
 /// </summary>
-public class ConfirmPanel
+public class ConfirmPanel : ISclassComponent
 {
+    /// <summary>The CSS class (Java ZK <c>getSclass()</c>/<c>setSclass(String)</c>; ISclassComponent).</summary>
+    public string? Sclass { get; private set; }
+
+    /// <inheritdoc />
+    public string? getSclass() => Sclass;
+
+    /// <inheritdoc />
+    public void setSclass(string? sclass) => Sclass = sclass;
+
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
     /// <summary>The component id (Java getId(); the port uses the action command as id).</summary>
     public string? Id { get; set; }
 

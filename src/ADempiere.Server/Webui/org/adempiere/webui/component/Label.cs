@@ -6,6 +6,15 @@ namespace org.adempiere.webui.component;
 /// mandatory decorator, visibility, right-align and zoomable flag.</summary>
 public class Label : ISclassComponent
 {
+    /// <summary>The component id (Java ZK <c>getId()</c>/<c>setId(String)</c>).</summary>
+    public string? Id { get; set; }
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
     private string? value;
     private bool m_zoomable;
     private bool visible = true;
@@ -165,4 +174,22 @@ public class Label : ISclassComponent
 
     /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
     public string? getTooltiptext() => Tooltiptext;
+
+    /// <summary>Preformatted flag (Java ZK <c>setPre(boolean)</c>/<c>isPre()</c>; used by the payment-select status label).</summary>
+    public bool Pre { get; private set; }
+
+    /// <summary>Java ZK <c>setPre(boolean)</c>.</summary>
+    public void setPre(bool pre) => Pre = pre;
+
+    /// <summary>Java ZK <c>isPre()</c>.</summary>
+    public bool isPre() => Pre;
+
+    /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
 }

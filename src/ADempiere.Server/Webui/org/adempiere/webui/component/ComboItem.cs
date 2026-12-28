@@ -18,4 +18,16 @@ public class ComboItem
         Label = label;
         Value = value;
     }
+
+    /// <summary>Java <c>getLabel()</c>.</summary>
+    public string? getLabel() => Label;
+
+    /// <summary>Java <c>setLabel(String)</c>.</summary>
+    public void setLabel(string? label) => Label = label;
+
+    /// <summary>Java <c>getValue()</c>.</summary>
+    public object? getValue() => Value;
+
+    /// <summary>Java <c>setValue(Object)</c>.</summary>
+    public void setValue(object? value) => Value = value;
 }
