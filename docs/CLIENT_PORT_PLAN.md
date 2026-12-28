@@ -13053,3 +13053,17 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `component/Checkbox`: added `addEventListener(String, EventListener)` recording the listener (ON_CHECK also feeds the
   ActionListeners list).
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoInOutPanel full class port)
+
+- `panel/InfoInOutPanel.cs` rewritten completely (119 -> 428 lines): Java 5-arg and 7-arg constructors
+  (`protected internal`) plus the 3-arg port constructor used by `InfoPanel.showInOut`; the 12-column `s_Layout`
+  (M_InOut id, partner, MovementDate, DocumentNo, Description, POReference, shipper, ShipDate, TrackingNo, IsDropShip,
+  DropShip partner, docstatus); `statInit` (textboxes with widths/onChange/attributes, date boxes with locale format,
+  IsSOTrx checkbox pre-set from the window context, C_BPartner_ID search lookup + M_Shipper_ID TableDir lookup editors,
+  three criteria rows with labels/editors/Hboxes, setSizes); `initInfo(recordId, value)` (record id, document value,
+  M_InOut_ID/C_BPartner_ID/M_Shipper_ID context fallbacks); `getSQLWhere` (ID/DocumentNo/Description/POReference/
+  BPartner via getDisplay/Shipper via value/MovementDate range/IsSOTrx); `setParameters` (binds the values via
+  SqlParameterBinder); `zoom` (M_InOut window + query), `hasZoom`; `hasOutstandingChanges`/`setFieldOldValues` over
+  the eight tracked fields.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
