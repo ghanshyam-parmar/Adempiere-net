@@ -13242,3 +13242,18 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `cmd_save` (selected role, creates/updates MRecordAccess with IsActive/IsExclude/IsReadOnly/IsDependentEntities, Save);
   `cmd_delete` (Delete(true) and remove the row).
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-28 (WMediaDialog full class port)
+
+- `window/WMediaDialog.cs` rewritten completely (43 -> 363 lines): constructor (title, staticInit, m_data,
+  displayData, AEnv.showWindow); `staticInit` (500x600 closable/normal window, Borderlayout 100%, North with the
+  Load/Delete/Save toolbar buttons (images, tooltips, click listeners, Save disabled initially), Center
+  autoscroll/flex with the preview panel + iframe 100%, South 30px with Cancel/OK buttons (images + click listeners)
+  and the confirm panel); `dispose` (drops preview, detach); `displayData` (preview hidden, Delete/Save disabled, with
+  data enabled + createMedia -> iframe content + visible, severe log on preview failure); `createMedia` (byte[] binary,
+  text/Clob first-100-chars html probe for text/html vs text/plain, string/reader/char[] character media, other objects
+  as text/plain via toString); `onEvent` (OK dispose, Cancel flag + dispose, Delete clears data/change + displayData,
+  Load -> loadFile, Save -> save); `loadFile` (Fileupload media -> m_change, m_data = byte data, displayData);
+  `save` (createMedia -> Filedownload target recorded); isCancel/isChange/getData; nested `Iframe`, `Media`, `AMedia`,
+  `Fileupload` stand-ins.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
