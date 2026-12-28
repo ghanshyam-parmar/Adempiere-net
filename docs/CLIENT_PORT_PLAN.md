@@ -12981,3 +12981,20 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   9 args, C_Invoice/A_Asset/C_Order/M_InOut/C_Payment/C_CashLine/S_ResourceAssigment 7 args, InfoGeneral 9 args; base
   called with the Java table/key aliases).
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoGeneralPanel full class port)
+
+- `panel/InfoGeneralPanel.cs` rewritten completely (65 -> ~560 lines): all three Java constructors (deprecated 6-arg,
+  7-arg, main 9-arg: super call, title "Info", initInfoTable guard, table layout/from/order, IsActive + where clause,
+  statInit, initInfo(record, value), auto-query on autoQuery/record/value, p_loadedOK); `initComponents` (Rows/Row with
+  right-aligned labels + textboxes into the base criteria grid + setSizes); `statInit`; `initInfo()` + `initInfo(record,
+  value)` (labels from the query columns, zk_component_ID attributes, onChange listeners, hidden unused criteria,
+  both-record-and-value warning, fieldID or txt1 value); `initInfoTable()` (query-column SQL on AD_Reference_ID=10
+  with displayed/non-encrypted fields, up-to-4 truncation, title table_ID/table translation, display-column SQL with
+  AD_Table/AD_Tab/AD_Field, key->IDColumn, YesNo/Amount/Number/Quantity/Integer/String/Text/Memo/Date classes, List via
+  AD_Ref_List base/non-base language translation SQL, ColumnInfo list + "No Info Columns" FDialog); `getSQLWhere()` (reset
+  record id, ID clause, four UPPER LIKE criteria); `addSQLWhere`; `setParameters` (binds fieldID + criteria values through
+  SqlParameterBinder on the statement command); `hasOutstandingChanges`/`setFieldOldValues`; null-safe reader helpers.
+- The Info* subclasses got the Java constructor signatures in the previous commit; InfoGeneralPanel is now a complete
+  class and is the panel used for every table without a specialised class.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
