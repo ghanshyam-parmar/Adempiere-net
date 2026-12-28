@@ -1,4 +1,6 @@
 using Compiere.MiniGrid;
+using Compiere.Model;
+using Compiere.Util;
 using System.Data.Common;
 using Component = org.adempiere.webui.component;
 using org.adempiere.webui.@event;
@@ -19,8 +21,11 @@ public abstract class InfoPanel : Component.Window
     /// <summary>The status bar (Java protected StatusBarPanel statusBar).</summary>
     protected StatusBarPanel statusBar = new();
 
-    /// <summary>Auto query checkbox state (Java checkAutoQuery).</summary>
-    protected bool checkAutoQuery = true;
+    /// <summary>Auto query checkbox (Java <c>checkAutoQuery</c>).</summary>
+    protected Component.Checkbox checkAutoQuery = new();
+
+    /// <summary>Logger (Java <c>log</c>).</summary>
+    protected static readonly CLogger log = CLogger.GetCLogger(typeof(InfoPanel));
 
     /// <summary>Window number (Java p_WindowNo).</summary>
     protected int p_WindowNo;
@@ -82,6 +87,9 @@ public abstract class InfoPanel : Component.Window
     /// <summary>Java p_numRecordsSelected.</summary>
     protected int p_numRecordsSelected;
 
+    /// <summary>The save-results flag (Java <c>p_saveResults</c>, default true).</summary>
+    protected bool p_saveResults = true;
+
     /// <summary>Java listeners (ValueChangeListener list).</summary>
     protected readonly List<ValueChangeListener> listeners = [];
 
@@ -89,7 +97,49 @@ public abstract class InfoPanel : Component.Window
     protected Component.WListbox p_table = new();
 
     /// <summary>Java confirmPanel (ConfirmPanel with Ok/Cancel).</summary>
-    public Component.ConfirmPanel confirmPanel { get; } = new(true);
+    public Component.ConfirmPanel confirmPanel = new(true);
+
+    /// <summary>Java <c>p_northLayout</c> (the criteria area).</summary>
+    protected Component.Borderlayout p_northLayout = new();
+
+    /// <summary>Java <c>p_centerLayout</c> (the result table area).</summary>
+    protected Component.Borderlayout p_centerLayout = new();
+
+    /// <summary>Java <c>p_southLayout</c> (the confirm panel / status bar area).</summary>
+    protected Component.Borderlayout p_southLayout = new();
+
+    /// <summary>Java <c>p_centerNorth</c> (the paging area).</summary>
+    protected Component.North p_centerNorth = new();
+
+    /// <summary>Java <c>p_centerCenter</c> (the table container).</summary>
+    protected Component.Center p_centerCenter = new();
+
+    /// <summary>Java <c>p_centerSouth</c> (detail tabs area).</summary>
+    protected Component.South p_centerSouth = new();
+
+    /// <summary>Java <c>p_criteriaGrid</c>.</summary>
+    protected Component.Grid p_criteriaGrid = Component.GridFactory.newGridLayout();
+
+    /// <summary>Java <c>p_height</c>.</summary>
+    protected int p_height;
+
+    /// <summary>Java <c>p_width</c>.</summary>
+    protected int p_width;
+
+    /// <summary>Java <c>bReset</c>.</summary>
+    private Component.Button? bReset;
+
+    /// <summary>Java <c>lblReset</c>.</summary>
+    private Component.Label lblReset = new();
+
+    /// <summary>Java <c>paging</c>.</summary>
+    protected Component.Paging? paging;
+
+    /// <summary>Java <c>keyListener</c>.</summary>
+    private Component.Keylistener? keyListener;
+
+    /// <summary>Java <c>progressWindow</c>.</summary>
+    private org.adempiere.webui.apps.BusyDialog? progressWindow;
 
     /// <summary>Java <c>loadedOK()</c>.</summary>
     public bool loadedOK() => p_loadedOK;
@@ -101,7 +151,7 @@ public abstract class InfoPanel : Component.Window
     public void setStatusDB(string? text) => statusBar.setStatusDB(text);
 
     /// <summary>Java <c>autoQuery()</c>: the auto-query checkbox state.</summary>
-    public bool autoQuery() => checkAutoQuery;
+    public bool autoQuery() => checkAutoQuery.isSelected();
 
     /// <summary>Java <c>getStatusBar()</c>.</summary>
     public StatusBarPanel getStatusBar() => statusBar;
@@ -111,9 +161,111 @@ public abstract class InfoPanel : Component.Window
     {
     }
 
+    /// <summary>Java <c>InfoPanel(int WindowNo, String tableName, String keyColumn, boolean multipleSelection,
+    /// String whereClause)</c>: delegates to the seven-argument constructor with modal=true, saveResults=true.</summary>
+    protected InfoPanel(int windowNo, string? tableName, string? keyColumn, bool multipleSelection, string? whereClause)
+        : this(windowNo, true, tableName, keyColumn, multipleSelection, true, whereClause)
+    {
+    }
+
+    /// <summary>Java <c>InfoPanel(int WindowNo, boolean modal, String tableName, String keyColumn, boolean
+    /// multipleSelection, boolean saveResults, String whereClause)</c>: stores the parameters, sizes the window,
+    /// builds the UI (<see cref="init"/>), parses the where-clause context variables and wires the table selection
+    /// listener.</summary>
+    protected InfoPanel(int windowNo, bool modal, string? tableName, string? keyColumn, bool multipleSelection,
+        bool saveResults, string? whereClause)
+    {
+        log.Info("WinNo=" + p_WindowNo + " " + whereClause);
+        p_WindowNo = windowNo;
+        p_tableName = tableName;
+        p_keyColumn = keyColumn;
+        p_multipleSelection = multipleSelection;
+        p_saveResults = saveResults;
+        m_modal = modal;
+        //
+        p_TabNo = 0;
+        var clientInfo = (org.adempiere.webui.session.SessionManager.getAppDesktop()
+            as org.adempiere.webui.desktop.IDesktop)?.getClientInfo();
+        p_height = (clientInfo?.desktopHeight ?? 0) * 90 / 100;
+        p_width = (clientInfo?.desktopWidth ?? 0) * 80 / 100;
+
+        init();
+        //
+        if (whereClause is null || whereClause.IndexOf('@') == -1)
+        {
+            p_whereClause = whereClause;
+        }
+        else
+        {
+            p_whereClause = Env.ParseContext(Env.GetCtx(), p_WindowNo, whereClause, false, false);
+            if (p_whereClause.Length == 0)
+            {
+                log.Log(Compiere.Util.LogLevel.Severe, "Cannot parse context= " + whereClause);
+            }
+        }
+
+        //  Java sets the ITabOnSelectHandler attribute (scrollToSelectedRow on tab select) - no ZK tab framework in the
+        //  port.
+        //  Java anonymous table action listener: on an "onSelect" event report the selected count, the lead row key and
+        //  enable the buttons.
+        p_table.addActionListener(new TableSelectListener(this));
+        //  Java: p_table.getModel().addTableModelListener(this) - the ported WListbox handles its own model listener.
+    }
+
+    /// <summary>Java static <c>create(int WindowNo, String tableName, String keyColumn, int record_id, String value,
+    /// boolean multiSelection, String whereClause)</c>: delegates with modal=true and saveResult=true.</summary>
+    public static InfoPanel? create(int windowNo, string? tableName, string? keyColumn, int recordId, string? value,
+        bool multiSelection, string? whereClause)
+        => create(windowNo, true, tableName, keyColumn, recordId, value, multiSelection, true, whereClause);
+
     /// <summary>Java static <c>create(int windowNo, ...)</c>.</summary>
     public static InfoPanel? create(int windowNo, bool modal, string? tableName, string? keyColumn, int recordId,
-        string? value, bool multipleSelection, bool saveResults, string? whereClause) => null;
+        string? value, bool multipleSelection, bool saveResults, string? whereClause)
+    {
+        InfoPanel? info;
+        switch (tableName)
+        {
+            case "C_BPartner":
+                info = new InfoBPartnerPanel(windowNo, modal, recordId, value,
+                    Env.GetContext(Env.GetCtx(), "IsSOTrx") != "N", false, multipleSelection, saveResults, whereClause);
+                break;
+            case "M_Product":
+                info = new InfoProductPanel(windowNo, modal, 0, 0, recordId, value, multipleSelection, saveResults,
+                    whereClause);
+                break;
+            case "C_Invoice":
+                info = new InfoInvoicePanel(windowNo, modal, recordId, value, multipleSelection, saveResults,
+                    whereClause);
+                break;
+            case "A_Asset":
+                info = new InfoAssetPanel(windowNo, modal, recordId, value, multipleSelection, saveResults, whereClause);
+                break;
+            case "C_Order":
+                info = new InfoOrderPanel(windowNo, modal, recordId, value, multipleSelection, saveResults, whereClause);
+                break;
+            case "M_InOut":
+                info = new InfoInOutPanel(windowNo, modal, recordId, value, multipleSelection, saveResults, whereClause);
+                break;
+            case "C_Payment":
+                info = new InfoPaymentPanel(windowNo, modal, recordId, value, multipleSelection, saveResults,
+                    whereClause);
+                break;
+            case "C_CashLine":
+                info = new InfoCashLinePanel(windowNo, modal, recordId, value, multipleSelection, saveResults,
+                    whereClause);
+                break;
+            case "S_ResourceAssigment":
+                info = new InfoAssignmentPanel(windowNo, modal, recordId, value, multipleSelection, saveResults,
+                    whereClause);
+                break;
+            default:
+                info = new InfoGeneralPanel(windowNo, modal, recordId, value, tableName, keyColumn, multipleSelection,
+                    saveResults, whereClause);
+                break;
+        }
+
+        return info;
+    }
 
     /// <summary>Java static <c>showBPartner(int)</c>: new InfoBPartnerPanel + AEnv.showWindow.</summary>
     public static void showBPartner(int windowNo) => org.adempiere.webui.apps.AEnv.showWindow(new InfoBPartnerPanel(0, "", windowNo));
@@ -145,6 +297,152 @@ public abstract class InfoPanel : Component.Window
     /// <summary>Java <c>init()</c>.</summary>
     protected void init()
     {
+        if (isModal())
+        {
+            setAttribute(MODE_KEY, MODE_MODAL);
+            setBorder("normal");
+            setClosable(true);
+            setWidth(p_width + "px");
+            setHeight(p_height + "px");
+            setContentStyle("overflow: auto");
+            setSizable(true);
+            setMaximizable(true);
+        }
+        else
+        {
+            setAttribute(MODE_KEY, MODE_EMBEDDED);
+            setBorder("none");
+            setWidth("100%");
+            setHeight("100%");
+            setStyle("position: absolute");
+        }
+
+        confirmPanel = new Component.ConfirmPanel(true, true, false, true, true, true);
+        confirmPanel.addActionListener("onClick", this);
+        confirmPanel.setStyle("border-top: 2px; border-bottom: 2px; padding: 4px");
+
+        confirmPanel.getButton(Component.ConfirmPanel.A_CUSTOMIZE)?.setVisible(hasCustomize());
+        confirmPanel.getButton(Component.ConfirmPanel.A_HISTORY)?.setVisible(hasHistory());
+        confirmPanel.getButton(Component.ConfirmPanel.A_ZOOM)?.setVisible(hasZoom());
+        confirmPanel.getButton(Component.ConfirmPanel.A_OK)?.setVisible(p_saveResults);
+
+        checkAutoQuery = new Component.Checkbox();
+        checkAutoQuery.setText(Msg.GetMsg(Env.GetCtx(), "AutoRefresh"));
+        checkAutoQuery.setTooltiptext(Msg.GetMsg(Env.GetCtx(), "AutoRefresh"));
+        checkAutoQuery.setName("AutoQuery");
+        checkAutoQuery.setSelected(MSysConfig.GetValue("INFO_AUTO_QUERY", "Y",
+            Env.GetAD_Client_ID(Env.GetCtx())) == "Y");
+        checkAutoQuery.setAttribute("zk_component_ID", "Lookup_Confirm_checkAutoQuery");
+        checkAutoQuery.addActionListener(this);
+        var refreshButton = confirmPanel.getButton(Component.ConfirmPanel.A_REFRESH);
+        if (refreshButton is not null)
+        {
+            //  Java: confirmPanel.getButton(A_REFRESH).getParent().insertBefore(checkAutoQuery, button) + a vertical
+            //  separator before the refresh button.
+            confirmPanel.addComponentLeftBefore(checkAutoQuery, refreshButton);
+            confirmPanel.addComponentLeftBefore(new Component.Separator("vertical"), refreshButton);
+        }
+
+        statusBar.setEastVisibility(false);
+        statusBar.setAttribute("zk_component_ID", "info_statusBar");
+        //
+        var center = new Component.Center();
+        center.appendChild(confirmPanel);
+        p_southLayout.appendChild(center);
+        var south = new Component.South();
+        south.appendChild(statusBar);
+        p_southLayout.appendChild(south);
+
+        //  Reset button.
+        bReset = confirmPanel.createButton(Component.ConfirmPanel.A_RESET);
+        bReset.addActionListener(this);
+        lblReset = new Component.Label();
+        lblReset.setValue(Util.CleanAmp(Msg.Translate(Env.GetCtx(), "Reset")));
+
+        p_table.setOddRowSclass(null);
+        p_table.setAttribute("zk_component_ID", "Lookup_Data_SearchResults");
+        p_table.setVflex(true);
+
+        p_centerLayout.setWidth("100%");
+        if (isModal())
+        {
+            p_centerLayout.setStyle("border: none; position: relative");
+        }
+        else
+        {
+            p_centerLayout.setStyle("border: none; position: absolute");
+        }
+
+        p_centerLayout.appendChild(p_centerNorth);   //  May be empty
+        p_centerLayout.appendChild(p_centerCenter);  //  the table
+        p_centerLayout.appendChild(p_centerSouth);   //  detail tabs or other
+        //
+        var div = new Component.Div();  //  Container for p_table so paging can be inserted if required.
+        div.appendChild(p_table);
+        div.setStyle("width :100%; height: 100%");
+        p_centerCenter.appendChild(div);
+        p_centerCenter.setAutoscroll(false);
+        p_centerCenter.setFlex(true);
+        //
+        p_centerSouth.setCollapsible(true);
+        p_centerSouth.setSplittable(true);
+        p_centerSouth.setFlex(true);
+
+        //  Setup the north reset button and criteria grid.
+        var spWest = new Component.West();
+        spWest.setBorder("0");
+        var spCenter = new Component.Center();
+        spCenter.setBorder("0");
+
+        p_northLayout.setWidth("");
+        p_northLayout.appendChild(spWest);
+        p_northLayout.appendChild(spCenter);
+        //  spWest - the reset button.
+        var bGrid = Component.GridFactory.newGridLayout();
+        var bRows = new Component.Rows();
+        var bRow = new Component.Row();
+        bGrid.appendChild(bRows);
+        bRows.appendChild(bRow);
+        bRow.appendChild(bReset);
+        bRow = new Component.Row();
+        bRows.appendChild(bRow);
+        bRow.appendChild(lblReset);
+        spWest.appendChild(bGrid);
+
+        //  The criteria table.
+        spCenter.appendChild(p_criteriaGrid);
+
+        var mainPanel = new Component.Borderlayout();
+        mainPanel.setWidth("100%");
+        mainPanel.setHeight("100%");
+        //
+        var north = new Component.North();
+        mainPanel.appendChild(north);
+        north.appendChild(p_northLayout);
+        //
+        center = new Component.Center();
+        mainPanel.appendChild(center);
+        center.appendChild(p_centerLayout);
+        //
+        south = new Component.South();
+        mainPanel.appendChild(south);
+        south.appendChild(p_southLayout);
+        //
+        if (!isModal())
+        {
+            mainPanel.setStyle("position: absolute");
+        }
+
+        appendChild(mainPanel);
+        addEventListener("onOK", this);
+        setVisible(true);
+
+        //  Add key events.
+        keyListener = new Component.Keylistener();
+        keyListener.setCtrlKeys("#enter");
+        keyListener.addEventListener("onCTRL_KEY", this);
+        addEventListener("onCancel", this);
+        appendChild(keyListener);
     }
 
     /// <summary>Java <c>onSelect()</c>.</summary>
@@ -574,6 +872,16 @@ public abstract class InfoPanel : Component.Window
     /// <summary>Java <c>showBusyDialog()</c>: shows the busy dialog (BusyDialog is not ported).</summary>
     protected void showBusyDialog()
     {
+        progressWindow = new org.adempiere.webui.apps.BusyDialog();
+        //  Java: progressWindow.setPage(this.getPage()); the port has no ZK Page.
+        progressWindow.doHighlighted();
+    }
+
+    /// <summary>Java <c>hideBusyDialog()</c>: disposes the busy dialog.</summary>
+    private void hideBusyDialog()
+    {
+        progressWindow?.dispose();
+        progressWindow = null;
     }
 
     /// <summary>Java <c>zoom()</c>: fires the zoom value-change event when listeners are registered, else zooms to the
@@ -606,22 +914,88 @@ public abstract class InfoPanel : Component.Window
     {
     }
 
-    /// <summary>Java <c>setSizes()</c>: sizes the ZK layout regions (the ZK layout is not ported).</summary>
+    /// <summary>Java anonymous table action listener: after a selection event report the selected count and the lead
+    /// row key, then enable the buttons; with no rows only refresh the buttons.</summary>
+    private sealed class TableSelectListener
+    {
+        private readonly InfoPanel panel;
+
+        public TableSelectListener(InfoPanel panel) => this.panel = panel;
+
+        /// <summary>Java <c>onEvent(Event)</c>.</summary>
+        public void onEvent(object? eventArg)
+        {
+            if (panel.p_table.getRowCount() == 0)
+            {
+                panel.enableButtons();
+                return;
+            }
+
+            var evt = eventArg as ZkEvent;
+            if (evt?.getName() == "onSelect")
+            {
+                var selectedItems = panel.p_table.getSelectedKeys();
+                panel.setNumRecordsSelected(selectedItems?.Count ?? 0);
+                var leadRowKey = panel.p_table.getLeadRowKey();
+                panel.recordSelected(leadRowKey);
+                panel.p_selectedRecordKey = leadRowKey;
+            }
+
+            panel.enableButtons();
+        }
+    }
+
+    /// <summary>Java <c>setSizes()</c>: sizes the criteria/results/south regions after the children are loaded.</summary>
     protected void setSizes()
     {
+        //  Have to set the criteriaGrid height specifically. 58 is the height of the reset button and label.
+        //  p_criteriaGrid is assumed to hold a Rows component that is non null and has children.
+        var rowHeight = 30 * (p_criteriaGrid.getFirstChild() is Component.Rows rows ? rows.Children.Count : 0);
+        rowHeight = rowHeight > 58 ? rowHeight : 58;
+        p_northLayout.setHeight(rowHeight + "px");
+        p_southLayout.setHeight("70px");
+
+        if (p_centerNorth.Children.Count == 0)
+        {
+            p_centerNorth.detach();
+        }
+        else
+        {
+            p_centerNorth.setHeight("25px");
+        }
+
+        if (p_centerSouth.Children.Count > 0)
+        {
+            var detailHeight = p_height * 25 / 100;
+            p_centerSouth.setHeight(detailHeight + "px");
+        }
+        else
+        {
+            p_centerSouth.detach();
+        }
     }
 
-    /// <summary>Java <c>insertPagingComponent()</c>: adds the paging component to the north layout (the ZK layout is not
-    /// ported).</summary>
+    /// <summary>Java <c>insertPagingComponent()</c>: adds the paging component to the north layout.</summary>
     protected void insertPagingComponent()
     {
+        if (paging is null)
+        {
+            return;
+        }
+
+        p_centerNorth.appendChild(paging);
+        p_centerLayout.appendChild(p_centerNorth);
+        setSizes();
     }
 
-    /// <summary>Java <c>valueChange(ValueChangeEvent evt)</c>: a search/attribute editor change re-runs the query handler
-    /// (the ZK event is not ported).</summary>
-    public void valueChange(ValueChangeEvent evt)
+    /// <summary>Java <c>addDoubleClickListener()</c>: registers the panel as the table's double-click listener once
+    /// (the ported WListbox has a <c>DoubleClickListeners</c> list instead of ZK's listener iterator).</summary>
+    private void addDoubleClickListener()
     {
-        _ = evt;
+        if (!p_table.DoubleClickListeners.Contains(this))
+        {
+            p_table.DoubleClickListeners.Add(this);
+        }
     }
 
     /// <summary>Java <c>setSelectedRow(int record_id)</c>: selects the row with the given key (or the first row when the
@@ -709,6 +1083,12 @@ public abstract class InfoPanel : Component.Window
     /// <summary>Java <c>m_useDatabasePaging</c>.</summary>
     protected bool m_useDatabasePaging;
 
+    /// <summary>Java <c>p_refreshNow</c>: perform a refresh now (ignores autoQuery).</summary>
+    protected bool p_refreshNow;
+
+    /// <summary>Java <c>KEYBOARD_KEY_RETURN</c> (13).</summary>
+    private const int KEYBOARD_KEY_RETURN = 13;
+
     /// <summary>Java <c>hasOutstandingChanges()</c> - false in the base class.</summary>
     protected virtual bool hasOutstandingChanges() => false;
 
@@ -785,11 +1165,273 @@ public abstract class InfoPanel : Component.Window
         }
     }
 
-    /// <summary>Java <c>onEvent(Event event)</c>: the criteria-panel event dispatch (text/checkbox change, OK/Reset/Refresh/
-    /// Cancel/History/Customize/Zoom buttons, table double click and key events). The ZK Event/Component target model is
-    /// not ported yet; this virtual provides the override point used by the concrete info panels.</summary>
+    /// <summary>Java <c>onEvent(Event event)</c>: the criteria-panel event dispatch (text/checkbox change, OK/Reset/
+    /// Refresh/Cancel/History/Customize/Zoom buttons, table double click, paging and key events).</summary>
     public virtual void onEvent(object? eventArg)
     {
+        //  Handle actions.
+        if (!p_loadedOK)
+        {
+            return;  //  We aren't ready.
+        }
+
+        if (m_busy)
+        {
+            return;  //  We're busy.  Ignore events.
+        }
+
+        var evt = eventArg as ZkEvent;
+        if (evt is not null)
+        {
+            if (evt.getName() == "onOK" && !ReferenceEquals(evt.getTarget(), keyListener))
+            {
+                //  The enter key was pressed in a criteria field.  Ignore it.  The key click will trigger other events.
+                return;
+            }
+
+            var component = evt.getTarget();
+
+            if (component is not null)
+            {
+                //  Generic components in the criteria fields.
+                if (component is Component.Textbox tb)
+                {
+                    if (tb.hasChanged())
+                    {
+                        p_triggerRefresh = true;
+                    }
+                    else
+                    {
+                        //  Special case where text fields don't change but cause an event: interpret this as a click of
+                        //  the OK button and close EXCEPT if the dialog was opened from a menu.
+                        if (isModal())
+                        {
+                            dispose(true);  //  Save the selection and close.
+                        }
+                        else
+                        {
+                            return;
+                        }
+                    }
+                }
+                else if (component is Component.Checkbox cb)
+                {
+                    //  Check box changes generally always cause a refresh.
+                    p_triggerRefresh = true;
+
+                    if (cb.getName() is not null && cb.getName()!.Equals("AutoQuery"))
+                    {
+                        //  Only trigger a refresh if the check box is selected.
+                        if (!cb.isSelected())
+                        {
+                            return;
+                        }
+                    }
+                }
+                else
+                {
+                    //  Assume another type of component.
+                    if (evt.getName() == "onChange")
+                    {
+                        if (component is Component.Combobox)
+                        {
+                            if (hasOutstandingChanges())  //  Test for meaningful changes. Null == " ".
+                            {
+                                p_triggerRefresh = true;
+                            }
+                        }
+                        else
+                        {
+                            p_triggerRefresh = true;
+                        }
+                    }
+                }
+
+                //  Buttons.
+                if (ReferenceEquals(component, confirmPanel.getButton(Component.ConfirmPanel.A_OK))
+                    || evt.getName() == "onCTRL_KEY")
+                {
+                    if (ReferenceEquals(evt.getTarget(), keyListener))
+                    {
+                        var code = keyListener?.getKeyCode() ?? 0;
+                        if (code != KEYBOARD_KEY_RETURN)
+                        {
+                            return;
+                        }
+                    }
+
+                    //  The enter key is mapped to the Ok button which will close the dialog.  Don't let this happen if
+                    //  there are outstanding changes to any of the VLookup fields in the criteria.
+                    if (hasOutstandingChanges())
+                    {
+                        return;
+                    }
+
+                    //  We might close.
+                    p_triggerRefresh = false;
+                    onOk();
+                }
+                else if (ReferenceEquals(component, p_table) && evt.getName() == "onDOUBLE_CLICK")
+                {
+                    onDoubleClick();
+                }
+                else if (ReferenceEquals(component, confirmPanel.getButton(Component.ConfirmPanel.A_RESET)))
+                {
+                    //  Created by the reset button, if used, to reset the criteria panel.  Go back to the defaults.
+                    m_busy = true;  //  Prevent other actions.
+                    initInfo();  //  Should be overridden in the subordinate class.
+                    m_busy = false;
+
+                    p_triggerRefresh = true;
+                    p_refreshNow = true;  //  Ignore the autoQuery value and refresh now.
+                }
+                else if (ReferenceEquals(component, confirmPanel.getButton(Component.ConfirmPanel.A_REFRESH)))
+                {
+                    //  Refresh always causes a requery in case there are changes to the underlying tables - even if the
+                    //  criteria haven't changed.
+                    p_resetColumns = true;
+                    p_triggerRefresh = true;
+                    p_refreshNow = true;
+                }
+                else if (ReferenceEquals(component, confirmPanel.getButton(Component.ConfirmPanel.A_CANCEL))
+                    || evt.getName() == "onCancel")
+                {
+                    m_cancel = true;
+                    dispose(false);  //  Close.
+                }
+                //  Elaine 2008/12/16.
+                else if (ReferenceEquals(component, confirmPanel.getButton(Component.ConfirmPanel.A_HISTORY)))
+                {
+                    if (p_table.getRowCount() > 0 && p_table.getSelectedRowKey() is not null)
+                    {
+                        showHistory();
+                    }
+
+                    return;
+                }
+                else if (ReferenceEquals(component, confirmPanel.getButton(Component.ConfirmPanel.A_CUSTOMIZE)))
+                {
+                    if (p_table.getRowCount() > 0 && p_table.getSelectedRowKey() is not null)
+                    {
+                        customize();
+                    }
+
+                    return;
+                }
+                else if (ReferenceEquals(component, confirmPanel.getButton(Component.ConfirmPanel.A_ZOOM)))
+                {
+                    if (p_table.getRowCount() > 0 && p_table.getSelectedRowKey() is not null)
+                    {
+                        zoom();
+                        if (isModal())
+                        {
+                            detach();
+                        }
+                    }
+
+                    return;
+                }
+                else if (ReferenceEquals(component, paging))
+                {
+                    var pgNo = paging!.getActivePage();
+                    if (pageNo != pgNo)
+                    {
+                        p_table.clearSelection();
+
+                        pageNo = pgNo;
+                        var start = pageNo * PAGE_SIZE;
+                        var end = start + PAGE_SIZE;
+                        var subList = readLine(start, end);
+                        var model = newListModelTable(subList);
+                        p_table.setData(model, null!);
+                        p_table.setSelectedIndex(0);
+                    }
+                }
+            }
+
+            //  All events, unless trapped above, will get here.  Check if we need to reset the table.  The flag is reset
+            //  when the table is reset.  The first change triggers the reset.
+            p_resetColumns = p_resetColumns || columnIsDynamic(component);
+            //
+            //  Refresh if the autoquery feature is selected or the refresh button is clicked.
+            if ((p_triggerRefresh && autoQuery()) || p_refreshNow)
+            {
+                prepareAndExecuteQuery();
+                p_refreshNow = false;
+            }
+        }
+    }  //  onEvent
+
+    /// <summary>Java <c>valueChange(ValueChangeEvent evt)</c>: a search/attribute editor change is passed to
+    /// <see cref="onEvent"/> as an "onChange" event of the editor's component.</summary>
+    public void valueChange(ValueChangeEvent evt)
+    {
+        object? c = null;
+        if (evt.getSource() is org.adempiere.webui.editor.WSearchEditor searchEditor)
+        {
+            c = searchEditor.getComponent();
+        }
+        else if (evt.getSource() is org.adempiere.webui.editor.WPAttributeEditor attributeEditor)
+        {
+            c = attributeEditor.getComponent();
+        }
+
+        if (c is null)
+        {
+            return;
+        }
+
+        //  Pass it off to the event handler to process.
+        onEvent(new ZkEvent("onChange", c, null));
+    }
+
+    /// <summary>Java <c>onOk()</c>: saves the selection and closes when a row is selected.</summary>
+    private void onOk()
+    {
+        if (p_table.getRowCount() > 0 && p_table.getSelectedRowKey() is not null)
+        {
+            dispose(p_saveResults);
+        }
+    }
+
+    /// <summary>Java <c>onDoubleClick()</c>: saves and closes in a modal dialog, otherwise zooms to the record.</summary>
+    private void onDoubleClick()
+    {
+        if (isModal())
+        {
+            dispose(p_saveResults);
+        }
+        else
+        {
+            zoom();
+        }
+    }
+
+    /// <summary>Builds the port's row model from the query rows (Java <c>new ListModelTable(subList)</c>).</summary>
+    private static Component.ListModelTable<object?> newListModelTable(List<object?> rows)
+    {
+        var columns = 0;
+        foreach (var row in rows)
+        {
+            var count = row is System.Collections.IList list ? list.Count : 0;
+            columns = Math.Max(columns, count);
+        }
+
+        var model = new Component.ListModelTable<object?>();
+        model.setNoColumns(columns);
+        model.setNoRows(rows.Count);
+        for (var rowIndex = 0; rowIndex < rows.Count; rowIndex++)
+        {
+            if (rows[rowIndex] is System.Collections.IList cellList)
+            {
+                for (var columnIndex = 0; columnIndex < cellList.Count; columnIndex++)
+                {
+                    model.setDataAt(cellList[columnIndex], rowIndex, columnIndex);
+                }
+            }
+        }
+
+        return model;
     }
 
     //	Paging / count state used by the query engine (Java PAGE_SIZE, m_count, pageNo, cacheStart, cacheEnd, p_triggerRefresh).
@@ -994,6 +1636,7 @@ public abstract class InfoPanel : Component.Window
         var no = m_count;
         setStatusLine(no + " " + Compiere.Util.Msg.GetMsg(Compiere.Util.Env.GetCtx(), "SearchRows_EnterQuery"), false);
         setStatusDB(no.ToString());
+        addDoubleClickListener();
     }
 
     /// <summary>Java <c>onQueryCallback()</c>: the query callback - when a refresh is triggered and the columns need a
@@ -1034,6 +1677,7 @@ public abstract class InfoPanel : Component.Window
             reselectRecord(); // Try to reselect the same record as was previously selected
             refresh();        // Refresh any subordinate tables or other parts of the info window
             enableButtons();  // Enable buttons based on the type of record selected
+            hideBusyDialog();
             m_busy = false;
         }
     }

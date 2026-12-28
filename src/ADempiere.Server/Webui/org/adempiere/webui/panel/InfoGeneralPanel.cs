@@ -21,6 +21,18 @@ public class InfoGeneralPanel : InfoPanel
         this.tableName = tableName;
     }
 
+    /// <summary>Java <c>InfoGeneralPanel(int windowNo, boolean modal, int record_id, String value, String tableName,
+    /// String keyColumn, boolean multipleSelection, boolean saveResults, String whereClause)</c>.</summary>
+    public InfoGeneralPanel(int windowNo, bool modal, int recordId, string? value, string? tableName, string? keyColumn,
+        bool multipleSelection, bool saveResults, string? whereClause)
+        : base(windowNo, modal, tableName, keyColumn, multipleSelection, saveResults, whereClause)
+    {
+        this.windowNo = windowNo;
+        this.queryValue = value;
+        this.tableName = tableName;
+        _ = recordId;
+    }
+
     /// <summary>Java <c>initInfo()</c>.</summary>
     public override void initInfo()
     {

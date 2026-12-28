@@ -12,6 +12,17 @@ public class InfoOrderPanel : InfoPanel
     /// <summary>Java ctor.</summary>
     public InfoOrderPanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
+    /// <summary>Java <c>InfoOrderPanel(int WindowNo, boolean modal, int record_id, String value, boolean
+    /// multiSelection, boolean saveResults, String whereClause)</c>.</summary>
+    public InfoOrderPanel(int windowNo, bool modal, int recordId, string? value, bool multipleSelection,
+        bool saveResults, string? whereClause)
+        : base(windowNo, modal, "o", "C_Order_ID", multipleSelection, saveResults, whereClause)
+    {
+        this.windowNo = windowNo;
+        _ = recordId;
+        _ = value;
+    }
+
     /// <summary>Java <c>initComponents()</c>.</summary>
     public void initComponents()
     {

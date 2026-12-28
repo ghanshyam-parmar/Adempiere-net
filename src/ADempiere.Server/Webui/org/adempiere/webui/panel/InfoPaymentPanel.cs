@@ -11,6 +11,17 @@ public class InfoPaymentPanel : InfoPanel
     /// <summary>Java ctor.</summary>
     public InfoPaymentPanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
+    /// <summary>Java <c>InfoPaymentPanel(int WindowNo, boolean modal, int record_id, String value, boolean
+    /// multiSelection, boolean saveResults, String whereClause)</c>.</summary>
+    public InfoPaymentPanel(int windowNo, bool modal, int recordId, string? value, bool multipleSelection,
+        bool saveResults, string? whereClause)
+        : base(windowNo, modal, "p", "C_Payment_ID", multipleSelection, saveResults, whereClause)
+    {
+        this.windowNo = windowNo;
+        _ = recordId;
+        _ = value;
+    }
+
     /// <summary>Java <c>initInfo()</c>.</summary>
     public override void initInfo()
     {

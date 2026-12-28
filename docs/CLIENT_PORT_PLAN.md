@@ -12951,3 +12951,33 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - New stand-ins: `component/Div` (droppable/class/first child), `component/Treeitem`, `component/Treerow`,
   `event/DropEvent`; `Center.setTitle`, `South.setSplittable`, `ToolBarButton.setWidth`, `Borderlayout.invalidate`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoPanel full port — constructors, init layout, create factory, onEvent)
+
+- `panel/InfoPanel.cs` completed from 1040 -> ~1680 lines (all Java method names present): both protected constructors
+  (store window/table/key/multiple-selection/save-results/modal, size from IDesktop client info 80%/90%,
+  `init()`, where-clause context parsing via Env.ParseContext), `create(7 args)` + full `create(9 args)` factory
+  (C_BPartner/M_Product/C_Invoice/A_Asset/C_Order/M_InOut/C_Payment/C_CashLine/S_ResourceAssigment/else
+  InfoGeneralPanel), `init()` ZK layout (modal/embedded attributes, ConfirmPanel(true,true,false,true,true,true) with
+  customize/history/zoom/OK visibility, AutoRefresh Checkbox from INFO_AUTO_QUERY + name/AutoQuery + attribute + listener
+  + inserted before Refresh with a vertical separator, status bar east visibility, south layout (ConfirmPanel Center +
+  status bar South), Reset button/label, p_table odd row class/attribute/vflex, center layout (North/Center/South,
+  table Div, autoscroll/flex, collapsible+splittable+flex South), north layout (reset West grid + criteria Center),
+  main Borderlayout (North/Center/South), onOK + onCancel listeners, visible, Keylistener (#enter, onCTRL_KEY)),
+  `setSizes()` (criteria row height max(30*rows,58), south 70px, center north 25px/detach, detail height 25%/detach),
+  `insertPagingComponent()`, `addDoubleClickListener()`, `showBusyDialog()`/`hideBusyDialog()` (BusyDialog
+  doHighlighted/dispose), full `onEvent(Event)` (loaded/busy guard, onOK target, textbox hasChanged, checkbox
+  AutoQuery, change events, OK/CTRL_KEY enter handling + outstanding changes, double click, Reset/Refresh/Cancel/History/
+  Customize/Zoom branches, paging page change + readLine + model, column reset, auto-query refresh), `valueChange`
+  (WSearchEditor/WPAttributeEditor -> onChange), `onOk`, `onDoubleClick`, table selection listener (selected count,
+  lead row key, recordSelected, enableButtons), `addDoubleClickListener()` called after each query; onQueryCallback
+  finally now hides the busy dialog.
+- New stand-ins/members: `Env.ParseContext` (both overloads, Java body, in Core), `component/Paging`,
+  `component/Keylistener`, `Separator(String orient)`, `Grid.getFirstChild`, `Window.setVisible/isVisible/Visible`
+  (`new` on ADForm/ProcessModalDialog/FindWindow hiding members), `ConfirmPanel` 6-arg constructor (Cancel/OK right,
+  Refresh/Reset/Customize/History/Zoom left) with the single-arg constructor delegating to it, `LeftComponents` order +
+  `addComponentLeftBefore` for non-button components.
+- Java constructor signatures added to the Info* subclasses so the base factory compiles (C_BPartner 9 args, M_Product
+  9 args, C_Invoice/A_Asset/C_Order/M_InOut/C_Payment/C_CashLine/S_ResourceAssigment 7 args, InfoGeneral 9 args; base
+  called with the Java table/key aliases).
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).

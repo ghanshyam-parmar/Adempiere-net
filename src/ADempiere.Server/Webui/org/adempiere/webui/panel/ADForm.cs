@@ -46,7 +46,7 @@ public abstract class ADForm : Component.Window
     public new string? Border { get; private set; }
 
     /// <summary>Visible (Java ZK <c>isVisible()</c>/<c>setVisible(boolean)</c>).</summary>
-    public bool Visible { get; private set; } = true;
+    public new bool Visible { get; private set; } = true;
 
     /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
     public new void setWidth(string? width) => Width = width;
@@ -58,10 +58,10 @@ public abstract class ADForm : Component.Window
     public new void setBorder(string? border) => Border = border;
 
     /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
-    public void setVisible(bool visible) => Visible = visible;
+    public new void setVisible(bool visible) => Visible = visible;
 
     /// <summary>Java ZK <c>isVisible()</c>.</summary>
-    public bool isVisible() => Visible;
+    public new bool isVisible() => Visible;
 
     /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
     public new void setStyle(string? style) => Style = style;

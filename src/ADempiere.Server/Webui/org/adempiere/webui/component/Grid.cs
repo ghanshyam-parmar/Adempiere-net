@@ -27,6 +27,9 @@ public class Grid
     /// <summary>Java ZK <c>getChildren()</c>.</summary>
     public List<object?> getChildren() => Children;
 
+    /// <summary>Java ZK <c>getFirstChild()</c>.</summary>
+    public object? getFirstChild() => Children.Count > 0 ? Children[0] : null;
+
     /// <summary>Java ZK <c>appendChild(Component)</c>: a Rows child becomes the grid's rows.</summary>
     public void appendChild(object? child)
     {

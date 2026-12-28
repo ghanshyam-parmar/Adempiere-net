@@ -21,6 +21,18 @@ public class InfoProductPanel : InfoPanel
     {
     }
 
+    /// <summary>Java <c>InfoProductPanel(int windowNo, boolean modal, int M_Warehouse_ID, int M_PriceList_ID, int
+    /// record_id, String value, boolean multipleSelection, boolean saveResults, String whereClause)</c>.</summary>
+    public InfoProductPanel(int windowNo, bool modal, int M_Warehouse_ID, int M_PriceList_ID, int recordId,
+        string? value, bool multipleSelection, bool saveResults, string? whereClause)
+        : base(windowNo, modal, "p", "M_Product_ID", multipleSelection, saveResults, whereClause)
+    {
+        _ = M_Warehouse_ID;
+        _ = M_PriceList_ID;
+        _ = recordId;
+        _ = value;
+    }
+
     /// <summary>Java <c>initInfo()</c>.</summary>
     public override void initInfo()
     {

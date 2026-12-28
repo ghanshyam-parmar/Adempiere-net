@@ -239,7 +239,7 @@ public class FindWindow : Component.Window
     }
 
     /// <summary>Java <c>setVisible(boolean visible)</c>: shows the dialog; the post-visible focus event is a no-op in the port.</summary>
-    public bool setVisible(bool visible) => visible;
+    public new bool setVisible(bool visible) => visible;
 
     /// <summary>Java <c>valueChange(ValueChangeEvent evt)</c>: stores the editor value on its cell (the ZK list cell is not
     /// ported).</summary>

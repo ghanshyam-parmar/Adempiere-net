@@ -11,6 +11,17 @@ public class InfoInOutPanel : InfoPanel
     /// <summary>Java ctor.</summary>
     public InfoInOutPanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
+    /// <summary>Java <c>InfoInOutPanel(int WindowNo, boolean modal, int record_id, String value, boolean
+    /// multiSelection, boolean saveResults, String whereClause)</c>.</summary>
+    public InfoInOutPanel(int windowNo, bool modal, int recordId, string? value, bool multipleSelection,
+        bool saveResults, string? whereClause)
+        : base(windowNo, modal, "i", "M_InOut_ID", multipleSelection, saveResults, whereClause)
+    {
+        this.windowNo = windowNo;
+        _ = recordId;
+        _ = value;
+    }
+
     //	Filter fields (Java InfoInOutPanel fields; ZK widgets substituted by their values)
     /// <summary>Java fieldID.</summary>
     public int fieldID { get; set; }

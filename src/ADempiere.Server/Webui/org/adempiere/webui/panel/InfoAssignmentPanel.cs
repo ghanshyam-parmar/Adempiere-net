@@ -10,6 +10,17 @@ public class InfoAssignmentPanel : InfoPanel
     /// <summary>Java ctor.</summary>
     public InfoAssignmentPanel(int windowNo, int recordId = 0, string? value = null) => this.windowNo = windowNo;
 
+    /// <summary>Java <c>InfoAssignmentPanel(int WindowNo, boolean modal, int record_id, String value, boolean
+    /// multiSelection, boolean saveResults, String whereClause)</c>.</summary>
+    public InfoAssignmentPanel(int windowNo, bool modal, int recordId, string? value, bool multipleSelection,
+        bool saveResults, string? whereClause)
+        : base(windowNo, modal, "ra", "S_ResourceAssignment_ID", multipleSelection, saveResults, whereClause)
+    {
+        this.windowNo = windowNo;
+        _ = recordId;
+        _ = value;
+    }
+
     /// <summary>Java <c>zoom()</c>: zooms to the selected resource assignment (window 236).</summary>
     public override void zoom()
     {

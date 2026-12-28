@@ -647,4 +647,82 @@ public static class Env
 
     /// <summary>Java <c>convert(boolean)</c>.</summary>
     private static string Convert(bool value) => value ? "Y" : "N";
+
+    /// <summary>
+    /// Java <c>parseContext(Properties ctx, int WindowNo, String value, boolean onlyWindow, boolean
+    /// ignoreUnparsable)</c>: replaces global or window context <c>@tag@</c> with the actual value. An odd number of
+    /// tags is treated as an email-like literal; when <paramref name="ignoreUnparsable"/> is false an unresolved token
+    /// returns "".
+    /// </summary>
+    /// <param name="ctx">the context.</param>
+    /// <param name="windowNo">the window number.</param>
+    /// <param name="value">the text to parse.</param>
+    /// <param name="onlyWindow">when true, no defaults are used.</param>
+    /// <param name="ignoreUnparsable">when true, unresolved tokens are dropped instead of failing.</param>
+    /// <returns>the parsed text.</returns>
+    public static string ParseContext(IDictionary<string, object?>? ctx, int windowNo, string? value,
+        bool onlyWindow, bool ignoreUnparsable)
+    {
+        if (value is null || value.Length == 0)
+        {
+            return string.Empty;
+        }
+
+        //  Odd number of tags - could be an email address.
+        var instances = value.Length - value.Replace("@", string.Empty, StringComparison.Ordinal).Length;
+        if (instances > 0 && instances % 2 != 0)
+        {
+            return value;
+        }
+
+        var inStr = value;
+        var outStr = new System.Text.StringBuilder();
+
+        var i = inStr.IndexOf('@');
+        while (i != -1)
+        {
+            _ = outStr.Append(inStr[..i]);          //  up to @
+            inStr = inStr[(i + 1)..];               //  from first @
+
+            var j = inStr.IndexOf('@');             //  next @
+            if (j < 0)
+            {
+                GetCLogger().Severe("No second tag: " + inStr);
+                return string.Empty;                //  no second tag
+            }
+
+            var token = inStr[..j];
+            var ctxInfo = GetContext(ctx, windowNo, token, onlyWindow);
+            if (ctxInfo.Length == 0 && (token.StartsWith('#') || token.StartsWith('$')))
+            {
+                ctxInfo = GetContext(ctx, token);   //  global context
+            }
+
+            if (ctxInfo.Length == 0)
+            {
+                GetCLogger().Config("No Context Win=" + windowNo + " for: " + token);
+                if (!ignoreUnparsable)
+                {
+                    return string.Empty;            //  token not found
+                }
+            }
+            else
+            {
+                _ = outStr.Append(ctxInfo);         //  replace context with the context value
+            }
+
+            inStr = inStr[(j + 1)..];               //  from second @
+            i = inStr.IndexOf('@');
+        }
+
+        _ = outStr.Append(inStr);                   //  add the rest of the string
+        return outStr.ToString();
+    }
+
+    /// <summary>Java <c>parseContext(Properties ctx, int WindowNo, String value, boolean onlyWindow)</c>.</summary>
+    public static string ParseContext(IDictionary<string, object?>? ctx, int windowNo, string? value, bool onlyWindow)
+        => ParseContext(ctx, windowNo, value, onlyWindow, false);
+
+    /// <summary>The logger used by the parsing helpers.</summary>
+    private static CLogger GetCLogger() => CLogger.GetCLogger(typeof(Env));
 }

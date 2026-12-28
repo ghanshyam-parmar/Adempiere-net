@@ -120,7 +120,7 @@ public class ProcessModalDialog : Component.Window, IZKProcessDialog, ASyncProce
     }
 
     /// <summary>Java <c>setVisible(boolean)</c>.</summary>
-    public bool setVisible(bool visible) => visible;
+    public new bool setVisible(bool visible) => visible;
 
     /// <summary>Java <c>isValidDialog()</c>.</summary>
     public bool isValidDialog()

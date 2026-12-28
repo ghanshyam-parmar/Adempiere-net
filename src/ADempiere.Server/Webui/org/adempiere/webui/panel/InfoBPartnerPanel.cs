@@ -11,6 +11,18 @@ public class InfoBPartnerPanel : InfoPanel
     /// <summary>Java ctor.</summary>
     public InfoBPartnerPanel(int recordId, string? value, int windowNo) => this.windowNo = windowNo;
 
+    /// <summary>Java <c>InfoBPartnerPanel(int windowNo, boolean modal, int record_id, String value, boolean isSOTrx,
+    /// boolean isSOMatch, boolean multipleSelection, boolean saveResults, String whereClause)</c>.</summary>
+    public InfoBPartnerPanel(int windowNo, bool modal, int recordId, string? value, bool isSOTrx, bool isSOMatch,
+        bool multipleSelection, bool saveResults, string? whereClause)
+        : base(windowNo, modal, "C_BPartner", "C_BPartner_ID", multipleSelection, saveResults, whereClause)
+    {
+        this.windowNo = windowNo;
+        m_isSOTrx = isSOTrx;
+        _ = value;
+        _ = isSOMatch;
+    }
+
     /// <summary>Java <c>initInfo()</c>.</summary>
     public override void initInfo()
     {

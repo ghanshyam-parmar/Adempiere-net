@@ -11,6 +11,17 @@ public class InfoAssetPanel : InfoPanel
     /// <summary>Java ctor.</summary>
     public InfoAssetPanel(int windowNo, int recordId, string? value) => this.windowNo = windowNo;
 
+    /// <summary>Java <c>InfoAssetPanel(int WindowNo, boolean modal, int record_id, String value, boolean
+    /// multiSelection, boolean saveResults, String whereClause)</c>.</summary>
+    public InfoAssetPanel(int windowNo, bool modal, int recordId, string? value, bool multipleSelection,
+        bool saveResults, string? whereClause)
+        : base(windowNo, modal, "a", "A_Asset_ID", multipleSelection, saveResults, whereClause)
+    {
+        this.windowNo = windowNo;
+        _ = recordId;
+        _ = value;
+    }
+
     /// <summary>Java <c>saveSelectionDetail()</c>.</summary>
     public new void saveSelectionDetail()
     {

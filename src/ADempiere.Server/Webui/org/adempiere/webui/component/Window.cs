@@ -63,6 +63,15 @@ public class Window
     /// <summary>Java ZK <c>setMaximizable(boolean)</c>.</summary>
     public void setMaximizable(bool maximizable) => Maximizable = maximizable;
 
+    /// <summary>Visible (Java ZK <c>setVisible(boolean)</c>/<c>isVisible()</c>).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
     /// <summary>The position (Java ZK <c>getPosition()</c>/<c>setPosition(String)</c>).</summary>
     public string? Position { get; private set; }
 

@@ -107,13 +107,51 @@ public class ConfirmPanel : ISclassComponent
     /// <summary>Right buttons.</summary>
     public List<Button> Right { get; } = [];
 
-    /// <summary>Java <c>ConfirmPanel(boolean withCancel)</c>.</summary>
-    public ConfirmPanel(bool withCancel)
+    /// <summary>The contents of the left button panel in order, including non-button components inserted with
+    /// <see cref="addComponentLeftBefore"/> (Java <c>pnlBtnLeft</c>).</summary>
+    public List<object?> LeftComponents { get; } = [];
+
+    /// <summary>Java <c>ConfirmPanel(boolean withCancel)</c>: delegates to the six-argument constructor.</summary>
+    public ConfirmPanel(bool withCancel) : this(withCancel, false, false, false, false, false)
     {
-        _ = createButton(A_OK);
-        if (withCancel)
+    }
+
+    /// <summary>Java <c>ConfirmPanel(boolean withCancelButton, boolean withRefreshButton, boolean withResetButton,
+    /// boolean withCustomizeButton, boolean withHistoryButton, boolean withZoomButton)</c>: Cancel and OK on the
+    /// right, Refresh/Reset/Customize/History/Zoom on the left.</summary>
+    public ConfirmPanel(bool withCancelButton, bool withRefreshButton, bool withResetButton, bool withCustomizeButton,
+        bool withHistoryButton, bool withZoomButton)
+    {
+        if (withCancelButton)
         {
-            _ = createButton(A_CANCEL);
+            addComponentsRight(createButton(A_CANCEL));
+        }
+
+        addComponentsRight(createButton(A_OK));
+
+        if (withRefreshButton)
+        {
+            addComponentsLeft(createButton(A_REFRESH));
+        }
+
+        if (withResetButton)
+        {
+            addComponentsLeft(createButton(A_RESET));
+        }
+
+        if (withCustomizeButton)
+        {
+            addComponentsLeft(createButton(A_CUSTOMIZE));
+        }
+
+        if (withHistoryButton)
+        {
+            addComponentsLeft(createButton(A_HISTORY));
+        }
+
+        if (withZoomButton)
+        {
+            addComponentsLeft(createButton(A_ZOOM));
         }
     }
 
@@ -132,7 +170,16 @@ public class ConfirmPanel : ISclassComponent
     }
 
     /// <summary>Java <c>addComponentsLeft</c>.</summary>
-    public void addComponentsLeft(Button button) => Left.Add(button);
+    public void addComponentsLeft(Button button)
+    {
+        if (!buttonMap.ContainsKey(button.getId() ?? string.Empty))
+        {
+            buttonMap[button.getId() ?? string.Empty] = button;
+        }
+
+        Left.Add(button);
+        LeftComponents.Add(button);
+    }
 
     /// <summary>Java <c>addComponentsRight</c>.</summary>
     public void addComponentsRight(Button button) => Right.Add(button);
@@ -199,6 +246,16 @@ public class ConfirmPanel : ISclassComponent
             {
                 Left.Add(compButton);
             }
+        }
+
+        var componentIndex = LeftComponents.IndexOf(button);
+        if (componentIndex >= 0)
+        {
+            LeftComponents.Insert(componentIndex, comp);
+        }
+        else
+        {
+            LeftComponents.Add(comp);
         }
     }
 
