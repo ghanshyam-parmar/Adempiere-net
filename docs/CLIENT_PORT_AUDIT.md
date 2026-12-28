@@ -143,6 +143,26 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
   `panel/LoginPanel.cs` (30 vs 574), `window/InfoSchedule.cs` (56 vs 579), `apps/form/WMatch.cs` (24 vs 547),
   `panel/RolePanel.cs` (38 vs 555).
 
+### 2026-12-28 behaviour-fill batches 4-5 (commits 0039992, 2c37c52)
+
+- `panel/InfoPAttributeInstancePanel.cs`: full 418-line Java port (6-arg ctor, 12-column ASI layout, Show All, shelf-life
+  BP SQL, selection -> instance id/name/locator); WPAttributeDialog's reflected 6-arg ctor now resolves.
+- Batch 4/5 full ports: `component/WListItemRenderer.cs` (256 -> 885), `apps/form/WPaySelect.cs` (79 -> 1172),
+  `apps/form/WPayPrint.cs` (33 -> 926), `apps/form/WAttributeGrid.cs` (15 -> 583), `apps/form/WMatch.cs` (24 -> 1235,
+  embedded `Compiere.Apps.Forms.Match`), `window/InfoSchedule.cs` (56 -> 626), `panel/LoginPanel.cs` (24 -> 806),
+  `panel/RolePanel.cs` (31 -> 567), `grid/WBPartner.cs` (37 -> 529), plus `WListbox` renderer integration,
+  `WLocationEditor` form ctor, `VerticalBox : HtmlBasedComponent`.
+- Size after batch 5: **52,343 C# lines** in the 331 in-scope files vs 94,260 Java lines (~56%). Largest remaining stubs
+  by size gap: `window/FindWindow.cs` (302 vs 2234 J), `panel/InfoProductPanel.cs` (248 vs 2126), `acct/WAcctViewer.cs`
+  (58 vs 1516), `panel/ADTabPanel.cs` (607 vs 1995), `panel/InfoPanel.cs` (1040 vs 2122), `panel/AbstractADWindowPanel.cs`
+  (1560 vs 2551), `editor/WSearchEditor.cs` (310 vs 1206), `component/GridPanel.cs` (469 vs 1184),
+  `apps/form/WPayment.cs` (402 vs 1106 — needs `PaymentFormController` moved from WinForms), `component/GridTabRowRenderer.cs`
+  (222 vs 879), `component/ADTreeFavoriteOnDropListener.cs` (81 vs 709), `panel/InfoBPartnerPanel.cs` (254 vs 864),
+  `apps/ProcessPanel.cs` (164 vs 744), `ValuePreference.cs` (40 vs 540), `panel/InfoCashLinePanel.cs` (223 vs 710),
+  `desktop/DefaultDesktop.cs` (59 vs 527), `panel/InfoInvoicePanel.cs` (188 vs 652), `window/WEMailDialog.cs` (92 vs 541),
+  `panel/WSortTab.cs` (205 vs 647), `window/AboutWindow.cs` (92 vs 533), `panel/InfoGeneralPanel.cs` (65 vs 506),
+  `apps/graph/WGraph.cs` (147 vs 584).
+
 ## 3. Visible Razor wiring (what the browser shows)
 
 - Header: Java HeaderPanel/UserPanel — `user@client.org` label, Context / Preference / role / Change Role / Log Out, logo → About dialog (4 tabs).
@@ -158,6 +178,10 @@ WBankStatementMatch (self-contained methods; controller in WinForms only), Combo
 
 ## 4. Verification
 
+- Batch 5 (commit 2c37c52): full solution build 0 warnings / 0 errors; `tools/gate-web.ps1` 154 passed / 0 failed /
+  WEB GATE GREEN; parity scan 3 missing (the 3 Java-comment false positives); republished `C:\ADempiereNetServer` and
+  restarted hidden server (pid 23524): `/health` 200, `/webclient/` 200. Commit 0039992 (InfoPAttributeInstancePanel) was
+  verified build 0/0 and republished as pid 17828.
 - Batch 3 (commit 3d09c2d): full solution build 0 warnings / 0 errors; `tools/gate-web.ps1` 154 passed / 0 failed /
   WEB GATE GREEN; parity scan 3 missing (the 3 Java-comment false positives); republished `C:\ADempiereNetServer`,
   restarted hidden server (pid 15628): `/health` 200, `/webclient/` 200. Batch 2 (d279bc6) passed the same checks and was
