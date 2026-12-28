@@ -44,4 +44,13 @@ public class South : HtmlBasedComponent
 
     /// <summary>Java ZK <c>setSplittable(boolean)</c>.</summary>
     public void setSplittable(bool splittable) => Splittable = splittable;
+
+    /// <summary>Open (Java ZK <c>isOpen()</c>/<c>setOpen(boolean)</c>).</summary>
+    public bool Open { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setOpen(boolean)</c>.</summary>
+    public void setOpen(bool open) => Open = open;
+
+    /// <summary>Java ZK <c>isOpen()</c>.</summary>
+    public bool isOpen() => Open;
 }

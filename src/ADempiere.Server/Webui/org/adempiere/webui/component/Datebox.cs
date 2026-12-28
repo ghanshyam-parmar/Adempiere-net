@@ -14,6 +14,9 @@ public class Datebox
     /// <summary>The display format (Java setFormat).</summary>
     public string? Format { get; set; }
 
+    /// <summary>Java ZK <c>setFormat(String)</c>.</summary>
+    public void setFormat(string? format) => Format = format;
+
     /// <summary>The text (Java getText/setText).</summary>
     public string? Text { get; set; }
 

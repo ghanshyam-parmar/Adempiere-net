@@ -28,7 +28,11 @@ public class NumberBox : HtmlBasedComponent
     public bool calculatorEnabled { get; private set; }
 
     /// <summary>Java <c>NumberBox(boolean integral)</c>.</summary>
-    public NumberBox(bool integral) => this.integral = integral;
+    public NumberBox(bool integral)
+    {
+        this.integral = integral;
+        decimalBox = new Decimalbox();
+    }
 
     /// <summary>Java <c>setFormat(NumberFormat)</c> (the port keeps the format pattern).</summary>
     public void setFormat(string? format) => Format = format;
@@ -37,7 +41,7 @@ public class NumberBox : HtmlBasedComponent
     public object? popup { get; private set; }
 
     /// <summary>The decimal box (Java Decimalbox decimalBox).</summary>
-    public object? decimalBox { get; private set; }
+    public object? decimalBox { get; private set; } = new Decimalbox();
 
     /// <summary>The focus flag (Java infocus).</summary>
     public bool infocus { get; private set; }

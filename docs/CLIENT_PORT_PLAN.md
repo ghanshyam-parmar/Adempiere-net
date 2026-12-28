@@ -12998,3 +12998,23 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - The Info* subclasses got the Java constructor signatures in the previous commit; InfoGeneralPanel is now a complete
   class and is the panel used for every table without a specialised class.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoInvoicePanel full class port)
+
+- `panel/InfoInvoicePanel.cs` rewritten completely (188 -> 636 lines): both Java constructors (5-arg and 7-arg
+  `protected internal` = Java package access) plus the 3-arg port constructor used by `InfoPanel.showInvoice`; the
+  `s_Layout` (14 invoice columns: ID/BPartner/DateInvoiced/DocumentNo/Currency/GrandTotal/ConvertedAmount/OpenAmt/
+  PaymentTerm/IsPaid/IsSOTrx/Description/POReference/DocStatus) and `s_subLayout` (8 payment-schedule columns with the
+  payment-number SQL and open-amount CASE) tables; `initComponents` (labels/textboxes/date boxes with date format/
+  number boxes with amount format + decimalbox width/style/checkboxes with listeners/search editors for C_BPartner_ID and
+  C_Order_ID via MLookupFactory + MColumn.GetColumn_ID); `statInit` (criteria rows with spans, partner/order labels and
+  editors, date and amount range Hboxes, the payment-schedule WListbox prepared with s_subLayout/s_subFrom/s_subWhere and
+  the collapsible South region title/tooltip, setSizes); `initInfo()` + `initInfo(recordId, value)` (IsPaid/IsSOTrx from
+  MInvoice, BPartner/Order/IsSOTrx/document number/C_Invoice_ID context fallbacks with Trx); `getSQLWhere` (all filter
+  clauses); `setParameters` (binds ID/texts/partner/order/date range/amount range/IsPaid/IsSOTrx via
+  SqlParameterBinder); `recordSelected` (refresh + south open), `noRecordSelected` (reset + close south),
+  `refresh` (payment-schedule query with m_C_Invoice_ID into scheduleTbl), `zoom` (C_Invoice window + query),
+  `hasZoom`, `saveSelectionDetail` (C_Invoice_ID / C_InvoicePaySchedule_ID context).
+- Supporting members: new `component/Decimalbox` stand-in (width/format/style) used by `NumberBox.getDecimalbox()`
+  (NumberBox now creates it), `Datebox.setFormat(String)`, `South.setOpen/isOpen`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
