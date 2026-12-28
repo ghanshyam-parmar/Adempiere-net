@@ -12800,3 +12800,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Java WindowContainer/ADWindowPanel).
 - `ProcessDialog.razor`: markup wrapped in `.processdialog` panel.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-28 (ValuePreference full port)
+
+- `ValuePreference.cs` rewritten (40-line stub -> ~600 lines): static `start(GridField, Object)` / `start(field, value,
+  displayValue)` (IsEditable check, value/display, AD_Window_ID, Attribute/DisplayAttribute/DisplayType/WindowNo,
+  client/org/user from context, ctor call); 11-arg ctor (title "ValuePreference " + DisplayAttribute, field
+  assignments, MRole, init + dynInit, closable, AEnv.showCenterScreen); init (labels, checkboxes, attribute/value
+  read-only textboxes, Vbox + grid rows attribute/value/set-for/explanation, separator + confirm panel, no-strip grid);
+  dynInit (attribute/value texts, log-level label hiding, client fixed checked, role preference-type rules for org/user
+  checkboxes, window checkbox listener, Delete button, explanation); onEvent (Cancel -> close; Ok -> insert + close;
+  Delete -> delete + FDialog warn/info + close; else setExplanation); setExplanation ("For this Client and Organization /
+  all Organizations of this Client / entire System, this User / all Users and this Window / all Windows", base-language
+  only); delete() (DELETE FROM AD_Preference WHERE client/org/user/window/attribute + context clear); getContextKey
+  ("P<window>|<attr>" or "P|<attr>"); insert() (delete first, null value handling lookup "-1" / date " " / warn, INSERT
+  AD_Preference with GetNextID + SysDate + optional window/user NULLs + attribute/value, context set + FDialog info).
+- full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
+- substitutions: ZK Div -> Panel style text-align right; checkbox ON_CHECK listener -> addActionListener list; ZK
+  dispatch via onEvent(ZkEvent/target/id); PREFERENCETYPE_Client "C" inline (constant not on ported MRole);
+  CLogMgt.IsLevelFine -> IsLevelFinest; GridField getters -> ported PascalCase accessors.
