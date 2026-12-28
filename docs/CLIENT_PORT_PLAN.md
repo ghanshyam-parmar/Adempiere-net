@@ -13018,3 +13018,20 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Supporting members: new `component/Decimalbox` stand-in (width/format/style) used by `NumberBox.getDecimalbox()`
   (NumberBox now creates it), `Datebox.setFormat(String)`, `South.setOpen/isOpen`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (InfoOrderPanel full class port)
+
+- `panel/InfoOrderPanel.cs` rewritten completely (180 -> 575 lines): the Java 5-arg and 7-arg constructors
+  (`protected internal` = Java package access) plus the 3-arg port constructor used by `InfoPanel.showOrder`; 5-arg &
+  where-clause/table-layout/from/order/setShowTotals; `s_Layout` built by `getTableLayout` (key, partner, date ordered,
+  document no, currency, grand total, converted amount, IsSOTrx, description, PO reference, IsDelivered/Received per the
+  IsSOTrx checkbox, doc status) and returned/stored; `initComponents` (labels, textboxes, date boxes with date format,
+  number boxes with decimalbox width/format/right-align, IsSOTrx/IsDelivered checkboxes with names/attributes/listeners,
+  C_BPartner_ID search editor via MLookupFactory + MColumn.GetColumn_ID); `statInit` (3 criteria rows with spans,
+  partner label/editor, date and amount Hboxes + IsDelivered checkbox, setSizes); `initInfo(recordId, value)` (MOrder
+  isSOTrx/IsDelivered for the record or C_Order_ID context, BPartner context, document value); `getSQLWhere` (ID/
+  DocumentNo/Description/POReference/BPartner/DateOrdered range/GrandTotal range/IsSOTrx/IsDelivered);
+  `setParameters` (binds all values through SqlParameterBinder); `onEvent` (IsSOTrx checkbox -> IsDelivered/Received
+  label, then base.onEvent); `zoom` (C_Order window + query), `hasZoom`; `hasOutstandingChanges` and `setFieldOldValues`
+  over all ten tracked fields.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
