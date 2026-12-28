@@ -1,17 +1,29 @@
 using Component = org.adempiere.webui.component;
 namespace org.adempiere.webui.panel;
 
-/// <summary>Port of <c>org.adempiere.webui.panel.SidePanel</c> (53 J, partial): the side menu panel.</summary>
+/// <summary>Port of <c>org.adempiere.webui.panel.SidePanel</c> (53 J): the side menu panel (a full-size panel hosting
+/// the <see cref="MenuPanel"/>).</summary>
 public class SidePanel : Component.Panel
 {
     /// <summary>The menu panel (Java MenuPanel pnlMenu).</summary>
-    public object? MenuPanel { get; private set; }
+    public MenuPanel? MenuPanel { get; private set; }
 
     /// <summary>Java ctor.</summary>
     public SidePanel()
     {
+        init();
     }
 
-    /// <summary>Java <c>getMenuPanel()</c>: the menu panel (not modelled by the port; null).</summary>
-    public object? getMenuPanel() => null;
+    /// <summary>Java <c>init()</c>: creates the menu panel and fills the side panel with it.</summary>
+    private void init()
+    {
+        MenuPanel = new MenuPanel();
+
+        setWidth("100%");
+        setHeight("100%");
+        appendChild(MenuPanel);
+    }
+
+    /// <summary>Java <c>getMenuPanel()</c>: the menu panel.</summary>
+    public MenuPanel? getMenuPanel() => MenuPanel;
 }

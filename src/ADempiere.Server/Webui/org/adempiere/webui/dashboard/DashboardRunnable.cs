@@ -36,6 +36,14 @@ public class DashboardRunnable
         this.applicationDesktop = applicationDesktop;
     }
 
+    /// <summary>Java <c>DashboardRunnable(DashboardRunnable tmp, Desktop desktop, IDesktop applicationDesktop)</c>: takes
+    /// over the panel list of a stopped runnable.</summary>
+    public DashboardRunnable(DashboardRunnable tmp, object? desktop, object? applicationDesktop)
+        : this(desktop, applicationDesktop)
+    {
+        dashboardPanels = tmp.dashboardPanels;
+    }
+
     /// <summary>Java <c>add(DashboardPanel)</c>: add a panel to the auto refresh list.</summary>
     public void add(DashboardPanel dashboardPanel) => dashboardPanels.Add(dashboardPanel);
 

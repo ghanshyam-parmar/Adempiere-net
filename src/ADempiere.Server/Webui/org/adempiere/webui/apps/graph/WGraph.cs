@@ -58,6 +58,25 @@ namespace org.adempiere.webui.apps.graph;
         /// <summary>Java <c>WGraph(MGoal)</c>.</summary>
         public WGraph(Compiere.Model.MGoal goal) => Goal = goal;
 
+        /// <summary>
+        /// Java <c>WGraph(MGoal goal, int zoom, boolean chartSelection, boolean hideTitle, boolean renderTable,
+        /// boolean renderChart)</c>: stores the goal/zoom/flags and renders. Java also calls <c>loadData()</c> (the
+        /// JFreeChart GraphBuilder is not ported; <c>loadData</c> is the documented gap), so only <see cref="render"/>
+        /// runs here.
+        /// </summary>
+        public WGraph(Compiere.Model.MGoal goal, int zoom, bool chartSelection, bool hideTitle, bool renderTable,
+            bool renderChart)
+            : this(goal)
+        {
+            this.chartSelection = chartSelection;
+            zoomFactor = zoom;
+            m_hideTitle = hideTitle;
+            m_renderTable = renderTable;
+            m_renderChart = renderChart;
+
+            render();
+        }
+
         /// <summary>Java <c>setGoal(MGoal)</c>.</summary>
         public void setGoal(Compiere.Model.MGoal goal) => Goal = goal;
 

@@ -26,4 +26,13 @@ public class North : HtmlBasedComponent
 
     /// <summary>Java ZK <c>setSplittable(boolean)</c>.</summary>
     public void setSplittable(bool splittable) => Splittable = splittable;
+
+    /// <summary>Collapsible (Java ZK <c>isCollapsible()</c>/<c>setCollapsible(boolean)</c>).</summary>
+    public bool Collapsible { get; private set; }
+
+    /// <summary>Java ZK <c>setCollapsible(boolean)</c>.</summary>
+    public void setCollapsible(bool collapsible) => Collapsible = collapsible;
+
+    /// <summary>Java ZK <c>isCollapsible()</c>.</summary>
+    public bool isCollapsible() => Collapsible;
 }

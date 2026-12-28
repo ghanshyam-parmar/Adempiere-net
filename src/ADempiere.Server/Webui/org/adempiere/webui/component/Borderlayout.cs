@@ -52,6 +52,37 @@ public class Borderlayout
         return this;
     }
 
+    /// <summary>Java ZK <c>getNorth()</c>.</summary>
+    public object? getNorth() => North;
+
+    /// <summary>Java ZK <c>getWest()</c>.</summary>
+    public object? getWest() => West;
+
+    /// <summary>Java ZK <c>getSouth()</c>.</summary>
+    public object? getSouth() => South;
+
+    /// <summary>Java ZK <c>getEast()</c>.</summary>
+    public object? getEast() => East;
+
+    /// <summary>Java ZK <c>getCenter()</c>.</summary>
+    public object? getCenter() => Center;
+
+    /// <summary>Java ZK <c>setPage(Page)</c>: stores the owning page (the port has no ZK Page; the value is recorded).
+    /// </summary>
+    public void setPage(object? page)
+    {
+        Page = page;
+    }
+
+    /// <summary>The owning page (recorded by <see cref="setPage"/>).</summary>
+    public object? Page { get; private set; }
+
+    /// <summary>Java ZK <c>getDesktop()</c>: no ZK Desktop exists in the port (null).</summary>
+    public object? getDesktop() => Desktop;
+
+    /// <summary>The ZK desktop stand-in (null in the port).</summary>
+    public object? Desktop { get; private set; }
+
     /// <summary>Java <c>appendSouth(Component)</c>.</summary>
     public Borderlayout appendSouth(object? c)
     {
@@ -87,6 +118,9 @@ public class Borderlayout
                 break;
             case Center center:
                 Center = center;
+                break;
+            case West west:
+                West = west;
                 break;
         }
     }

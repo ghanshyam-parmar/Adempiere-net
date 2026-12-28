@@ -12873,3 +12873,23 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `Tabpanels.setWidth`, `Window.addEventListener`; new `event/SizeEvent` stand-in; WLogin Credits tab now lists the
   Contributors links.
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives). C# in-scope lines 55,590 (~59%).
+
+### 2026-12-28 (DefaultDesktop full port; SidePanel, West region, dashboard runnable)
+
+- `desktop/DefaultDesktop.cs` rewritten (59 -> ~690 lines) as the Java desktop: `doCreatePart` (SidePanel + HeaderPanel,
+  menu listener, Borderlayout attached to the parent / page, dashboard runnable, North header, West 300px collapsible/
+  splittable with the P_MENU_COLLAPSED preference and onOpen listener, Center window area, `windowContainer.createPart`,
+  `createHomeTab`); `createHomeTab` (Home tab added to the window container, Portallayout 100% + style, dashboard loop:
+  `ZK_DASHBOARD_COLUMN_WIDTH_PROPORTION` columns, role dashboard access, column Portalchildren, panel title/description/
+  collapsible/open/border, HTML content wrapped with the embedded PAPanel.css and `stripHtml`, window menu link,
+  smart-browse `DynamicDashBoard` with #AD_Browse_ID/#PageSize/#Zoom_*/#OnEvent context, goal link + `WGraph` + goal
+  display, ZUL url, empty-panel detach, `registerWindow(homeTab)`, dashboard refresh/start); `onEvent` (ToolBarButton
+  menu click -> onMenuSelected, goal link -> WPerformanceDetail); `onServerPush` counts via DPActivities + execute(this);
+  `setPage` (layout page + runnable restart); `getComponent`; `logout`; `updateUI` (Home tab title/tooltip with counts);
+  `autoHideMenu`/`preOpenNewTab`; getters (logger, default role, dashboard content, session column count, sysconfig).
+- `SidePanel.cs` ported (init: MenuPanel 100%/100% + getMenuPanel); `TabbedDesktop` now creates its `WindowContainer`
+  (Java ctor) and `preOpenNewTab` is virtual; `Borderlayout` supports West/East child routing plus getters, `setPage`,
+  `getDesktop`; new `component/West.cs`; `North` collapsible; new `event/OpenEvent.cs`; `DashboardRunnable` 3-arg ctor
+  (tmp takeover); `ToolBarButton` attributes; `WGraph` 6-arg constructor (goal, zoom, chartSelection, hideTitle,
+  renderTable, renderChart).
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).

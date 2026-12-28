@@ -12,6 +12,7 @@ public abstract class TabbedDesktop : AbstractDesktop
     /// <summary>Java <c>TabbedDesktop()</c>.</summary>
     protected TabbedDesktop()
     {
+        windowContainer = new WindowContainer();
     }
 
     /// <summary>Java <c>openWindow(int)</c>.</summary>
@@ -85,7 +86,7 @@ public abstract class TabbedDesktop : AbstractDesktop
     }
 
     /// <summary>Java <c>preOpenNewTab()</c> - empty in Java.</summary>
-    protected void preOpenNewTab()
+    protected virtual void preOpenNewTab()
     {
     }
 }
