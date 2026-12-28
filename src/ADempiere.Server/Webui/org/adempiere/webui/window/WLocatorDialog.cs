@@ -677,20 +677,9 @@ public class WLocatorDialog : Component.Window
         }
     }
 
-    /// <summary>
-    /// Minimal <see cref="Component.Textbox"/> with ZK visibility state for Java's <c>txtWarehouse.setVisible(!sel)</c>;
-    /// the shared ported <see cref="Component.Textbox"/> has no visibility member, so - like the nested
-    /// <c>VisibleTextbox</c> in <c>WWFActivity</c> - the state is kept on this private subclass only.
-    /// </summary>
+    /// <summary>Minimal <see cref="Component.Textbox"/> used for Java's <c>txtWarehouse.setVisible(!sel)</c>; the shared
+    /// ported Textbox now carries the ZK visibility state itself.</summary>
     private sealed class VisibleTextbox : Component.Textbox
     {
-        /// <summary>Visibility (Java ZK <c>isVisible()</c>).</summary>
-        public bool Visible { get; private set; } = true;
-
-        /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
-        public void setVisible(bool visible) => Visible = visible;
-
-        /// <summary>Java ZK <c>isVisible()</c>.</summary>
-        public bool isVisible() => Visible;
     }
 }

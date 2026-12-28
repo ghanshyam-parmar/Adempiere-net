@@ -12747,3 +12747,20 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
 - substitutions: ZK DOM/event stand-ins (ZkEvent/raw target/id string), Space -> Separator, AuEcho -> synchronous
   runProcessOnline, BusyDialog marker, FDialog.ask default false.
+
+### 2026-12-28 (WEMailDialog full port; Textbox visibility)
+
+- `window/WEMailDialog.cs` rewritten (92 -> ~560 lines): ctor(owner, title, from, to, subject, message, attachment: FileInfo?),
+  commonInit (MClient, MLookupFactory AD_User lookup with "EMail IS NOT NULL", two WSearchEditor value-change listeners,
+  jbInit, set, setAttachment, AEnv.showCenterScreen), jbInit (480px grid rows: from, to user lookup + to text, cc user
+  lookup + cc text, separators, subject, attachment, message 10 rows, confirm panel; Borderlayout center + south status
+  bar), set/get To/Cc/From/Subject/Message/Attachment, setFrom (IsEMailValid/IsCanSendEMail -> "**Invalid**"),
+  setAttachment (hide/show label+field, file name read-only), onEvent (Cancel closes; OK with a recipient queues the
+  DefaultNotifier EMail notification in Trx: subject/message/user id/attachment/recipient+cc tokenizing/AddToQueue;
+  FDialog "MessageAddedToQueue"; close), valueChange (To/Cc user lookup -> MUser + e-mail text), onClose, Tokenize,
+  GetSmtpHost (MEMailConfig.SMTPHost, MClient.getSMTPHost gap), attachment/From/To/Cc/Subject/Message stub aliases.
+- `component/Textbox.cs`: additive Visible/setVisible/isVisible; nested VisibleTextbox classes in WWFActivity/WLocatorDialog
+  reduced to empty subclasses (they now inherit the base visibility members).
+- full solution build 0/0, 154 checks, web gate GREEN; parity scan 3 missing (same 3 Java-comment false positives).
+- substitutions: ZK DOM/event stand-ins (ZkEvent/raw target/id string); QueueLoader.getQueueManager -> new DefaultNotifier()
+  fluent chain (same as WinForms EMailDialog); MClient.getSMTPHost via MEMailConfig; attachment = FileInfo.

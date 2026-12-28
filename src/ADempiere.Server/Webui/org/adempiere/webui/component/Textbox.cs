@@ -289,4 +289,13 @@ public class Textbox
 
     /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
     public void setAttribute(string name, object? value) => attributes[name] = value;
+
+    /// <summary>Visibility (Java ZK <c>isVisible</c>/<c>setVisible</c>).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
 }

@@ -818,17 +818,9 @@ public class WWFActivity : ADForm
         public string? getAlign() => Align;
     }
 
-    /// <summary>Ported <see cref="Textbox"/> with the ZK <c>setVisible</c>/<c>isVisible</c> state the ported Textbox lacks;
-    /// used for the free-text answer field (<c>fAnswerText</c>).</summary>
+    /// <summary>Ported <see cref="Textbox"/> used for the free-text answer field (<c>fAnswerText</c>; the shared
+    /// Textbox now carries the ZK <c>setVisible</c>/<c>isVisible</c> state itself).</summary>
     private sealed class VisibleTextbox : Textbox
     {
-        /// <summary>Visibility (Java ZK <c>setVisible</c>/<c>isVisible</c>).</summary>
-        public bool Visible { get; private set; } = true;
-
-        /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
-        public void setVisible(bool visible) => Visible = visible;
-
-        /// <summary>Java ZK <c>isVisible()</c>.</summary>
-        public bool isVisible() => Visible;
     }
 }
