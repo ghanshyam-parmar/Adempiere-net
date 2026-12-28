@@ -12787,3 +12787,16 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - `Components/.../desktop/NavBarDesktop.razor`: panel now renders its Java `Panel` title header (`dashpanel-title`, with
   the description tooltip) and a `Panelchildren`-like body wrapper (`dashpanel-body`) instead of a bare `<h4>`.
 - build 0/0, 154 checks, web gate GREEN.
+
+### 2026-12-28 (whole-page layout pass: login, header/desktop regions, window toolbar/tabs/grid/editor, process dialog)
+
+- `WLogin.razor` style: full-height app shell (`.ui-app` flex column, `.uilayout` fills viewport, West 300px fixed,
+  content flex column), ZK-like window tab strip (`.window-tabs`/`.window-tab`), accordion headers/body (gradient bars,
+  bordered body), `.wtoolbar` toolbar strip + disabled style, `.adwindow-layout` bordered window region,
+  `.gridwrap`/`table.grid` bordered scrolling grid with striping/hover, `.pager` bar, `.editor` record-editor panel,
+  `.findbar`/`.attachpanel`/`.processdialog` panels, and login box restyle (logo band, "Login"-like header, right-aligned
+  label column, full-width fields, primary button row).
+- `ADWindowPanel.razor`: dropped the non-Java `<h2>window name` heading (the window title lives in the window tab as in
+  Java WindowContainer/ADWindowPanel).
+- `ProcessDialog.razor`: markup wrapped in `.processdialog` panel.
+- build 0/0, 154 checks, web gate GREEN.

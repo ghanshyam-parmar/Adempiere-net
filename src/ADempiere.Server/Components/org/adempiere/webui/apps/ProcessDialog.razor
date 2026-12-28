@@ -6,6 +6,7 @@
 
 @if (process is not null)
 {
+    <div class="processdialog">
     <h2>@process.Name</h2>
     @if (!string.IsNullOrEmpty(process.Description))
     {
@@ -36,6 +37,7 @@
     {
         <div class="err">@reportMessage</div>
     }
+    </div>
 }
 else if (message is not null)
 {

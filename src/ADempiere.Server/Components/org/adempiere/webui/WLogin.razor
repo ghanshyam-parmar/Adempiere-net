@@ -5,14 +5,19 @@
 @inject Adempiere.Server.Components.WebSession Session
 
 <style>
-    .ui-login { max-width: 430px; margin: 60px auto; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; }
-    .ui-login .card { background: #fff; border: 1px solid #c6ced6; border-radius: 6px; padding: 24px 28px; }
-    .ui-login h1 { font-size: 20px; margin: 0 0 16px; }
-    .ui-login label { display: block; margin: 8px 0; }
-    .ui-login span.lbl { display: inline-block; width: 100px; }
-    .ui-login input, .ui-login select { font: inherit; padding: 4px 6px; border: 1px solid #9aa7b1; border-radius: 3px; width: 270px; }
+    .ui-login { max-width: 430px; margin: 8vh auto; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; }
+    .ui-login .card { background: #fff; border: 1px solid #a8b5c0; border-radius: 4px; padding: 0; overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+    .ui-login .card > p:first-child { margin: 0; padding: 10px 16px; background: linear-gradient(#3a7cb0, #22506f); text-align: center; }
+    .ui-login h1 { font-size: 15px; margin: 0; padding: 8px 16px; background: #e9eef4; color: #1a4d73;
+        border-bottom: 1px solid #a8b5c0; }
+    .ui-login label { display: flex; align-items: center; margin: 6px 18px; }
+    .ui-login span.lbl { display: inline-block; width: 96px; text-align: right; padding-right: 8px; color: #1a4d73; }
+    .ui-login input, .ui-login select { font: inherit; padding: 4px 6px; border: 1px solid #9aa7b1; border-radius: 3px;
+        flex: 1 1 auto; width: auto; min-width: 0; }
     .ui-login button, .ui-app button { cursor: pointer; font: inherit; padding: 4px 10px; border: 1px solid #9aa7b1; background: #fff; border-radius: 3px; }
     .ui-login button.primary { background: #2d6da3; color: #fff; border-color: #245a88; }
+    .ui-login .card > button { margin: 10px 18px 14px 122px; }
     .ui-login .err, .ui-app .err { margin-top: 10px; color: #b03a2e; white-space: pre-wrap; }
     .ui-app { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; }
     body { background: #f0f2f5; }
@@ -98,6 +103,47 @@
     .plog { font-family: Consolas, monospace; font-size: 12px; white-space: pre-wrap; }
     .statusbar { margin-top: 4px; padding: 4px 6px; background: #eef4fa; border: 1px solid #b1cbd5; border-radius: 3px;
         display: flex; justify-content: space-between; gap: 8px; }
+    /* ---- whole-page layout: Java desktop regions (HeaderPanel North / NavBarDesktop West 300px + Center) ---- */
+    html, body { height: 100%; }
+    .ui-app { display: flex; flex-direction: column; min-height: 100vh; }
+    .uilayout { flex: 1 1 auto; display: flex; align-items: stretch; min-height: 0; height: calc(100vh - 44px); }
+    .uimenu { flex: 0 0 300px; box-sizing: border-box; }
+    .uimenu.collapsed { flex-basis: 34px; }
+    .uicontent { display: flex; flex-direction: column; min-height: 0; }
+    .uicontent > .adwindow-layout, .uicontent > .adtp, .uicontent > .dashhome { flex: 1 1 auto; }
+    /* Java WindowContainer: the tabbed window area */
+    .window-tabs { background: #e9eef4; padding: 4px 6px 0 6px; border-bottom: 2px solid #2d6da3; gap: 2px; }
+    .window-tab { border-bottom: none; border-radius: 4px 4px 0 0; padding: 4px 12px; background: #dbe5ee; }
+    .window-tab.active { background: #2d6da3; border-color: #245a88; color: #fff; }
+    /* Java ZK Accordion headers/sections (Navigation West) */
+    .accordion-header { display: block; width: 100%; text-align: left; padding: 5px 8px; font-weight: 600;
+        background: linear-gradient(#eef3f8, #dbe5ee); border: 1px solid #a8b5c0; border-radius: 3px; }
+    .accordion-header.active { background: linear-gradient(#3a7cb0, #22506f); color: #fff; border-color: #245a88; }
+    .accordion-body { border: 1px solid #c6ced6; border-top: none; background: #fff; padding: 4px 6px;
+        max-height: calc(100vh - 220px); overflow: auto; }
+    /* Java CWindowToolbar: the window toolbar strip (North of ADWindowPanel) */
+    .wtoolbar { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; padding: 4px 6px;
+        background: linear-gradient(#f6f9fc, #e3ecf4); border: 1px solid #a8b5c0; border-bottom: none;
+        border-radius: 3px 3px 0 0; }
+    .wtoolbar button { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; }
+    .wtoolbar button:disabled { opacity: .45; cursor: default; }
+    /* Java ADWindowPanel regions / grid / record editor */
+    .adwindow-layout { border: 1px solid #a8b5c0; background: #fff; padding: 6px; border-radius: 0 0 3px 3px; }
+    .adwindow-status { margin-top: 4px; }
+    .adtp { display: flex; flex-direction: column; gap: 6px; }
+    .gridwrap { overflow: auto; max-height: calc(100vh - 260px); border: 1px solid #a8b5c0; background: #fff; }
+    table.grid { border-collapse: collapse; width: 100%; }
+    table.grid tbody tr:nth-child(even) { background: #f4f8fb; }
+    table.grid tbody tr:hover { background: #e8f0f8; }
+    .pager { display: flex; align-items: center; gap: 6px; padding: 3px 6px; background: #eef4fa;
+        border: 1px solid #b1cbd5; border-radius: 3px; }
+    .editor { border: 1px solid #2d6da3; background: #f7fafd; border-radius: 3px; padding: 8px 12px; margin: 6px 0; }
+    .editor h3 { margin: 0 0 6px; font-size: 14px; color: #1a4d73; }
+    .editor .erow label { flex: 0 0 190px; font-weight: 600; }
+    .editor input, .editor select { padding: 3px 5px; border: 1px solid #9aa7b1; border-radius: 3px; font: inherit; }
+    .findbar, .attachpanel { border: 1px solid #a8b5c0; background: #f7fafd; padding: 6px 8px; margin-bottom: 6px; border-radius: 3px; }
+    .findbar .findrow { margin-bottom: 3px; }
+    .processdialog { border: 1px solid #a8b5c0; background: #fff; padding: 10px 14px; border-radius: 3px; }
     @@media print { .uibar, .uimenu, .wtoolbar, .wtabs, .findbar, .attachpanel, .dashpanel, .prefdialog, .pager, .editor { display: none !important; } }
 </style>
 
