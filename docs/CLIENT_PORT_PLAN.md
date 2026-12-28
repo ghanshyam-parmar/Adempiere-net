@@ -12911,3 +12911,21 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `GetValueAt` helper now uses `IMiniTable.GetValueAt` (the earlier `MiniTable` cast gap is gone; WListbox implements it
   explicitly).
 - build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
+
+### 2026-12-28 (WGraph full port onto the shared GraphBuilder)
+
+- `apps/graph/WGraph.cs` rewritten (147 -> ~600 lines) extending a Div stand-in: fields builder/panel/list/flags;
+  constructors `WGraph()`, `WGraph(goal)`, `WGraph(goal, zoom, chartSelection, hideTitle, renderTable, renderChart)`;
+  `setGoal` (builder goal, y axis = goal name, x axis = goal X-axis text); `isChartSelection`/`setChartSelection`;
+  `render()` (clear children; Borderlayout+Center+panel when table+chart, else the panel; chart branch records the
+  JFreeChart gap; East table or Panelchildren table per the flags); `loadData()` (`builder.LoadData()`; chart-selection
+  toolbar with the PA_Goal ChartType list lookup - MLookupFactory.GetLookup_List + MLookup + WTableDirEditor +
+  ValueChangeListener); `getPoint0_0`, axis getters/setters via builder, `getY_TargetLabel`/`setY_TargetLabel`,
+  zoom factor, render-table/chart flags; `chartMouseClicked(index)` (GraphColumn.GetMQuery + AEnv.zoom, warning when
+  nothing to zoom); `getGraphColumnList()` (GraphColumn[]); `renderTable(parent)` (pa-content Div, pa-dataGrid Table:
+  Target/Actual rows, X-axis label cell, per-column label/value cells with queryZoomN links + dynamic href, goal
+  description, colour-schema description with stripHtml); `stripHtml`; amount formatting; `onEvent` (zoom link /
+  _WG_ area label clicks); `valueChange` (chart type change) + nested ValueChangeListener.
+- JFreeChart image rendering (GraphBuilder.createChart, JFreeChart/ChartRenderingInfo/BufferedImage/EncoderUtil/AImage/
+  Imagemap/Area) remains the documented gap: the request is recorded in `chartRenderRequested` and logged.
+- build 0/0, 154 checks, web gate GREEN, parity scan 3 (Java-comment false positives).
