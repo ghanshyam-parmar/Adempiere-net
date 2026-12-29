@@ -14044,3 +14044,25 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   WStringEditorDialog/IDesktop.showWindow; DB.ExecuteUpdate parameter/trxName overloads and Trx.TrxName; upstream
   quirks kept (duplicate-check conditions, menu labels using the MENU_ITEM constants as message keys).
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WindowContainer full class port)
+
+- `part/WindowContainer.cs` rewritten completely (79 -> 374 non-blank / 435 total lines): MAX_TITLE_LENGTH 30; tabbox
+  field; `createFrom(Tabbox)`; `doCreatePart(parent)` (Tabbox + Tabs + Tabpanels, 100% width/height, attached to
+  parent or page, returned); `addWindow` (3/4-arg); `insertBefore(refTab, comp, title, closeable, enable)` (title
+  with '&' stripped, <=30 label else tooltip + 27+"..." label, closable, context popup with Close (when index != 0),
+  CloseOtherWindows (when index != 0), CloseAllWindows, width "auto", context on tab; onRightClick opens the popup;
+  onSelect calls the tab panel first child's ITabOnSelectHandler; panel reuse/wrap; "desktop-tabpanel" zclass; 100%
+  size; relative style; insert into tabs/tabpanels or before the reference tab/panel; relink; select when enabled);
+  `insertAfter`; `setSelectedTab`; `closeActiveWindow` (selected tab onClose, true when removed); `getSelectedTab`;
+  `setTabTitle`; `getComponent` (tabbox). Nested listeners for the menu items, right-click popup and select handler
+  (with event name/target extraction from Event/ZkEvent and attribute lookup over HtmlBasedComponent/Window/
+  Borderlayout).
+- Support: `Tab` Tooltiptext/Closable/Context/Page/Selected + setters/getters, setSelected (selects in tabbox),
+  getIndex/getPreviousSibling/getNextSibling (from the tabbox tab list), isSelected includes Selected; `Tabbox`
+  Parent/Page + relinkTabs; `Tabs`/`Tabpanels` insertBefore; `Tabpanel` Zclass/setZclass/getFirstChild.
+- Documented substitutions: ported tab/tabbox stand-ins carry tabs/panels and pairing (relinkTabs after insert; tab
+  page copied from tabbox); no ZK event dispatch (nested listeners via Tab listener registration); attribute lookup
+  over stand-ins; closeActiveWindow checks the tab list since the port has no ZK tab parent; Menupopup/Menuitem
+  stand-ins; menu labels via Msg.GetMsg (Java lowercase keys "Close"/"CloseOtherWindows"/"CloseAllWindows").
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

@@ -16,6 +16,19 @@ namespace org.adempiere.webui.component;
 /// </remarks>
 public class Tabpanel
 {
+    /// <summary>The ZK zclass (Java ZK <c>getZclass()</c>/<c>setZclass(String)</c>; WindowContainer sets
+    /// "desktop-tabpanel").</summary>
+    public string? Zclass { get; private set; }
+
+    /// <summary>Java ZK <c>setZclass(String)</c>.</summary>
+    public void setZclass(string? zclass) => Zclass = zclass;
+
+    /// <summary>Java ZK <c>getZclass()</c>.</summary>
+    public string? getZclass() => Zclass;
+
+    /// <summary>Java ZK <c>getFirstChild()</c>: the first child panel content, or null.</summary>
+    public object? getFirstChild() => Children.Count > 0 ? Children[0] : null;
+
     /// <summary>The child components (Java ZK <c>getChildren()</c>).</summary>
     public List<object?> Children { get; } = [];
 

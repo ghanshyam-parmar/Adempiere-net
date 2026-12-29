@@ -26,4 +26,24 @@ public class Tabs
 
     /// <summary>Java ZK <c>getChildren()</c>.</summary>
     public List<object?> getChildren() => Children;
+
+    /// <summary>Java ZK <c>insertBefore(Component child, Component reference)</c>: inserts the tab before the
+    /// reference child (appends when the reference is null or not found).</summary>
+    public void insertBefore(object? child, object? reference)
+    {
+        if (child is null)
+        {
+            return;
+        }
+
+        int index = reference is null ? -1 : Children.IndexOf(reference);
+        if (index >= 0)
+        {
+            Children.Insert(index, child);
+        }
+        else
+        {
+            Children.Add(child);
+        }
+    }
 }

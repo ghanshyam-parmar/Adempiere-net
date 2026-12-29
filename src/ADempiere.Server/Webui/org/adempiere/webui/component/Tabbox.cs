@@ -3,6 +3,27 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.adempiere.webui.component.Tabbox</c> (53 J): Tabbox with getTabpanel(index).</summary>
 public class Tabbox
 {
+    /// <summary>The parent component (Java ZK <c>getParent()</c>/<c>setParent(Component)</c>).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>.</summary>
+    public void setParent(object? parent) => Parent = parent;
+
+    /// <summary>The page (Java ZK <c>getPage()</c>/<c>setPage(Object)</c>).</summary>
+    public object? Page { get; private set; }
+
+    /// <summary>Java ZK <c>getPage()</c>.</summary>
+    public object? getPage() => Page;
+
+    /// <summary>Java ZK <c>setPage(Object)</c>.</summary>
+    public void setPage(object? page) => Page = page;
+
+    /// <summary>Re-pairs tabs and panels after an insert/remove (port helper for ZK's live tab/panel pairing).</summary>
+    public void relinkTabs() => linkTabPanels();
+
     /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
     public string? Width { get; private set; }
 
