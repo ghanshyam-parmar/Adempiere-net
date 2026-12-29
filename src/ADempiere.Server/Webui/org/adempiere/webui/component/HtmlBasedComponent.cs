@@ -113,6 +113,22 @@ public class HtmlBasedComponent : ISclassComponent
     /// <summary>Java ZK <c>getParent()</c>.</summary>
     public object? getParent() => Parent;
 
+    /// <summary>Java ZK <c>getPreviousSibling()</c>: the previous child of the parent component (null when first or no
+    /// parent).</summary>
+    public object? getPreviousSibling()
+    {
+        if (Parent is HtmlBasedComponent parentComponent)
+        {
+            var index = parentComponent.Children.IndexOf(this);
+            if (index > 0)
+            {
+                return parentComponent.Children[index - 1];
+            }
+        }
+
+        return null;
+    }
+
     /// <summary>Java ZK <c>detach()</c>: removes the component from its parent (the port keeps no parent link, so the
     /// call is recorded).</summary>
     public void detach() => Detached = true;

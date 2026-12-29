@@ -183,6 +183,23 @@ public class Label : ISclassComponent
         }
     }
 
+    /// <summary>The parent component (Java ZK <c>getParent()</c>).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component parent)</c>: sets the parent and attaches this label to a ported
+    /// parent's children.</summary>
+    public void setParent(object? parent)
+    {
+        Parent = parent;
+        if (parent is HtmlBasedComponent parentComponent && !parentComponent.Children.Contains(this))
+        {
+            parentComponent.appendChild(this);
+        }
+    }
+
     /// <summary>Java ZK <c>detach()</c>: marks the label detached.</summary>
     public void detach() => Detached = true;
 

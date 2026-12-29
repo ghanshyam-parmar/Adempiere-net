@@ -105,6 +105,45 @@ public class Grid
     /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
     public void setStyle(string? style) => Style = style;
 
+    /// <summary>The mold (Java ZK <c>getMold()</c>/<c>setMold(String)</c>): "paging" enables the paging mold.</summary>
+    public string? Mold { get; private set; }
+
+    /// <summary>Java ZK <c>setMold(String)</c>.</summary>
+    public void setMold(string? mold) => Mold = mold;
+
+    /// <summary>Java ZK <c>getMold()</c>.</summary>
+    public string? getMold() => Mold;
+
+    /// <summary>The page size (Java ZK <c>getPageSize()</c>/<c>setPageSize(int)</c>).</summary>
+    public int PageSize { get; private set; }
+
+    /// <summary>Java ZK <c>setPageSize(int)</c>.</summary>
+    public void setPageSize(int pageSize) => PageSize = pageSize;
+
+    /// <summary>Java ZK <c>getPageSize()</c>.</summary>
+    public int getPageSize() => PageSize;
+
+    /// <summary>Visible (Java ZK <c>isVisible()</c>/<c>setVisible(boolean)</c>).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
+    /// <summary>Java ZK <c>removeChild(Component)</c>.</summary>
+    public bool removeChild(object? child)
+    {
+        var removed = Children.Remove(child);
+        if (removed && ReferenceEquals(child, Rows))
+        {
+            Rows = null;
+        }
+
+        return removed;
+    }
+
     /// <summary>Java <c>newRows()</c>.</summary>
     public Rows newRows()
     {

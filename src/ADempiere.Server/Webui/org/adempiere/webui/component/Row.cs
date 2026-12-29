@@ -51,6 +51,30 @@ public class Row
     /// <summary>Java ZK <c>appendChild(Component)</c>.</summary>
     public void appendChild(object? child) => Children.Add(child);
 
+    /// <summary>The event listeners by event name (Java ZK <c>addEventListener(String, EventListener)</c>).</summary>
+    private readonly Dictionary<string, List<object?>> eventListeners = [];
+
+    /// <summary>Java ZK <c>addEventListener(String, EventListener)</c>: records the listener under the event name (the
+    /// ZK client dispatch is not ported).</summary>
+    public void addEventListener(string? evt, object? listener)
+    {
+        if (evt is null || listener is null)
+        {
+            return;
+        }
+
+        if (!eventListeners.TryGetValue(evt, out var list))
+        {
+            list = [];
+            eventListeners[evt] = list;
+        }
+
+        list.Add(listener);
+    }
+
+    /// <summary>The event listeners by event name (port-only accessor).</summary>
+    public Dictionary<string, List<object?>> EventListeners => eventListeners;
+
     /// <summary>The parent rows (Java ZK <c>setParent(Rows)</c>).</summary>
     public Rows? Parent { get; private set; }
 

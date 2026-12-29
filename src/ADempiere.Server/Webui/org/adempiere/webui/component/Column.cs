@@ -22,4 +22,31 @@ public class Column
 
     /// <summary>Java <c>Column(String str)</c>.</summary>
     public Column(string? str) => Label = str;
+
+    /// <summary>Java ZK <c>Column(String label, String width, String align)</c> (the ZK constructor: label, width,
+    /// align, all optional strings).</summary>
+    public Column(string? label, string? width, string? align)
+    {
+        Label = label;
+        Width = width;
+        Align = align;
+    }
+
+    /// <summary>The sort direction (Java ZK <c>getSort()</c>/<c>setSort(String)</c>): "auto" enables sorting.</summary>
+    public string? Sort { get; private set; }
+
+    /// <summary>Java ZK <c>setSort(String)</c>.</summary>
+    public void setSort(string? sort) => Sort = sort;
+
+    /// <summary>Java ZK <c>getSort()</c>.</summary>
+    public string? getSort() => Sort;
+
+    /// <summary>Alignment (Java ZK <c>getAlign()</c>/<c>setAlign(String)</c>).</summary>
+    public string? Align { get; private set; }
+
+    /// <summary>Java ZK <c>setAlign(String)</c>.</summary>
+    public void setAlign(string? align) => Align = align;
+
+    /// <summary>Java ZK <c>getAlign()</c>.</summary>
+    public string? getAlign() => Align;
 }

@@ -13592,3 +13592,26 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   fallback); `getEvents`.
 - Component support: `EditorBox` context (getContext/setContext).
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (DynamicDashBoard full class port)
+
+- `dashboard/DynamicDashBoard.cs` rewritten completely (164 -> 581 lines): Java fields (ctx, pageSize, zoom window/tab/
+  field ids, eventName, browseId, table/zoomTab/zoomTable, zoomTableName/ColumnName, lable[], column[], sqlQuery,
+  grid, vbox, displayZoomCol); constructor (context configuration + createView); `createView` (columns from
+  prepareSelectQuery with sort "auto", grid columns + sizable, vbox/grid/panel layout, createRows, paging mold, page
+  size from #PageSize or MSysConfig DASHBOARD_PAGE_SIZE default 5); `prepareSelectQuery` (displayed AD_Browse_Field
+  query ordered by SeqNo, label/column arrays, zoom-field view-column SQL when the zoom field is not displayed else
+  displayZoomCol, AD_Tab -> AD_Table zoom table, view table _vt/_v -> _ID column or table + _ID, per-field view column
+  name with first '_' -> '.', browse view definitions -> base table + join clauses/table aliases, browse where clause
+  with @...@ context substitution loop handling #/_ID ints, # strings and plain @name@, malformed-clause guard);
+  `createRows` (clear rows, prepare the select statement, first row -> grid visible/msgbox hidden + prepareRow for all
+  rows; no rows -> grid hidden, msgbox with NO_DATA label parented to vbox; SQL errors logged); `prepareRow` (type
+  mapping varchar/character varying, numeric, bpchar/character, timestamptz/timestamp with time zone variants; zoom
+  columns offset/displayZoomCol logic; row labels; row id from the zoom column ordinal; default onDoubleClick event
+  listener; append to rows); `onEvent` (Row/ZkEvent target or id -> MQuery zoom value/table/column/record count/
+  restriction -> AEnv.zoom); `refresh(ServerPushTemplate)`; `updateUI` (updateView + detach previous sibling);
+  `updateView` (detach grid rows + append fresh rows).
+- Component support: `Grid` mold/pageSize/visibility/removeChild; `Rows` parent/setParent/removeChild; `Row`
+  addEventListener + listener map; `Column` 3-arg ZK constructor + sort/align; `Columns` sizable; `HtmlBasedComponent`
+  getPreviousSibling; `Label` parent/setParent; `Window` parent/getParent/setParent/getPreviousSibling.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

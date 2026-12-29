@@ -5,6 +5,35 @@ public class Rows
 {
     private bool noStrip;
 
+    /// <summary>The parent grid (Java ZK <c>getParent()</c>).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component parent)</c>: sets the parent and attaches to a ported parent's
+    /// children.</summary>
+    public void setParent(object? parent)
+    {
+        Parent = parent;
+        if (parent is HtmlBasedComponent parentComponent && !parentComponent.Children.Contains(this))
+        {
+            parentComponent.appendChild(this);
+        }
+    }
+
+    /// <summary>Java ZK <c>removeChild(Component)</c>.</summary>
+    public bool removeChild(object? child)
+    {
+        if (child is null || !Children.Contains(child))
+        {
+            return false;
+        }
+
+        Children.Remove(child);
+        return true;
+    }
+
     /// <summary>Children (Java getChildren).</summary>
     public System.Collections.IList Children { get; } = new System.Collections.ArrayList();
 

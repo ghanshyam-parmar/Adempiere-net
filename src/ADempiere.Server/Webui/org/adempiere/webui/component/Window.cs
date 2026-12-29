@@ -33,6 +33,39 @@ public class Window
     /// <summary>The title (Java getTitle/setTitle).</summary>
     public string? Title { get; set; }
 
+    /// <summary>The parent component (Java ZK <c>getParent()</c>).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component parent)</c>: sets the parent and attaches this window to a ported
+    /// parent's children when present.</summary>
+    public void setParent(object? parent)
+    {
+        Parent = parent;
+        if (parent is HtmlBasedComponent parentComponent && !parentComponent.Children.Contains(this))
+        {
+            parentComponent.appendChild(this);
+        }
+    }
+
+    /// <summary>Java ZK <c>getPreviousSibling()</c>: the previous child of the parent component (null when first or
+    /// no parent).</summary>
+    public object? getPreviousSibling()
+    {
+        if (Parent is HtmlBasedComponent parentComponent)
+        {
+            var index = parentComponent.Children.IndexOf(this);
+            if (index > 0)
+            {
+                return parentComponent.Children[index - 1];
+            }
+        }
+
+        return null;
+    }
+
     /// <summary>The tooltip text (Java ZK <c>getTooltiptext()</c>/<c>setTooltiptext(String)</c>).</summary>
     public string? Tooltiptext { get; private set; }
 
