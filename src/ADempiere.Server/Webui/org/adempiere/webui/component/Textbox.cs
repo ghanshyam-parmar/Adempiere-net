@@ -70,6 +70,15 @@ public class Textbox
     /// <summary>Java <c>setReadonly(boolean)</c>.</summary>
     public void setReadonly(bool readOnly) => this.readOnly = readOnly;
 
+    /// <summary>The context popup id (Java ZK <c>getContext()</c>/<c>setContext(String)</c>).</summary>
+    public string? Context { get; private set; }
+
+    /// <summary>Java ZK <c>setContext(String)</c>.</summary>
+    public void setContext(string? context) => Context = context;
+
+    /// <summary>Java ZK <c>getContext()</c>.</summary>
+    public string? getContext() => Context;
+
     /// <summary>Java <c>isDisabled()</c>.</summary>
     public bool isDisabled() => !Enabled;
 

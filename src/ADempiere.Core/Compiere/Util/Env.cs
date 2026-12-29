@@ -198,6 +198,14 @@ public static class Env
         return value != "N";
     }
 
+    /// <summary>Returns whether the window context is a sales-order transaction (Java
+    /// <c>isSOTrx(Properties ctx, int windowNo)</c>: "Y" equals the window's IsSOTrx).</summary>
+    public static bool IsSOTrx(IDictionary<string, object?>? ctx, int windowNo)
+    {
+        var value = GetContext(ctx, windowNo, "IsSOTrx");
+        return value == "Y";
+    }
+
     /// <summary>Returns whether <paramref name="adLanguage"/> is the base language.</summary>
     /// <remarks>
     /// The Java table-name parameter is ignored, exactly as in the Java implementation, whose body is commented out

@@ -441,6 +441,17 @@ public class MColumn : PO
         }
     }
 
+    /// <summary>
+    /// Java <c>getTable_ID(Properties ctx, int AD_Column_ID, String trxName)</c>: the AD_Table_ID of the column
+    /// (0 when the column does not exist).
+    /// </summary>
+    public static int GetTable_ID(IDictionary<string, object?> ctx, int adColumnId, string? trxName = null)
+    {
+        _ = ctx;
+        var tableId = DB.GetSQLValueEx(trxName, "SELECT AD_Table_ID FROM AD_Column WHERE AD_Column_ID=?", adColumnId);
+        return tableId < 0 ? 0 : tableId;
+    }
+
     /// <summary>Column <c>RequiresSync</c> (declared here because the generated base does not emit it).</summary>
     public const string COLUMNNAME_RequiresSync = "RequiresSync";
 

@@ -13528,3 +13528,27 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   constructors; `ToolBarButton(label, image)` ctor + Droppable/Style/tooltip getter; `Tree` multiple/fixed-layout/setClass;
   new `Panelchildren` component.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WPAttributeEditor full class port)
+
+- `editor/WPAttributeEditor.cs` rewritten completely (108 -> 489 lines): Java logger/constants/fields (value sentinel,
+  attributeWhere, fixed columnName, windowNo, attributeLookup, partnerId, isSearchOnly, readWriteFlag, popupMenu,
+  gridTabAttribute/gridFieldAttribute, columnId, oldValue/oldText/oldWhere, NO_INSTANCE); both constructors (GridTab +
+  GridField: lookup/window/column from the field, read-write false, initComponents; 7-arg: null lookup ->
+  ArgumentException "Lookup cannot be null", column id from the tab's field of the fixed column name); `initComponents`
+  (PAttributebox button image, click/change listeners, partner from window context, WEditorPopupMenu(true,false,false)
+  as textbox context, enabled = readWriteFlag, textbox readonly, WRecordInfo.addMenu when the field has a grid tab,
+  initial NO_INSTANCE value + old value); `getPopupMenu`/`getComponent`; `setValue` (null/NO_INSTANCE clears text +
+  attributeWhere = "", same value ignored, lookup display + EXISTS(M_Storage) where clause); `getAttributeWhere`,
+  `getValue`, `getDisplay`; `onEvent` (change/OK: same display text or both null -> return; click -> cmd_dialog);
+  `cmd_dialog` (old int value with safe cast, product/BOM from tab or window context, productWindow column check,
+  exclude via MProduct/MAttributeSet.ExcludeEntry(MColumn.GetTable_ID, Env.IsSOTrx(ctx, windowNo)), BOM component
+  product override, search-only branch walking the parent chain to the InfoProductPanel + InfoPAttributePanel
+  whereClause/display + ValueChangeEvent, dialog branch with WPAttributeDialog change -> name/instance id/locator on
+  the grid tab, changed -> value set + locator change + ValueChangeEvent on the field column + ProcessFieldChange when
+  the instance id is unchanged); `getEvents`; `onMenu` (ZOOM -> actionZoom, CHANGE_LOG -> WRecordInfo.start);
+  `actionZoom` (AEnv.actionZoom(attributeLookup, value)); `isReadWrite`/`setReadWrite`; `set_oldValue`/`get_oldValue`;
+  `hasChanged` (value, textbox text, where clause comparisons).
+- Core support: `Env.IsSOTrx(ctx, windowNo)` overload; `MColumn.GetTable_ID(ctx, adColumnId, trxName)`.
+  Component support: `Textbox` context (getContext/setContext).
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
