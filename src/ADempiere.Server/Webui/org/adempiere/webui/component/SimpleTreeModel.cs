@@ -1,4 +1,4 @@
-using Compiere.Model.Core;
+﻿using Compiere.Model.Core;
 using Compiere.Util;
 
 namespace org.adempiere.webui.component;
@@ -14,19 +14,19 @@ namespace org.adempiere.webui.component;
 /// <para><b>Documented substitutions:</b></para>
 /// <list type="bullet">
 /// <item>ZK <c>SimpleTreeModel</c>'s <c>getPath</c>/<c>isLeaf</c>/<c>getChildCount</c>/<c>fireEvent</c> (TreeDataEvent)
-/// → the port provides <see cref="getPath"/>, <see cref="isLeaf"/> and <see cref="getChildCount"/>; the ZK tree data
+/// â†’ the port provides <see cref="getPath"/>, <see cref="isLeaf"/> and <see cref="getChildCount"/>; the ZK tree data
 /// events are not ported (the ported <see cref="Tree"/> rebuilds its items from the model when its model is set or when
 /// a path cannot be resolved).</item>
 /// <item><c>find(SimpleTreeNode, int)</c> compares the <see cref="MTreeNode"/> data's node id (Java
 /// <c>data.getNode_ID()</c>); nodes without MTreeNode data fall back to <see cref="SimpleTreeNode.recordId"/>.</item>
-/// <item><c>MTreeNode</c>/<c>MTree</c> → the ported Core classes; <c>Env.parseContext</c> →
-/// <see cref="Env.ParseContext(IDictionary{string,object?}?, int, string?, bool, bool)"/>; <c>Util.isEmpty</c> →
+/// <item><c>MTreeNode</c>/<c>MTree</c> â†’ the ported Core classes; <c>Env.parseContext</c> â†’
+/// <see cref="Env.ParseContext(IDictionary{string,object?}?, int, string?, bool, bool)"/>; <c>Util.isEmpty</c> â†’
 /// <see cref="Util.IsEmpty(string?, bool)"/>.</item>
-/// <item><c>Treeitem/Treerow/Treecell</c> rendering → the ported component stand-ins; <see cref="render"/> sets the
+/// <item><c>Treeitem/Treerow/Treecell</c> rendering â†’ the ported component stand-ins; <see cref="render"/> sets the
 /// tree row/cell/value and the draggable/droppable attributes.</item>
 /// </list>
 /// </remarks>
-public class SimpleTreeModel
+public class SimpleTreeModel : org.adempiere.webui.util.ITreeModel
 {
     private static readonly CLogger logger = CLogger.GetCLogger(typeof(SimpleTreeModel));
 
@@ -34,6 +34,42 @@ public class SimpleTreeModel
 
     /// <summary>Java <c>onDropListners</c>: the drop listeners of the tree.</summary>
     private readonly List<object?> onDropListeners = [];
+
+    /// <summary>The tree data listeners (Java ZK <c>SimpleTreeModel</c> TreeDataListener list).</summary>
+    private readonly List<org.zkoss.zul.@event.TreeDataListener> treeDataListeners = [];
+
+    /// <summary>Java <c>addTreeDataListener(TreeDataListener listener)</c>.</summary>
+    public void addTreeDataListener(org.zkoss.zul.@event.TreeDataListener listener)
+    {
+        if (listener != null && !treeDataListeners.Contains(listener))
+        {
+            treeDataListeners.Add(listener);
+        }
+    }
+
+    /// <summary>Java <c>removeTreeDataListener(TreeDataListener listener)</c>.</summary>
+    public void removeTreeDataListener(org.zkoss.zul.@event.TreeDataListener listener)
+        => treeDataListeners.Remove(listener);
+
+    /// <summary>Java ZK <c>fireEvent(SimpleTreeNode parent, int index0, int index1, int type)</c>: notifies the tree
+    /// data listeners with a <see cref="org.zkoss.zul.@event.TreeDataEvent"/>.</summary>
+    protected void fireEvent(SimpleTreeNode parent, int index0, int index1, int type)
+    {
+        var evt = new org.zkoss.zul.@event.TreeDataEvent(this, type, index0, index1);
+        foreach (var listener in treeDataListeners)
+        {
+            listener.onChange(evt);
+        }
+    }
+
+    /// <summary><see cref="org.adempiere.webui.util.ITreeModel"/>: Java <c>getChildCount(Object)</c>.</summary>
+    int org.adempiere.webui.util.ITreeModel.GetChildCount(object? parent) => getChildCount(parent as SimpleTreeNode);
+
+    /// <summary><see cref="org.adempiere.webui.util.ITreeModel"/>: Java <c>getChild(Object, int)</c>.</summary>
+    object? org.adempiere.webui.util.ITreeModel.GetChild(object? parent, int index) => getChild(parent, index);
+
+    /// <summary><see cref="org.adempiere.webui.util.ITreeModel"/>: Java <c>getRoot()</c>.</summary>
+    object? org.adempiere.webui.util.ITreeModel.GetRoot() => getRoot();
 
     /// <summary>Java <c>SimpleTreeModel(SimpleTreeNode root)</c>.</summary>
     public SimpleTreeModel(SimpleTreeNode? root)
@@ -99,7 +135,13 @@ public class SimpleTreeModel
     }
 
     /// <summary>Java <c>addNode(SimpleTreeNode newNode)</c>: appends to the root's children.</summary>
-    public virtual void addNode(SimpleTreeNode newNode) => (root ??= newNode).Children.Add(newNode);
+    public virtual void addNode(SimpleTreeNode newNode)
+    {
+        root ??= newNode;
+        root.Children.Add(newNode);
+        fireEvent(root, root.Children.Count - 1, root.Children.Count - 1,
+            org.zkoss.zul.@event.TreeDataEvent.INTERVAL_ADDED);
+    }
 
     /// <summary>Java <c>addNode(SimpleTreeNode newParent, SimpleTreeNode newNode, int index)</c>: inserts into the
     /// parent's children.</summary>
@@ -111,17 +153,25 @@ public class SimpleTreeModel
         }
 
         newParent.Children.Insert(index, newNode);
+        fireEvent(newParent, index, index, org.zkoss.zul.@event.TreeDataEvent.INTERVAL_ADDED);
     }
 
     /// <summary>Java <c>removeNode(SimpleTreeNode)</c>.</summary>
     public virtual void removeNode(SimpleTreeNode treeNode)
     {
-        foreach (var child in allNodes())
+        var path = getPath(getRoot(), treeNode);
+        if (path != null && path.Length > 0)
         {
-            if (child.Children.Remove(treeNode))
+            var parentNode = getRoot();
+            var index = path.Length - 1;
+            for (var i = 0; i < index; i++)
             {
-                return;
+                parentNode = getChild(parentNode, path[i]);
             }
+
+            parentNode!.Children.RemoveAt(path[index]);
+            fireEvent(parentNode, path[index], path[index],
+                org.zkoss.zul.@event.TreeDataEvent.INTERVAL_REMOVED);
         }
     }
 
@@ -364,7 +414,11 @@ public class SimpleTreeModel
         var parent = getParent(node);
         if (parent is not null)
         {
-            _ = parent.Children.IndexOf(node);
+            var index = parent.Children.IndexOf(node);
+            if (index >= 0)
+            {
+                fireEvent(parent, index, index, org.zkoss.zul.@event.TreeDataEvent.CONTENTS_CHANGED);
+            }
         }
     }
 }

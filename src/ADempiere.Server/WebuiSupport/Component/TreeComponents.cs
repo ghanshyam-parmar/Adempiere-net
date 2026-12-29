@@ -5,7 +5,7 @@ namespace org.adempiere.webui.component;
 /// <see cref="Treechildren"/>/<see cref="Treeitem"/> roots, <c>getItems</c> (the root items), <c>clear</c> and
 /// <c>removeChild</c>. The ZK DOM rendering and the tree model/renderer plumbing are not ported.
 /// </summary>
-public class Tree : HtmlBasedComponent
+public class Tree : HtmlBasedComponent, org.adempiere.webui.util.ITree
 {
     /// <summary>Java ZK <c>isMultiple()</c>/<c>setMultiple(boolean)</c>.</summary>
     public bool Multiple { get; private set; } = true;
@@ -33,6 +33,9 @@ public class Tree : HtmlBasedComponent
     private object? treeitemRenderer;
 
     private int pageSize;
+
+    /// <summary>Java <c>Tree.getTreechildren()</c> (the <see cref="org.adempiere.webui.util.ITree"/> member).</summary>
+    org.adempiere.webui.util.ITreechildren? org.adempiere.webui.util.ITree.GetTreechildren() => getTreechildren();
 
     /// <summary>Java ZK <c>getModel()</c>: the tree model set through <see cref="setModel"/>.</summary>
     public object? getModel() => model;
@@ -89,6 +92,33 @@ public class Tree : HtmlBasedComponent
         }
 
         return null;
+    }
+
+    /// <summary>Java ZK <c>setSelectedItem(Treeitem item)</c>: selects the given item (clearing the selection of all
+    /// other items first); null clears the selection.</summary>
+    public void setSelectedItem(Treeitem? item)
+    {
+        foreach (var root in getItems())
+        {
+            ClearSelection(root);
+        }
+
+        item?.setSelected(true);
+    }
+
+    private static void ClearSelection(Treeitem item)
+    {
+        item.setSelected(false);
+        foreach (var child in item.Children)
+        {
+            if (child is Treechildren children)
+            {
+                foreach (var childItem in children.getItems())
+                {
+                    ClearSelection(childItem);
+                }
+            }
+        }
     }
 
     /// <summary>Java ZK <c>getSelectedItem()</c>: the first selected tree item in the tree, or null.</summary>
@@ -201,11 +231,12 @@ public class Tree : HtmlBasedComponent
         }
     }
 
-    private static void BuildItems(Treechildren parent, IEnumerable<SimpleTreeNode> nodes)
+    private void BuildItems(Treechildren parent, IEnumerable<SimpleTreeNode> nodes)
     {
         foreach (var node in nodes)
         {
             var item = new Treeitem();
+            item.Tree = this;
             item.setValue(node);
             item.setLabel(node.Name ?? node.Data?.ToString() ?? string.Empty);
             parent.appendChild(item);
@@ -243,7 +274,7 @@ public class Tree : HtmlBasedComponent
 }
 
 /// <summary>Port of the ZK <c>Treechildren</c> component (org.zkoss.zul.Treechildren): the tree items of a node.</summary>
-public class Treechildren : HtmlBasedComponent
+public class Treechildren : HtmlBasedComponent, org.adempiere.webui.util.ITreechildren
 {
     /// <summary>The owning tree item (set when the children are appended to a <see cref="Treeitem"/>).</summary>
     public Treeitem? ParentItem { get; set; }
@@ -266,6 +297,9 @@ public class Treechildren : HtmlBasedComponent
     /// <summary>Java ZK <c>getItemCount()</c>: the number of child tree items (plus Treechildren children count as
     /// Java's getItemCount returns the number of children items).</summary>
     public int getItemCount() => getItems().Count;
+
+    /// <summary>Java <c>getChildren()</c> (<see cref="org.adempiere.webui.util.ITreechildren"/>).</summary>
+    IList<object?> org.adempiere.webui.util.ITreechildren.GetChildren() => Children;
 
     /// <inheritdoc />
     public override void appendChild(object? child)

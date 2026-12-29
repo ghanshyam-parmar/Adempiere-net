@@ -1,7 +1,7 @@
 namespace org.adempiere.webui.component;
 
 /// <summary>Substitute for <c>org.zkoss.zul.SimpleTreeNode</c>: data, name, record id + children.</summary>
-public class SimpleTreeNode
+public class SimpleTreeNode : org.adempiere.webui.util.ISimpleTreeNode
 {
     /// <summary>The node data (Java getData).</summary>
     public object? Data { get; set; }

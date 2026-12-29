@@ -13695,3 +13695,24 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   ported); `setSorter`; port-compat `addRow(T)` helper kept.
 - `WebuiSupport/Component/IListModelExt.cs` added (ZK ListModelExt sort interface stand-in).
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (TreeSearchPanel full class port + tree traversal interfaces)
+
+- `panel/TreeSearchPanel.cs` rewritten completely (46 -> 302 lines): sorted map label/name -> Treeitem/SimpleTreeNode;
+  constructors (tree; tree+event; tree+event+windowno+tabno); `init` (TreeSearch label translated with & removed +
+  tooltip in styled Div, autodrop AutoComplete with onChange listener, IE width/panel style); `addTreeItem(Treeitem)` /
+  `addTreeItem(SimpleTreeNode)`; `initialise` (refresh list + register as tree data listener when the tree has a model);
+  `refreshSearchList` (TreeUtils.traverse over the tree items (visible only) or the tree model's simple nodes; name/
+  description arrays for the combo); `onEvent` (onChange on the combo: "/" prefix -> DocumentSearch by document number
+  and clear; matching name -> tree item from the map or path/renderItemByPath/setSelectedItem for model nodes; select +
+  expand parents, Clients.showBusy Loading, Events.echoEvent onPostSelect, post onClick on the row's first child, clear
+  combo); `onPostSelect` (hide busy; selected tree row onClick event or configured event on the tree; no selection for
+  onClick returns); `select` (open parents, select in tree when getTree()!=null); `onChange(TreeDataEvent)` refresh.
+- Tree/ITree support: `Tree` implements ITree + `setSelectedItem` (clears others) and assigns items' tree back-reference;
+  `Treechildren` implements ITreechildren; `Treeitem` implements ITreeitem + Open/setOpen/isOpen + Tree/getTree;
+  `SimpleTreeNode` implements ISimpleTreeNode; `SimpleTreeModel` implements ITreeModel + TreeDataListener list
+  (add/removeTreeDataListener, fireEvent) and fires INTERVAL_ADDED/INTERVAL_REMOVED/CONTENTS_CHANGED on add/remove/
+  nodeUpdated (removeNode now path-based as Java).
+- Stand-ins added: `org.zkoss.zul.@event.TreeDataEvent`/`TreeDataListener`; `org.zkoss.zk.ui.@event.Event`/`Events`
+  (event-name constants, postEvent/echoEvent recording); `AutoComplete` dict/description arrays accept null entries.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
