@@ -183,6 +183,12 @@ public class Label : ISclassComponent
         }
     }
 
+    /// <summary>Java ZK <c>detach()</c>: marks the label detached.</summary>
+    public void detach() => Detached = true;
+
+    /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
+    public bool Detached { get; private set; }
+
     /// <summary>The registered event listeners by event name.</summary>
     public Dictionary<string, object?> EventListeners => eventListeners;
 

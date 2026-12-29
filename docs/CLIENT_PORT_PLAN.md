@@ -13552,3 +13552,19 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Core support: `Env.IsSOTrx(ctx, windowNo)` overload; `MColumn.GetTable_ID(ctx, adColumnId, trxName)`.
   Component support: `Textbox` context (getContext/setContext).
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (UserPanel full class port)
+
+- `panel/UserPanel.cs` rewritten completely (16 -> 245 lines): now `UserPanel : Component.Vbox` with the Java fields
+  (ctx, logout/role/preference/changeRole/context toolbar buttons, user-name label, WPreference/WContext popups);
+  constructor (ctx = Env.GetCtx(), init); `init` (right-aligned 100% Vbox, user@client.org label built from MUser/MClient/
+  MOrg (org 0 -> "*"), "desktop-header-font" sclass, Hbox of Context/Preference/Role/ChangeRole/Logout toolbar buttons
+  with translated labels, right-aligned style, sclass, click listeners and vertical bar separators); `getUserName`,
+  `getRoleName` (MRole.GetDefault(ctx,false)), `getClientName`, `getOrgName`; `onEvent` (logout -> cleanup +
+  SessionManager.getApplication() IWebClient.logout with requireNonNull semantics; role -> MRole.ToStringX with NL-><br>
+  in Messagebox role info; preference -> detach/recreate WPreference, setPage, open(preference button); context ->
+  detach/recreate WContext + AEnv.showWindow; changeRole -> Clients.confirmClose(null) (stand-in documented) +
+  SessionManager.changeRole(MUser.Get(ctx))); `cleanup` (detach each button/label/popup, null the fields, detach panel).
+- Component support: `ToolBarButton` parent/setParent/getParent/detach; `WPreference` setPage/open/detach; `Label.detach`;
+  `HtmlBasedComponent.Page`/`getPage`/`setPage`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

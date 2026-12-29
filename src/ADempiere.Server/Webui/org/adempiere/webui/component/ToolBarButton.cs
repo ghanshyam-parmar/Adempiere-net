@@ -145,6 +145,29 @@ public class ToolBarButton : ISclassComponent
 
     public void addEventListener(string evt, object? listener) => Listeners.Add(listener);
 
+    /// <summary>The parent component (Java ZK <c>getParent()</c>).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>: attaches this button to the parent's children when the parent is a
+    /// ported <see cref="HtmlBasedComponent"/>.</summary>
+    public void setParent(object? parent)
+    {
+        Parent = parent;
+        if (parent is HtmlBasedComponent parentComponent && !parentComponent.Children.Contains(this))
+        {
+            parentComponent.appendChild(this);
+        }
+    }
+
+    /// <summary>Java ZK <c>detach()</c>: marks the button detached (the port keeps no parent link).</summary>
+    public void detach() => Detached = true;
+
+    /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
+    public bool Detached { get; private set; }
+
     /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
     public void setVisible(bool visible) => Visible = visible;
 

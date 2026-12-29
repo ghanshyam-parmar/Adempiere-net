@@ -90,6 +90,15 @@ public class HtmlBasedComponent : ISclassComponent
     /// <summary>The parent component (Java ZK <c>getParent()</c>).</summary>
     public object? Parent { get; private set; }
 
+    /// <summary>The page (Java ZK <c>getPage()</c>/<c>setPage(Page)</c>).</summary>
+    public object? Page { get; private set; }
+
+    /// <summary>Java ZK <c>getPage()</c>.</summary>
+    public object? getPage() => Page;
+
+    /// <summary>Java ZK <c>setPage(Page)</c>.</summary>
+    public void setPage(object? page) => Page = page;
+
     /// <summary>Java ZK <c>setParent(Component parent)</c>: attaches this component to the parent's children when the
     /// parent is a ported <see cref="HtmlBasedComponent"/>.</summary>
     public void setParent(object? parent)
