@@ -13867,3 +13867,37 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Fileupload/Media stand-ins in WImageDialog; Timestamp -> DateTime; MImage.getName -> Name; deleteEx(true) ->
   DeleteEx(true, null).
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WSearchEditor full class port)
+
+- `editor/WSearchEditor.cs` rewritten completely (259 -> ~900 lines): implements `ContextMenuListener`, `ValueChangeListener`,
+  `IZoomableEditor`; constructors (GridField with autocomplete when field is autocomplete + MLookup Search; Lookup,label,
+  description,...; columnName,...; all with Java column-name setup); `init` (popup menu + button image per
+  C_BPartner_ID/M_Product_ID/other; textbox context id; WRecordInfo.addMenu when the field has a grid tab);
+  `getComponent`/`getPopupMenu`/`isReadWrite`/`setReadWrite` (keep-button enabled for Search); `setValue` (lookup
+  display, leading '_' stripped, last display), `getValue`, `getDisplay`; `addActionListener` (Java no-op);
+  `onEvent` (onChange/onOK sync autocomplete + `actionText`; onClick closes info panel + `actionButton`);
+  `propertyChange` (FieldValue -> actionRefresh/newValue); `actionRefresh` (setValue); `actionZoom` (public/private);
+  `onMenu` (REQUERY, ZOOM, PREFERENCE with role check + ValuePreference.start, NEW/UPDATE actionBPartner,
+  CHANGE_LOG WRecordInfo.start); `actionText` (info-panel close logic, same-text skip, "%"/empty -> actionButton,
+  upper-case, exact `getDirectAccessSQL` query + `Msg.ParseTranslation`, unique-id detection via max 2 rows, then LIKE
+  `InfoPanel.getSQLText` query, error/not-found handling -> actionButton with text, unique -> actionCombo);
+  `actionCombo` (array first value, changed detection, setValue, ValueChangeEvent with old/new, fireValueChange,
+  flags); `actionBPartner` (WBPartner load/show, result id -> lookup cache + setValue + actionCombo);
+  `actionButton` (current id resolution, custom InfoPanelFactory by reflection, InfoProductPanel with product
+  multi-selection table ids and warehouse/price-list context, InfoBPartnerPanel with SO/Trx + customer/vendor match,
+  generic InfoPanel.create; tab list/quick grid key listeners; addValueChangeListener + AEnv.showWindow; cancelled /
+  selected keys; ctrl-key event post; result binding: multi keys, cancel -> null, otherwise reset);
+  `hasSearchableColumns` (known columns + AD_Column identifier query); `getDirectAccessSQL` (M_Product, C_BPartner
+  numeric name/value, C_Order/C_Invoice/M_InOut/C_Payment/GL_JournalBatch DocumentNo, SalesRep -> AD_User; predefined
+  where/IsActive + MRole.AddAccessSQL; AD_Ref_Table reference lookup with display/value columns; TableDir
+  standard/identifier column query; returns "" when no columns); `getWhereClause` (zoom query + validation, context
+  parse); `getEvents`; `valueChange` (zoom/new value); `isShowingDialog`; `createBPartner`/`createProduct`;
+  `set_oldValue`/`get_oldValue`/`hasChanged`; `resetTabInfo` (TAB_INFO product/bpartner names); `setIsSOTrx`.
+- Support: `AutoCompleter.setValue(object?)` (Java ZK AutoComplete value setter, used by onEvent autocomplete sync).
+- Documented substitutions: ZK Event/ZkEvent/string event names; DB PrepareStatement/DataReader; Lookup PascalCase
+  members; InfoPanelFactory reflection over loaded assemblies; ADTabPanel.getListPanel() cast to GridPanel for
+  addKeyListener/getKeyListener; MBPartner IsCustomer/IsVendor "Y" flags; I_PP_Product_BOMLine table id from
+  Adempiere.Core.Domains.Models; ValueChangeEvent ctor (source, propertyName, newValue, oldValue); addActionListener
+  kept as a storing compatibility method although Java's body is empty.
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

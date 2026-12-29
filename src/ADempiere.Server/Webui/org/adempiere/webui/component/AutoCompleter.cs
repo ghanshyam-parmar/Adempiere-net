@@ -161,6 +161,10 @@ public abstract class AutoCompleter
     /// <summary>Java <c>setSearchText(String txt)</c>.</summary>
     public void setSearchText(string? txt) => searchText = txt;
 
+    /// <summary>Java ZK <c>AutoComplete.setValue(Object)</c> (inherited by the Java AutoCompleter): sets the text from
+    /// the value (used by WSearchEditor.onEvent to sync the auto-completer with the search box text).</summary>
+    public virtual void setValue(object? value) => text = value?.ToString();
+
     /// <summary>Java <c>getComponent()</c>.</summary>
     public object? getComponent() => null;
 
