@@ -13654,3 +13654,27 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   created buttons not yet added), `addActionListener(listener)` (onClick), `addButton`, `getOKButton`. Port trackers
   Buttons/Left/Right/Center/LeftComponents kept.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (NewPassPanel full class port)
+
+- `panel/NewPassPanel.cs` rewritten completely (32 -> 345 lines): fields ctx, labels (new/repeat/token message),
+  Textboxes (new/repeat password), LoginWindow, userId; constructor (initComponents, init, id "NewPassPanel", AuFocus +
+  Clients.response, BrowserToken.load(uuid)); `init` (Login header Div/label, ConfirmPanel(false), zhtml "grdLogin"
+  table with cellpadding/cellspacing/body class, logo row with ThemeManager.getLargeLogo image; token validation from
+  Executions.getCurrent() parameters token/userId and TokenGeneratorHandler.ValidateToken("URL", token, userId) ->
+  "Token Not Valid" message row with colspan 2 and OK disabled; password/repeat rows with ITheme label/field classes;
+  two empty rows; footer Div with footer panel class, null width, OK button class, confirm panel action listener);
+  `initComponents` (labels ids/text, password-type textboxes ids/cols/width); `onEvent` (OK button ->
+  validateLogin); `findLanguage` (Language copy with name/AD_Language/locale/decimal point/date pattern/media size,
+  Env.VerifyLanguage, Env.LANGUAGE, AEnv.LOCALE); `validateLogin` (password equality message, MUser load/save password,
+  token attribute case (user.token.hash/user.token.sid + MSession + BrowserToken.validateToken -> user.Password), Login
+  GetRoles (empty -> WrongValueException "User Id or Password invalid!!!"), base language, wndLogin.setPassReset(true)
+  + loginOk(userName, userPassword), UserPreference.LANGUAGE_NAME, Locales.setThreadLocal, zkLocaleJavaScript and
+  zkLocaleJavaScript2 (timeout script) client responses, Check_AD_User_ID session attribute);
+  `getUpdateTimeoutTextScript` (SessionTimeoutText message, Strings.escape, adempiere.store.set script);
+  `getTypedPassword`/`setTypedPassword` (+ typedPassword property).
+- ZK stand-ins added: `org.zkoss.zk.ui.Executions`/`Execution`/`Desktop`/`Session` (current parameters + session
+  attributes), `WrongValueException`, `org.zkoss.zk.au.out.AuScript`/`AuFocus`, `org.zkoss.zk.fn.ZkFns`
+  (outLocaleJavaScript host hook), `org.zkoss.util.Locales` (thread-local), `org.zkoss.lang.Strings`
+  (isEmpty/escape); `Clients.response(key, value)`/`response(value)`/`confirmClose` recording.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
