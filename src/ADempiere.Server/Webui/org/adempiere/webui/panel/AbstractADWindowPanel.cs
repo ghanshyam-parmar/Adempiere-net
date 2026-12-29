@@ -1,5 +1,6 @@
-using Component = org.adempiere.webui.component;
 using Compiere.Model;
+using org.adempiere.webui.part;
+using Component = org.adempiere.webui.component;
 
 namespace org.adempiere.webui.panel;
 
@@ -7,7 +8,19 @@ namespace org.adempiere.webui.panel;
 /// Port of <c>org.adempiere.webui.panel.AbstractADWindowPanel</c> (2551 J, partial): the abstract window panel - toolbar, ADTab,
 /// status bar, title, grid window, initPanel/initTab, the navigation/toolbar callbacks. The ZK layout/rendering is not ported.
 /// </summary>
-public abstract class AbstractADWindowPanel
+/// <remarks>
+/// <para><b>Port state of this round (toolbar/statusBar wiring):</b> the Java <c>initComponents()</c> (Java lines 261-267)
+/// now runs from every constructor: <c>toolbar</c> is the real ported <see cref="Component.CWindowToolbar"/> (created with
+/// <see cref="isEmbedded()"/> and registered as a <see cref="org.adempiere.webui.@event.ToolbarListener"/> of this panel)
+/// and <c>statusBar</c> is the real <see cref="StatusBarPanel"/>. The 5-argument constructor stores the embedded grid
+/// window/tab index/panel state so <see cref="isEmbedded()"/> matches Java (<c>embeddedTabIndex &gt;= 0</c>), and
+/// <see cref="createPart"/> now ends with <c>base.createPart(parent)</c> (Java <c>super.createPart</c>), which reaches
+/// <c>ADWindowPanel.doCreatePart</c> and its Borderlayout/toolbar/statusBar layout.</para>
+/// <para><b>Still partial (out of this round's scope):</b> the Java <c>initPanel</c>/<c>initTab</c> bodies (grid-window value
+/// object, window/tab creation, embedded-tab initialisation and <c>updateToolbar</c>) are still the port's stubs; only the
+/// ADWindowPanel override of <c>initPanel</c> (Java lines 234-262) is ported. The ZK rendering/event queue is not ported.</para>
+/// </remarks>
+public abstract class AbstractADWindowPanel : AbstractUIPart, org.adempiere.webui.@event.ToolbarListener
 {
     /// <summary>Logger (Java logger).</summary>
     private static readonly Compiere.Util.CLogger logger = Compiere.Util.CLogger.GetCLogger(typeof(AbstractADWindowPanel));
@@ -18,14 +31,30 @@ public abstract class AbstractADWindowPanel
     /// <summary>The context (Java Properties ctx).</summary>
     public IDictionary<string, object?>? Ctx { get; protected set; }
 
-    /// <summary>The status bar (Java protected StatusBarPanel statusBar).</summary>
+    /// <summary>The status bar (Java protected StatusBarPanel statusBar); created by <see cref="initComponents"/>.</summary>
     protected StatusBarPanel? statusBar;
 
     /// <summary>The tab (Java protected IADTab adTab).</summary>
-    protected object? adTab;
+    protected Component.IADTab? adTab;
 
-    /// <summary>The toolbar (Java protected CWindowToolbar toolbar).</summary>
-    protected object? toolbar;
+    /// <summary>The toolbar (Java protected CWindowToolbar toolbar); created by <see cref="initComponents"/>.</summary>
+    protected Component.CWindowToolbar toolbar = null!;
+
+    /// <summary>Java <c>private int embeddedTabIndex</c> (-1 means non-embedded mode).</summary>
+    private int embeddedTabIndex = -1;
+
+    /// <summary>Java <c>private IADTabPanel embeddedTabPanel</c> (kept for the pending initTab/initPanel port; protected so
+    /// the ported state is visible to the window panel subclass).</summary>
+    protected IADTabPanel? embeddedTabPanel;
+
+    /// <summary>Java <c>private IADTabPanel curTabPanel</c> (kept for the pending initTab/initPanel port).</summary>
+    protected IADTabPanel? curTabPanel;
+
+    /// <summary>Java <c>public Borderlayout layout</c>; created by <c>ADWindowPanel.doCreatePart</c>.</summary>
+    public Component.Borderlayout? layout;
+
+    /// <summary>Java <c>public North north = new North()</c>.</summary>
+    public Component.North north = new();
 
     /// <summary>The title (Java protected String title).</summary>
     protected string? title;
@@ -54,16 +83,44 @@ public abstract class AbstractADWindowPanel
     /// <summary>Java isNewRecord / newRecord flag.</summary>
     protected bool newRecord;
 
-    /// <summary>Java ctor.</summary>
-    protected AbstractADWindowPanel(IDictionary<string, object?> ctx, int windowNo)
+    /// <summary>Java ctor for non-embedded mode: <c>this(ctx, windowNo, null, -1, null)</c>.</summary>
+    protected AbstractADWindowPanel(IDictionary<string, object?>? ctx, int windowNo)
+        : this(ctx, windowNo, null, -1, null)
+    {
+    }
+
+    /// <summary>Java ctor: stores the context, grid window, embedded tab index/panel and current tab, then calls
+    /// <see cref="initComponents"/> so the real toolbar and status bar exist before any method runs.</summary>
+    protected AbstractADWindowPanel(IDictionary<string, object?>? ctx, int windowNo, GridWindow? gridWindow, int tabIndex,
+        IADTabPanel? tabPanel)
     {
         Ctx = ctx;
         this.windowNo = windowNo;
+        this.gridWindow = gridWindow;
+        embeddedTabIndex = tabIndex;
+        embeddedTabPanel = tabPanel;
+        curTabPanel = tabPanel;
+        if (gridWindow != null && tabIndex >= 0)
+        {
+            currentTab = gridWindow.GetTab(tabIndex);
+        }
+
+        initComponents();
     }
 
-    /// <summary>Parameterless ctor (the port's subclasses use it before the context is set).</summary>
+    /// <summary>Parameterless ctor kept for source compatibility; the Java class has no such constructor.</summary>
     protected AbstractADWindowPanel()
+        : this(null, 0)
     {
+    }
+
+    /// <summary>Java private <c>initComponents()</c>: creates the real window toolbar (with this panel registered as its
+    /// listener) and the real status bar, both with the embedded flag of this panel.</summary>
+    private void initComponents()
+    {
+        toolbar = new Component.CWindowToolbar(isEmbedded());
+        toolbar.addListener(this);
+        statusBar = new StatusBarPanel(isEmbedded());
     }
 
     /// <summary>Java <c>getStatusBar()</c>.</summary>
@@ -73,19 +130,19 @@ public abstract class AbstractADWindowPanel
     public string? getTitle() => title;
 
     /// <summary>Java <c>getToolbar()</c>: the window toolbar (CWindowToolbar).</summary>
-    public object? getToolbar() => toolbar;
+    public Component.CWindowToolbar? getToolbar() => toolbar;
 
     /// <summary>Java <c>getADTab()</c>: the tab container (IADTab).</summary>
-    public object? getADTab() => adTab;
+    public Component.IADTab? getADTab() => adTab;
 
     /// <summary>Java <c>getWindowNo()</c>.</summary>
     public int getWindowNo() => windowNo;
 
-    /// <summary>Java <c>isEmbedded()</c>.</summary>
-    public bool isEmbedded() => false;
+    /// <summary>Java <c>isEmbedded()</c>: embedded when the embedded tab index is set (<c>embeddedTabIndex &gt;= 0</c>).</summary>
+    public bool isEmbedded() => embeddedTabIndex >= 0;
 
     /// <summary>Java abstract <c>createADTab()</c>.</summary>
-    protected abstract object? createADTab();
+    protected abstract Component.IADTab createADTab();
 
     /// <summary>Java <c>initPanel(int adWindowId, MQuery query)</c>.</summary>
     public virtual bool initPanel(int adWindowId, MQuery? query) => true;
@@ -107,16 +164,16 @@ public abstract class AbstractADWindowPanel
     /// <summary>Resolves the active GridTab from the grid window / adTab (Java toolbar.getCurrentPanel().getGridTab()).</summary>
     private GridTab? resolveCurrentTab()
     {
-        var window = gridWindow ?? (this as ADWindowPanel)?.GridWindow as GridWindow;
+        var window = gridWindow;
         if (window is null)
         {
             return null;
         }
 
         var index = currentTabIndex;
-        if (adTab is org.adempiere.webui.component.IADTab tabs)
+        if (adTab is not null)
         {
-            index = tabs.getSelectedIndex();
+            index = adTab.getSelectedIndex();
         }
 
         currentTab = window.GetTab(index);
@@ -196,7 +253,7 @@ public abstract class AbstractADWindowPanel
             }
         }
 
-        if (adTab is org.adempiere.webui.component.IADTab tab && !tab.updateSelectedIndex(oldTabIndex, newTabIndex))
+        if (adTab is not null && !adTab.updateSelectedIndex(oldTabIndex, newTabIndex))
         {
             org.adempiere.webui.window.FDialog.warn(windowNo, "TabSwitchJumpGo", title);
             return false;
@@ -210,10 +267,10 @@ public abstract class AbstractADWindowPanel
     /// <summary>Java <c>onDetailRecord()</c>: move to the next tab when not on the last one.</summary>
     public void onDetailRecord()
     {
-        if (adTab is org.adempiere.webui.component.IADTab tabs)
+        if (adTab is not null)
         {
-            var maxInd = tabs.getTabCount() - 1;
-            var curInd = tabs.getSelectedIndex();
+            var maxInd = adTab.getTabCount() - 1;
+            var curInd = adTab.getSelectedIndex();
             if (curInd < maxInd)
             {
                 setActiveTab(curInd + 1);
@@ -226,9 +283,9 @@ public abstract class AbstractADWindowPanel
     /// <summary>Java <c>onParentRecord()</c>: move to the previous tab when not on the first one.</summary>
     public void onParentRecord()
     {
-        if (adTab is org.adempiere.webui.component.IADTab tabs)
+        if (adTab is not null)
         {
-            var curInd = tabs.getSelectedIndex();
+            var curInd = adTab.getSelectedIndex();
             if (curInd > 0)
             {
                 setActiveTab(curInd - 1);
@@ -300,7 +357,7 @@ public abstract class AbstractADWindowPanel
             return false;
         }
 
-        var wasChanged = toolbar is org.adempiere.webui.component.CWindowToolbar tb && tb.isSaveEnable();
+        var wasChanged = toolbar.isSaveEnable();
         if (tab.IsSortTab())
         {
             return true;
@@ -327,10 +384,7 @@ public abstract class AbstractADWindowPanel
         }
 
         //	Java: toolbar.getCurrentPanel().dynamicDisplay(0) / afterSave(onSaveEvent); the Razor panel refreshes itself
-        if (toolbar is org.adempiere.webui.component.CWindowToolbar toolbarModel)
-        {
-            toolbarModel.enableSave(false);
-        }
+        toolbar.enableSave(false);
 
         _ = wasChanged;
         return true;
@@ -415,19 +469,13 @@ public abstract class AbstractADWindowPanel
 
         if (tab.IsSortTab())
         {
-            if (toolbar is org.adempiere.webui.component.CWindowToolbar tabs)
-            {
-                tabs.enableIgnore(false);
-            }
+            toolbar.enableIgnore(false);
         }
         else
         {
             tab.DataIgnore();
             tab.DataRefresh(true);
-            if (toolbar is org.adempiere.webui.component.CWindowToolbar toolbarModel)
-            {
-                toolbarModel.enableIgnore(false);
-            }
+            toolbar.enableIgnore(false);
 
             focusToActivePanel();
         }
@@ -448,9 +496,9 @@ public abstract class AbstractADWindowPanel
     /// <summary>Java <c>isFirstTab()</c>: true when the selected tab index is 0.</summary>
     public bool isFirstTab()
     {
-        if (adTab is org.adempiere.webui.component.IADTab tabs)
+        if (adTab is not null)
         {
-            return tabs.getSelectedIndex() == 0;
+            return adTab.getSelectedIndex() == 0;
         }
 
         return true;
@@ -582,11 +630,8 @@ public abstract class AbstractADWindowPanel
 
         _ = new WAttachment(windowNo, tab.GetAD_AttachmentID(), tab.GetAD_Table_ID(), recordId, null);
         tab.LoadAttachments();
-        if (toolbar is org.adempiere.webui.component.CWindowToolbar toolbarModel)
-        {
-            toolbarModel.enableAttachment(true);
-            toolbarModel.getButton("Attachment")?.setPressed(tab.HasAttachment());
-        }
+        toolbar.enableAttachment(true);
+        toolbar.getButton("Attachment")?.setPressed(tab.HasAttachment());
 
         focusToActivePanel();
     }
@@ -609,13 +654,10 @@ public abstract class AbstractADWindowPanel
         newRecord = tab.DataNew(true);
         if (newRecord)
         {
-            if (toolbar is org.adempiere.webui.component.CWindowToolbar toolbarModel)
-            {
-                toolbarModel.enableChanges(false);
-                toolbarModel.enableDelete(false);
-                toolbarModel.enableDeleteSelection(false);
-                toolbarModel.enableNavigation(false);
-            }
+            toolbar.enableChanges(false);
+            toolbar.enableDelete(false);
+            toolbar.enableDeleteSelection(false);
+            toolbar.enableNavigation(false);
         }
     }
 
@@ -646,7 +688,7 @@ public abstract class AbstractADWindowPanel
         m_onlyCurrentRows = false;
         tab.SetQuery(query);
         var maxRows = Compiere.Model.Core.MRole.GetDefault().MaxQueryRecords;
-        if (adTab is org.adempiere.webui.component.IADTab tabs && tabs.getSelectedTabpanel() is IADTabPanel panel)
+        if (adTab?.getSelectedTabpanel() is IADTabPanel panel)
         {
             panel.query(m_onlyCurrentRows, m_onlyCurrentDays, maxRows);
         }
@@ -659,7 +701,7 @@ public abstract class AbstractADWindowPanel
     /// <summary>Java <c>onZoomAcross()</c>: opens the zoom-across window for the current record.</summary>
     public void onZoomAcross()
     {
-        if (toolbar is not org.adempiere.webui.component.CWindowToolbar tb || tb.getEvent() is null)
+        if (toolbar.getEvent() is null)
         {
             return;
         }
@@ -689,14 +731,14 @@ public abstract class AbstractADWindowPanel
             }
         }
 
-        _ = new WZoomAcross(tb.getEvent(), tab.GetTableName(), tab.GetAD_Window_ID(), query);
+        _ = new WZoomAcross(toolbar.getEvent(), tab.GetTableName(), tab.GetAD_Window_ID(), query);
     }
 
     /// <summary>Java <c>onActiveWorkflows()</c> is defined earlier; <c>onRequests()</c> opens the request window for the
     /// current record.</summary>
     public void onRequests()
     {
-        if (toolbar is not org.adempiere.webui.component.CWindowToolbar tb || tb.getEvent() is null)
+        if (toolbar.getEvent() is null)
         {
             return;
         }
@@ -714,13 +756,13 @@ public abstract class AbstractADWindowPanel
             C_BPartner_ID = Convert.ToInt32(bpartner);
         }
 
-        _ = new WRequest(tb.getEvent(), tab.GetAD_Table_ID(), tab.GetRecord_ID(), C_BPartner_ID);
+        _ = new WRequest(toolbar.getEvent(), tab.GetAD_Table_ID(), tab.GetRecord_ID(), C_BPartner_ID);
     }
 
     /// <summary>Java <c>onArchive()</c>: opens the archive window for the current record.</summary>
     public void onArchive()
     {
-        if (toolbar is not org.adempiere.webui.component.CWindowToolbar tb || tb.getEvent() is null)
+        if (toolbar.getEvent() is null)
         {
             return;
         }
@@ -731,14 +773,14 @@ public abstract class AbstractADWindowPanel
             return;
         }
 
-        _ = new WArchive(tb.getEvent(), tab.GetAD_Table_ID(), tab.GetRecord_ID());
+        _ = new WArchive(toolbar.getEvent(), tab.GetAD_Table_ID(), tab.GetRecord_ID());
     }
 
     /// <summary>Java <c>onFind()</c>: saves, then opens the search window for the active tab fields.</summary>
     public void onFind()
     {
         GridTab? tab = null;
-        if (toolbar is Component.CWindowToolbar tb && tb.getCurrentPanel() is ADTabPanel panel)
+        if (toolbar.getCurrentPanel() is ADTabPanel panel)
         {
             tab = panel.getGridTab() as GridTab;
         }
@@ -755,7 +797,7 @@ public abstract class AbstractADWindowPanel
         }
 
         var findFields = GridField.CreateFields(Ctx ?? Compiere.Util.Env.GetCtx(), tab.GetWindowNo(), 0, tab.GetAD_Tab_ID());
-        _ = new org.adempiere.webui.WSearch(this, (toolbar as Component.CWindowToolbar)?.getEvent(), tab, findFields);
+        _ = new org.adempiere.webui.WSearch(this, toolbar.getEvent(), tab, findFields);
     }
 
     /// <summary>Java <c>onDeleteSelection()</c>: confirms and deletes the selected records.</summary>
@@ -783,8 +825,7 @@ public abstract class AbstractADWindowPanel
                 }
             }
 
-            if (adTab is Component.IADTab adTabContainer
-                && adTabContainer.getSelectedTabpanel() is ADTabPanel selectedPanel)
+            if (adTab?.getSelectedTabpanel() is ADTabPanel selectedPanel)
             {
                 selectedPanel.dynamicDisplay(0);
             }
@@ -796,7 +837,7 @@ public abstract class AbstractADWindowPanel
     /// <summary>Java <c>onLock()</c>: toggles the record lock of the current record (personal lock only).</summary>
     public void onLock()
     {
-        if (toolbar is Component.CWindowToolbar tb && !tb.isPersonalLock)
+        if (!toolbar.isPersonalLock)
         {
             return;
         }
@@ -813,11 +854,10 @@ public abstract class AbstractADWindowPanel
             return;
         }
 
-        var toolbarModel = toolbar as Component.CWindowToolbar;
-        var pressed = toolbarModel?.getButton("Lock")?.pressed ?? false;
+        var pressed = toolbar.getButton("Lock")?.pressed ?? false;
         tab.Lock(Ctx ?? Compiere.Util.Env.GetCtx(), recordId, !pressed);
         tab.LoadChats();
-        toolbarModel?.@lock(tab.IsLocked());
+        toolbar.@lock(tab.IsLocked());
     }
 
     /// <summary>Java <c>onChat()</c>: opens the record chat for the current record.</summary>
@@ -868,7 +908,7 @@ public abstract class AbstractADWindowPanel
     /// <summary>Java <c>onProcess()</c>: opens the process action menu for the current record.</summary>
     public void onProcess()
     {
-        if (toolbar is not Component.CWindowToolbar tb || tb.getEvent() is null)
+        if (toolbar.getEvent() is null)
         {
             return;
         }
@@ -880,12 +920,12 @@ public abstract class AbstractADWindowPanel
         }
 
         var action = new WProcessAction(this);
-        action.openOption(tb.getEvent());
+        action.openOption(toolbar.getEvent());
     }
 
     /// <summary>Java <c>createPart(Object parent)</c>: creates the AD tab, wires the selection listener and the window
     /// panel, then returns the part.</summary>
-    public object? createPart(object? parent)
+    public override object? createPart(object? parent)
     {
         if (parent is not null)
         {
@@ -893,17 +933,14 @@ public abstract class AbstractADWindowPanel
         }
 
         adTab = createADTab();
-        if (adTab is Component.IADTab tab)
-        {
-            tab.addSelectionEventListener(this);
-        }
+        adTab.addSelectionEventListener(this);
 
         if (adTab is Component.AbstractADTab abstractTab)
         {
             abstractTab.setADWindowPanel(this);
         }
 
-        return this;
+        return base.createPart(parent);
     }
 
     /// <summary>Java <c>onEvent(Event event)</c>: handles the tab selection event (the event target is passed as the tab
@@ -937,15 +974,13 @@ public abstract class AbstractADWindowPanel
     public void dataStatusChanged(DataStatusEvent e)
     {
         var tab = getActiveGridTab();
-        var toolbarModel = toolbar as Component.CWindowToolbar;
-        if (tab is null || toolbarModel is null)
+        var toolbarModel = toolbar;
+        if (tab is null)
         {
             return;
         }
 
-        if (adTab is Component.IADTab currentTabPanel
-            && currentTabPanel.getSelectedTabpanel() is ADTabPanel tabPanel
-            && tabPanel.getGlobalToolbar() is null)
+        if (adTab?.getSelectedTabpanel() is ADTabPanel tabPanel && tabPanel.getGlobalToolbar() is null)
         {
             return;
         }
@@ -993,7 +1028,7 @@ public abstract class AbstractADWindowPanel
 
         if (e.IsError() && !e.IsConfirmed())
         {
-            if (adTab is Component.IADTab tabForFocus && tabForFocus.getSelectedTabpanel() is ADTabPanel focusPanel)
+            if (adTab?.getSelectedTabpanel() is ADTabPanel focusPanel)
             {
                 foreach (var field in tab.GetFields())
                 {
@@ -1045,7 +1080,7 @@ public abstract class AbstractADWindowPanel
             toolbarModel.getButton("HistoryRecords")?.setPressed(!tab.IsOnlyCurrentRows());
         }
 
-        if (getADTab() is Component.IADTab tab2 && tab2.getSelectedTabpanel() is ADTabPanel panel2)
+        if (getADTab()?.getSelectedTabpanel() is ADTabPanel panel2)
         {
             panel2.reloadFieldTrxInfo();
         }
@@ -1098,10 +1133,7 @@ public abstract class AbstractADWindowPanel
             toolbarModel.@lock(tab.IsLocked());
         }
 
-        if (adTab is Component.IADTab tabForEvaluate)
-        {
-            tabForEvaluate.evaluate(e);
-        }
+        adTab?.evaluate(e);
 
         toolbarModel.enablePrint(tab.IsPrinted());
         toolbarModel.enableReport(true);
@@ -1177,7 +1209,7 @@ public abstract class AbstractADWindowPanel
         }
 
         var ctx = Ctx ?? Compiere.Util.Env.GetCtx();
-        var gridPanel = (toolbar as Component.CWindowToolbar)?.getCurrentPanel() as ADTabPanel;
+        var gridPanel = toolbar.getCurrentPanel() as ADTabPanel;
         if ((!string.IsNullOrEmpty(queryColumn) && query.GetRestrictionCount() == 0)
             || (!string.IsNullOrEmpty(queryColumn) && gridPanel is not null && !gridPanel.isGridView())
             || (!string.IsNullOrEmpty(queryColumn) && tab.GetRowCount() == 1))
@@ -1196,7 +1228,7 @@ public abstract class AbstractADWindowPanel
         }
 
         _ = new org.adempiere.webui.apps.WReport(tab.GetAD_Table_ID(), query,
-            (toolbar as Component.CWindowToolbar)?.getEvent(), windowNo, tab.GetWhereClause() ?? string.Empty);
+            toolbar.getEvent(), windowNo, tab.GetWhereClause() ?? string.Empty);
     }
 
     /// <summary>Java <c>onPrint()</c>: runs the print process defined for the current tab (saving first), or falls back to
@@ -1548,7 +1580,7 @@ public abstract class AbstractADWindowPanel
     public void onQuickEntry()
     {
         logger.Fine("Invoke Quick Entry Form");
-        var tabPanel = (toolbar as Component.CWindowToolbar)?.getCurrentPanel() as ADTabPanel;
+        var tabPanel = toolbar.getCurrentPanel() as ADTabPanel;
         var currentGrid = (tabPanel?.getGridTab() as GridTab) ?? getActiveGridTab();
         if (tabPanel is null || currentGrid is null)
         {

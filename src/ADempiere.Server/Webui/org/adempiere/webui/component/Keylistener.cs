@@ -21,4 +21,13 @@ public class Keylistener : HtmlBasedComponent
 
     /// <summary>Records the key code of a key event (port-only dispatch helper).</summary>
     public void setKeyCode(int keyCode) => KeyCode = keyCode;
+
+    /// <summary>Auto-blur after a key event (Java ZK <c>isAutoBlur()</c>/<c>setAutoBlur(boolean)</c>).</summary>
+    public bool AutoBlur { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setAutoBlur(boolean)</c>.</summary>
+    public void setAutoBlur(bool autoBlur) => AutoBlur = autoBlur;
+
+    /// <summary>Java ZK <c>isAutoBlur()</c>.</summary>
+    public bool isAutoBlur() => AutoBlur;
 }

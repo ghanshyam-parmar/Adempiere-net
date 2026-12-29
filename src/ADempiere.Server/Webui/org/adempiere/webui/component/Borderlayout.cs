@@ -5,6 +5,15 @@ namespace org.adempiere.webui.component;
 /// </summary>
 public class Borderlayout : ISclassComponent
 {
+    /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
+    private readonly Dictionary<string, object?> attributes = [];
+
+    /// <summary>Java ZK <c>getAttribute(String)</c>.</summary>
+    public object? getAttribute(string name) => attributes.TryGetValue(name, out var value) ? value : null;
+
+    /// <summary>Java ZK <c>setAttribute(String, Object)</c>.</summary>
+    public void setAttribute(string name, object? value) => attributes[name] = value;
+
     /// <summary>The CSS class (Java ZK <c>getSclass()</c>/<c>setSclass(String)</c>; ISclassComponent).</summary>
     private string? sclass;
 
@@ -37,6 +46,12 @@ public class Borderlayout : ISclassComponent
 
     /// <summary>Java ZK <c>getChildren()</c>.</summary>
     public List<object?> getChildren() => Children;
+
+    /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
+    public bool Detached { get; private set; }
+
+    /// <summary>Java ZK <c>detach()</c>: marks the layout detached (the port has no ZK page to detach it from).</summary>
+    public void detach() => Detached = true;
 
     /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
     public string? Width { get; private set; }
@@ -76,6 +91,7 @@ public class Borderlayout : ISclassComponent
     {
         North = c;
         Children.Add(c);
+        attachParent(c);
         return this;
     }
 
@@ -84,6 +100,7 @@ public class Borderlayout : ISclassComponent
     {
         West = c;
         Children.Add(c);
+        attachParent(c);
         return this;
     }
 
@@ -129,6 +146,7 @@ public class Borderlayout : ISclassComponent
     {
         South = c;
         Children.Add(c);
+        attachParent(c);
         return this;
     }
 
@@ -137,6 +155,7 @@ public class Borderlayout : ISclassComponent
     {
         East = c;
         Children.Add(c);
+        attachParent(c);
         return this;
     }
 
@@ -145,6 +164,7 @@ public class Borderlayout : ISclassComponent
     {
         Center = c;
         Children.Add(c);
+        attachParent(c);
         return this;
     }
 
@@ -157,23 +177,39 @@ public class Borderlayout : ISclassComponent
             case North north:
                 North = north;
                 Children.Add(c);
+                attachParent(c);
                 break;
             case South south:
                 South = south;
                 Children.Add(c);
+                attachParent(c);
                 break;
             case Center center:
                 Center = center;
                 Children.Add(c);
+                attachParent(c);
                 break;
             case West west:
                 West = west;
                 Children.Add(c);
+                attachParent(c);
                 break;
             case East east:
                 East = east;
                 Children.Add(c);
+                attachParent(c);
                 break;
+        }
+    }
+
+    /// <summary>The port's <see cref="HtmlBasedComponent.setParent"/> only registers a child on an
+    /// <see cref="HtmlBasedComponent"/> parent, so a region appended to the non-HtmlBased <see cref="Borderlayout"/>
+    /// is given the layout as its parent here (the ZK <c>appendChild</c>/<c>setParent</c> behaviour).</summary>
+    private void attachParent(object? child)
+    {
+        if (child is HtmlBasedComponent html && !ReferenceEquals(html.getParent(), this))
+        {
+            html.setParent(this);
         }
     }
 }

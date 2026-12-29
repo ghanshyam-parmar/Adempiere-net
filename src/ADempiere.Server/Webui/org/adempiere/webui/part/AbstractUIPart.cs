@@ -7,7 +7,7 @@ public abstract class AbstractUIPart : UIPart
     protected object? page;
 
     /// <inheritdoc />
-    public object? createPart(object? parent) => doCreatePart(parent);
+    public virtual object? createPart(object? parent) => doCreatePart(parent);
 
     /// <summary>Java <c>doCreatePart(Component parent)</c>.</summary>
     protected abstract object? doCreatePart(object? parent);
@@ -15,4 +15,3 @@ public abstract class AbstractUIPart : UIPart
     /// <inheritdoc />
     public virtual object? getComponent() => null;
 }
-

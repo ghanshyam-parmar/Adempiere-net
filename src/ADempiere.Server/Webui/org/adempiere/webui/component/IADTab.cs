@@ -3,8 +3,10 @@ using org.adempiere.webui.panel;
 
 namespace org.adempiere.webui.component;
 
-/// <summary>Port of <c>org.adempiere.webui.component.IADTab</c> (127 J): the tab container interface.</summary>
-public interface IADTab
+/// <summary>Port of <c>org.adempiere.webui.component.IADTab</c> (127 J): the tab container interface. As in Java it extends
+/// <see cref="org.adempiere.webui.part.UIPart"/> (so <c>createPart</c>/<c>getComponent</c> are part of the contract); the
+/// ported <see cref="AbstractADTab"/> implements them through <see cref="org.adempiere.webui.part.AbstractUIPart"/>.</summary>
+public interface IADTab : org.adempiere.webui.part.UIPart
 {
     /// <summary>Java <c>getSelectedIndex</c>.</summary>
     int getSelectedIndex();

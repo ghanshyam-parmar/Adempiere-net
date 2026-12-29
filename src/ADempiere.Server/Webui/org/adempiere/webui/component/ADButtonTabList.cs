@@ -1,8 +1,25 @@
 namespace org.adempiere.webui.component;
 
-/// <summary>Port of <c>org.adempiere.webui.component.ADButtonTabList</c> (178 J, partial): the IADTabList state.</summary>
-public class ADButtonTabList : IADTabList
+/// <summary>Port of <c>org.adempiere.webui.component.ADButtonTabList</c> (178 J, partial): the IADTabList state. As in Java it is
+/// a <see cref="Panel"/> (the ZK <c>org.zkoss.zhtml.Panel</c> stand-in) so the window panel can attach it to the West/East
+/// region through <c>setParent</c> and add the "adwindow-nav-content" sclass.</summary>
+/// <remarks>
+/// <para><b>Documented substitutions:</b></para>
+/// <list type="bullet">
+/// <item>Java extends <c>org.zkoss.zhtml.Panel</c> → the ported <see cref="Panel"/> (an <see cref="HtmlBasedComponent"/>:
+/// style/sclass/parent/children/event-listener state).</item>
+/// <item>The Java <c>refresh()</c> button-building body is not rendered by the port; the list items and the
+/// selection-event listeners are kept (the same partial state the class had before this round).</item>
+/// </list>
+/// </remarks>
+public class ADButtonTabList : Panel, IADTabList
 {
+    /// <summary>Java <c>ADButtonTabList()</c> constructor: the list has no margin/padding.</summary>
+    public ADButtonTabList()
+    {
+        setStyle("margin:0;padding:0");
+    }
+
     private List<ADTabListModel.ADTabLabel> items = [];
 
     /// <summary>The tab placement (Java setTabplacement).</summary>

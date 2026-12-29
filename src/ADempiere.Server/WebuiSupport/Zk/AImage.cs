@@ -13,6 +13,18 @@ namespace org.zkoss.image
             ImageData = image;
         }
 
+        /// <summary>Java ctor <c>AImage(String name, InputStream is)</c>: reads the image bytes from the stream.</summary>
+        public AImage(string? name, Stream? stream)
+        {
+            Name = name;
+            if (stream != null)
+            {
+                using var buffer = new MemoryStream();
+                stream.CopyTo(buffer);
+                ImageData = buffer.ToArray();
+            }
+        }
+
         /// <summary>The optional image name.</summary>
         public string? Name { get; }
 

@@ -86,7 +86,42 @@ public class Tabbox
     public int getSelectedIndex() => selectedIndex;
 
     /// <summary>Java <c>setSelectedIndex(int)</c>.</summary>
-    public void setSelectedIndex(int index) => selectedIndex = index;
+    public void setSelectedIndex(int index)
+    {
+        selectedIndex = index;
+        var tabList = tabs;
+        selectedTab = index >= 0 && index < tabList.Count ? tabList[index] as Tab : null;
+    }
+
+    /// <summary>The selected tab (Java ZK <c>getSelectedTab()</c>; derived from the selected index, with the explicit
+    /// <see cref="selectedTab"/> as fallback).</summary>
+    public Tab? selectedTab { get; set; }
+
+    /// <summary>Java ZK <c>getSelectedTab()</c>.</summary>
+    public Tab? getSelectedTab()
+    {
+        var tabList = tabs;
+        if (selectedIndex >= 0 && selectedIndex < tabList.Count && tabList[selectedIndex] is Tab tab)
+        {
+            return tab;
+        }
+
+        return selectedTab;
+    }
+
+    /// <summary>Java ZK <c>setSelectedTab(Tab)</c>: selects the tab and its index.</summary>
+    public void setSelectedTab(Tab? tab)
+    {
+        selectedTab = tab;
+        if (tab is not null)
+        {
+            var index = tabs.IndexOf(tab);
+            if (index >= 0)
+            {
+                selectedIndex = index;
+            }
+        }
+    }
 
     /// <summary>The registered ZK event listeners by event name (Java ZK <c>addEventListener</c>).</summary>
     public Dictionary<string, object?> eventListeners { get; } = [];
@@ -135,6 +170,31 @@ public class Tabbox
                 }
 
                 break;
+        }
+
+        linkTabPanels();
+    }
+
+    /// <summary>Pairs each <see cref="Tab"/> with the <see cref="Tabpanel"/> at the same index and records the tabbox on every
+    /// tab (the ZK link ZK creates when tabs/panels are attached; used by <see cref="Tab.getTabbox"/> and
+    /// <see cref="Tabpanel.getLinkedTab"/> for the close handling).</summary>
+    private void linkTabPanels()
+    {
+        var tabList = tabs;
+        var panelList = panels;
+        for (var i = 0; i < tabList.Count; i++)
+        {
+            if (tabList[i] is not Tab tab)
+            {
+                continue;
+            }
+
+            tab.setTabbox(this);
+            if (i < panelList.Count && panelList[i] is Tabpanel panel)
+            {
+                tab.setLinkedPanel(panel);
+                panel.setLinkedTab(tab);
+            }
         }
     }
 }

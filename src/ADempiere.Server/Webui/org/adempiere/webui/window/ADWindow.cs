@@ -67,11 +67,22 @@ public class ADWindow
             return null;
         }
 
-        windowPanelComponent = panel;
+        windowPanelComponent = panel.createPart(parent);
+        if (windowPanelComponent is Component.Borderlayout borderlayout)
+        {
+            borderlayout.setAttribute("ADWindow", this);
+            borderlayout.setAttribute(org.adempiere.webui.desktop.IDesktop.WINDOWNO_ATTRIBUTE, windowNo);
+        }
+
         if (panel.initPanel(adWindowId, Query))
         {
             Title = panel.getTitle();
             return windowPanelComponent;
+        }
+
+        if (windowPanelComponent is Component.Borderlayout detached)
+        {
+            detached.detach();
         }
 
         return null;

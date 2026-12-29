@@ -7,5 +7,5 @@ public interface ITabOnSelectHandler
     public const string ATTRIBUTE_KEY = "TabOnSelectHandler";
 
     /// <summary>Java <c>onSelect()</c>.</summary>
-    void OnSelect();
+    void onSelect();
 }

@@ -23,4 +23,36 @@ public class East : HtmlBasedComponent
 
     /// <summary>Java ZK <c>isSplittable()</c>.</summary>
     public bool isSplittable() => Splittable;
+
+    /// <summary>Java ZK <c>setAutoscroll(boolean)</c>.</summary>
+    public bool Autoscroll { get; private set; }
+
+    /// <summary>Java ZK <c>setAutoscroll(boolean)</c>.</summary>
+    public void setAutoscroll(bool autoscroll) => Autoscroll = autoscroll;
+
+    /// <summary>Java ZK <c>setFlex(boolean)</c>.</summary>
+    public bool Flex { get; private set; }
+
+    /// <summary>Java ZK <c>setFlex(boolean)</c>.</summary>
+    public void setFlex(bool flex) => Flex = flex;
+
+    /// <summary>Java ZK <c>getTitle()</c>/<c>setTitle(String)</c>.</summary>
+    public string? Title { get; private set; }
+
+    /// <summary>Java ZK <c>setTitle(String)</c>.</summary>
+    public void setTitle(string? title) => Title = title;
+
+    /// <summary>Java ZK <c>getTitle()</c>.</summary>
+    public string? getTitle() => Title;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>: a <see cref="Borderlayout"/> parent registers this region in its
+    /// east slot (the port's Borderlayout is not an <see cref="HtmlBasedComponent"/>).</summary>
+    public new void setParent(object? parent)
+    {
+        base.setParent(parent);
+        if (parent is Borderlayout borderlayout)
+        {
+            borderlayout.appendChild(this);
+        }
+    }
 }

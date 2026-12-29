@@ -13830,3 +13830,40 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   BigDecimal -> decimal. Factory keeps Java null return for heading/null fields with null! (callers pass to non-null
   parameters).
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (ADWindowPanel full class port + AbstractADWindowPanel toolbar/statusBar wiring + WImageDialog full class port)
+
+- `panel/ADWindowPanel.cs` rewritten completely (37 -> 318 non-blank lines): constructors (2-arg and 5-arg),
+  `doCreatePart` (Borderlayout; north Vbox with real `CWindowToolbar` + `setWindowNo`; south real `StatusBarPanel` with
+  `adwindow-status`; optional West/East tab-selection region from `UserPreference` placement/collapsible with
+  `adwindow-nav`, `AD_Tab_ID` attribute and `ADButtonTabList`; center content with `adTab.createPart`; Tabpanel close
+  handler; non-embedded `Keylistener` with the Java ctrl-keys string listening on toolbar + panel;
+  `ITabOnSelectHandler` attribute), `createADTab` returns the real ported `CompositeADTab`, `initPanel` override
+  (embedded panel `includedAutoResize`, `setFocus(true)`, hide the single-tab navigation side), `getComponent`,
+  nested `TabOnSelectHandler`/`TabOnCloseHanlder` (plus `onSelect()`/`onClose()` helpers), `onClose(Tabpanel)`.
+- `panel/AbstractADWindowPanel.cs` (1342 -> 1366 non-blank): now `extends AbstractUIPart`, implements
+  `ToolbarListener`; Java constructors (2-arg/5-arg + compatibility); `initComponents()` creates the real
+  `CWindowToolbar(isEmbedded())` with `addListener(this)` and `StatusBarPanel(isEmbedded())`; `isEmbedded()` =
+  `embeddedTabIndex >= 0`; `toolbar`/`adTab` typed; `createPart` calls `base.createPart(parent)`; direct toolbar
+  enable/lock/getButton/getEvent/getCurrentPanel calls use the real toolbar.
+- `window/WImageDialog.cs` rewritten completely (36 -> 265 lines): 450x550 sizable dialog, title (AD_Image_ID),
+  init (Borderlayout + North file label/file button/separator + Center image + South ConfirmPanel(OK/Cancel/Reset),
+  listeners), MImage data -> AImage content or new MImage(ctx, 0), file button label, AEnv.showCenterScreen; onEvent
+  (file button -> cmd_file; OK save when content / deleteEx when content cleared then detach; Cancel flag + detach;
+  Reset clears content); cmd_file (Fileupload media -> AImage -> name/URL/binary data, label, invalidate);
+  getAD_Image_ID, isCancel; nested `Media`/`Fileupload` stand-ins.
+- Support: `AbstractUIPart.createPart` virtual; `ITabOnSelectHandler.onSelect` (Java casing);
+  `ITabOnCloseHandler.onClose(Tabpanel)`; `ADTabPanel.setFocus(bool)` + 5-arg embedded ADWindowPanel ctor;
+  `ADWindow.doCreatePart` Java order (createPart -> attributes -> initPanel -> detach on failure);
+  `Tab`/`Tabpanel`/`Tabbox` tab<->panel linking, `getLinkedTab`/`setLinkedTab`/`detach`/`onClose`/
+  `getSelectedTab`/`setSelectedIndex`; `ADButtonTabList : Panel`; `IADTab extends UIPart`;
+  `Borderlayout` attributes/detach/parent attachment; `North`/`South`/`Center`/`West`/`East` setParent registration and
+  `East`/`West` flex/title/autoscroll; `Keylistener` AutoBlur; `AImage` stream ctor; `Image` content;
+  `Button.setImageContent/isEnabled`.
+- Documented substitutions: ZK DOM/event queue not ported; `CompositeADTab` and `ADButtonTabList.refresh` remain
+  partial (pre-existing); `AbstractADWindowPanel.initPanel`/`initTab` bodies remain pre-existing stubs (GridWindow/tab
+  creation not built) so the ADWindowPanel override's super call only returns true; `SessionManager.getUserPreference()`
+  nullable -> left placement/non-collapsible; `SessionManager.getAppDesktop()` cast to `IDesktop`;
+  Fileupload/Media stand-ins in WImageDialog; Timestamp -> DateTime; MImage.getName -> Name; deleteEx(true) ->
+  DeleteEx(true, null).
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

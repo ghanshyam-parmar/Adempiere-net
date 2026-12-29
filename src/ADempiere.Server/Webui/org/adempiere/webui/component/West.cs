@@ -50,4 +50,21 @@ public class West : HtmlBasedComponent
 
     /// <summary>Java ZK <c>isSplittable()</c>.</summary>
     public bool isSplittable() => Splittable;
+
+    /// <summary>Autoscroll (Java ZK <c>setAutoscroll(boolean)</c>).</summary>
+    public bool Autoscroll { get; private set; }
+
+    /// <summary>Java ZK <c>setAutoscroll(boolean)</c>.</summary>
+    public void setAutoscroll(bool autoscroll) => Autoscroll = autoscroll;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>: a <see cref="Borderlayout"/> parent registers this region in its
+    /// west slot (the port's Borderlayout is not an <see cref="HtmlBasedComponent"/>).</summary>
+    public new void setParent(object? parent)
+    {
+        base.setParent(parent);
+        if (parent is Borderlayout borderlayout)
+        {
+            borderlayout.appendChild(this);
+        }
+    }
 }

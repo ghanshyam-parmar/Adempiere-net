@@ -338,6 +338,16 @@ public class ADTabPanel : IADTabPanel, DataStatusListener
         }
     }
 
+    /// <summary>Java ZK <c>Component.setFocus(boolean)</c> (ADTabPanel extends the ZK Div): when true the panel takes the
+    /// focus through <see cref="focus"/>; the browser focus rendering is not ported.</summary>
+    public void setFocus(bool focus)
+    {
+        if (focus)
+        {
+            this.focus();
+        }
+    }
+
     /// <summary>Java <c>autoResize()</c>: in grid view sets the height from MSysConfig TAB_INCLUDING_HEIGHT (default 400).</summary>
     public void autoResize()
     {
@@ -435,7 +445,7 @@ public class ADTabPanel : IADTabPanel, DataStatusListener
             gp.setPageSize(-1);
         }
 
-        ep.windowPanel = new ADWindowPanel(ctx ?? new Dictionary<string, object?>(), windowNo, gridWindow, tabPanel);
+        ep.windowPanel = new ADWindowPanel(ctx ?? new Dictionary<string, object?>(), windowNo, gridWindow, tabIndex, tabPanel);
     }
 
     /// <summary>Java <c>HorizontalEmbedded(Properties ctx, int windowNo, GridWindow gridWindow, int adTabId, int tabIndex,
@@ -455,7 +465,7 @@ public class ADTabPanel : IADTabPanel, DataStatusListener
             gp.setPageSize(-1);
         }
 
-        ep.windowPanel = new ADWindowPanel(ctx ?? new Dictionary<string, object?>(), windowNo, gridWindow, tabPanel);
+        ep.windowPanel = new ADWindowPanel(ctx ?? new Dictionary<string, object?>(), windowNo, gridWindow, tabIndex, tabPanel);
     }
 
     /// <summary>Java <c>onEvent(Event event)</c>: an IADTabPanel target switches the global toolbar's current panel

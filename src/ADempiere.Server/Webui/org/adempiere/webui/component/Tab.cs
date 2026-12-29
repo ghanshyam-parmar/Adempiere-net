@@ -27,6 +27,34 @@ public class Tab
     /// <summary>The linked panel close action (Java getLinkedPanel().onClose()).</summary>
     public Action? closeAction { get; set; }
 
+    /// <summary>The tabbox this tab belongs to (Java ZK <c>getTabbox()</c>).</summary>
+    private Tabbox? tabbox;
+
+    /// <summary>The linked tab panel (Java ZK <c>getLinkedPanel()</c>).</summary>
+    private Tabpanel? linkedPanel;
+
+    /// <summary>Java ZK <c>getTabbox()</c>.</summary>
+    public Tabbox? getTabbox() => tabbox;
+
+    /// <summary>Java ZK <c>setTabbox(Tabbox)</c> (port helper used when the tab is added to a tabbox).</summary>
+    public void setTabbox(Tabbox? tabbox) => this.tabbox = tabbox;
+
+    /// <summary>Java ZK <c>getLinkedPanel()</c>.</summary>
+    public Tabpanel? getLinkedPanel() => linkedPanel;
+
+    /// <summary>Java ZK <c>setLinkedPanel(Tabpanel)</c> (port helper used when the tab and panel are paired in a tabbox).</summary>
+    public void setLinkedPanel(Tabpanel? linkedPanel) => this.linkedPanel = linkedPanel;
+
+    /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
+    public bool Detached { get; private set; }
+
+    /// <summary>Java ZK <c>detach()</c>: removes the tab from its tabbox and marks it detached.</summary>
+    public void detach()
+    {
+        Detached = true;
+        tabbox?.tabs.Remove(this);
+    }
+
     /// <summary>Java <c>Tab(String str)</c>.</summary>
     public Tab(string str) => Label = str;
 
@@ -35,6 +63,17 @@ public class Tab
     {
     }
 
-    /// <summary>Java <c>onClose()</c> - closes the linked panel.</summary>
-    public void onClose() => closeAction?.Invoke();
+    /// <summary>Java <c>onClose()</c>: closes the linked <see cref="Tabpanel"/> (Java <c>getLinkedPanel().onClose()</c>); the
+    /// port keeps the previous <see cref="closeAction"/> fallback when no panel is linked.</summary>
+    public void onClose()
+    {
+        if (linkedPanel is not null)
+        {
+            linkedPanel.onClose();
+        }
+        else
+        {
+            closeAction?.Invoke();
+        }
+    }
 }

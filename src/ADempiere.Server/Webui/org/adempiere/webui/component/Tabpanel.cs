@@ -1,6 +1,19 @@
+using org.adempiere.webui.panel;
+
 namespace org.adempiere.webui.component;
 
-/// <summary>Port of <c>org.adempiere.webui.component.Tabpanel</c> (89 J): enabled, tabLevel, onClose + handler.</summary>
+/// <summary>Port of <c>org.adempiere.webui.component.Tabpanel</c> (89 J): enabled, tabLevel, the linked tab and the
+/// onClose handler (Java <see cref="ITabOnCloseHandler"/>).</summary>
+/// <remarks>
+/// <para><b>Documented substitutions:</b></para>
+/// <list type="bullet">
+/// <item>Java extends the ZK <c>org.zkoss.zul.Tabpanel</c> (children/size state and <c>getLinkedTab()</c>/<c>detach()</c>
+/// from the ZK component) → the ported <see cref="Tabpanel"/> keeps those members; <see cref="Tabbox"/> pairs each tab with
+/// its panel by index when they are appended.</item>
+/// <item><c>setOnCloseHandler(ITabOnCloseHandler)</c> is the Java method; the previous port's <c>Action</c> overload is kept
+/// as a compatibility helper (the handler is called with no argument).</item>
+/// </list>
+/// </remarks>
 public class Tabpanel
 {
     /// <summary>The child components (Java ZK <c>getChildren()</c>).</summary>
@@ -39,6 +52,24 @@ public class Tabpanel
     /// <summary>The on-close handler action (Java ITabOnCloseHandler).</summary>
     public Action? onCloseHandler { get; set; }
 
+    /// <summary>Java <c>ITabOnCloseHandler onCloseHandler</c>.</summary>
+    private ITabOnCloseHandler? onCloseHandlerInterface;
+
+    /// <summary>The linked tab (Java ZK <c>getLinkedTab()</c>).</summary>
+    private Tab? linkedTab;
+
+    /// <summary>Whether <see cref="detach"/> was called (port-only).</summary>
+    public bool Detached { get; private set; }
+
+    /// <summary>Java ZK <c>getLinkedTab()</c>.</summary>
+    public Tab? getLinkedTab() => linkedTab;
+
+    /// <summary>Java ZK <c>setLinkedTab(Tab)</c> (port helper used when the tab and panel are paired in a tabbox).</summary>
+    public void setLinkedTab(Tab? tab) => linkedTab = tab;
+
+    /// <summary>Java ZK <c>detach()</c>.</summary>
+    public void detach() => Detached = true;
+
     /// <summary>Java <c>isEnabled</c>.</summary>
     public bool isEnabled() => Enabled;
 
@@ -51,9 +82,60 @@ public class Tabpanel
     /// <summary>Java <c>setTabLevel</c>.</summary>
     public void setTabLevel(int l) => tabLevel = l;
 
-    /// <summary>Java <c>onClose()</c>: calls the handler.</summary>
-    public void onClose() => onCloseHandler?.Invoke();
+    /// <summary>Java <c>onClose()</c>: calls the registered <see cref="ITabOnCloseHandler"/>; without a handler it performs
+    /// the Java default close (select the preceding tab when the linked tab is selected, detach the panel and the tab). The
+    /// previous port's <c>Action</c> handler remains supported as a compatibility fallback.</summary>
+    public void onClose()
+    {
+        if (onCloseHandlerInterface is not null)
+        {
+            onCloseHandlerInterface.onClose(this);
+            return;
+        }
+
+        if (onCloseHandler is not null)
+        {
+            onCloseHandler();
+            return;
+        }
+
+        var tab = getLinkedTab();
+        if (tab?.getTabbox() is Tabbox tabbox)
+        {
+            if (ReferenceEquals(tabbox.getSelectedTab(), tab))
+            {
+                var tabs = tabbox.getTabs();
+                var childs = tabs is not null ? tabs.getChildren() : new List<object?>();
+                for (var i = 0; i < childs.Count; i++)
+                {
+                    if (ReferenceEquals(childs[i], tab))
+                    {
+                        if (i > 0)
+                        {
+                            tabbox.setSelectedIndex(i - 1);
+                        }
+
+                        break;
+                    }
+                }
+            }
+        }
+
+        detach();
+        tab?.detach();
+    }
 
     /// <summary>Java <c>setOnCloseHandler(ITabOnCloseHandler)</c>.</summary>
-    public void setOnCloseHandler(Action handler) => onCloseHandler = handler;
+    public void setOnCloseHandler(ITabOnCloseHandler handler)
+    {
+        onCloseHandlerInterface = handler;
+        onCloseHandler = null;
+    }
+
+    /// <summary>Port-compatibility overload of the previous partial port: an <see cref="Action"/> close handler.</summary>
+    public void setOnCloseHandler(Action handler)
+    {
+        onCloseHandler = handler;
+        onCloseHandlerInterface = null;
+    }
 }

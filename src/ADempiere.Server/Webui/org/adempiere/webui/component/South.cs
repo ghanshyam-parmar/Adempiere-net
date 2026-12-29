@@ -53,4 +53,15 @@ public class South : HtmlBasedComponent
 
     /// <summary>Java ZK <c>isOpen()</c>.</summary>
     public bool isOpen() => Open;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>: a <see cref="Borderlayout"/> parent registers this region in its
+    /// south slot (the port's Borderlayout is not an <see cref="HtmlBasedComponent"/>).</summary>
+    public new void setParent(object? parent)
+    {
+        base.setParent(parent);
+        if (parent is Borderlayout borderlayout)
+        {
+            borderlayout.appendChild(this);
+        }
+    }
 }
