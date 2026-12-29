@@ -75,6 +75,24 @@ public class HtmlBasedComponent : ISclassComponent
     /// <summary>Java ZK <c>setSclass(String)</c>.</summary>
     public void setSclass(string? sclass) => Sclass = sclass;
 
+    /// <summary>The tab index (Java ZK <c>getTabindex()</c>/<c>setTabindex(int)</c>).</summary>
+    public int Tabindex { get; private set; }
+
+    /// <summary>Java ZK <c>setTabindex(int)</c>.</summary>
+    public void setTabindex(int tabindex) => Tabindex = tabindex;
+
+    /// <summary>Java ZK <c>getTabindex()</c>.</summary>
+    public int getTabindex() => Tabindex;
+
+    /// <summary>The client action script (Java ZK <c>getAction()</c>/<c>setAction(String)</c>).</summary>
+    public string? Action { get; private set; }
+
+    /// <summary>Java ZK <c>setAction(String)</c>.</summary>
+    public void setAction(string? action) => Action = action;
+
+    /// <summary>Java ZK <c>getAction()</c>.</summary>
+    public string? getAction() => Action;
+
     /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
     public string? getTooltiptext() => Tooltiptext;
 

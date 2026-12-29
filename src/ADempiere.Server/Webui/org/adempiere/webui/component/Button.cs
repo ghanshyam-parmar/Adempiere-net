@@ -1,8 +1,59 @@
 namespace org.adempiere.webui.component;
 
 /// <summary>Port of <c>org.adempiere.webui.component.Button</c> (74 J): a ZK Button with Name and Enabled helpers.</summary>
-public class Button
+public class Button : ISclassComponent
 {
+    /// <summary>The popup opened by the button (Java ZK <c>getPopup()</c>/<c>setPopup(Popup)</c>).</summary>
+    public object? Popup { get; private set; }
+
+    /// <summary>Java ZK <c>setPopup(Popup)</c>.</summary>
+    public void setPopup(object? popup) => Popup = popup;
+
+    /// <summary>Java ZK <c>getPopup()</c>.</summary>
+    public object? getPopup() => Popup;
+
+    /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>The tab index (Java ZK <c>getTabindex()</c>/<c>setTabindex(int)</c>).</summary>
+    public int Tabindex { get; private set; }
+
+    /// <summary>Java ZK <c>setTabindex(int)</c>.</summary>
+    public void setTabindex(int tabindex) => Tabindex = tabindex;
+
+    /// <summary>Java ZK <c>getTabindex()</c>.</summary>
+    public int getTabindex() => Tabindex;
+
+    /// <summary>The client action script (Java ZK <c>getAction()</c>/<c>setAction(String)</c>).</summary>
+    public string? Action { get; private set; }
+
+    /// <summary>Java ZK <c>setAction(String)</c>.</summary>
+    public void setAction(string? action) => Action = action;
+
+    /// <summary>Java ZK <c>getAction()</c>.</summary>
+    public string? getAction() => Action;
+
+    /// <summary>Java ZK <c>setDisabled(boolean)</c>: disables the button when true.</summary>
+    public void setDisabled(bool disabled) => Enabled = !disabled;
+
+    /// <summary>Java ZK <c>isDisabled()</c>.</summary>
+    public bool isDisabled() => !Enabled;
+
+    /// <summary>The style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
     /// <summary>The label (Java super(label)).</summary>
     public string? Label { get; set; }
 

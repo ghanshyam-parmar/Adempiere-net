@@ -13615,3 +13615,24 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   addEventListener + listener map; `Column` 3-arg ZK constructor + sort/align; `Columns` sizable; `HtmlBasedComponent`
   getPreviousSibling; `Label` parent/setParent; `Window` parent/getParent/setParent/getPreviousSibling.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (NumberBox full class port)
+
+- `component/NumberBox.cs` rewritten completely (129 -> 505 lines): now `NumberBox : Div` with the Java fields
+  (txtCalc, integral, NumberFormat/DecimalFormat, decimalBox, btn, m_oldValue, btnEnabled, popup); constructor ->
+  `getCalculatorPopup` / `init` (zhtml table/row/cells with styles + dynamic border/cellpadding/cellspacing, Decimalbox
+  with scale 0 for integral and inline right style, calculator Button with image/tabindex -1/editor-button/popup/center
+  style, popup appended, inline-block nowrap style); `setFormat(DecimalFormat?)` (+ port-compat pattern overload building
+  a DecimalFormat with the login-language culture); `setValue(object?)` (null/decimal/numeric/parsed); `getValue()`
+  (decimal?); `getText()` (format or invariant plain string); `setValue(string?)` (format-culture parse ignoring failures
+  or invariant parse); `getCalculatorPopup()` (calculator textbox with validate action + maxlength 250 + cols 30 and the
+  four button rows AC 7 8 9 * / C 4 5 6 / / % 1 2 3 - / $ (disabled) . (disabled when integral) 0 = + with the calc.*
+  action scripts, separator from the number format culture); `isIntegral`/`setIntegral` (scale 0/AUTO); `setEnabled`
+  (decimal box readonly + button enabled/popup toggle); `isEnabled`/`isReadonly`; `addEventListener` (onClick to the
+  button, others to the decimal box); `focus`/`setFocus`; `getDecimalbox`/`getDecimalBox` (typed Decimalbox?);
+  `setCalculatorEnabled`/`isCalculatorEnabled`; `set_oldValue`/`get_oldValue`/`hasChanged`.
+- Component support: `Decimalbox` full stand-in (AUTO, scale, decimal value get/set, readonly, focus, id, listeners;
+  keeps width/format/style); new `Popup` stand-in; new `org.zkoss.zhtml` stand-ins `Table`/`Tr`/`Td`/`Th` (dynamic HTML
+  properties); `Button` ISclassComponent + popup/width/tabindex/action/disabled/style; `Textbox` action;
+  `HtmlBasedComponent` tabindex/action; `WListItemRenderer` now passes the DecimalFormat to `setFormat`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

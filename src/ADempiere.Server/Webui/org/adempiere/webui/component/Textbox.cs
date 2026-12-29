@@ -226,6 +226,15 @@ public class Textbox
     /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
     public void setWidth(string? width) => Width = width;
 
+    /// <summary>The client action script (Java ZK <c>getAction()</c>/<c>setAction(String)</c>).</summary>
+    public string? Action { get; private set; }
+
+    /// <summary>Java ZK <c>setAction(String)</c>.</summary>
+    public void setAction(string? action) => Action = action;
+
+    /// <summary>Java ZK <c>getAction()</c>.</summary>
+    public string? getAction() => Action;
+
     /// <summary>Java ZK <c>getWidth()</c>.</summary>
     public string? getWidth() => Width;
 

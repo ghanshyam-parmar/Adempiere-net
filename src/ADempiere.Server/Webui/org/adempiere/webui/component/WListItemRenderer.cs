@@ -257,7 +257,7 @@ public class WListItemRenderer
                 if (isCellEditable)
                 {
                     var numberbox = new NumberBox(false);
-                    numberbox.setFormat(format.ToString());
+                    numberbox.setFormat(format);
                     numberbox.setValue(field);
                     numberbox.setWidth("100px");
                     numberbox.setEnabled(true);
