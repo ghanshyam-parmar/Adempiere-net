@@ -76,6 +76,28 @@ namespace org.zkoss.zk.ui
 
 namespace org.zkoss.zk.au.@out
 {
+    /// <summary>Minimal stand-in for the ZK echo request <c>AuEcho</c> (target, event name, data): the client echo is
+    /// not ported; the request object is recorded by <see cref="Clients.response(object?)"/>.</summary>
+    public class AuEcho
+    {
+        /// <summary>Java ctor <c>AuEcho(Component target, String eventName, Object data)</c>.</summary>
+        public AuEcho(object? target, string? eventName, object? data)
+        {
+            Target = target;
+            EventName = eventName;
+            Data = data;
+        }
+
+        /// <summary>The echo target component.</summary>
+        public object? Target { get; }
+
+        /// <summary>The event name to echo.</summary>
+        public string? EventName { get; }
+
+        /// <summary>The event data.</summary>
+        public object? Data { get; }
+    }
+
     /// <summary>Minimal stand-in for the ZK client script response <c>AuScript</c>: the target and the script text.
     /// </summary>
     public class AuScript

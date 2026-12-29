@@ -13716,3 +13716,23 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Stand-ins added: `org.zkoss.zul.@event.TreeDataEvent`/`TreeDataListener`; `org.zkoss.zk.ui.@event.Event`/`Events`
   (event-name constants, postEvent/echoEvent recording); `AutoComplete` dict/description arrays accept null entries.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WMerge + WMergeUI full class port)
+
+- `apps/form/WMerge.cs` rewritten completely (40 -> 292 lines): extends the Core-moved `Compiere.Apps.Forms.Merge`
+  controller, IFormController; fields (WMergeUI form, four label/from/to arrays, border layout, center panel/grid,
+  MergeFrom/MergeTo labels, ConfirmPanel(true), message/success/BusyDialog/MergeRunnable); constructor (log + preInit +
+  zkInit with severe log on failure); `preInit()` (four columns: AD_Org_ID TableDir 2163, C_BPartner_ID Search 2762,
+  AD_User_ID Search 971, M_Product_ID Search 2221) and `preInit(index, columnId, displayType, columnName)` (translated
+  label, MLookupFactory.Get lookup, WSearchEditor or WTableDirEditor from/to); `zkInit()` (WMergeUI form + full-size
+  border layout, south confirm panel with action listener, center grid with header row and label/from/to editor rows);
+  `dispose()` (closeActiveWindow); `onEvent` (Cancel dispose; first complete from/to integer pair -> MergeQuestion
+  confirmation via FDialog.ask, UpdateDeleteTable, BusyDialog doHighlighted, AuEcho("runProcess") response);
+  MergeRunnable (MergeRecords + PostMerge, busy off, AuEcho("onAfterProcess")); `runProcess`; `onAfterProcess`
+  (MergeSuccess message + TotalCount or MergeError ErrorLog, dispose); `getForm` (+ explicit IFormController).
+- `apps/form/WMergeUI.cs` rewritten (14 -> 28 lines): now `WMergeUI : CustomForm` delegating runProcess/onAfterProcess
+  to the merge controller.
+- `Compiere/Apps/Form/Merge.cs` moved from ADempiere.Client.WinForms to ADempiere.Core (same namespace).
+- Support: `AuEcho` stand-in (org.zkoss.zk.au.@out); component `Window` Page/getPage/setPage; `AdempiereWebUI.getPage`
+  marked new.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

@@ -33,6 +33,15 @@ public class Window
     /// <summary>The title (Java getTitle/setTitle).</summary>
     public string? Title { get; set; }
 
+    /// <summary>The page (Java ZK <c>getPage()</c>/<c>setPage(Page)</c>).</summary>
+    public object? Page { get; private set; }
+
+    /// <summary>Java ZK <c>getPage()</c>.</summary>
+    public object? getPage() => Page;
+
+    /// <summary>Java ZK <c>setPage(Page)</c>.</summary>
+    public void setPage(object? page) => Page = page;
+
     /// <summary>The parent component (Java ZK <c>getParent()</c>).</summary>
     public object? Parent { get; private set; }
 

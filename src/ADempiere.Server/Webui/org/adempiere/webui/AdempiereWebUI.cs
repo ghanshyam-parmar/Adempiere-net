@@ -54,7 +54,7 @@ public class AdempiereWebUI : Component.Window, IWebClient
     }
 
     /// <inheritdoc />
-    public object? getPage() => null;
+    public new object? getPage() => null;
 
     /// <inheritdoc />
     public new System.Collections.IList getChildren() => new System.Collections.ArrayList();
