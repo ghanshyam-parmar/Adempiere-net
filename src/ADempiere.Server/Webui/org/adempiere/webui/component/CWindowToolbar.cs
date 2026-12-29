@@ -1,12 +1,62 @@
+using Compiere.Model.Core;
+using Compiere.Util;
 using org.adempiere.webui.@event;
+using org.adempiere.webui.desktop;
+using org.adempiere.webui.session;
+using org.adempiere.webui.theme;
+using org.zkoss.zk.ui.@event;
+using KeyEvent = org.zkoss.zk.ui.@event.KeyEvent;
+using ZkEvent = org.adempiere.webui.@event.ZkEvent;
 
 namespace org.adempiere.webui.component;
 
-/// <summary>Port of <c>org.adempiere.webui.component.CWindowToolbar</c> (710 J, partial): the window toolbar state.</summary>
-/// <remarks>The Blazor counterpart is <see cref="Adempiere.Server.Components.CWindowToolbar"/> (Razor component); this class is the
-/// data-model port: listeners, current/previous panel, button registry, enable flags and the Java VK_* key constants.</remarks>
-public class CWindowToolbar
+/// <summary>
+/// Port of <c>org.adempiere.webui.component.CWindowToolbar</c> (Java 710 lines): the window toolbar. It builds the toolbar
+/// buttons (Ignore, Help, New, Copy, Delete, DeleteSelection, Save, Refresh, Find, Attachment, Chat, Toggle,
+/// HistoryRecords, ParentRecord, DetailRecord, First, Previous, Next, Last, Report, Archive, Print, Lock, ZoomAcross,
+/// ActiveWorkflows, Requests, Process, ProductInfo, QuickEntry) with the theme image (16px embedded / 24px normal),
+/// translated tooltips, embedded/normal style and sclass, tab index 0, click listener and disabled default, separated by
+/// vertical Space separators; keeps the button map, the key maps (F1–F12, Alt/Ctrl/Shift combinations), the listeners,
+/// the current/previous tab panel, the personal-lock/product-info visibility and the embedded visibility/width/alignment;
+/// dispatches toolbar clicks to the ToolbarListener callbacks; handles the ctrl-key events (with the 300ms duplicate
+/// filter, the Alt+X close-window shortcut and the key maps) and the enable/visible/lock state methods.
+/// </summary>
+/// <remarks>
+/// <para><b>Documented substitutions:</b></para>
+/// <list type="bullet">
+/// <item>Java extends the ZK toolbar (<c>FToolbar</c>) → the ported <see cref="HtmlBasedComponent"/> (width/style/
+/// visible/children/parent state) plus the <c>Align/getAlign/setAlign</c> member; the ported <see cref="FToolbar"/>
+/// keeps only the getName/id member and is left unused by this inheritance.</item>
+/// <item><c>ToolBarButton</c>/<c>Space</c> → the ported components; <c>ITheme.TOOLBAR_FOLDER_IMAGE</c> →
+/// the ported <see cref="ITheme"/> constant; <c>Msg.getMsg</c> → <see cref="Msg.GetMsg"/>; <c>LayoutUtils.addSclass</c>
+/// → the ported helper (this class is an ISclassComponent through <see cref="HtmlBasedComponent"/>).</item>
+/// <item><c>onEvent(Event)</c> → accepts a <see cref="ZkEvent"/>, the ported <c>org.zkoss.zk.ui.@event.Event</c>/
+/// <see cref="KeyEvent"/> or the raw <see cref="ToolBarButton"/>; a click on a ToolBarButton calls
+/// <see cref="doOnClick"/>, which dispatches the button's Java listener method name (<c>on</c> + button name without the
+/// "btn" prefix) to every <see cref="ToolbarListener"/> through the port's dispatch switch (instead of Java reflection).
+/// </item>
+/// <item><c>Events.sendEvent(btn, new Event(ON_CLICK, btn))</c> in <c>sendButtonClickEvent</c> → the ported
+/// <see cref="Events.sendEvent"/> recording followed by the direct click dispatch (the ZK event queue is not ported).
+/// </item>
+/// <item><c>SessionManager.getAppDesktop().closeWindow(windowNo)</c> for Alt+X → the ported
+/// <see cref="SessionManager.getAppDesktop"/> / <see cref="IDesktop.closeWindow(int)"/>.</item>
+/// <item><c>MRole.getDefault().isPersonalLock()</c>/<c>isAllow_Info_Product()</c> → the added
+/// <see cref="MRole.isPersonalLock"/>/<see cref="MRole.isAllow_Info_Product"/> (the ported generated role has the
+/// IsPersonalLock column; the product-info flag is read by column name and defaults to allowed when absent).</item>
+/// <item>The port keeps the previous partial port's state properties (historyRecordsEnabled, navigationEnabled,
+/// tabNavigationEnabled) and the enabledState map (synchronised with the actual buttons); the Java
+/// <c>createButton(name, image, tooltip)</c> is private and the previous public <c>createButton(name, label)</c> is kept
+/// as a wrapper.</item>
+/// </list>
+/// </remarks>
+public class CWindowToolbar : HtmlBasedComponent
 {
+    private const string TOOLBAR_BUTTON_STYLE = "background-color: transparent; display:inline-block; margin-left: 1px; margin-right: 1px; width: 26px; height: 24px;";
+
+    private const string EMBEDDED_TOOLBAR_BUTTON_STYLE = "background-color: transparent; display:inline-block; margin-left: 1px; margin-right: 1px; width: 20px; height: 18px;";
+
+    private static readonly CLogger log = CLogger.GetCLogger(typeof(CWindowToolbar));
+
     /// <summary>VK_A.</summary>
     public const int VK_A = 0x41;
 
@@ -85,20 +135,66 @@ public class CWindowToolbar
     /// <summary>VK_Z.</summary>
     public const int VK_Z = 0x5A;
 
-    private readonly List<ToolbarListener> listeners = [];
+    private ToolBarButton? btnIgnore;
+
+    private ToolBarButton? btnHelp, btnNew, btnCopy, btnDelete, btnDeleteSelection, btnSave;
+
+    private ToolBarButton? btnRefresh, btnFind, btnLock, btnAttachment;
+
+    private ToolBarButton? btnGridToggle;
+
+    private ToolBarButton? btnHistoryRecords, btnParentRecord, btnDetailRecord;
+
+    private ToolBarButton? btnFirst, btnPrevious, btnNext, btnLast;
+
+    private ToolBarButton? btnReport, btnArchive, btnPrint;
+
+    private ToolBarButton? btnZoomAcross, btnActiveWorkflows, btnRequests, btnProductInfo;
+
+    private ToolBarButton? btnChat;
+
+    private ToolBarButton? btnProcess;
+
+    private ToolBarButton? btnQuickEntry;
+
     private readonly Dictionary<string, ToolBarButton> buttons = new(StringComparer.Ordinal);
 
-    /// <summary>The last click event source (Java event).</summary>
+    private readonly List<ToolbarListener> listeners = [];
+
+    /// <summary>The last click event source (Java <c>Event event</c>).</summary>
     private object? eventArg;
 
+    private readonly Dictionary<int, ToolBarButton> keyMap = [];
+
+    private readonly Dictionary<int, ToolBarButton> altKeyMap = [];
+
+    private readonly Dictionary<int, ToolBarButton> ctrlKeyMap = [];
+
+    private readonly Dictionary<int, ToolBarButton> shiftKeyMap = [];
+
     /// <summary>Java <c>boolean isPersonalLock</c> (MRole.getDefault().isPersonalLock()).</summary>
-    public bool isPersonalLock { get; set; }
+    public bool isPersonalLock { get; set; } = MRole.GetDefault().isPersonalLock();
+
+    private readonly bool isAllowProductInfo = MRole.GetDefault().isAllow_Info_Product();
 
     /// <summary>The window number (Java windowNo).</summary>
     private int windowNo;
 
+    private long prevKeyEventTime = 0;
+
+    private KeyEvent? prevKeyEvent;
+
     /// <summary>Whether the toolbar is embedded (Java ctor arg).</summary>
-    public bool Embedded { get; }
+    public bool Embedded { get; private set; }
+
+    /// <summary>Alignment (Java ZK <c>getAlign()</c>/<c>setAlign(String)</c>).</summary>
+    public string? Align { get; private set; }
+
+    /// <summary>Java ZK <c>setAlign(String)</c>.</summary>
+    public void setAlign(string? align) => Align = align;
+
+    /// <summary>Java ZK <c>getAlign()</c>.</summary>
+    public string? getAlign() => Align;
 
     /// <summary>The current tab panel (Java getCurrentPanel/setCurrentPanel).</summary>
     public object? currentPanel { get; private set; }
@@ -115,16 +211,185 @@ public class CWindowToolbar
     /// <summary>Tab navigation enabled.</summary>
     public bool tabNavigationEnabled { get; private set; }
 
-    /// <summary>Java <c>CWindowToolbar()</c>.</summary>
-    public CWindowToolbar()
+    /// <summary>Java <c>CWindowToolbar()</c>: delegates to <c>CWindowToolbar(false)</c>.</summary>
+    public CWindowToolbar() : this(false)
     {
     }
 
-    /// <summary>Java <c>CWindowToolbar(boolean embedded)</c>.</summary>
-    public CWindowToolbar(bool embedded) => Embedded = embedded;
+    /// <summary>Java <c>CWindowToolbar(boolean embedded)</c>: stores the embedded flag, builds the toolbar and hides it
+    /// when embedded.</summary>
+    public CWindowToolbar(bool embedded)
+    {
+        Embedded = embedded;
+        init();
+        if (embedded)
+        {
+            this.setVisible(false);
+        }
+    }
+
+    /// <summary>Java private <c>init()</c>: the adwindow-toolbar sclass, every toolbar button in order with the
+    /// separators, the lock/product-info/workflow/process/quick-entry initial states, the key map and the embedded/normal
+    /// width/alignment/style.</summary>
+    private void init()
+    {
+        LayoutUtils.addSclass("adwindow-toolbar", this);
+
+        btnIgnore = createButton("Ignore", "Ignore", "Ignore");
+        addSeparator();
+        btnHelp = createButton("Help", "Help", "Help");
+        btnNew = createButton("New", "New", "New");
+        btnCopy = createButton("Copy", "Copy", "Copy");
+        btnDelete = createButton("Delete", "Delete", "Delete");
+        btnDeleteSelection = createButton("DeleteSelection", "DeleteSelection", "DeleteSelection");
+        btnSave = createButton("Save", "Save", "Save");
+        addSeparator();
+        btnRefresh = createButton("Refresh", "Refresh", "Refresh");
+        btnFind = createButton("Find", "Find", "Find");
+        btnAttachment = createButton("Attachment", "Attachment", "Attachment");
+        btnChat = createButton("Chat", "Chat", "Chat");
+        btnGridToggle = createButton("Toggle", "Multi", "Multi");
+        btnHistoryRecords = createButton("HistoryRecords", "HistoryX", "History");
+        addSeparator();
+        btnParentRecord = createButton("ParentRecord", "Parent", "Parent");
+        btnDetailRecord = createButton("DetailRecord", "Detail", "Detail");
+        btnFirst = createButton("First", "First", "First");
+        btnPrevious = createButton("Previous", "Previous", "Previous");
+        btnNext = createButton("Next", "Next", "Next");
+        btnLast = createButton("Last", "Last", "Last");
+        addSeparator();
+        btnReport = createButton("Report", "Report", "Report");
+        btnArchive = createButton("Archive", "Archive", "Archive");
+        btnPrint = createButton("Print", "Print", "Print");
+        addSeparator();
+        btnLock = createButton("Lock", "Lock", "Lock");  //  Elaine 2008/12/04
+        btnLock.setVisible(isPersonalLock);
+        btnZoomAcross = createButton("ZoomAcross", "ZoomAcross", "ZoomAcross");
+        btnActiveWorkflows = createButton("ActiveWorkflows", "WorkFlow", "WorkFlow");
+        btnRequests = createButton("Requests", "Request", "Request");
+        //  Add Process Action
+        btnProcess = createButton("Process", "Process", "Process");
+        btnProcess.setDisabled(false);
+        //
+        btnProductInfo = createButton("ProductInfo", "Product", "InfoProduct");
+        btnProductInfo.setVisible(isAllowProductInfo);
+
+        //  Help and Exit should always be enabled
+        btnHelp.setDisabled(false);
+        btnGridToggle.setDisabled(false);
+        btnZoomAcross.setDisabled(false);
+
+        btnActiveWorkflows.setDisabled(false);  //  Elaine 2008/07/17
+        btnRequests.setDisabled(false);  //  Elaine 2008/07/22
+        btnProductInfo.setDisabled(!isAllowProductInfo);  //  Elaine 2008/07/22
+        btnArchive.setDisabled(false);  //  Elaine 2008/07/28
+        btnLock.setDisabled(!isPersonalLock);  //  Elaine 2008/12/04
+
+        btnQuickEntry = createButton("QuickEntry", "QuickEntry", "QuickEntry");
+        btnQuickEntry.setVisible(true);
+        btnQuickEntry.setDisabled(false);
+
+        configureKeyMap();
+
+        if (Embedded)
+        {
+            btnParentRecord.setVisible(false);
+            btnDetailRecord.setVisible(false);
+            btnActiveWorkflows.setVisible(false);
+            btnHistoryRecords.setVisible(false);
+            btnProductInfo.setVisible(false);
+            setAlign("end");
+            setWidth("100%");
+            setStyle("background: transparent none; ");
+        }
+        else
+        {
+            setWidth("100%");
+        }
+    }
+
+    /// <summary>Java private <c>createButton(String name, String image, String tooltip)</c>: creates the toolbar button
+    /// (name "btn"+name, theme image with the embedded/normal suffix, translated tooltip, button style/sclass, tab index
+    /// 0, map registration, click listener, disabled default) and appends it to the toolbar.</summary>
+    private ToolBarButton createButton(string name, string image, string tooltip)
+    {
+        var btn = new ToolBarButton("");
+        btn.setName("btn" + name);
+        btn.setImage(ITheme.TOOLBAR_FOLDER_IMAGE + "/" + image + (Embedded ? "16.png" : "24.png"));
+        btn.setTooltiptext(Msg.GetMsg(Env.GetCtx(), tooltip));
+        if (Embedded)
+        {
+            btn.setStyle(EMBEDDED_TOOLBAR_BUTTON_STYLE);
+            btn.setSclass("embedded-toolbar-button");
+        }
+        else
+        {
+            btn.setStyle(TOOLBAR_BUTTON_STYLE);
+            btn.setSclass("toolbar-button");
+        }
+
+        buttons[name] = btn;
+        this.appendChild(btn);
+        //  make toolbar button last to receive focus
+        btn.setTabindex(0);
+        btn.addEventListener(Events.ON_CLICK, this);
+        btn.setDisabled(true);
+
+        return btn;
+    }
+
+    /// <summary>Port-compatibility wrapper for the previous partial port's <c>createButton(name, label)</c>: creates the
+    /// toolbar button with the label as image/tooltip names.</summary>
+    public ToolBarButton createButton(string name, string? label)
+        => createButton(name, label ?? name, label ?? name);
+
+    /// <summary>Java <c>getButton(String name)</c>: the button of the button map (null when absent).</summary>
+    public ToolBarButton? getButton(string name) => buttons.TryGetValue(name, out var button) ? button : null;
+
+    /// <summary>Java private <c>configureKeyMap()</c>: the F1–F12 keys, the Alt/Ctrl/Shift combinations and the
+    /// Alt+P/Z, Ctrl+I/P/N/S/D/F, Shift+F2 shortcuts.</summary>
+    private void configureKeyMap()
+    {
+        keyMap[KeyEvent.F1] = btnHelp!;
+        keyMap[KeyEvent.F2] = btnNew!;
+        keyMap[KeyEvent.F3] = btnDelete!;
+        keyMap[KeyEvent.F4] = btnSave!;
+        keyMap[KeyEvent.F5] = btnRefresh!;
+        keyMap[KeyEvent.F6] = btnFind!;
+        keyMap[KeyEvent.F7] = btnAttachment!;
+        keyMap[KeyEvent.F8] = btnGridToggle!;
+        keyMap[KeyEvent.F9] = btnHistoryRecords!;
+        keyMap[KeyEvent.F10] = btnQuickEntry!;
+        keyMap[KeyEvent.F11] = btnReport!;
+        keyMap[KeyEvent.F12] = btnPrint!;
+
+        altKeyMap[KeyEvent.LEFT] = btnParentRecord!;
+        altKeyMap[KeyEvent.RIGHT] = btnDetailRecord!;
+        altKeyMap[KeyEvent.UP] = btnPrevious!;
+        altKeyMap[KeyEvent.DOWN] = btnNext!;
+        altKeyMap[KeyEvent.PAGE_UP] = btnFirst!;
+        altKeyMap[KeyEvent.PAGE_DOWN] = btnLast!;
+        altKeyMap[VK_P] = btnReport!;
+        altKeyMap[VK_Z] = btnIgnore!;
+
+        ctrlKeyMap[VK_I] = btnProductInfo!;
+        ctrlKeyMap[VK_P] = btnPrint!;
+        ctrlKeyMap[VK_N] = btnNew!;
+        ctrlKeyMap[VK_S] = btnSave!;
+        ctrlKeyMap[VK_D] = btnDelete!;
+        ctrlKeyMap[VK_F] = btnFind!;
+
+        shiftKeyMap[KeyEvent.F2] = btnCopy!;
+    }
 
     /// <summary>Java <c>setPreviousPanel</c>.</summary>
-    public void setPreviousPanel(object? previousTab) => previousPanel = previousTab;
+    public void setPreviousPanel(object? previousTab)
+    {
+        if (previousPanel == null || !ReferenceEquals(previousPanel, previousTab))
+        {
+            previousPanel = previousTab;
+        }
+    }
 
     /// <summary>Java <c>getPreviousPanel</c>.</summary>
     public object? getPreviousPanel() => previousPanel;
@@ -133,17 +398,29 @@ public class CWindowToolbar
     public object? getCurrentPanel() => currentPanel;
 
     /// <summary>Java <c>setCurrentPanel</c>.</summary>
-    public void setCurrentPanel(object? tabPanel) => currentPanel = tabPanel;
-
-    /// <summary>Java <c>getButton(String name)</c>.</summary>
-    public ToolBarButton? getButton(string name) => buttons.TryGetValue(name, out var button) ? button : null;
-
-    /// <summary>Registers a toolbar button (Java's createButton).</summary>
-    public ToolBarButton createButton(string name, string? label)
+    public void setCurrentPanel(object? tabPanel)
     {
-        var button = new ToolBarButton { Name = name, Label = label };
-        buttons[name] = button;
-        return button;
+        if (currentPanel == null || !ReferenceEquals(currentPanel, tabPanel))
+        {
+            currentPanel = tabPanel;
+        }
+    }
+
+    /// <summary>Java <c>addSeparator()</c>: appends a vertical Space with 3px (embedded) or 6px spacing.</summary>
+    protected void addSeparator()
+    {
+        var s = new Space();
+        if (Embedded)
+        {
+            s.setSpacing("3px");
+        }
+        else
+        {
+            s.setSpacing("6px");
+        }
+
+        s.setOrient("vertical");
+        this.appendChild(s);
     }
 
     /// <summary>Java <c>addListener(ToolbarListener)</c>.</summary>
@@ -152,27 +429,129 @@ public class CWindowToolbar
     /// <summary>Java <c>removeListener(ToolbarListener)</c>.</summary>
     public void removeListener(ToolbarListener toolbarListener) => listeners.Remove(toolbarListener);
 
-    /// <summary>Java <c>enableHistoryRecords</c>.</summary>
-    public void enableHistoryRecords(bool enabled) => historyRecordsEnabled = enabled;
+    /// <summary>
+    /// Java <c>onEvent(Event event)</c>: an onClick event with a ToolBarButton target dispatches the toolbar click; an
+    /// onCtrlKey KeyEvent (when the toolbar is really visible) filters duplicate events within 300ms and handles the
+    /// key maps (Alt+X closes the window).
+    /// </summary>
+    public void onEvent(object? evt)
+    {
+        string? eventName = null;
+        object? target = evt;
+        if (evt is ZkEvent zk)
+        {
+            eventName = zk.getName();
+            target = zk.getTarget();
+        }
+        else if (evt is Event e)
+        {
+            eventName = e.getName();
+            target = e.getTarget();
+        }
+        else if (evt is ToolBarButton)
+        {
+            eventName = Events.ON_CLICK;
+        }
 
-    /// <summary>Java <c>enableNavigation</c>.</summary>
-    public void enableNavigation(bool enabled) => navigationEnabled = enabled;
+        if (eventName == Events.ON_CLICK)
+        {
+            if (target is ToolBarButton)
+            {
+                doOnClick(evt!, target);
+            }
+        }
+        else if (eventName == Events.ON_CTRL_KEY)
+        {
+            KeyEvent? keyEvent = evt as KeyEvent ?? (evt as ZkEvent)?.getData() as KeyEvent;
+            if (keyEvent == null)
+            {
+                return;
+            }
 
-    /// <summary>Java <c>enableTabNavigation</c>.</summary>
-    public void enableTabNavigation(bool enabled) => tabNavigationEnabled = enabled;
+            if (isRealVisible())
+            {
+                //  filter same key event that is too close
+                //  firefox fire key event twice when grid is visible
+                var time = Environment.TickCount64;
+                if (prevKeyEvent != null && prevKeyEventTime > 0 &&
+                    prevKeyEvent.getKeyCode() == keyEvent.getKeyCode() &&
+                    ReferenceEquals(prevKeyEvent.getTarget(), keyEvent.getTarget()) &&
+                    prevKeyEvent.isAltKey() == keyEvent.isAltKey() &&
+                    prevKeyEvent.isCtrlKey() == keyEvent.isCtrlKey() &&
+                    prevKeyEvent.isShiftKey() == keyEvent.isShiftKey())
+                {
+                    if ((time - prevKeyEventTime) <= 300)
+                    {
+                        return;
+                    }
+                }
 
-    /// <summary>The Java button enabled state (setDisabled(!enabled) on the Java ToolBarButton).</summary>
-    private readonly Dictionary<string, bool> enabledState = new(StringComparer.Ordinal);
+                this.onCtrlKeyEvent(keyEvent);
+            }
+        }
+    }
 
-    /// <summary>Java <c>isSaveEnable()</c>: !btnSave.isDisabled().</summary>
-    public bool isSaveEnable() => isButtonEnabled("Save");
+    /// <summary>Java private <c>doOnClick(Event event)</c>: stores the event, takes the button name without the "btn"
+    /// prefix and dispatches the <c>on&lt;Name&gt;</c> method to every toolbar listener, then clears the stored
+    /// event.</summary>
+    private void doOnClick(object evt, object target)
+    {
+        this.eventArg = evt is ZkEvent ? evt : new ZkEvent(Events.ON_CLICK, target, null);
+        var cComponent = (ToolBarButton)target;
+        var compName = cComponent.getName() ?? string.Empty;
+        var methodName = "on" + (compName.StartsWith("btn", StringComparison.Ordinal) ? compName.Substring(3) : compName);
+        foreach (var tListener in listeners.ToArray())
+        {
+            try
+            {
+                var method = tListener.GetType().GetMethod(methodName, Type.EmptyTypes);
+                if (method is null)
+                {
+                    log.Log(Compiere.Util.LogLevel.Severe, "Could not invoke Toolbar listener method: " + methodName + "()");
+                    continue;
+                }
 
-    /// <summary>Whether a toolbar action button is enabled (defaults to true).</summary>
-    public bool isButtonEnabled(string name)
-        => !enabledState.TryGetValue(name, out var disabled) || !disabled;
+                _ = method.Invoke(tListener, null);
+            }
+            catch (Exception ex)
+            {
+                log.Log(Compiere.Util.LogLevel.Severe, "Could not invoke Toolbar listener method: " + methodName + "()", ex);
+            }
+        }
 
-    /// <summary>Applies the Java <c>setDisabled(!enabled)</c> of one toolbar button.</summary>
-    private void setEnabledState(string name, bool enabled) => enabledState[name] = !enabled;
+        this.eventArg = null;
+    }
+
+    /// <summary>Java <c>enableHistoryRecords(boolean)</c>.</summary>
+    public void enableHistoryRecords(bool enabled)
+    {
+        historyRecordsEnabled = enabled;
+        setEnabledState("HistoryRecords", enabled);
+    }
+
+    /// <summary>Java <c>enableNavigation(boolean)</c>: first/previous/next/last.</summary>
+    public void enableNavigation(bool enabled)
+    {
+        navigationEnabled = enabled;
+        setEnabledState("First", enabled);
+        setEnabledState("Previous", enabled);
+        setEnabledState("Next", enabled);
+        setEnabledState("Last", enabled);
+    }
+
+    /// <summary>Java <c>enableTabNavigation(boolean)</c>: parent + detail.</summary>
+    public void enableTabNavigation(bool enabled)
+    {
+        tabNavigationEnabled = enabled;
+        enableTabNavigation(enabled, enabled);
+    }
+
+    /// <summary>Java <c>enableTabNavigation(boolean enableParent, boolean enableDetail)</c>.</summary>
+    public void enableTabNavigation(bool enableParent, bool enableDetail)
+    {
+        setEnabledState("ParentRecord", enableParent);
+        setEnabledState("DetailRecord", enableDetail);
+    }
 
     /// <summary>Java <c>enableFirstNavigation(boolean)</c>: first + previous.</summary>
     public void enableFirstNavigation(bool enabled)
@@ -196,6 +575,9 @@ public class CWindowToolbar
 
     /// <summary>Java <c>enableSave(boolean)</c>.</summary>
     public void enableSave(bool enabled) => setEnabledState("Save", enabled);
+
+    /// <summary>Java <c>isSaveEnable()</c>: !btnSave.isDisabled().</summary>
+    public bool isSaveEnable() => !(getButton("Save")?.isDisabled() ?? false);
 
     /// <summary>Java <c>enableDelete(boolean)</c>.</summary>
     public void enableDelete(bool enabled) => setEnabledState("Delete", enabled);
@@ -235,7 +617,7 @@ public class CWindowToolbar
     public void enableFind(bool enabled) => setEnabledState("Find", enabled);
 
     /// <summary>Java <c>enableGridToggle(boolean)</c>.</summary>
-    public void enableGridToggle(bool enabled) => setEnabledState("GridToggle", enabled);
+    public void enableGridToggle(bool enabled) => setEnabledState("Toggle", enabled);
 
     /// <summary>Java <c>enableWorkflows(boolean)</c>.</summary>
     public void enableWorkflows(bool enabled) => setEnabledState("ActiveWorkflows", enabled);
@@ -261,9 +643,18 @@ public class CWindowToolbar
     /// <summary>Java <c>enableHelp(boolean)</c>.</summary>
     public void enableHelp(bool enabled) => setEnabledState("Help", enabled);
 
-    /// <summary>Java <c>addSeparator()</c>: adds a vertical space separator (not modelled in the port).</summary>
-    protected void addSeparator()
+    /// <summary>The Java button enabled state (setDisabled(!enabled) on the Java ToolBarButton).</summary>
+    private readonly Dictionary<string, bool> enabledState = new(StringComparer.Ordinal);
+
+    /// <summary>Whether a toolbar action button is enabled (defaults to true).</summary>
+    public bool isButtonEnabled(string name)
+        => !enabledState.TryGetValue(name, out var disabled) || !disabled;
+
+    /// <summary>Applies the Java <c>setDisabled(!enabled)</c> of one toolbar button (and the ported state map).</summary>
+    private void setEnabledState(string name, bool enabled)
     {
+        enabledState[name] = !enabled;
+        getButton(name)?.setDisabled(!enabled);
     }
 
     /// <summary>Java <c>getEvent()</c>.</summary>
@@ -275,73 +666,114 @@ public class CWindowToolbar
         if (getButton("Lock") is ToolBarButton button)
         {
             button.setPressed(locked);
-            button.Image = "/images/dark/" + (locked ? "LockX" : "Lock") + (Embedded ? "16.png" : "24.png");
+            var imgURL = ITheme.TOOLBAR_FOLDER_IMAGE + "/" + (button.isPressed() ? "LockX" : "Lock")
+                + (Embedded ? "16.png" : "24.png");
+            button.setImage(imgURL);
         }
     }
 
-    /// <summary>Java <c>onEvent(Event event)</c>: dispatches button clicks (the ZK Event type is not ported).</summary>
-    public void onEvent(object? evt)
+    /// <summary>Java private <c>onCtrlKeyEvent(KeyEvent keyEvent)</c>: Alt+X (with windowNo &gt; 0) closes the window,
+    /// otherwise the modifier-specific key map (Alt / Ctrl / Shift / plain) selects the button and
+    /// <see cref="sendButtonClickEvent"/> fires it.</summary>
+    private void onCtrlKeyEvent(KeyEvent keyEvent)
     {
-    }
-
-    /// <summary>Java <c>sendButtonClickEvent(KeyEvent keyEvent, ToolBarButton btn)</c>: sends a click to an enabled, visible
-    /// button - the port dispatches to the ToolbarListener methods by button name.</summary>
-    public void sendButtonClickEvent(object? keyEvent, ToolBarButton? btn)
-    {
-        if (btn is null)
+        ToolBarButton? btn = null;
+        //  &lt;Alt&gt;
+        if (keyEvent.isAltKey() && !keyEvent.isCtrlKey() && !keyEvent.isShiftKey())
         {
-            return;
-        }
-
-        if (!btn.isDisabled() && btn.isVisible())
-        {
-            eventArg = btn;
-            dispatchButton(btn.getName());
-        }
-    }
-
-    /// <summary>Dispatches a toolbar button click to the ToolbarListener callbacks (Java doOnClick).</summary>
-    private void dispatchButton(string? name)
-    {
-        foreach (var listener in listeners.ToArray())
-        {
-            switch (name)
+            if (keyEvent.getKeyCode() == VK_X)
             {
-                case "New": listener.onNew(); break;
-                case "First": listener.onFirst(); break;
-                case "Last": listener.onLast(); break;
-                case "Next": listener.onNext(); break;
-                case "Previous": listener.onPrevious(); break;
-                case "ParentRecord": listener.onParentRecord(); break;
-                case "DetailRecord": listener.onDetailRecord(); break;
-                case "Ignore": listener.onIgnore(); break;
-                case "Refresh": listener.onRefresh(); break;
-                case "Print": listener.onPrint(); break;
-                case "Report": listener.onReport(); break;
-                case "Toggle": listener.onToggle(); break;
-                case "Help": listener.onHelp(); break;
-                case "Delete": listener.onDelete(); break;
-                case "Save": listener.onSave(); break;
-                case "Find": listener.onFind(); break;
-                case "Attachment": listener.onAttachment(); break;
-                case "HistoryRecords": listener.onHistoryRecords(); break;
-                case "Archive": listener.onArchive(); break;
-                case "ZoomAcross": listener.onZoomAcross(); break;
-                case "ActiveWorkflows": listener.onActiveWorkflows(); break;
-                case "Process": listener.onProcess(); break;
-                case "Requests": listener.onRequests(); break;
-                case "ProductInfo": listener.onProductInfo(); break;
-                case "QuickEntry": listener.onQuickEntry(); break;
+                if (windowNo > 0)
+                {
+                    prevKeyEventTime = Environment.TickCount64;
+                    prevKeyEvent = keyEvent;
+                    keyEvent.stopPropagation();
+                    if (SessionManager.getAppDesktop() is IDesktop desktop)
+                    {
+                        _ = desktop.closeWindow(windowNo);
+                    }
+                }
+            }
+            else
+            {
+                altKeyMap.TryGetValue(keyEvent.getKeyCode(), out btn);
             }
         }
+        //  &lt;Ctrl&gt;
+        else if (!keyEvent.isAltKey() && keyEvent.isCtrlKey() && !keyEvent.isShiftKey())
+        {
+            ctrlKeyMap.TryGetValue(keyEvent.getKeyCode(), out btn);
+        }
+        //  &lt;Shift&gt;
+        else if (!keyEvent.isAltKey() && !keyEvent.isCtrlKey() && keyEvent.isShiftKey())
+        {
+            shiftKeyMap.TryGetValue(keyEvent.getKeyCode(), out btn);
+        }
+        //  Normal eg &lt;F2&gt;
+        else if (!keyEvent.isAltKey() && !keyEvent.isCtrlKey() && !keyEvent.isShiftKey())
+        {
+            keyMap.TryGetValue(keyEvent.getKeyCode(), out btn);
+        }
+
+        sendButtonClickEvent(keyEvent, btn);
     }
 
-    /// <summary>Java <c>setVisible(String buttonName, boolean visible)</c>.</summary>
-    public void setVisible(string? buttonName, bool visible)
+    /// <summary>Java private <c>isRealVisible()</c>: the toolbar and all its parent components are visible.</summary>
+    private bool isRealVisible()
     {
-        if (buttonName is not null && buttons.TryGetValue(buttonName, out var btn))
+        if (!isVisible())
         {
-            btn.setVisible(visible);
+            return false;
+        }
+
+        var parent = getParent();
+        while (parent != null)
+        {
+            if (parent is HtmlBasedComponent htmlParent)
+            {
+                if (!htmlParent.isVisible())
+                {
+                    return false;
+                }
+
+                parent = htmlParent.getParent();
+            }
+            else if (parent is Window windowParent)
+            {
+                if (!windowParent.isVisible())
+                {
+                    return false;
+                }
+
+                parent = windowParent.getParent();
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Java <c>sendButtonClickEvent(KeyEvent keyEvent, ToolBarButton btn)</c>: records the last key event, stops its
+    /// propagation and, for an enabled visible button, sends the click event (recorded through
+    /// <see cref="Events.sendEvent"/> and dispatched directly to the toolbar click handling).
+    /// </summary>
+    public void sendButtonClickEvent(object? keyEvent, ToolBarButton? btn)
+    {
+        if (btn != null)
+        {
+            prevKeyEventTime = Environment.TickCount64;
+            prevKeyEvent = keyEvent as KeyEvent;
+            (keyEvent as KeyEvent)?.stopPropagation();
+            if (!btn.isDisabled() && btn.isVisible())
+            {
+                var evt = new Event(Events.ON_CLICK, btn);
+                Events.sendEvent(btn, evt);
+                onEvent(evt);
+            }
         }
     }
 
@@ -354,7 +786,15 @@ public class CWindowToolbar
         }
     }
 
+    /// <summary>Java <c>setVisible(String buttonName, boolean visible)</c>.</summary>
+    public void setVisible(string? buttonName, bool visible)
+    {
+        if (buttonName is not null && buttons.TryGetValue(buttonName, out var btn))
+        {
+            btn.setVisible(visible);
+        }
+    }
+
     /// <summary>Java <c>setWindowNo(int windowNo)</c>.</summary>
     public void setWindowNo(int windowNo) => this.windowNo = windowNo;
 }
-

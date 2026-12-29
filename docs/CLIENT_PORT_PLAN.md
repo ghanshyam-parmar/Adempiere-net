@@ -13736,3 +13736,28 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Support: `AuEcho` stand-in (org.zkoss.zk.au.@out); component `Window` Page/getPage/setPage; `AdempiereWebUI.getPage`
   marked new.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (CWindowToolbar full class port)
+
+- `component/CWindowToolbar.cs` rewritten completely (360 -> 659 lines): now `CWindowToolbar : HtmlBasedComponent` (the ZK
+  toolbar base state) + Align; all Java button fields (Ignore, Help, New, Copy, Delete, DeleteSelection, Save, Refresh,
+  Find, Attachment, Chat, Toggle, HistoryRecords, ParentRecord, DetailRecord, First, Previous, Next, Last, Report,
+  Archive, Print, Lock, ZoomAcross, ActiveWorkflows, Requests, Process, ProductInfo, QuickEntry), listeners, event,
+  key maps (F1–F12, Alt/Ctrl/Shift maps, Alt+P/Z, Ctrl+I/P/N/S/D/F, Shift+F2), embedded flag, personal-lock/product-info
+  flags from MRole, windowNo, previous/current panel, prev key event/time; constructors (default -> false; embedded ->
+  init + hide); `init` (adwindow-toolbar sclass, all buttons with separators, lock/product-info/workflow/process/
+  quick-entry states, configureKeyMap, embedded/normal alignment/width/style); private `createButton(name, image,
+  tooltip)` (btn-prefixed name, ITheme toolbar image 16/24px, translated tooltip, embedded/normal style+sclass, map,
+  append, tabindex 0, click listener, disabled default) + compatibility `createButton(name, label)`; `getButton`;
+  `configureKeyMap`; `setPreviousPanel`/`getPreviousPanel`/`getCurrentPanel`/`setCurrentPanel`; `addSeparator` (Space
+  3px/6px vertical); `addListener`/`removeListener`; `onEvent` (onClick on ToolBarButton -> doOnClick with "btn"
+  prefix stripped; onCtrlKey KeyEvent with 300ms duplicate filter + real-visibility check); `doOnClick` (stores event,
+  invokes the listener on<Name> methods, logs failures, clears event); all enable* methods now also set the actual
+  button disabled state (`setEnabledState`), `isSaveEnable` from the Save button, `isButtonEnabled`; `lock` (pressed +
+  Lock/LockX image); `onCtrlKeyEvent` (Alt+X closes the window via desktop.closeWindow, modifier maps ->
+  sendButtonClickEvent); `isRealVisible`; `sendButtonClickEvent` (prev key event, stop propagation, Events.sendEvent
+  recording + direct click dispatch); `setVisibleAll`/`setVisible`; `setWindowNo`.
+- Support: `KeyEvent` stand-in (F1–F12/navigation key codes, modifiers, stopPropagation) and `Events.ON_CTRL_KEY`/
+  `sendEvent` in the zk.ui.@event stand-in; `Space` spacing/orient; `ToolBarButton` tabindex; `MRole.isPersonalLock()`
+  and `isAllow_Info_Product()`.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

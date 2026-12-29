@@ -145,6 +145,15 @@ public class ToolBarButton : ISclassComponent
 
     public void addEventListener(string evt, object? listener) => Listeners.Add(listener);
 
+    /// <summary>Tab index (Java ZK <c>getTabindex()</c>/<c>setTabindex(int)</c>).</summary>
+    public int Tabindex { get; private set; }
+
+    /// <summary>Java ZK <c>setTabindex(int)</c>.</summary>
+    public void setTabindex(int tabindex) => Tabindex = tabindex;
+
+    /// <summary>Java ZK <c>getTabindex()</c>.</summary>
+    public int getTabindex() => Tabindex;
+
     /// <summary>The parent component (Java ZK <c>getParent()</c>).</summary>
     public object? Parent { get; private set; }
 

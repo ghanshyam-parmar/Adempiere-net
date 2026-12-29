@@ -1,4 +1,4 @@
-﻿namespace org.zkoss.zul.@event
+namespace org.zkoss.zul.@event
 {
     /// <summary>Minimal stand-in for the ZK <c>TreeDataEvent</c> (type, first index, last index, source): the tree data
     /// model uses it for its contents-changed/interval-added/interval-removed notifications.</summary>
@@ -119,6 +119,19 @@ namespace org.zkoss.zk.ui.@event
         /// <summary>onDrop.</summary>
         public const string ON_DROP = "onDrop";
 
+        /// <summary>onCtrlKey.</summary>
+        public const string ON_CTRL_KEY = "onCtrlKey";
+
+        /// <summary>Events sent with <see cref="sendEvent"/> (in order; port-only).</summary>
+        public static List<(object? Target, Event? Event)> SentEvents { get; } = [];
+
+        /// <summary>Java <c>Events.sendEvent(Component target, Event evt)</c>: records the synchronous event delivery
+        /// (the ZK event dispatch is not ported; the target's handlers are invoked by the calling ported code).</summary>
+        public static void sendEvent(object? target, Event? evt)
+        {
+            SentEvents.Add((target, evt));
+        }
+
         /// <summary>Events posted with <see cref="postEvent"/> (in order; port-only).</summary>
         public static List<Event> PostedEvents { get; } = [];
 
@@ -144,5 +157,108 @@ namespace org.zkoss.zk.ui.@event
         {
             EchoRequests.Add((name, target, data));
         }
+    }
+
+    /// <summary>
+    /// Minimal stand-in for the ZK <c>KeyEvent</c> used by the ported toolbar key handling: the key code, the modifier
+    /// flags, the target and the propagation stop; the <c>F1</c>–<c>F12</c> and navigation key constants carry the Java
+    /// ZK values.
+    /// </summary>
+    public class KeyEvent : Event
+    {
+        /// <summary>F1.</summary>
+        public const int F1 = 112;
+
+        /// <summary>F2.</summary>
+        public const int F2 = 113;
+
+        /// <summary>F3.</summary>
+        public const int F3 = 114;
+
+        /// <summary>F4.</summary>
+        public const int F4 = 115;
+
+        /// <summary>F5.</summary>
+        public const int F5 = 116;
+
+        /// <summary>F6.</summary>
+        public const int F6 = 117;
+
+        /// <summary>F7.</summary>
+        public const int F7 = 118;
+
+        /// <summary>F8.</summary>
+        public const int F8 = 119;
+
+        /// <summary>F9.</summary>
+        public const int F9 = 120;
+
+        /// <summary>F10.</summary>
+        public const int F10 = 121;
+
+        /// <summary>F11.</summary>
+        public const int F11 = 122;
+
+        /// <summary>F12.</summary>
+        public const int F12 = 123;
+
+        /// <summary>LEFT.</summary>
+        public const int LEFT = 37;
+
+        /// <summary>UP.</summary>
+        public const int UP = 38;
+
+        /// <summary>RIGHT.</summary>
+        public const int RIGHT = 39;
+
+        /// <summary>DOWN.</summary>
+        public const int DOWN = 40;
+
+        /// <summary>PAGE_UP.</summary>
+        public const int PAGE_UP = 33;
+
+        /// <summary>PAGE_DOWN.</summary>
+        public const int PAGE_DOWN = 34;
+
+        /// <summary>Java ctor <c>KeyEvent(String name, Component target, int keyCode, boolean altKey, boolean ctrlKey,
+        /// boolean shiftKey)</c>.</summary>
+        public KeyEvent(string? name, object? target, int keyCode, bool altKey, bool ctrlKey, bool shiftKey)
+            : base(name, target)
+        {
+            KeyCode = keyCode;
+            AltKey = altKey;
+            CtrlKey = ctrlKey;
+            ShiftKey = shiftKey;
+        }
+
+        /// <summary>The key code (Java <c>getKeyCode()</c>).</summary>
+        public int KeyCode { get; }
+
+        /// <summary>Alt modifier (Java <c>isAltKey()</c>).</summary>
+        public bool AltKey { get; }
+
+        /// <summary>Ctrl modifier (Java <c>isCtrlKey()</c>).</summary>
+        public bool CtrlKey { get; }
+
+        /// <summary>Shift modifier (Java <c>isShiftKey()</c>).</summary>
+        public bool ShiftKey { get; }
+
+        /// <summary>Whether <see cref="stopPropagation"/> was called (port-only).</summary>
+        public bool Stopped { get; private set; }
+
+        /// <summary>Java <c>getKeyCode()</c>.</summary>
+        public int getKeyCode() => KeyCode;
+
+        /// <summary>Java <c>isAltKey()</c>.</summary>
+        public bool isAltKey() => AltKey;
+
+        /// <summary>Java <c>isCtrlKey()</c>.</summary>
+        public bool isCtrlKey() => CtrlKey;
+
+        /// <summary>Java <c>isShiftKey()</c>.</summary>
+        public bool isShiftKey() => ShiftKey;
+
+        /// <summary>Java <c>stopPropagation()</c>: records that the event propagation was stopped.</summary>
+        public void stopPropagation() => Stopped = true;
     }
 }

@@ -2001,6 +2001,14 @@ public partial class MRole
     /// <summary>Whether preferences are shown for the role.</summary>
     public bool IsShowPreference() => PREFERENCETYPE_None != PreferenceType;
 
+    /// <summary>Whether the role allows the personal lock (Java <c>isPersonalLock()</c>).</summary>
+    public bool isPersonalLock() => "Y".Equals(IsPersonalLock);
+
+    /// <summary>Whether the role allows the product info (Java <c>isAllow_Info_Product()</c>). The ported generated
+    /// role model has no IsAllow_Info_Product column, so the value is read by column name and defaults to allowed
+    /// (not "N") when the column is absent.</summary>
+    public bool isAllow_Info_Product() => Get_ValueAsString("IsAllow_Info_Product") != "N";
+
     /// <summary>An organization access entry.</summary>
     public class OrgAccess
     {
