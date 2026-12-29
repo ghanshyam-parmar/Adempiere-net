@@ -13636,3 +13636,21 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   properties); `Button` ISclassComponent + popup/width/tabindex/action/disabled/style; `Textbox` action;
   `HtmlBasedComponent` tabindex/action; `WListItemRenderer` now passes the DecimalFormat to `setFormat`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (ConfirmPanel full class port)
+
+- `component/ConfirmPanel.cs` rewritten completely (254 -> 409 lines): now `ConfirmPanel : Hbox` as in Java (the
+  duplicate Width/Sclass/Id/Style declarations were dropped in favour of the ported component base); Java fields
+  m_withText, buttonMap, m_withImage, the left/right/center Panels and left/right Hboxes; constructors (9-bool main:
+  stores withText/withImage, init, Cancel visibility, Cancel/OK right, Refresh/Reset/Customize/History/Zoom left;
+  7-bool withText; 6-bool; no-arg; withCancel); `init` (Panels left/right/center aligned, full-width left/right Hboxes
+  with text-align, appended left/center/right, width 100%); `createButton` ("btn"+name name, id, ZK_COMPONENT_PREFIX
+  attribute, translated text with & removed or null when untranslated, image-only "action-button" with tooltip or
+  "action-text-button" with label/optional image, map registration); `addProcessButton` (image replacement when images
+  enabled and name non-empty, center add); `addComponentsLeft`, `addComponentLeftBefore` (insert before in the left
+  panel), `addComponentsRight`, `addComponentsCenter(Button)`, `addComponentsCenter(Combobox)`, `getButton`,
+  `setVisible(id, visible)`, `isVisible(btnName)` (missing -> No ... button available dialog + false), `setEnabled(id,
+  enabled)`, `setEnabledAll` (all panel button children), `addActionListener(event, listener)` (panel children +
+  created buttons not yet added), `addActionListener(listener)` (onClick), `addButton`, `getOKButton`. Port trackers
+  Buttons/Left/Right/Center/LeftComponents kept.
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
