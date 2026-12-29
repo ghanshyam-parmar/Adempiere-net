@@ -23,9 +23,10 @@ namespace Compiere.Apps.Forms;
 /// <see cref="System.Data.Common.DbDataReader"/>; Java's <c>setParameters(pstmt, …)</c> setters become the list built by
 /// <see cref="SetParameters"/>, Java's 1-based <c>ResultSet</c> ordinals become 0-based reader ordinals and
 /// <c>DB.close(rs, pstmt)</c> becomes the <c>using</c> scopes.</item>
-/// <item><c>IMiniTable.getValueAt(int,int)</c> is not declared by the ported <see cref="IMiniTable"/> (Java declares it;
-/// the port's interface omits it). The private <see cref="GetValueAt"/> resolves it through <see cref="MiniTable"/>, the
-/// single implementation, and reports the gap for the interface (documented, not edited here).</item>
+/// <item><c>IMiniTable.getValueAt(int,int)</c> → the ported interface's PascalCase <see cref="IMiniTable.GetValueAt"/>:
+/// the private <see cref="GetValueAt"/> wraps it for the Java-named call sites (no cast to the WinForms
+/// <c>MiniTable</c> is needed, so the controller compiles in the Core project after being moved there from
+/// ADempiere.Client.WinForms).</item>
 /// <item><c>MBankStatement.getBankAccount()</c> returns the generated <see cref="Adempiere.Core.Domains.Models.X_C_BankAccount"/>
 /// in the port (Java returns <c>MBankAccount</c>, which is not ported), so the field is typed accordingly.</item>
 /// <item>Java's generated setters (<c>bsl.setDateAcct</c>, <c>setValutaDate</c>, <c>setTrxAmt</c>, <c>setStmtAmt</c>,
@@ -454,22 +455,15 @@ public class CreateFromStatement
     }
 
     /// <summary>
-    /// Reads a cell of the selection table (substitute for the <c>getValueAt</c> that the ported
-    /// <see cref="IMiniTable"/> does not declare).
+    /// Reads a cell of the selection table (Java's <c>getValueAt</c>; the ported <see cref="IMiniTable"/> declares it as
+    /// the PascalCase <see cref="IMiniTable.GetValueAt"/>).
     /// </summary>
     /// <param name="miniTable">the selection table.</param>
     /// <param name="row">the row.</param>
     /// <param name="column">the column.</param>
     /// <returns>the cell value.</returns>
-    /// <exception cref="NotSupportedException">when the table is not a <see cref="MiniTable"/>.</exception>
     private static object? GetValueAt(IMiniTable miniTable, int row, int column)
     {
-        if (miniTable is MiniTable table)
-        {
-            return table.GetValueAt(row, column);
-        }
-
-        throw new NotSupportedException(
-            "IMiniTable.getValueAt is not declared by the ported IMiniTable; pass a MiniGrid.MiniTable.");
+        return miniTable.GetValueAt(row, column);
     }
 }

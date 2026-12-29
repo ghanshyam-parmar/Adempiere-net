@@ -91,6 +91,16 @@ public class Datebox
     /// <summary>The width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>; used by the payment-select PayDate editor).</summary>
     public string? Width { get; private set; }
 
+    /// <summary>The tooltip (Java ZK <c>getTooltiptext()</c>/<c>setTooltiptext(String)</c> inherited from
+    /// HtmlBasedComponent; the stand-in keeps it as a property).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>: records the tooltip (the ZK client render is not ported).</summary>
+    public void setTooltiptext(string? tooltiptext) => Tooltiptext = tooltiptext;
+
     /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
     public void setWidth(string? width) => Width = width;
 

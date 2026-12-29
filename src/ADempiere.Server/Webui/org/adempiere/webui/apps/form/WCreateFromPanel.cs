@@ -55,6 +55,26 @@ namespace org.adempiere.webui.apps.form;
     /// <summary>Java dataTable (WListbox).</summary>
     public Component.WListbox dataTable { get; } = new();
 
+    /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c> on the panel; Java WCreateFromPanel extends
+    /// Panel, the ported partial panel is a plain stand-in so the width is only recorded).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
+    /// <summary>Java ZK <c>setWidth(String)</c>: records the width (the ZK client render is not ported).</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c> on the panel; the ported partial panel is a
+    /// plain stand-in so the height is only recorded).</summary>
+    public string? Height { get; private set; }
+
+    /// <summary>Java ZK <c>getHeight()</c>.</summary>
+    public string? getHeight() => Height;
+
+    /// <summary>Java ZK <c>setHeight(String)</c>: records the height (the ZK client render is not ported).</summary>
+    public void setHeight(string? height) => Height = height;
+
     /// <summary>Java <c>getWListbox()</c>.</summary>
     public Component.WListbox getWListbox() => dataTable;
 

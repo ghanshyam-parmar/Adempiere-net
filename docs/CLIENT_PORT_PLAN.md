@@ -13761,3 +13761,32 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   `sendEvent` in the zk.ui.@event stand-in; `Space` spacing/orient; `ToolBarButton` tabindex; `MRole.isPersonalLock()`
   and `isAllow_Info_Product()`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WCreateFromStatementUI full class port)
+
+- `apps/form/WCreateFromStatementUI.cs` rewritten completely (47 -> 438 lines): extends the Core-moved
+  `Compiere.Apps.Forms.CreateFromStatement` controller, `IFormController` (explicit `GetForm`) and `WTableModelListener`;
+  constructor builds `WCreateFromPanel(this)` and the nested `StatementContainer : CustomForm` (`setProcessInfo`:
+  p_WindowNo/m_WindowNo, `ValidTable`, `dynInit`, `zkInit`); fields for the bank account/document no/document type/
+  authorization/tender type/amount from-to/business partner/date from-to labels and editors (TableDir, String, Number
+  Amount, Search, Date); `dynInit` (Refresh button via `confirmPanel.createButton(A_REFRESH)` + onClick listener +
+  `addButton`; lookups 4917 TableDir, MPayment C_DocType_ID TableDir, MPayment TenderType List, C_BPartner_ID 3499
+  Search; `GetC_BankAccount_ID` default; authorization string editor (10/30) + onChange; date-to from
+  `Env.GetContextAsDate(..., StatementDate)`; `loadBankAccount`); `zkInit` (labels/tooltips, 120px/100% Borderlayout +
+  center grid panel, five grid rows with right-aligned labels, editor components and amount/date Hbox combos, full-size
+  panel appended to the container); `onEvent` (ZkEvent target / button / button id; Refresh -> `loadBankAccount` +
+  `tableChanged(null)`); `loadBankAccount` (all filter values -> `GetBankData`); `loadTableOIS` (clear, remove listener
+  from the previous model, `new ListModelTable(data)` + add listener, `setData` with `GetOISColumnNames`,
+  `ConfigureMiniTable`); `info` (checked rows in column 0, amount in column 4 summed with
+  `DisplayType.GetNumberFormat(Amount)`, `setStatusLine(count, "Sum  total")`); `tableChanged` forwards to the partial
+  panel; `getWindowNo`/`dispose`/`getForm`.
+- `Compiere/Apps/Form/CreateFromStatement.cs` moved from ADempiere.Client.WinForms to ADempiere.Core (same namespace,
+  git rename); its private `GetValueAt` now calls `IMiniTable.GetValueAt` (PascalCase) instead of casting to the
+  WinForms `MiniTable`, so the controller compiles in Core while WinForms consumers keep using it.
+- Support: `WCreateFromPanel` Width/Height + setWidth/setHeight/getWidth/getHeight (Java extends Panel; the partial
+  stand-in only records them); `Datebox` Tooltiptext + getTooltiptext/setTooltiptext for the date editors' tooltips.
+- Documented substitutions: Java ICreateFrom/ZK EventListener not implemented (Server does not reference the WinForms
+  interface; onEvent is public); Events.ON_CLICK/ON_CHANGE -> "onClick"/"onChange"; `remove/addTableModelListener`
+  target this form and forward to `v_CreateFromPanel.tableChanged`; sibling window-number convention (m_WindowNo from
+  ProcessInfo).
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
