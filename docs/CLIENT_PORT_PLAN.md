@@ -14066,3 +14066,24 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   over stand-ins; closeActiveWindow checks the tab list since the port has no ZK tab parent; Menupopup/Menuitem
   stand-ins; menu labels via Msg.GetMsg (Java lowercase keys "Close"/"CloseOtherWindows"/"CloseAllWindows").
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WAutoCompleterCity full class port; CityVO moved to Core)
+
+- `window/WAutoCompleterCity.cs` rewritten completely (39 -> 249 non-blank lines): PopupDelayMillis 500; ITEM_More
+  CityVO(-1,"...",-1,""); m_city/m_cities/m_citiesShow; m_maxRows from MSysConfig LOCATION_MAX_CITY_ROWS (7);
+  m_windowNo; ctor registering onSelect; showPopupDelayed (ZK Timer not ported: records PopupRequested); onChanging
+  (popup request, typed text from string/ZkEvent data/component text, refreshData, base call); refreshData (current
+  city cleared when text differs, suggestions whose CityName starts with upper-cased search, max rows + "..." more
+  marker, exact-match sets the city without popup, single existing match suppresses the popup, dictionary/description
+  arrays from CityName/RegionName after clearing the combo); fillList (C_City left join C_Region, client 0/current,
+  optional TAB_INFO region/country filters, ordered by name/region, CityVO rows, visible list with more marker,
+  DBException on SQL error, refreshData("")); setCity; getC_City_ID (-1 when none); getAD_Client_ID;
+  getC_Country_ID/getC_Region_ID from TAB_INFO context; onEvent (selected suggestion -> city, region id written to
+  TAB_INFO C_Region_ID, text set; "..." or null event clears; bounds-guarded).
+- `Compiere/Grid/Ed/CityVO.cs` moved from ADempiere.Client to ADempiere.Core (same Compiere.Grid.Ed namespace,
+  git rename) so the Server project can use it; WinForms CityAutoCompleter keeps compiling against Core.
+- Documented substitutions: ZK Timer/InputEvent not ported (PopupRequested flag; typed text read from
+  string/ZkEvent data/text); AutoComplete listener registry for onSelect; DB.PrepareStatement parameter list +
+  DbDataReader 0-based ordinals, DBException with SQL/parameters, MSysConfig.GetIntValue; Java System.out.println
+  debug prints omitted.
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
