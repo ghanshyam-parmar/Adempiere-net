@@ -218,4 +218,54 @@ public class Combobox
 
         list.Add(listener);
     }
+
+    /// <summary>The tooltip text (Java ZK <c>getTooltiptext()</c>/<c>setTooltiptext(String)</c>; FindWindow sets the
+    /// "select or enter query name" tooltip on the user-query combo box).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? tooltipText) => Tooltiptext = tooltipText;
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
+    /// <summary>Readonly state (Java ZK <c>isReadonly()</c>/<c>setReadonly(boolean)</c>).</summary>
+    public bool Readonly { get; private set; }
+
+    /// <summary>Java ZK <c>setReadonly(boolean)</c>.</summary>
+    public void setReadonly(bool readOnly) => Readonly = readOnly;
+
+    /// <summary>Java ZK <c>isReadonly()</c>.</summary>
+    public bool isReadonly() => Readonly;
+
+    /// <summary>Style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>The text in the combo box's entry (Java ZK <c>getText()</c>/<c>setText(String)</c>; the port has no
+    /// client-side free text, so the typed text is kept here; when unset the selected item's label is shown).</summary>
+    public string? Text { get; private set; }
+
+    /// <summary>Java ZK <c>setText(String)</c>.</summary>
+    public void setText(string? text) => Text = text;
+
+    /// <summary>Java ZK <c>getText()</c>.</summary>
+    public string? getText() => Text ?? SelectedItem?.getLabel();
+
+    /// <summary>Java ZK <c>getValue()</c>: the selected item's value (falling back to its label, as readable item
+    /// labels are the query names in FindWindow), or the free-typed text when nothing is selected.</summary>
+    public string? getValue()
+    {
+        if (SelectedItem is not null)
+        {
+            return SelectedItem.Value?.ToString() ?? SelectedItem.getLabel();
+        }
+
+        return Text;
+    }
 }

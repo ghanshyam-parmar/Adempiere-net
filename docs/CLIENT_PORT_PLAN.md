@@ -13973,3 +13973,38 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   MTable.GetPO/PO.GetID/Set_ValueOfColumn/SaveEx; Trx.TrxName; DB.ExecuteUpdate(sql, parameters: null, trxName);
   Menupopup/Menuitem stand-ins.
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (FindWindow full class port)
+
+- `window/FindWindow.cs` rewritten completely (242 -> 2489 non-blank / 2838 total lines; 56 methods): full port of the
+  2234-line Java FindWindow - the 8-arg constructor (target window, title, table id/name, where extended, find fields,
+  min records, tab id; query with where restriction; Find_Table_ID context for the window and WINDOW_FIND; initPanel,
+  initFind, initFindAdvanced; min-record dispose; modal window title/attributes/size/visibility/show), both tabs' UI
+  construction (MultiTabPart with Find/Advanced Tabpanels, simple tab labels + DocumentNo/Description/Name/Value
+  textboxes + New/Ok/Cancel buttons + rows/grid + border layout + onOk listener; advanced tab toolbar New/Delete/Save
+  buttons, user-query combo with tooltip/readonly/focus/blur/select listeners, Ok/Cancel, listbox with And/Or/bracket/
+  column/operator/query-value/query-to headers + vflex + border layout), simple-tab selection-column and range editors
+  (YesNo -> List 319 fields, Button -> List fields), advanced user-query rows (column/operator/value/value-to/AndOr/
+  brackets editors, bounds, insert/delete), event dispatch (onEvent for Ok/Cancel/New/Delete/Save/selection/focus/blur/
+  paging; valueChange; focus handling), query composition (getWhereClause/codeUserQuery/parseValue/parseString,
+  operators, between/range values, brackets), record count SQL (getTotalRecords/getNoOfRecords), user-query
+  save/delete/parse/code (MUserQuery), product-category subtree lookup, addSelectionColumn/isCreateNew/OnPostVisible/
+  setVisible, getTargetMField, getEditorComponent, SimpleTreeNode, onClose (cancel + dispose), dispose; compatibility
+  2-arg ctor + setTableName/setWhereExtended/setQuery kept for ADWindowPanel/ZkReportViewer.
+- Support members (prepared in the working tree by the earlier findwindow teammate): `Combobox` tooltip/readonly/style/
+  text/getValue + items; `Grid.Vflex`; `ListCell.Id`; `ListItem.Id/Width`; `Row.Visible`; `ToolBar.Width`;
+  `MultiTabPart.Style`; `Listbox.Name`; `Events.ON_FOCUS/ON_BLUR` (committed earlier).
+- Documented substitutions/gaps (full XML remarks in FindWindow.cs): ZK event dispatch not ported (listeners recorded;
+  logic runs through onEvent accepting a ZK Event, ZkEvent or raw target; focus/blur needs an explicit event);
+  ZK auto ids replaced by instance row ids (z_1, ...) + local fellow scanning of row cells; advancedPanel.getChildren
+  (head + rows) -> getItems with shifted indexes, no invalidate, detach removes from items; Env.WINDOW_FIND local
+  const 1110; MColumn.isSuggestSelectionColumn local copy; MProduct.COLUMNNAME_M_Product_Category_ID local const;
+  DecimalFormat.parse -> local parseNumber (culture + grouping-strip fallback); Timestamp -> DateTime;
+  field.addPropertyChangeListener(editor) -> lambda to WEditor.propertyChange; list cell found via component Parent;
+  Window.setVisible is void in the port so a compatibility `new bool setVisible` updates state, records the
+  OnPostVisible echo and returns the flag; Clients.response(new AuFocus) recorded; onClose -> set cancel + dispose;
+  FDialog is the ported recorder. Upstream quirks kept: simple has* flags false (Java field-detection commented out);
+  dead operator-pair-vs-Listbox comparisons in codeUserQuery; cellQueryTo stores the QueryFrom value; cmd_delete's
+  combo-index/userQueries off-by-one with bounds guards; null editor components not appended.
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only; no
+  FindWindow entries).

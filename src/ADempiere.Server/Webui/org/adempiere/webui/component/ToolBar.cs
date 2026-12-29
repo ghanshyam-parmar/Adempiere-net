@@ -15,6 +15,15 @@ public class ToolBar
     /// <summary>The height (Java ZK <c>getHeight()</c>/<c>setHeight(String)</c>).</summary>
     public string? Height { get; private set; }
 
+    /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>; FindWindow's advanced-query toolbar).</summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
     /// <summary>The tooltip (Java ZK <c>getTooltiptext()</c>/<c>setTooltiptext(String)</c>).</summary>
     public string? Tooltiptext { get; private set; }
 

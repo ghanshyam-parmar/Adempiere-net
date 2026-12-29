@@ -31,6 +31,16 @@ public class ListCell : IStyleComponent
     /// <summary>The cell style (Java ZK <c>setStyle</c>/<c>getStyle</c>).</summary>
     public string? Style { get; private set; }
 
+    /// <summary>The component id (Java ZK <c>getId()</c>/<c>setId(String)</c>; FindWindow names its advanced-query
+    /// cells "cellColumn...", "cellQueryFrom...", ...).</summary>
+    public string? Id { get; set; }
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
     /// <summary>The ZK context menu id (Java ZK <c>setContext(String)</c>).</summary>
     public string? Context { get; private set; }
 

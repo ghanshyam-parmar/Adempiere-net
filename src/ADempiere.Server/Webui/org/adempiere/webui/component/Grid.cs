@@ -132,6 +132,15 @@ public class Grid
     /// <summary>Java ZK <c>isVisible()</c>.</summary>
     public bool isVisible() => Visible;
 
+    /// <summary>Vflex (Java ZK <c>getVflex()</c>/<c>setVflex(boolean)</c>; FindWindow's simple-query grid).</summary>
+    public bool Vflex { get; private set; }
+
+    /// <summary>Java ZK <c>setVflex(boolean)</c>.</summary>
+    public void setVflex(bool vflex) => Vflex = vflex;
+
+    /// <summary>Java ZK <c>getVflex()</c>.</summary>
+    public bool getVflex() => Vflex;
+
     /// <summary>Java ZK <c>removeChild(Component)</c>.</summary>
     public bool removeChild(object? child)
     {

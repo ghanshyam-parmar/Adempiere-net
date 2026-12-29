@@ -36,5 +36,14 @@ public class MultiTabPart : AbstractUIPart
 
     /// <summary>Java <c>getComponent()</c> (a Tabbox in Java).</summary>
     public override object? getComponent() => this;
-}
 
+    /// <summary>The style of the part's component (Java <c>winMain.getComponent().setStyle(...)</c>; the port has no
+    /// ZK Tabbox, so the style is recorded on the part).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>setStyle(String)</c> on the part's component.</summary>
+    public void setStyle(string? style) => Style = style;
+
+    /// <summary>Java ZK <c>getStyle()</c> on the part's component.</summary>
+    public string? getStyle() => Style;
+}

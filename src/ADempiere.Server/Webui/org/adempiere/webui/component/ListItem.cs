@@ -87,6 +87,26 @@ public class ListItem
     /// <summary>Sets the owning listbox (port helper for <c>getListbox()</c>).</summary>
     public void setListbox(object? owner) => listbox = owner;
 
+    /// <summary>The component id (Java ZK <c>getId()</c>/<c>setId(String)</c>; FindWindow derives the row's cell and
+    /// list-box ids from it).</summary>
+    public string? Id { get; set; }
+
+    /// <summary>Java ZK <c>getId()</c>.</summary>
+    public string? getId() => Id;
+
+    /// <summary>Java ZK <c>setId(String)</c>.</summary>
+    public void setId(string? id) => Id = id;
+
+    /// <summary>Width (Java ZK <c>getWidth()</c>/<c>setWidth(String)</c>; the FindWindow advanced rows are 100% wide).
+    /// </summary>
+    public string? Width { get; private set; }
+
+    /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
+    public void setWidth(string? width) => Width = width;
+
+    /// <summary>Java ZK <c>getWidth()</c>.</summary>
+    public string? getWidth() => Width;
+
     /// <summary>The component attributes (Java ZK <c>getAttribute/setAttribute</c>).</summary>
     private readonly Dictionary<string, object?> attributes = [];
 

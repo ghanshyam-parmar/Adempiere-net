@@ -90,4 +90,14 @@ public class Row
 
     /// <summary>Java ZK <c>getParent()</c>.</summary>
     public Rows? getParent() => Parent;
+
+    /// <summary>Visible (Java ZK <c>isVisible()</c>/<c>setVisible(boolean)</c>; FindWindow hides the simple-query rows
+    /// whose field is not a selection column).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
 }
