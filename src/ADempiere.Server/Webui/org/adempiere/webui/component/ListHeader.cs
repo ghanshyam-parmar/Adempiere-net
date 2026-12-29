@@ -25,6 +25,16 @@ public class ListHeader : IStyleComponent
     /// <summary>The header text (Java ZK <c>getLabel()</c>).</summary>
     public string? Label { get; private set; }
 
+    /// <summary>The tooltip text (Java ZK <c>getTooltiptext()</c>/<c>setTooltiptext(String)</c>; WAcctViewer sets the raw
+    /// report column name as the header tooltip).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? tooltipText) => Tooltiptext = tooltipText;
+
     /// <summary>The width (Java ZK <c>getWidth()</c>).</summary>
     public string? Width { get; private set; }
 

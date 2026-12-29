@@ -25,4 +25,10 @@ public class Separator : HtmlBasedComponent
 
     /// <summary>Java ZK <c>isBar()</c>.</summary>
     public bool isBar() => Bar;
+
+    /// <summary>Java ZK <c>getOrient()</c>.</summary>
+    public string? getOrient() => Orient;
+
+    /// <summary>Java ZK <c>setOrient(String)</c>: "vertical" for the WAcctViewer query/display split.</summary>
+    public void setOrient(string? orient) => Orient = orient;
 }

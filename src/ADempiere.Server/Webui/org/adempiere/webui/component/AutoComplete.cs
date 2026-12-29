@@ -35,13 +35,13 @@ public class AutoComplete : Combobox
     }
 
     /// <summary>Java ZK <c>getValue()</c>: the text of the combo box.</summary>
-    public string? getValue() => Value;
+    public new string? getValue() => Value;
 
     /// <summary>Java ZK <c>getText()</c>.</summary>
-    public string? getText() => Value;
+    public new string? getText() => Value;
 
     /// <summary>Java ZK <c>setText(String)</c>.</summary>
-    public void setText(string? text) => Value = text;
+    public new void setText(string? text) => Value = text;
 
     private int cols;
 

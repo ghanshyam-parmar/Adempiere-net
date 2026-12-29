@@ -63,6 +63,9 @@ public class Tab
     {
     }
 
+    /// <summary>Java ZK <c>isSelected()</c>: true when the owning tabbox has this tab selected.</summary>
+    public bool isSelected() => getTabbox()?.getSelectedTab() == this;
+
     /// <summary>Java <c>onClose()</c>: closes the linked <see cref="Tabpanel"/> (Java <c>getLinkedPanel().onClose()</c>); the
     /// port keeps the previous <see cref="closeAction"/> fallback when no panel is linked.</summary>
     public void onClose()

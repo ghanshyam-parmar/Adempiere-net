@@ -43,6 +43,16 @@ public class Tabpanel
     /// <summary>Java ZK <c>setWidth(String)</c>.</summary>
     public void setWidth(string? width) => Width = width;
 
+    /// <summary>Style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>; WAcctViewer sets "position: relative" on the
+    /// result tab panel).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
     /// <summary>Enabled.</summary>
     public bool Enabled { get; private set; }
 

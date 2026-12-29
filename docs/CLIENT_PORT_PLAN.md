@@ -13901,3 +13901,33 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Adempiere.Core.Domains.Models; ValueChangeEvent ctor (source, propertyName, newValue, oldValue); addActionListener
   kept as a storing compatibility method although Java's body is empty.
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WAcctViewer full class port)
+
+- `acct/WAcctViewer.cs` rewritten completely (46 -> 1605 non-blank / 1917 total lines): all Java fields/constructors
+  (default, client/table/record/lookup, plus compatibility members), `init`, `dynInit`, `stateChanged`, `onEvent`,
+  `actionAcctSchema`, `sortAddItem`, `actionQuery`, `actionDocument`, `actionTable`, `actionButton`, `actionZoom`,
+  `actionRePost`, `isLookup`, `actionExportExcel`, `makePrefix`; real UI construction (Borderlayout/Tabbox/Tab/Tabpanel,
+  query panel with AcctSchema/PostingType/Table/Org/date/amount/account/document/record filters, sort boxes, display
+  options, result table with headers incl. User1..4 names, paging, drill-down and re-post buttons); Fact_Acct query
+  through `WAcctViewerData` (7 methods widened protected -> protected internal for same-package access:
+  fillAcctSchema, fillPostingType, fillTable, fillOrg, getButtonText, getButtonRecordID, query); zoom, re-post and
+  Excel export wiring.
+- `acct/WAcctViewerData.cs`: access widenings only (+7/-7; 613 total lines).
+- Support members added: `Listbox` getStyle/setStyle (+ findwindow's setName/getName on the same file); `ListHeader`
+  getTooltiptext/setTooltiptext; `Paging` setAutohide/isAutohide; `Separator` getOrient/setOrient; `Tab` isSelected();
+  `Tabpanel` getStyle/setStyle; `Checkbox` setVisible/isVisible; `Events.ON_CHECK` (+ findwindow's ON_FOCUS/ON_BLUR on
+  the same file); `AutoComplete` `new` on getValue/getText/setText to resolve CS0108 caused by Combobox's new getters.
+- Documented substitutions/gaps: ZK widgets are ported stand-ins (state/layout/attributes/listeners only; no browser
+  DOM); ZkEvent/ZK Event/raw target accepted, event names by string, no client event bus; Borderlayout.setParent records
+  only (window appendChild); Tabbox has no setParent (center.appendChild); Iframe stand-in; Listhead/Listheader ->
+  ListHead/ListHeader; select-mold auto-selection via afterInsert + first-table selection; WListbox.setModel only
+  stores, so `table.renderAll()` is called after setModel; raw ListModelTable adapted to ListModelTable<object?> from
+  RModel.getRows(); export uses a private nested AbstractExcelExporter adapter (WinForms RModelExcelExporter not
+  referenced by Server), temp-path file exposed via ExportFile/ExportFileName/LastDownload + ExportReady (Filedownload
+  not ported); MAcctSchemaElement column/table name via MColumn.Get + MTable; SessionManager.getAppDesktop cast to
+  IDesktop; InfoPanel nullable; AEnv.showWindow does not block modally (sequential isCancelled/isOk kept);
+  WAcctViewerData.buttonRecordID dictionary represents Java null entries by removing the key. Preserved upstream
+  quirks: actionButton final xor branch (Record_ID=0 for selRecord), only sortBy2..4 overwrite, actionDocument only
+  disables sel1..sel8, duplicate bExport branch, no-op print; displayQty/documentInfo selected at end of dynInit.
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

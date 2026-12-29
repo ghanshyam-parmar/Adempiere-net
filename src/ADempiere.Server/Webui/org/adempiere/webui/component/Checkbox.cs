@@ -39,6 +39,16 @@ public class Checkbox
     /// <summary>Java <c>setEnabled</c>.</summary>
     public void setEnabled(bool enabled) => Enabled = enabled;
 
+    /// <summary>Visibility (Java ZK <c>setVisible(boolean)</c>/<c>isVisible()</c>; the WAcctViewer force-post check box is
+    /// shown/hidden with the re-post button).</summary>
+    public bool Visible { get; private set; } = true;
+
+    /// <summary>Java ZK <c>setVisible(boolean)</c>.</summary>
+    public void setVisible(bool visible) => Visible = visible;
+
+    /// <summary>Java ZK <c>isVisible()</c>.</summary>
+    public bool isVisible() => Visible;
+
     /// <summary>The tooltip text (Java ZK setTooltiptext/getTooltiptext).</summary>
     public string? Tooltiptext { get; private set; }
 

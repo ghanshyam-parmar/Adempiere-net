@@ -135,7 +135,7 @@ public class WAcctViewerData
     }
 
     /// <summary>Java <c>fillAcctSchema(Listbox cb)</c>: appends one (C_AcctSchema_ID, Name) KeyNamePair per schema.</summary>
-    protected void fillAcctSchema(Component.Listbox cb)
+    protected internal void fillAcctSchema(Component.Listbox cb)
     {
         if (ASchemas is null)
         {
@@ -155,7 +155,7 @@ public class WAcctViewerData
     }
 
     /// <summary>Java <c>fillPostingType(Listbox cb)</c>: the PostingType list (AD_Reference_ID 125) values.</summary>
-    protected void fillPostingType(Component.Listbox cb)
+    protected internal void fillPostingType(Component.Listbox cb)
     {
         const int AD_Reference_ID = 125;
         var pt = MRefList.GetList(Env.GetCtx(), AD_Reference_ID, true);
@@ -168,7 +168,7 @@ public class WAcctViewerData
 
     /// <summary>Java <c>fillTable(Listbox cb)</c>: the Posted tables as (TableName, translated key column name) ValueNamePairs;
     /// also fills tableInfo (TableName, AD_Table_ID).</summary>
-    protected void fillTable(Component.Listbox cb)
+    protected internal void fillTable(Component.Listbox cb)
     {
         var sql = "SELECT AD_Table_ID, TableName FROM AD_Table t "
             + "WHERE EXISTS (SELECT * FROM AD_Column c"
@@ -199,7 +199,7 @@ public class WAcctViewerData
 
     /// <summary>Java <c>fillOrg(Listbox cb)</c>: the empty KeyNamePair plus the client's organisations (AD_Org_ID, Name)
     /// ordered by Value.</summary>
-    protected void fillOrg(Component.Listbox cb)
+    protected internal void fillOrg(Component.Listbox cb)
     {
         var pp = new KeyNamePair(0, "");
         cb.appendItem(pp.Name, pp);
@@ -224,7 +224,7 @@ public class WAcctViewerData
 
     /// <summary>Java <c>getButtonText(String tableName, String columnName, String selectSQL)</c>: the embedded TableDir
     /// lookup value for the row selected by selectSQL; falls back to "&lt;selectSQL&gt;" on error.</summary>
-    protected string getButtonText(string tableName, string columnName, string selectSQL)
+    protected internal string getButtonText(string tableName, string columnName, string selectSQL)
     {
         //  SELECT (<embedded>) FROM tableName avd WHERE avd.<selectSQL>
         var sql = new System.Text.StringBuilder("SELECT (");
@@ -253,7 +253,7 @@ public class WAcctViewerData
 
     /// <summary>Java <c>getButtonRecordID(String keyColumn)</c>: the selected record id stored for the button column (0
     /// when none).</summary>
-    protected int getButtonRecordID(string keyColumn)
+    protected internal int getButtonRecordID(string keyColumn)
     {
         if (buttonRecordID.TryGetValue(keyColumn, out var record_id) && record_id != 0)
         {
@@ -266,7 +266,7 @@ public class WAcctViewerData
     /// <summary>Java <c>query()</c>: builds the Fact_Acct where/order clause from the selection state (schema, posting
     /// type, document or whereInfo + dates + org), applies grouping and the Amount totals, runs the query and returns the
     /// report model.</summary>
-    protected RModel query()
+    protected internal RModel query()
     {
         //  Set Where Clause
         var whereClause = new System.Text.StringBuilder();

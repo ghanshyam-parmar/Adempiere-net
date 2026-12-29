@@ -38,4 +38,13 @@ public class Paging : HtmlBasedComponent
 
     /// <summary>Java ZK <c>isDetailed()</c>.</summary>
     public bool isDetailed() => Detailed;
+
+    /// <summary>Whether the pager hides itself when there is only one page (Java ZK <c>isAutohide()</c>/<c>setAutohide(boolean)</c>).</summary>
+    public bool Autohide { get; private set; }
+
+    /// <summary>Java ZK <c>setAutohide(boolean)</c>.</summary>
+    public void setAutohide(bool autohide) => Autohide = autohide;
+
+    /// <summary>Java ZK <c>isAutohide()</c>.</summary>
+    public bool isAutohide() => Autohide;
 }

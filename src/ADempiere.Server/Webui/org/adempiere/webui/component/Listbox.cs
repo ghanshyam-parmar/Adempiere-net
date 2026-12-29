@@ -36,6 +36,16 @@ public class Listbox : ISclassComponent
     /// <summary>Height (Java setHeight).</summary>
     public string? Height { get; set; }
 
+    /// <summary>Style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>; the WAcctViewer result table sets its overflow
+    /// style here).</summary>
+    public string? Style { get; private set; }
+
+    /// <summary>Java ZK <c>getStyle()</c>.</summary>
+    public string? getStyle() => Style;
+
+    /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
+    public void setStyle(string? style) => Style = style;
+
     /// <summary>Fixed layout (Java setFixedLayout).</summary>
     public bool fixedLayout { get; set; }
 
@@ -590,6 +600,16 @@ public class Listbox : ISclassComponent
 
     /// <summary>The component id (Java ZK <c>setId</c>/<c>getId</c>).</summary>
     public string? Id { get; set; }
+
+    /// <summary>The component name (Java ZK <c>getName()</c>/<c>setName(String)</c>; FindWindow names the
+    /// column/operator/And-Or/bracket list boxes "listColumn", "listOperator", ...).</summary>
+    public string? Name { get; set; }
+
+    /// <summary>Java ZK <c>setName(String)</c>.</summary>
+    public void setName(string? name) => Name = name;
+
+    /// <summary>Java ZK <c>getName()</c>.</summary>
+    public string? getName() => Name;
 
     /// <summary>Java ZK <c>setId(String)</c>.</summary>
     public void setId(string? id) => Id = id;

@@ -110,6 +110,15 @@ namespace org.zkoss.zk.ui.@event
         /// <summary>onSelect.</summary>
         public const string ON_SELECT = "onSelect";
 
+        /// <summary>onCheck.</summary>
+        public const string ON_CHECK = "onCheck";
+
+        /// <summary>onFocus.</summary>
+        public const string ON_FOCUS = "onFocus";
+
+        /// <summary>onBlur.</summary>
+        public const string ON_BLUR = "onBlur";
+
         /// <summary>onDoubleClick.</summary>
         public const string ON_DOUBLE_CLICK = "onDoubleClick";
 
