@@ -3,6 +3,15 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.adempiere.webui.component.Button</c> (74 J): a ZK Button with Name and Enabled helpers.</summary>
 public class Button : ISclassComponent
 {
+    /// <summary>Java ZK <c>Component.getParent()</c>: the parent component (the list cell for a rendered editor).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>.</summary>
+    public void setParent(object? parent) => Parent = parent;
+
     /// <summary>The popup opened by the button (Java ZK <c>getPopup()</c>/<c>setPopup(Popup)</c>).</summary>
     public object? Popup { get; private set; }
 
@@ -47,6 +56,15 @@ public class Button : ISclassComponent
 
     /// <summary>The style (Java ZK <c>getStyle()</c>/<c>setStyle(String)</c>).</summary>
     public string? Style { get; private set; }
+
+    /// <summary>The image content (Java ZK <c>setImageContent(Object)</c>; the port stores the ZK image stand-in).</summary>
+    public object? ImageContent { get; private set; }
+
+    /// <summary>Java ZK <c>setImageContent(Object)</c>.</summary>
+    public void setImageContent(object? imageContent) => ImageContent = imageContent;
+
+    /// <summary>Java ZK <c>getImageContent()</c>.</summary>
+    public object? getImageContent() => ImageContent;
 
     /// <summary>Java ZK <c>setStyle(String)</c>.</summary>
     public void setStyle(string? style) => Style = style;

@@ -5,6 +5,15 @@ namespace org.adempiere.webui.component;
 /// AEnv lives in the WinForms client only, so the port leaves Format null (documented reduction).</remarks>
 public class Datebox
 {
+    /// <summary>Java ZK <c>Component.getParent()</c>: the parent component (the list cell for a rendered editor).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>.</summary>
+    public void setParent(object? parent) => Parent = parent;
+
     /// <summary>The value (Java getValue).</summary>
     public object? Value { get; set; }
 

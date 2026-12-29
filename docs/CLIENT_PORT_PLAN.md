@@ -13790,3 +13790,43 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   target this form and forward to `v_CreateFromPanel.tableChanged`; sibling window-number convention (m_WindowNo from
   ProcessInfo).
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (GridTabListItemRenderer + WebEditorFactory + WButtonEditor full class ports)
+
+- `component/GridTabListItemRenderer.cs` rewritten completely (83 -> 519 lines): renderers `ListItem`/`ListCell` rows
+  from the row value array (visibility walk over ancestor chain; per-column displayed-grid check; editor cache per
+  `GridField`; paging row index; current editable row renders the editor cell via `getEditorCell`, otherwise read-only
+  text via `getDisplayText` truncated to 60 chars + tooltip, right/center alignment, or a disabled check box for YesNo);
+  `CellListener` forwards onDoubleClick to the owning list box (`Events.sendEvent`); `getEditorCell` wires the button
+  editor's window-panel action listener or the `GridTabDataBinder`, adds the field property-change handler, popup menu
+  and `fillHorizontal`; `stopEditing` detaches editors, writes labels/check boxes and removes listeners;
+  `getColumnIndex`, `getControls` (DETACH_ON_RENDER), `newListcell`/`newListitem`, `getDisplayText` (encrypted
+  masking, lookup cache + lookup name, Timestamp date format, numeric number format, Button/Image cases),
+  `isInitialize`, `getEditors`, `setPaging`, `doTry`/`doCatch`/`doFinally` lookup cache lifecycle; `getDisplayText`
+  helpers for stand-in parent chain/detach.
+- `editor/WebEditorFactory.cs` rewritten completely (18 -> 250 lines): full display-type dispatch to the ported
+  editors (WStringEditor/WPasswordEditor for String/PrinterName/Text/TextLong; WFilenameEditor/WFileDirectoryEditor;
+  WNumberEditor for numeric; WYesNoEditor (label cleared for table editors); date family WTimeEditor/WDatetimeEditor/
+  WDateEditor; WButtonEditor with MImage -> AImage button content; WTableDirEditor for TableDir/Table/List/ID;
+  WUrlEditor; WSearchEditor; WLocationEditor; WLocatorEditor; WAccountEditor; WImageEditor; WBinaryEditor;
+  WPAttributeEditor; WAssignmentEditor; WChartEditor; WUnknownEditor fallback); null for null/heading fields; User1-4
+  label replaced by the C_AcctSchema element name (MAcctSchema.GetAcctSchemaElement).
+- `editor/WButtonEditor.cs` rewritten completely (79 -> 231 lines): button editor with Java field/init behaviour
+  (label " ", field header label/tooltip; PaymentRule 195 + Payment16.png, DocAction 135 + Process16.png,
+  CreateFrom + Copy16.png, Record_ID + Zoom16.png + ZoomDocument label, Posted 234 + InfoAccount16.png; lookup for
+  *_ID Search columns and AD_Reference_Value List columns); `getProcess_ID`, `getGridField`, `getDisplay`, `getValue`
+  (m_values as Java), `isMandatory`/`setMandatory`, `setValue` (map/lookup/header), `getComponent`, `isReadWrite`/
+  `setReadWrite` (button enabled state), `getValues`, `readReference` (AD_Ref_List / AD_Ref_List_Trl query via
+  DB.PrepareStatement), duplicate-free `addActionListener`, `getEvents`, `onEvent` (onClick -> ActionEvent with
+  column name and ON_CLICK -> each listener.actionPerformed).
+- Support: `org.zkoss.image.AImage` stand-in (image bytes); `Button.setImageContent/getImageContent/isEnabled`;
+  `ListCell` tooltip + children/parent; `ListItem`/`Listbox`/`Textbox`/`Checkbox`/`Combobox`/`Datebox`/`Button`
+  `Parent`/`getParent`/`setParent` links + `Checkbox.setDisabled`; `ProcessPanel` createEditor call unchanged (factory
+  Java null return kept with null!); `WPayment` null-safe button.getValues().
+- Documented substitutions: ZK Listitem/Listcell/RendererCtrl interfaces not ported (stand-ins keep the state);
+  editor component parent links and detach reimplemented over the stand-ins; GridField property-change delegate
+  registration; WButtonEditor action listener adapted to AbstractADWindowPanel.actionPerformed when the panel does not
+  implement ActionListener; WEditor not a ContextMenuListener (as cast, like ProcessPanel); Timestamp -> DateTime,
+  BigDecimal -> decimal. Factory keeps Java null return for heading/null fields with null! (callers pass to non-null
+  parameters).
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

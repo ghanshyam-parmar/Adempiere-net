@@ -318,7 +318,7 @@ public class WPayment : Component.Window, CPaymentEditor
     {
         this.windowNo = windowNo;
         var buttonValues = new Dictionary<string, string?>();
-        foreach (var entry in button.getValues())
+        foreach (var entry in button.getValues() ?? [])
         {
             buttonValues[entry.Key] = entry.Value;
         }

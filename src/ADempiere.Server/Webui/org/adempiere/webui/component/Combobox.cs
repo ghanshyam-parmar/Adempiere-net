@@ -3,6 +3,15 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.adempiere.webui.component.Combobox</c> (138 J): enabled flag, appendItem, removeAllItems.</summary>
 public class Combobox
 {
+    /// <summary>Java ZK <c>Component.getParent()</c>: the parent component (the list cell for a rendered editor).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>.</summary>
+    public void setParent(object? parent) => Parent = parent;
+
     private readonly List<ComboItem> items = [];
 
     /// <summary>The component id (Java ZK <c>getId()</c>/<c>setId(String)</c>).</summary>

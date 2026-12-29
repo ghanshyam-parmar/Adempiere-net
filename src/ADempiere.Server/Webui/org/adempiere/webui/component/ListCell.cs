@@ -4,6 +4,15 @@ namespace org.adempiere.webui.component;
 /// style, column index, attributes and the ZK event-listener registry used by <see cref="WListItemRenderer"/>.</summary>
 public class ListCell : IStyleComponent
 {
+    /// <summary>The tooltip text (Java ZK <c>setTooltiptext</c>/<c>getTooltiptext</c>).</summary>
+    public string? Tooltiptext { get; private set; }
+
+    /// <summary>Java ZK <c>setTooltiptext(String)</c>.</summary>
+    public void setTooltiptext(string? text) => Tooltiptext = text;
+
+    /// <summary>Java ZK <c>getTooltiptext()</c>.</summary>
+    public string? getTooltiptext() => Tooltiptext;
+
     /// <summary>The cell text (Java super(str)).</summary>
     public string? Value { get; }
 

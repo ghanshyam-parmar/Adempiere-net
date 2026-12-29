@@ -4,6 +4,15 @@ namespace org.adempiere.webui.component;
 /// selection, style and owning listbox).</summary>
 public class ListItem
 {
+    /// <summary>Java ZK <c>Component.getParent()</c>: the owning listbox.</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>.</summary>
+    public void setParent(object? parent) => Parent = parent;
+
     /// <summary>The label.</summary>
     public string? Label { get; }
 

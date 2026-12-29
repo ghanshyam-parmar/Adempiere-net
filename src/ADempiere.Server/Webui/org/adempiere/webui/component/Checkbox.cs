@@ -3,6 +3,18 @@ namespace org.adempiere.webui.component;
 /// <summary>Port of <c>org.adempiere.webui.component.Checkbox</c> (124 J): enabled/text (strips '&amp;')/selected helpers.</summary>
 public class Checkbox
 {
+    /// <summary>Java ZK <c>Component.getParent()</c>: the parent component (the list cell for a rendered check box).</summary>
+    public object? Parent { get; private set; }
+
+    /// <summary>Java ZK <c>getParent()</c>.</summary>
+    public object? getParent() => Parent;
+
+    /// <summary>Java ZK <c>setParent(Component)</c>.</summary>
+    public void setParent(object? parent) => Parent = parent;
+
+    /// <summary>Java ZK <c>setDisabled(boolean)</c>: disables the check box when true.</summary>
+    public void setDisabled(bool disabled) => Enabled = !disabled;
+
     /// <summary>Java ZK <c>Checkbox()</c>.</summary>
     public Checkbox()
     {
