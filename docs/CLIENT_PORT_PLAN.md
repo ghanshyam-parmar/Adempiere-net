@@ -13954,3 +13954,22 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Support: `org.zkoss.zhtml.Text` stand-in (value); `Events.ON_CANCEL` + `Events.inEventListener()` (false: no ZK
   event thread); `Hbox` Align/setAlign/getAlign.
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (ADTreeOnDropListener full class port)
+
+- `component/ADTreeOnDropListener.cs` rewritten completely (33 -> ~330 non-blank lines): fields (tree/SimpleTreeModel/
+  MTree/windowNo + static logger), ctor, `onEvent` (DropEvent between different rows -> source/target Treeitem from
+  Treerow parents -> moveNode values), `moveNode(node,node)` (same-node guard; MTreeNode summary -> menu popup with
+  insert.after/move.into items at the rendered target row; non-summary -> moveNode(node,node,false)),
+  `moveNode(node,node,moveInto)` (parent column/table key columns; remove from old parent; new parent/index; insert;
+  render + select moved item; send tree onSelect; persist old-parent and new-parent child order: parent-column update
+  through MTable.GetPO + PO.Set_ValueOfColumn + SaveEx and UPDATE Parent_ID/SeqNo/Updated = SysDate per child in an
+  ADTree Trx; commit, rollback + FDialog.error("TreeUpdateError") on exception; close), nested `MenuListener` (click on
+  Menuitem -> InsertAfter/MoveInto). Read-only `no` update result kept as in Java.
+- Support: `Menupopup` stand-in (children, page, open target); `Menuitem` (ctors, Value/getValue/setValue, getLabel);
+  `SimpleTreeNode` helpers getData/getChildCount/getChildAt/getChildren/toString.
+- Documented substitutions: Tree.renderItemByPath(int[])/setSelectedItem stand-ins; DropEvent/Treerow/Treeitem
+  stand-ins; MTreeNode child-at loop over SimpleTreeNode children (ported MTreeNode has no child-at accessor);
+  MTable.GetPO/PO.GetID/Set_ValueOfColumn/SaveEx; Trx.TrxName; DB.ExecuteUpdate(sql, parameters: null, trxName);
+  Menupopup/Menuitem stand-ins.
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

@@ -6,6 +6,27 @@ namespace org.adempiere.webui.component;
 /// </summary>
 public class Menuitem
 {
+    /// <summary>Java ZK <c>Menuitem()</c>.</summary>
+    public Menuitem()
+    {
+    }
+
+    /// <summary>Java ZK <c>Menuitem(String label)</c>.</summary>
+    public Menuitem(string? label) => Label = label;
+
+    /// <summary>The menu item value (Java ZK <c>getValue()</c>/<c>setValue(Object)</c>; the tree drop menu uses
+    /// "InsertAfter"/"MoveInto").</summary>
+    public object? Value { get; private set; }
+
+    /// <summary>Java ZK <c>getValue()</c>.</summary>
+    public object? getValue() => Value;
+
+    /// <summary>Java ZK <c>setValue(Object)</c>.</summary>
+    public void setValue(object? value) => Value = value;
+
+    /// <summary>Java ZK <c>getLabel()</c>.</summary>
+    public string? getLabel() => Label;
+
     /// <summary>The owning popup (Java ZK <c>getParent()</c>).</summary>
     public object? Parent { get; private set; }
 

@@ -22,4 +22,19 @@ public class SimpleTreeNode : org.adempiere.webui.util.ISimpleTreeNode
         Name = name;
         this.recordId = recordId;
     }
+
+    /// <summary>Java <c>getData()</c>.</summary>
+    public object? getData() => Data;
+
+    /// <summary>Java <c>getChildCount()</c>.</summary>
+    public int getChildCount() => Children.Count;
+
+    /// <summary>Java <c>getChildAt(int)</c>: the child at the index (null when out of range).</summary>
+    public SimpleTreeNode? getChildAt(int index) => index >= 0 && index < Children.Count ? Children[index] : null;
+
+    /// <summary>Java <c>getChildren()</c>.</summary>
+    public List<SimpleTreeNode> getChildren() => Children;
+
+    /// <summary>Java <c>toString()</c>: the data's string form.</summary>
+    public override string ToString() => Data?.ToString() ?? Name ?? string.Empty;
 }
