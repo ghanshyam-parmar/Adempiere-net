@@ -14008,3 +14008,39 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   combo-index/userQueries off-by-one with bounds guards; null editor components not appended.
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only; no
   FindWindow entries).
+
+### 2026-12-29 (ADTreeFavoriteOnDropListener full class port)
+
+- `component/ADTreeFavoriteOnDropListener.cs` rewritten completely (85 -> 750 non-blank / 854 total lines): static
+  tree/model/windowNo/tree-favorite id and role/client/org/user ids; `create` (stores tree/model/windowNo, resolves the
+  tree-favorite id via MTreeFavorite.GetTreeID, returns the listener); `onEvent` (onRightClick -> row's SimpleTreeNode
+  -> menuItemList; DropEvent between different rows: favorite-node drag with duplicate checks through
+  MTreeFavorite.IsMenuAvailable and same-folder move / "its.already.there" warning / folder-target insert-after or
+  move-into popup, and menu-panel drag inserting a menu node after the target or into the folder with duplicate
+  checks); `showDialog` (FDialog.warn its.already.there); `menuItemList` (render/select target, send onRightClick,
+  popup with Delete, Expand/Collapse from MTreeFavoriteNode.IsCollapsible, Rename folder, add.folder); `addNewFolder`
+  (new MTreeFavoriteNode summary folder with AD_Client_ID/AD_Org_ID/AD_Tree_Favorite_ID/NodeName/Parent_ID/SeqNo, save
+  or AdempiereException, new MTreeNode + SimpleTreeNode, model add at index, render/select, send onSelect, warning on
+  exception); static `insertNodeMenu` (new MTreeFavoriteNode for menu id, save, MMenu name/action, MTreeNode +
+  SimpleTreeNode, insert after duplicate/at index, render/select/onSelect); static `deleteNodeMenu` (recursive
+  ad_tree_favorite_node delete with parameter and model removal when rows were deleted); static `moveNode` overloads
+  (drop on child -> move after, drop on summary -> insert.after/move.into popup; move removes from old parent, inserts at
+  new index, selects + sends onSelect, persists AD_Tree_Favorite_Node Parent_ID/SeqNo/Updated for old-parent and
+  new-parent children in an ADTreeFavoriteNode Trx, commit/rollback + FDialog.error("Tree Update Error")/close);
+  nested listeners DeleteListener, public AddFolderListener, RenameFolderListener (WStringEditorDialog + model
+  renameNode), CollExpdListener (IsCollapsible toggle + SaveEx), MenuListener (InsertAfter/MoveInto).
+- Compatibility kept: instance properties Tree/treeModel/mTreeFavorite/WindowNo and create(object? tree, model,
+  MTreeFavorite, int windowNo = 0) so SimpleFavoriteTreeModel's `create(tree, treeModel, mTreeFavorite, windowNo)` and
+  the public AddFolderListener(SimpleTreeNode) ctor keep working. Internal Java static tree/treeModel/windowNo fields
+  are named s_tree/s_treeModel/s_windowNo (C# cannot have a static field and instance property with the same name);
+  private listeners call the static helpers.
+- Support: `Menuitem` (label,image) ctor + Image/getImage/setImage; `Menupopup.open(target, position)` + Position.
+  The drag/menu/selection mechanisms are the ported tree/menu stand-ins already present (Events.sendEvent records the
+  event; Menupopup records the opened target/position).
+- Documented substitutions: ZK Event/ZkEvent/DropEvent targets (no MouseEvent class; right-click target is the
+  Treerow); SimpleTreeNode children helpers (getChildAt/getChildCount) and MTreeNode name via GetName; MTreeFavoriteNode
+  generated properties (AD_Org_ID, IsSummary, NodeName, Parent_ID, SeqNo) with Set_ValueOfColumn for the read-only
+  AD_Tree_Favorite_ID/AD_Menu_ID columns and "Y"/"N" IsCollapsible; PO.Save(null)/SaveEx; MMenu generated Name/Action;
+  WStringEditorDialog/IDesktop.showWindow; DB.ExecuteUpdate parameter/trxName overloads and Trx.TrxName; upstream
+  quirks kept (duplicate-check conditions, menu labels using the MENU_ITEM constants as message keys).
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

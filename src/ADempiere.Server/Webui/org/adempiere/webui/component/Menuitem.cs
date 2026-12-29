@@ -14,6 +14,22 @@ public class Menuitem
     /// <summary>Java ZK <c>Menuitem(String label)</c>.</summary>
     public Menuitem(string? label) => Label = label;
 
+    /// <summary>Java ZK <c>Menuitem(String label, String image)</c>.</summary>
+    public Menuitem(string? label, string? image)
+    {
+        Label = label;
+        Image = image;
+    }
+
+    /// <summary>The menu item image (Java ZK <c>getImage()</c>/<c>setImage(String)</c>).</summary>
+    public string? Image { get; private set; }
+
+    /// <summary>Java ZK <c>setImage(String)</c>.</summary>
+    public void setImage(string? image) => Image = image;
+
+    /// <summary>Java ZK <c>getImage()</c>.</summary>
+    public string? getImage() => Image;
+
     /// <summary>The menu item value (Java ZK <c>getValue()</c>/<c>setValue(Object)</c>; the tree drop menu uses
     /// "InsertAfter"/"MoveInto").</summary>
     public object? Value { get; private set; }

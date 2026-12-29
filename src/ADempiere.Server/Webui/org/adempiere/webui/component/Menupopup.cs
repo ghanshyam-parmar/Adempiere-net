@@ -13,6 +13,16 @@ public class Menupopup : HtmlBasedComponent
     /// <summary>Java ZK <c>open(Component target)</c>: records the target the popup was opened on.</summary>
     public void open(object? target) => OpenTarget = target;
 
+    /// <summary>The open position (Java ZK <c>open(Component, String position)</c>: "after_pointer", "overlap", ...).</summary>
+    public string? Position { get; private set; }
+
+    /// <summary>Java ZK <c>open(Component target, String position)</c>.</summary>
+    public void open(object? target, string? position)
+    {
+        OpenTarget = target;
+        Position = position;
+    }
+
     /// <summary>Whether the popup was opened (port-only).</summary>
     public bool Opened { get; private set; }
 }
