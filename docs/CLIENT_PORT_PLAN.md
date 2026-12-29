@@ -14087,3 +14087,13 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   DbDataReader 0-based ordinals, DBException with SQL/parameters, MSysConfig.GetIntValue; Java System.out.println
   debug prints omitted.
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WTableColumn full class port)
+
+- `component/WTableColumn.cs` rewritten completely (76 -> ~150 lines): preferredWidth field added; no-arg ctor = 75;
+  int ctor sets width + preferredWidth and the Java defaults (minWidth 15, maxWidth Integer.MAX_VALUE, resizable,
+  null header); setWidth/setPreferredWidth clamp to [minWidth, maxWidth]; setMinWidth raises the minimum to >= 0 then
+  raises width/preferredWidth to it when smaller; setMaxWidth raises the maximum to >= minWidth then lowers
+  width/preferredWidth to it when larger; getPreferredWidth returns the preferred width (was wrongly the width);
+  header value, resizable, column class accessors as Java.
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
