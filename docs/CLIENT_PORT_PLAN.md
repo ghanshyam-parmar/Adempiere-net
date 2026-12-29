@@ -13678,3 +13678,20 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   (outLocaleJavaScript host hook), `org.zkoss.util.Locales` (thread-local), `org.zkoss.lang.Strings`
   (isEmpty/escape); `Clients.response(key, value)`/`response(value)`/`confirmClose` recording.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (ListModelTable full class port)
+
+- `component/ListModelTable.cs` rewritten completely (148 -> 348 lines): rows now Java-faithful row lists
+  (`List<List<object?>> innerList`); collection constructor (row-list elements, max row size = column count,
+  ArgumentException for non-list elements); `getNoColumns`, `addColumn`/`ensureRowSize` (rows grown with nulls / shrunk
+  to the column count), `setNoColumns`, `getNoRows`, `getSize`, `getElementAt`, `getInnerList`, `add(object?)`,
+  `remove(int)`, `removeRange(int,int)`, `clear`; `getDataAt` (ArgumentException "Attempted to access nonexistent
+  ListModelTable field at rowIndex, columnIndex"); `setDataAt` (row/column ArgumentException messages, sets the cell and
+  fires the WTableModelEvent(this,row,col)); `setNoRows` (grow with null rows sized to the column count or removeRange);
+  `addTableModelListener` (null ignored, no duplicates)/`removeTableModelListener`/`fireTableChange`; `sort`
+  (IListModelExt sorter or IComparer<object?>/IComparer<List<object?>> over the rows; fires the ALL_ROWS/ALL_COLUMNS
+  WTableModelEvent); `getValueAt`/`setValueAt`/`getRowCount` aliases; `updateComponent(row)`/`updateComponent(from,to)`
+  (records the request in UpdateRequests and forwards to OnUpdateComponent — the ZK ListDataEvent dispatch is not
+  ported); `setSorter`; port-compat `addRow(T)` helper kept.
+- `WebuiSupport/Component/IListModelExt.cs` added (ZK ListModelExt sort interface stand-in).
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
