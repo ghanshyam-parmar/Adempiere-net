@@ -20,4 +20,13 @@ public class Hbox : HtmlBasedComponent
 
     /// <summary>Java ZK <c>getPack()</c>.</summary>
     public string? getPack() => Pack;
+
+    /// <summary>Horizontal alignment (Java ZK <c>getAlign()</c>/<c>setAlign(String)</c>).</summary>
+    public string? Align { get; private set; }
+
+    /// <summary>Java ZK <c>setAlign(String)</c>.</summary>
+    public void setAlign(string? align) => Align = align;
+
+    /// <summary>Java ZK <c>getAlign()</c>.</summary>
+    public string? getAlign() => Align;
 }

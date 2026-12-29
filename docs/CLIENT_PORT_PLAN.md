@@ -13931,3 +13931,26 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   quirks: actionButton final xor branch (Record_ID=0 for selRecord), only sortBy2..4 overwrite, actionDocument only
   disables sel1..sel8, duplicate bExport branch, no-op print; displayQty/documentInfo selected at end of dynInit.
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WAppsAction + Messagebox full class ports)
+
+- `component/WAppsAction.cs` rewritten completely (40 -> ~140 lines): action name, accelerator, tooltip text,
+  button; constructors (2-arg -> 3-arg); tooltip from the argument or `Msg.GetMsg(ctx, action)`; '&' mnemonic strip
+  (appending "@x" to the accelerator), 16px action image via `AEnv.getImage(name + "16" + ".png", false)`; Button with
+  tooltip, name `btn`+action, id action, image + no label when an image exists or the translated tooltip as label;
+  `LayoutUtils.addSclass("action-button", button)`; `getName`/`getButton`/`getCtrlKeys`; compatibility properties
+  Name/Accelerator/toolTipText/Button. Upstream quirk kept: the Java constructor tests the null field m_accelerator,
+  so the accelerator is always "" (documented).
+- `component/Messagebox.cs` rewritten completely (86 -> ~390 lines): message/icon fields, public static logger,
+  `zhtml.Text` message, seven buttons from WAppsAction with click listeners and Java name/id assignments (including the
+  upstream `btnYes.setName("btnNo")` quirk), Keylistener "#enter" + onCtrlKey/onCancel listeners, icon image, north
+  Hbox with styled message panel, south Hbox with buttons, bar separator, border/content style/position; `show`
+  (message/icon, init, all buttons hidden then shown per mask, title/position/closable/modal-or-highlighted via
+  Events.inEventListener, sizable, visible, AEnv.showCenterScreen, compatibility Last* records); `showDialog`;
+  `onEvent` (Enter ctrl-key -> OK; Ok/Cancel/onOK/onCancel and Yes/No/Abort/Retry/Ignore targets -> return values;
+  ids as string fallback; detach). The blocking modal dialog has no ZK event loop in the port: `show` returns the value
+  selected via a dispatched onEvent when one occurred, otherwise the previous compatibility default for the mask
+  (YES, RETRY, else OK).
+- Support: `org.zkoss.zhtml.Text` stand-in (value); `Events.ON_CANCEL` + `Events.inEventListener()` (false: no ZK
+  event thread); `Hbox` Align/setAlign/getAlign.
+- build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

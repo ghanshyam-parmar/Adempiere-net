@@ -56,3 +56,18 @@ public class Th : Component.HtmlBasedComponent
     public string? getDynamicProperty(string name)
         => dynamicProperties.TryGetValue(name, out var value) ? value : null;
 }
+
+/// <summary>
+/// Stand-in for <c>org.zkoss.zhtml.Text</c>: a text node (value, children of the ported Messagebox message panel).
+/// </summary>
+public class Text : Component.HtmlBasedComponent
+{
+    /// <summary>The text value (Java <c>getValue()</c>/<c>setValue(String)</c>).</summary>
+    public string? Value { get; private set; }
+
+    /// <summary>Java <c>getValue()</c>.</summary>
+    public string? getValue() => Value;
+
+    /// <summary>Java <c>setValue(String)</c>.</summary>
+    public void setValue(string? value) => Value = value;
+}

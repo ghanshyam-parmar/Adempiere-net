@@ -131,6 +131,14 @@ namespace org.zkoss.zk.ui.@event
         /// <summary>onCtrlKey.</summary>
         public const string ON_CTRL_KEY = "onCtrlKey";
 
+        /// <summary>onCancel (the ZK escape/cancel event used by Messagebox).</summary>
+        public const string ON_CANCEL = "onCancel";
+
+        /// <summary>Java <c>Events.inEventListener()</c>: whether the current thread is dispatching a ZK event. The port has
+        /// no ZK event thread, so this is false (the Messagebox then chooses the highlighted rather than modal mode, as
+        /// Java does outside a listener).</summary>
+        public static bool inEventListener() => false;
+
         /// <summary>Events sent with <see cref="sendEvent"/> (in order; port-only).</summary>
         public static List<(object? Target, Event? Event)> SentEvents { get; } = [];
 
