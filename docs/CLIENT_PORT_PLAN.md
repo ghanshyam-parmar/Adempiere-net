@@ -13568,3 +13568,27 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
 - Component support: `ToolBarButton` parent/setParent/getParent/detach; `WPreference` setPage/open/detach; `Label.detach`;
   `HtmlBasedComponent.Page`/`getPage`/`setPage`.
 - build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-29 (WLocatorEditor full class port)
+
+- `editor/WLocatorEditor.cs` rewritten completely (220 -> 437 lines): Java logger/LISTENER_EVENTS; fields m_mLocator,
+  m_value, oldValue, m_WindowNo, popupMenu, component (EditorBox); constructors (`WLocatorEditor()` -> 6-arg with
+  M_Locator_ID/null lookup/0; 6-arg: WEditor(new EditorBox, "Locator", "", "", mandatory, readOnly, updateable) +
+  setColumnName + lookup + "/images/Locator10.png" + m_WindowNo + setDefault_Locator_ID; GridField: lookup from field,
+  button image, default locator, window number, WEditorPopupMenu(true,true,false) + WRecordInfo menu when the field has a
+  grid tab + textbox context = popup id); `setValue(Object)` -> `setValue(value, fire)` (lookup validation with
+  warehouse/product restrictions, invalid -> null + gridField.SetValue(null,false), oldValue/m_value, lookup display,
+  ValueChangeEvent when fire); `getValue` (null while locator id 0); `getComponent`/`isReadWrite`/`setReadWrite`;
+  `getM_Locator_ID`; `getDisplay`; `onEvent` (onClick: actionText when target is the component, else WLocatorDialog with
+  the current id + only-warehouse, visible + AEnv.showWindow, clear warehouse restriction, not changed -> setValue(null,
+  true), else dialog value firing change); `getPopupMenu`; `actionRefresh` (refresh when read-write + re-set current);
+  `actionZoom` (table AD_Window_ID via MTable.Get/Get_ValueAsInt with fallback 139 + equal M_Locator_ID query);
+  `onMenu` (requery/zoom/change log); `actionText` (empty text: mandatory false / clear+fire true; UPPER text with %
+  suffix handling; SQL with IsActive, UPPER(Value) LIKE DB.TO_STRING, warehouse restriction, product restriction with
+  default/product/storage locators, MRole.AddAccessSQL; positional parameters; first row then second row -> 0 when more
+  than one; on success setValue(id, true)); `setField`; `getOnly_Warehouse_ID`; `getOnly_Product_ID` (Env.IsSOTrx(ctx,
+  windowNo)); `setDefault_Locator_ID` (mandatory + warehouse restriction -> MWarehouse.GetDefaultLocator); `propertyChange`
+  (Compiere.Util.PropertyChangeEvent PropertyName == GridField.PROPERTY -> setValue(NewValue), plus the ported base event
+  fallback); `getEvents`.
+- Component support: `EditorBox` context (getContext/setContext).
+- build 0/0, 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).

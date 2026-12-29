@@ -56,6 +56,15 @@ public class EditorBox : HtmlBasedComponent
     /// <summary>Java <c>setToolTipText</c>.</summary>
     public void setToolTipText(string? tooltipText) => toolTipText = tooltipText;
 
+    /// <summary>The context popup id (Java ZK <c>getContext()</c>/<c>setContext(String)</c>).</summary>
+    public string? Context { get; private set; }
+
+    /// <summary>Java ZK <c>setContext(String)</c>.</summary>
+    public void setContext(string? context) => Context = context;
+
+    /// <summary>Java ZK <c>getContext()</c>.</summary>
+    public string? getContext() => Context;
+
     /// <summary>The focus flag (Java ZK <c>setFocus(boolean)</c>).</summary>
     public bool infocus { get; private set; }
 
