@@ -31,6 +31,17 @@ public class WTableDirEditor : WEditor
         setColumnName(columnName);
         setMandatory(mandatory);
         setReadWrite(!readOnly && updateable);
+        //	Java init(): always need the empty item and the lookup list for the combobox; a read-write lookup is refreshed.
+        if (lookup is not null)
+        {
+            lookup.SetMandatory(false);
+            if (isReadWrite())
+            {
+                _ = lookup.Refresh();
+            }
+
+            refreshList();
+        }
     }
 
     /// <summary>Java <c>WTableDirEditor(Lookup lookup, String label, String description, boolean mandatory,

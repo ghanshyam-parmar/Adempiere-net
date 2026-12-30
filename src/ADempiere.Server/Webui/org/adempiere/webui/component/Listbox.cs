@@ -186,6 +186,9 @@ public class Listbox : ISclassComponent
     /// <summary>Java ZK <c>getSelectedIndex()</c>.</summary>
     public int getSelectedIndex() => selectedIndex;
 
+    /// <summary>Java ZK <c>getSelectedCount()</c>: the number of selected items in the list.</summary>
+    public int getSelectedCount() => Items.Count(item => item.isSelected());
+
     /// <summary>Java <c>setSelectedIndex(int)</c>.</summary>
     public void setSelectedIndex(int index)
     {

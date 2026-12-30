@@ -628,7 +628,7 @@ public abstract class InfoPanel : Component.Window
     }
 
     /// <summary>Java <c>getFromClause()</c>.</summary>
-    protected string? getFromClause() => p_sqlFrom;
+    protected virtual string? getFromClause() => p_sqlFrom;
 
     /// <summary>Java <c>setFromClause(String)</c>.</summary>
     protected void setFromClause(string? from) => p_sqlFrom = from;
@@ -640,7 +640,7 @@ public abstract class InfoPanel : Component.Window
     protected void setWhereClause(string? where) => p_whereClause = where;
 
     /// <summary>Java <c>getOrderClause()</c>.</summary>
-    protected string? getOrderClause() => p_sqlOrder;
+    protected virtual string? getOrderClause() => p_sqlOrder;
 
     /// <summary>Java <c>setOrderClause(String)</c>.</summary>
     protected void setOrderClause(string? order) => p_sqlOrder = order;
@@ -1502,7 +1502,7 @@ public abstract class InfoPanel : Component.Window
         }
         catch (Exception exception)
         {
-            Console.Error.WriteLine("[InfoPanel] testCount: " + exception.Message);
+            Console.Error.WriteLine("[InfoPanel] testCount: " + exception.Message + " SQL=" + countSql);
             m_count = -2;
         }
 
@@ -1545,7 +1545,7 @@ public abstract class InfoPanel : Component.Window
         }
         catch (Exception exception)
         {
-            Console.Error.WriteLine("[InfoPanel] readLine: " + exception.Message);
+            Console.Error.WriteLine("[InfoPanel] readLine: " + exception.Message + " SQL=" + dataSql);
         }
 
         return line;

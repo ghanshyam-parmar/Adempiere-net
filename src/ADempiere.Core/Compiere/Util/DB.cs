@@ -329,7 +329,13 @@ public static class DB
                 command.CommandTimeout = timeoutSeconds;
             }
 
-            command.CommandText = SqlParameterBinder.Bind(command, sql, parameters);
+            //	Java's prepareStatement(sql, null) leaves the positional placeholders unbound; the caller binds
+            //	them afterwards (InfoPanel.testCount/readLine create the statement and then call setParameters).
+            //	A null parameter list therefore keeps the SQL as prepared instead of rejecting the placeholders.
+            if (parameters is not null)
+            {
+                command.CommandText = SqlParameterBinder.Bind(command, sql, parameters);
+            }
             var statement = new SqlStatement(command, ownedConnection);
             command = null;
             ownedConnection = null;

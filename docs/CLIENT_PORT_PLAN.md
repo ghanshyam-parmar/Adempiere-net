@@ -14131,3 +14131,54 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   Product, Business Partner, Project, Campaign, Account Date, Period), sort Account_ID + Group 1 + Quantity +
   Source Amount + Document Info -> "Rows 1-1 of 1 | 20 columns" (adds Transaction Date, Currency, Source Debit,
   Source Credit, Rate, UOM, Quantity, Table, Record ID, Description), no page errors.
+
+### 2026-12-30 (InfoProductPanel full class port; InfoPanel prepare-then-bind fix)
+
+- `panel/InfoProductPanel.cs` rewritten completely (260 -> 2233 lines; Java 2126): all Java fields, the 7-arg and
+  9-arg constructors (title, where clause `p.IsActive='Y'` + alias replacement `M_Product.` -> `p.`, `statInit`,
+  `initInfo(record_id, value, warehouse, priceList, false)`, auto-query condition, `p_loadedOK = true`) and the
+  compatibility 3-arg constructor; `initComponents` (all labels/textboxes/checkboxes, the table-direct editors
+  `M_PriceList_Version_ID` / `M_Product_Category_ID` / `M_AttributeSet_ID` / `M_Warehouse_ID` through
+  `MLookupFactory.Get(..., DisplayType.TableDir)`, the `WSearchEditor.createBPartner(0)` vendor editor with SO/PO
+  override, the `MPAttributeLookup` + `WPAttributeEditor` ASI editor with value-change listener, the Product Attribute
+  confirm button and `initAtpTab`); `statInit` (four 6-cell criteria rows with spans, the Warehouse / Substitute /
+  Related / Vendor tables via `prepareTable` and their SQL, model listeners, tab box with the seven detail tabs, the
+  ShowDetail north, criteria grid / center south layout, sizes and the warehouse selection listener);
+  `refresh` (price-list version from the editor, lead-row product handling, south open/close, ASI from the lead
+  product; Warehouse tab query + selection, Description tab with description/document note, ProductAttribute tab with
+  the lot/serial/guarantee, instance-attribute and product-attribute queries, Substitute/Related/Vendor tab queries,
+  ATP tab); `clearAtpTab`; both `initInfo` methods; `findPLV` (order/invoice context date, valid-from comparison,
+  context write); `getFromClause` (price-list version join when valid, attribute set / current vendor / category /
+  bpartner / UOM joins); `getSQLWhere` (ID, warehouse summary exclusion, only-stock, price list, product category
+  incl. parent subcategories, attribute set, ASI `getAttributeWhere`, Value/Name/UPC/SKU, vendor; AND/OR join);
+  `setParameters` (layout warehouse placeholders when not counting, then ID / only-stock / price list / category
+  twice / attribute set / value / name / UPC / SKU / vendor); `showHistory`; `zoom`; `saveSelectionDetail`
+  (M_Product_ID, price-list version, warehouse, ASI / locator); `getTableLayout` (key / discontinued / category /
+  value / name / UPC / SKU / UOM + price-list PriceList/PriceStd/PriceLimit/Margin + warehouse IsStocked / QtyAvailable
+  / QtyOnHand / QtyReserved / QtyOrdered / QtyUnconfirmed / QtyUnconfirmedMove + Vendor / IsInstanceAttribute, with
+  INDEX_PATTRIBUTE); `getOrderClause` (category, Value, QtyAvailable DESC, Margin DESC); `isUnconfirmed`;
+  `onEvent` (A_PATTRIBUTE -> InfoPAttributeInstancePanel, ASI/locator back into the attribute editor and auto-dispose
+  when saving; warehouse combobox enable/disable OnlyStock; ShowDetail checkbox -> refreshAtpTab; detail tab selection
+  -> ShowDetail enabled only on ATP and refresh; otherwise base); `enableButtons` (A_PATTRIBUTE enabled only for an
+  instance-attribute lead row and at most one checked row); `initAtpTab` (12 columns); `refreshAtpTab` (the stock /
+  C_Order / PP_Order / PP_Order_BOMLine / DD_Order UNION query, running qtyAvailable/qtyExpected, model with column
+  classes and the QtyAvailable colour column); `getM_Product_Category_ID` / `getM_AttributeSet_ID` (plus the two
+  compatibility properties); `hasOutstandingChanges`; `setFieldOldValues`; `clearParameters`; `recordSelected`;
+  `noRecordSelected`. Preserved Java quirks are listed in the class remarks (`p_table != null ||` test, attribute-tab
+  ASI-as-attribute-set local, -1 vs <-1 ASI tests, selected-count south toggle).
+- Support: `panel/InfoPanel.cs` - `getFromClause`/`getOrderClause` are now virtual (Java overridable; InfoProductPanel
+  overrides both) and the `testCount`/`readLine` error diagnostics carry the failing SQL; `component/Listbox.cs` and
+  `component/WListbox.cs` - ZK `getSelectedCount()` (checked key rows, then rendered selection, then selected row);
+  `editor/WTableDirEditor.cs` - the explicit-lookup form constructor now runs Java's `init()` list setup
+  (`SetMandatory(false)`, read-write `lookup.Refresh()`, `refreshList()`) so `setValue`/`getValue` work as in Java;
+  `Compiere/Util/DB.cs` - `PrepareStatement(sql, parameters: null)` keeps positional `?` placeholders unbound as Java's
+  `prepareStatement(sql, null)` does, so the ported InfoPanel prepare-then-`setParameters` pattern (all dynamic-WHERE
+  info panels) binds correctly instead of throwing before the caller's parameters exist.
+- Verification: build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false
+  positives only; InfoProductPanel has no missing Java public/protected names). Live harness against the GardenWorld DB
+  (server output folder, GardenAdmin role 102 / client 11 / org 50001 / warehouse 50002): `InfoProductPanel(0, true, 0,
+  0, 0, "", false, true, null)` -> loadedOK true, 62 product rows; value `Lawn Fertilizer` -> 1 row (IDColumn 50008,
+  category Assembly, Value Fertilizer); record id 117 -> 0 visible rows; explicit record search and the four criterion
+  placeholders bind without the placeholder/parameter error; setting the detail tab index and calling `refresh()` for
+  tabs 0..6 (Warehouse, Description, ProductAttribute, Substitute, Related, ATP, Vendor) completes with no WARNING or
+  SEVERE log records. In-scope C# lines now 77,205 vs 91,615 Java (~84.3%; InfoProductPanel was the largest gap).

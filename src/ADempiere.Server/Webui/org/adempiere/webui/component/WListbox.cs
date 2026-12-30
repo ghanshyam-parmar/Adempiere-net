@@ -286,6 +286,24 @@ public class WListbox : Listbox, IMiniTable, TableValueChangeListener
     /// <summary>Java <c>getLeadRowKey()</c>: selected row key, 0 when none.</summary>
     public int getLeadRowKey() => getSelectedRowKey() ?? 0;
 
+    /// <summary>Java ZK <c>getSelectedCount()</c>: the checked key rows, otherwise the rendered selected item, otherwise
+    /// the selected row when one is highlighted.</summary>
+    public new int getSelectedCount()
+    {
+        var keys = getSelectedKeys();
+        if (keys.Count > 0)
+        {
+            return keys.Count;
+        }
+
+        if (Items.Count > 0)
+        {
+            return Items.Count(item => item.isSelected());
+        }
+
+        return selectedIndex >= 0 ? 1 : 0;
+    }
+
     /// <summary>Java <c>isRowChecked(int row)</c>: the key-column IDColumn check mark or Boolean value.</summary>
     public bool isRowChecked(int row)
     {
