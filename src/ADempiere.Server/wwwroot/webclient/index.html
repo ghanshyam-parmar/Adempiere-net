@@ -65,6 +65,7 @@
     <img src="/Logo.png" alt="ADempiere" style="height:26px" /><span class="title">Web Client · .NET</span>
     <span id="who"></span>
     <span class="spacer"></span>
+    <button id="btnAcctViewer" title="Account Viewer (ported WAcctViewerData)">Account Viewer</button>
     <button id="btnLogout">Logout</button>
   </div>
   <div id="main">
@@ -79,6 +80,63 @@
   </div>
 </div>
 
+<div id="acctModal">
+  <div class="acct-dialog">
+    <div class="acct-head">
+      <b>Account Viewer</b><span id="acctStatus" style="flex:1;font-size:12px;opacity:.9"></span>
+      <button id="acctClose">Close</button>
+    </div>
+    <div class="acct-filters">
+      <label>Accounting Schema <select id="acctSchema"></select></label>
+      <label>Posting Type <select id="acctPosting"></select></label>
+      <label>Organization <select id="acctOrg"></select></label>
+      <label>Date From <input id="acctDateFrom" type="date" /></label>
+      <label>Date To <input id="acctDateTo" type="date" /></label>
+      <label>Sort 1 <select id="acctSort1"></select></label>
+      <label class="acct-check"><input id="acctGroup1" type="checkbox" /> Group 1</label>
+      <label>Sort 2 <select id="acctSort2"></select></label>
+      <label class="acct-check"><input id="acctGroup2" type="checkbox" /> Group 2</label>
+      <label class="acct-check"><input id="acctQty" type="checkbox" /> Quantity</label>
+      <label class="acct-check"><input id="acctSource" type="checkbox" /> Source Amount</label>
+      <label class="acct-check"><input id="acctDoc" type="checkbox" /> Document Info</label>
+    </div>
+    <div id="acctWhere" class="acct-filters">
+      <span style="font-size:11px;color:#555;width:100%">Where conditions (column = numeric id; blank value ignored)</span>
+      <div class="acct-where-row acct-row">
+        <label>Column <select class="acct-where-col"></select></label>
+        <label>Id <input class="acct-where-val" type="text" size="10" /></label>
+      </div>
+      <div class="acct-where-row acct-row">
+        <label>Column <select class="acct-where-col"></select></label>
+        <label>Id <input class="acct-where-val" type="text" size="10" /></label>
+      </div>
+      <div class="acct-where-row acct-row">
+        <label>Column <select class="acct-where-col"></select></label>
+        <label>Id <input class="acct-where-val" type="text" size="10" /></label>
+      </div>
+      <button id="acctRun" class="primary">Query</button>
+    </div>
+    <div class="acct-result" id="acctResult"><small>Choose filters, then Query.</small></div>
+    <div class="acct-pager" id="acctPager"></div>
+  </div>
+</div>
+
+<style>
+  #acctModal { display:none; position:fixed; inset:0; background:rgba(20,30,40,.45); z-index:1000; align-items:center; justify-content:center; }
+  #acctModal .acct-dialog { background:#fff; width:min(1200px,96vw); height:min(780px,94vh); display:flex; flex-direction:column; border-radius:6px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.35); }
+  #acctModal .acct-head { background:#2d6da3; color:#fff; padding:8px 14px; display:flex; align-items:center; gap:10px; }
+  #acctModal .acct-head b { font-size:15px; }
+  #acctModal .acct-filters { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:flex-end; padding:8px 12px; background:#fafbfc; border-bottom:1px solid #d6dde4; }
+  #acctModal .acct-filters label { display:flex; flex-direction:column; font-size:11px; color:#555; gap:2px; }
+  #acctModal .acct-filters label.acct-check { flex-direction:row; align-items:center; gap:4px; padding-bottom:4px; }
+  #acctModal .acct-filters label.acct-check input { width:auto; }
+  #acctModal .acct-row { display:flex; gap:8px 14px; align-items:flex-end; flex-wrap:wrap; }
+  #acctModal .acct-result { flex:1; overflow:auto; padding:8px 12px; }
+  #acctModal .acct-pager { padding:6px 12px; border-top:1px solid #d6dde4; display:flex; gap:8px; align-items:center; font-size:12px; background:#fafbfc; }
+  #acctModal table.grid td { white-space:nowrap; }
+  #acctModal tr.acct-group td { font-weight:600; background:#eef4fa; }
+</style>
+
 <script>
 "use strict";
 let token = null;
@@ -92,7 +150,8 @@ let pageSize = 100;
 const $ = id => document.getElementById(id);
 
 async function postJson(path, body) {
-  const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const url = token ? path + (path.indexOf("?") >= 0 ? "&" : "?") + "token=" + encodeURIComponent(token) : path;
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message || ("HTTP " + res.status));
   return data;
@@ -317,6 +376,131 @@ function renderGrid(d) {
   cnt.textContent = d.columns.length + " columns (" + use.length + " displayed)";
   pager.appendChild(cnt);
 }
+
+// ---- Account Viewer (ported WAcctViewerData / RModel) ----
+const ACCT_PAGE = 200;
+let acctOptions = null;
+let acctLoading = false;
+
+async function openAcctViewer() {
+  $("acctModal").style.display = "flex";
+  $("acctResult").innerHTML = "<small>Loading options...</small>";
+  $("acctStatus").textContent = "";
+  $("acctPager").innerHTML = "";
+  try {
+    if (!acctOptions) {
+      acctOptions = await getApi("/api/v1/acctviewer/options");
+      fill($("acctSchema"), acctOptions.schemas, acctOptions.defaultSchemaId);
+      fill($("acctPosting"), (acctOptions.postingTypes || []).map(p => ({ key: p.value, val: p.name })), acctOptions.defaultPostingType);
+      fill($("acctOrg"), acctOptions.orgs, 0);
+      const sortPairs = [{ key: "", val: "(none)" }].concat((acctOptions.sortColumns || []).map(c => ({ key: c, val: c })));
+      fill($("acctSort1"), sortPairs);
+      fill($("acctSort2"), sortPairs);
+      const wherePairs = [{ key: "", val: "(choose column)" }].concat((acctOptions.whereColumns || []).map(c => ({ key: c.column, val: c.label + " (" + c.column + ")" })));
+      document.querySelectorAll("#acctWhere .acct-where-col").forEach(sel => fill(sel, wherePairs));
+      $("acctDateFrom").value = "";
+      $("acctDateTo").value = "";
+    }
+    $("acctResult").innerHTML = "";
+  } catch (e) {
+    $("acctResult").innerHTML = "";
+    $("acctStatus").textContent = e.message;
+  }
+}
+
+function acctBuildQuery(start) {
+  const q = {
+    C_AcctSchema_ID: num($("acctSchema").value),
+    PostingType: $("acctPosting").value,
+    AD_Org_ID: num($("acctOrg").value),
+    DateFrom: $("acctDateFrom").value || null,
+    DateTo: $("acctDateTo").value || null,
+    displayQty: $("acctQty").checked,
+    displaySourceAmt: $("acctSource").checked,
+    displayDocumentInfo: $("acctDoc").checked,
+    sortBy1: $("acctSort1").value || "",
+    group1: $("acctGroup1").checked,
+    sortBy2: $("acctSort2").value || "",
+    group2: $("acctGroup2").checked,
+    where: [],
+    start: start || 0,
+    count: ACCT_PAGE
+  };
+  document.querySelectorAll("#acctWhere .acct-where-row").forEach(row => {
+    const col = row.querySelector(".acct-where-col").value;
+    const val = row.querySelector(".acct-where-val").value.trim();
+    if (col && val) q.where.push({ column: col, value: val });
+  });
+  return q;
+}
+
+async function runAcctQuery(start) {
+  if (acctLoading) return;
+  acctLoading = true;
+  $("acctRun").disabled = true;
+  $("acctStatus").textContent = "Querying...";
+  try {
+    const q = acctBuildQuery(start);
+    const d = await postJson("/api/v1/acctviewer/query", q);
+    renderAcctResult(d);
+    $("acctStatus").textContent = "Rows " + (d.count ? (d.start + 1) : 0) + "-" + (d.start + d.count) + " of " + d.rowCount + " | " + d.columns.length + " columns";
+  } catch (e) {
+    $("acctStatus").textContent = e.message;
+    $("acctResult").innerHTML = "";
+    $("acctPager").innerHTML = "";
+  } finally {
+    acctLoading = false;
+    $("acctRun").disabled = false;
+  }
+}
+
+function renderAcctResult(d) {
+  const holder = $("acctResult");
+  holder.innerHTML = "";
+  const table = document.createElement("table");
+  table.className = "grid";
+  const hr = document.createElement("tr");
+  (d.columns || []).forEach(c => {
+    const th = document.createElement("th");
+    th.textContent = c.header || c.name;
+    th.title = c.name;
+    hr.appendChild(th);
+  });
+  table.appendChild(hr);
+  (d.rows || []).forEach(r => {
+    const tr = document.createElement("tr");
+    if (r.isGroup) tr.className = "acct-group";
+    (r.values || []).forEach((v, i) => {
+      const td = document.createElement("td");
+      td.textContent = (v === null || v === undefined) ? "" : v;
+      td.title = (d.columns[i] ? d.columns[i].name : "") + " = " + td.textContent;
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+  holder.appendChild(table);
+  const pager = $("acctPager");
+  pager.innerHTML = "";
+  const info = document.createElement("span");
+  info.textContent = "rows " + (d.count ? (d.start + 1) : 0) + "-" + (d.start + d.count) + " of " + d.rowCount;
+  pager.appendChild(info);
+  if (d.start > 0) {
+    const prev = document.createElement("button");
+    prev.textContent = "<< Prev";
+    prev.addEventListener("click", () => runAcctQuery(Math.max(0, d.start - ACCT_PAGE)));
+    pager.appendChild(prev);
+  }
+  if (d.start + d.count < d.rowCount) {
+    const next = document.createElement("button");
+    next.textContent = "Next >>";
+    next.addEventListener("click", () => runAcctQuery(d.start + ACCT_PAGE));
+    pager.appendChild(next);
+  }
+}
+
+$("btnAcctViewer").addEventListener("click", openAcctViewer);
+$("acctClose").addEventListener("click", () => { $("acctModal").style.display = "none"; });
+$("acctRun").addEventListener("click", () => runAcctQuery(0));
 
 initLogin();
 </script>

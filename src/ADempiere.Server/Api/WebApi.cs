@@ -98,7 +98,7 @@ public sealed class LoginRequest
 /// <c>Env.GetCtx()</c>: #AD_Client_ID, #AD_Org_ID, #AD_User_ID, #AD_Role_ID, #M_Warehouse_ID, #AD_Language, #Date, ...). Each request sets
 /// <see cref="Env.SetCtx"/> to that dictionary (the ported Env context is AsyncLocal) and restores the previous context afterwards.</para>
 /// </remarks>
-public static class WebApi
+public static partial class WebApi
 {
     private static readonly ConcurrentDictionary<string, ApiSession> Sessions = new(StringComparer.Ordinal);
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
@@ -133,6 +133,8 @@ public static class WebApi
                 "DELETE /api/v1/model/{tableName}/{recordId}                     (ModelADService.deleteData)",
                 "POST /api/v1/model/{tableName}/{recordId}/docaction   {docAction:CO}  (ModelADService.setDocAction)",
                 "GET  /api/v1/externalsales/version, POST /api/v1/externalsales/{products|productsplus|orders}  (ExternalSales stub - Java is a TODO stub too)",
+                "GET  /api/v1/acctviewer/options?token=...   (account viewer pick lists: schemas, posting types, tables, organisations, filter/sort columns)",
+                "POST /api/v1/acctviewer/query?token=...     {C_AcctSchema_ID, PostingType, AD_Org_ID, DateFrom, DateTo, where[], sortBy1..4, group1..4, display*, start, count}  (account viewer Fact_Acct query)",
                 "GET  /api/v1/session?token=...",
             },
         }));
@@ -193,6 +195,9 @@ public static class WebApi
                 mOrderDocAction = typeof(Compiere.Model.Documents.MOrder).GetInterfaces().Any(i => i.Name == "DocAction"),
             });
         });
+
+        //	Account viewer (ported WAcctViewerData): options + Fact_Acct query for the SPA's Account Viewer screen.
+        MapAcctViewer(app);
     }
 
     /// <summary>The staged login (Java <c>ADService.login(ADLoginRequestDocument)</c>).</summary>

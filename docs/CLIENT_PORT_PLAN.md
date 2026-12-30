@@ -14097,3 +14097,37 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   width/preferredWidth to it when larger; getPreferredWidth returns the preferred width (was wrongly the width);
   header value, resizable, column class accessors as Java.
 - build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false positives only).
+
+### 2026-12-30 (Account Viewer Web API + SPA screen; WAcctViewerData exposed over JSON)
+
+- `Api/WebApi.cs`: `WebApi` is now `partial` and `MapAcctViewer(app)` is called after the external-sales stubs; the API
+  index lists `GET /api/v1/acctviewer/options` and `POST /api/v1/acctviewer/query`.
+- `Api/WebApi.AcctViewer.cs` (new, 561 lines): `AcctViewerWhere` / `AcctViewerQueryRequest` DTOs (schema, posting
+  type, org, dates, document query, where list, sortBy1..4, group1..4, displayQty/SourceAmt/DocumentInfo, start/count)
+  and the JSON endpoints over the ported `WAcctViewerData`. `options` builds the pick lists by calling the ported
+  `fillAcctSchema` / `fillPostingType` / `fillTable` / `fillOrg` on `component.Listbox` instances (KeyNamePair /
+  ValueNamePair values), merges the fixed Fact_Acct filter columns with the selected schema's element columns for the
+  where list (labels through `Msg.Translate`), returns the schema element-independent sort column list and the
+  default schema / posting type. `query` validates the token, schema (`MAcctSchema.Get`), posting type against
+  AD_Ref_List 125 (blank -> A), document-query table/record presence, DateFrom/DateTo (`yyyy-MM-dd`), where columns
+  (fixed Fact_Acct list or schema element columns, numeric id only - no free SQL from the client) and sort columns
+  (fixed sort list or schema element columns), sets the `WAcctViewerData` state, calls its `query()` (RModel over
+  Fact_Acct with SUM(AmtAcctDr/Cr), grouping and schema element columns), replaces the User1..4 column headers with
+  the translated schema element names as in WAcctViewer, pages the rows and formats cell values per RColumn display
+  type (dates yyyy-MM-dd / yyyy-MM-dd HH:mm:ss, booleans Y/N, invariant numbers).
+- `wwwroot/webclient/index.html`: top-bar Account Viewer button + modal dialog (accounting schema, posting type,
+  organization, date from/to, two sort selects with group checkboxes, quantity / source-amount / document-info
+  checkboxes, three where column+numeric-id rows, Query, result grid with group rows, pager); `postJson` appends the
+  token query parameter so the POST query endpoint authenticates; the screen reads the options endpoint once and
+  posts `AcctViewerQueryRequest` bodies.
+- Verification: build 0/0 (Server + solution), 154 checks, web gate GREEN, parity scan 2 (Java-comment false
+  positives only); API pass on a scratch host: options status 0 (1 schema, 6 posting types, 27 tables, 10 orgs,
+  19 where columns, 25 sort columns, default schema 101 / posting A), query status 0, bad posting type rejected with
+  400; the demo database has no Fact_Acct rows, so the RModel query returns its single SUM total row (10 columns by
+  default, 20 with quantity/source/document columns). Deployed C:\ADempiereNetServer and restarted hidden; Edge CDP
+  (9224) against /webclient/index.html: login GardenAdmin role 102 client 11 org 50001 warehouse 50002, menu 531
+  nodes / 439 window links, Account Viewer modal opens with 1 schema / 6 posting types / 10 orgs / 20 where choices /
+  26 sort choices, Query -> "Rows 1-1 of 1 | 10 columns" (Organization, Account, Accounted Debit, Accounted Credit,
+  Product, Business Partner, Project, Campaign, Account Date, Period), sort Account_ID + Group 1 + Quantity +
+  Source Amount + Document Info -> "Rows 1-1 of 1 | 20 columns" (adds Transaction Date, Currency, Source Debit,
+  Source Credit, Rate, UOM, Quantity, Table, Record ID, Description), no page errors.
