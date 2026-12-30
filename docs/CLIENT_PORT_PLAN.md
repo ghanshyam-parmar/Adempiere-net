@@ -14182,3 +14182,39 @@ GREEN** (46 windows, 91 parity rules + WinForms `--java-window` checks); `AutoLo
   placeholders bind without the placeholder/parameter error; setting the detail tab index and calling `refresh()` for
   tabs 0..6 (Warehouse, Description, ProductAttribute, Substitute, Related, ATP, Vendor) completes with no WARNING or
   SEVERE log records. In-scope C# lines now 77,205 vs 91,615 Java (~84.3%; InfoProductPanel was the largest gap).
+
+### 2026-12-30 (ADempiere.Client.WinForms UI via IKVM.NET: real Java Swing forms/controls/buttons on .NET)
+
+- `ADempiere.Client.WinForms` now launches the **original ADempiere Java Swing client** (AMenu/ALogin, all forms, controls,
+  buttons, editors, grids, dialogs) on the IKVM.NET JVM for .NET (https://github.com/ikvmnet/ikvm, NuGet IKVM 8.16.4 +
+  IKVM.Image.JRE 8.16.4). The WinForms port stays available with `--winforms`; the diagnostic switches (`--selftest`,
+  `--ui-smoke`, `--printers`, `--connection-probe`, ...) still run on the WinForms path; `--swing` forces IKVM.
+- `Adempiere/JavaSwingUi.cs`: locates the IKVM JRE image (`ikvm\win-x64\bin\java.exe` from IKVM.Image.JRE), starts
+  `org.adempiere.Adempiere` with `-DADEMPIERE_HOME=<exe dir>`, `-Denv.ADEMPIERE_HOME`, `-DPropertyFile=<exe dir>\Adempiere.properties`
+  and `-cp Java\adempiere-client.jar;Java\lib\*`, forwards a start-class argument, streams stdout/stderr to
+  `log\swing-client.log` and waits for exit. Wired in `Adempiere.Main` right after `BootHost(args)`.
+- `Java\adempiere-client.jar` (12.3 MB) is compiled **from the Java sources** to Java 8 bytecode (IKVM accepts class files
+  up to version 52) by `tools/build-java-client.ps1`: base\src, tools\src, client\src, extend\src, JasperReports\src and
+  every module's src\main\java (ZK ui\zk sources excluded), with resources (org/compiere/images etc. copied into the
+  package paths), patched in the temporary build copy only: `toArray(X[]::new)` -> `toArray(new X[0])`,
+  `List.of(...)` -> `Arrays.asList(...)` for java.util.List (MRequisition/MRequisitionLine/OpenIDUtil),
+  `Provider(name,"1.0",...)` -> `1.0`, and `Login.isJavaOK` accepts IKVM's OpenJDK 8 `java.version` (1.8) alongside 11/17.
+  Third-party runtime libraries in `Java\lib` (27 jars, ~35 MB): PostgreSQL JDBC, **HikariCP 4.0.3** (5.0.1 is Java 11
+  bytecode), **log4j 1.2.17** (log4j 2.17.1 API is Java 9 bytecode), **ojdbc6.jar** (oracle.jar is Java 11 bytecode; it
+  supplies oracle.jdbc.rowset.OracleCachedRowSet used by ADempiere's row-set proxy), slf4j, jGoodies looks, SwingX,
+  lablib-checkboxtree, miglayout, vavr, jfreechart/jcommon, barbecue, iText, POI/ooxml, icepdf, jnlp. No prebuilt
+  ADempiere module jar (liberoCE, liberoMFG, liberoHR, ADempierePOS, legacy support jars, lib\patches) is used.
+- `ADempiere.Client.WinForms.csproj`: `RuntimeIdentifier=win-x64` + `AppendRuntimeIdentifierToOutputPath=false` (keeps
+  `bin\Release\net8.0-windows`, gate path unchanged), SelfContained=false, PackageReference IKVM + IKVM.Image.JRE, and
+  `Java\**\*.jar` copied to output.
+- Verified locally: solution builds 0/0 (WinForms project with IKVM packages); `--selftest` still writes
+  `selftest: OK` (WinForms path); the built `ADempiere.Client.WinForms.exe` launches `ikvm\win-x64\bin\java.exe`
+  (child process) which opens the Java Swing login/main windows: auto-login succeeded against the local PostgreSQL DB,
+  main window "GardenAdmin (GardenWorld Admin) @ GardenWorld.Fertilizer [GHANSHYAM-PC{server-xe-adempiere}]" and a
+  data window ("Country Region and City ...") opened. IKVM's AWT logs a non-fatal `java.awt.image.ImagingOpException:
+  Unable to convolve src image` for some Java2D image filter; the apps server JNDI lookup at GHANSHYAM-PC:47100 fails
+  (NoInitialContextException) exactly as it does without a Java apps server (direct DB login still works).
+- Documented gaps: the WinForms port itself is unchanged and still selectable with `--winforms`; the Java client runs
+  as a child process of the WinForms host (IKVM dynamic mode; not in-process IkvmReference). IKVM is Java SE 8, so
+  Java 11/17 features cannot be used by the compiled client; packaging requires a JDK 11+ at build time and network
+  access once for HikariCP 4.0.3 / log4j 1.2.17 (copied into Java\lib).

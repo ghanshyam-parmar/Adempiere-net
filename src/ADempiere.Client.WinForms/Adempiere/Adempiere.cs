@@ -318,6 +318,14 @@ public static partial class Adempiere
         //	unattended flags for the diagnostics switches.
         var selfTest = BootHost(args);
 
+        //	IKVM Swing UI: the original Java forms, controls and buttons run on the IKVM.NET JVM for .NET
+        //	(Adempiere\JavaSwingUi.cs). It is the client's default UI; --winforms keeps the native WinForms port and
+        //	the diagnostic switches (--selftest, --ui-smoke, --printers, ...) keep running on the WinForms path.
+        if (!selfTest && JavaSwingUi.IsRequested(args))
+        {
+            return JavaSwingUi.Run(args);
+        }
+
         //	Java's startup installs the saved look-and-feel before the first window; the port has to do the same, because
         //	WinForms controls read the theme defaults when they are created (AMenu's static initialiser does this too, but by
         //	then the login and splash windows already exist and keep the unthemed fonts).

@@ -16,6 +16,11 @@
     <ApplicationIcon>logo.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!--  IKVM JRE image runtime identifier (the Java Swing UI compiled from source runs on IKVM's JVM for .NET);
+          AppendRuntimeIdentifierToOutputPath keeps the classic bin\Release\net8.0-windows output folder the gate uses.  -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SelfContained>false</SelfContained>
   </PropertyGroup>
 
   <ItemGroup>
@@ -40,6 +45,16 @@
 
   <ItemGroup>
     <PackageReference Include="Dapper" Version="2.1.100" />
+    <!--  IKVM.NET: JVM for .NET + JRE image (bin/java.exe) used to run the original Java Swing UI (forms, controls, buttons).  -->
+    <PackageReference Include="IKVM" Version="8.16.4" />
+    <PackageReference Include="IKVM.Image.JRE" Version="8.16.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--  The ADempiere Swing client compiled to Java 8 bytecode from the Java sources (base/tools/client/modules +
+          JasperReports) by tools\build-java-client.ps1; Java\lib holds its third-party runtime libraries
+          (PostgreSQL JDBC, HikariCP 4.0.3 for Java 8, slf4j, jGoodies looks, SwingX, vavr, ...).  -->
+    <None Update="Java\**\*.jar" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
